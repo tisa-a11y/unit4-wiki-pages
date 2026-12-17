@@ -1011,14 +1011,14 @@ def svg_stick_packing() -> str:
         else:
             g.text(ox1 + 192 * s16 + 10, yy + 15, rem_txt, size=12.5, fill=C['muted'])
 
-    g.text(14, 192, 'B. 36" Solid-Pine Board-and-Batten — order 9 × 8-ft sticks (crosscuts only)', size=13.0, weight=700, fill=C['primary'])
+    g.text(14, 192, 'B. 36" Solid-Pine Board-and-Batten — order 12 × 8-ft sticks (rip only the 1×12 base)', size=13.0, weight=700, fill=C['primary'])
     s8 = 1.95
     st4 = [(22.25, ''), (22.25, ''), (22.25, ''), (22.25, '')]
     pine_rows = [
         ('1×3 Stiles', [st4, st4], '', 'Each: 4 × 22-1/4". Stick 3: spare (9th stile if 2 nook bays)'),
         ('1×4 Top Rail', [[(89.875, 'North 89-7/8"')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Stick 3: spare'),
         ('1×2 Flat Cap', [[(89.875, 'North 89-7/8"')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Stick 3: spare'),
-        ('1×12 Base (new)', [[(89.875, 'North 89-7/8"')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Rip to 9-1/2". Stick 3: fridge pier 15"'),
+        ('1×12 Base (new)', [[(89.875, 'North, fit to B18 side')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Rip to 9-1/2". Stick 3: fridge pier 15"'),
     ]
     for i, (rname, sticks, inner, note_txt) in enumerate(pine_rows):
         yy = 208 + i * 33
@@ -1364,7 +1364,7 @@ def build_sheets() -> str:
         '<tr><td><strong>G4: Bathroom</strong></td>'
         '<td>Purchased <strong>43" AFF solid-pine</strong> stack: 1×8 base + 29-3/8" 1×3 stiles + 1×6 rail + 1×2 cap under 43" sill + bead moulding + 4 open under-cap options + 3/4" sink spacer.</td></tr>'
         '<tr><td><strong>G5: Kitchen</strong> (<em>this plan</em>)</td>'
-        '<td><strong>Pine board-and-batten wainscot, top at finished countertop height</strong> (36" target; 9-1/2" base + 22-1/4" 1×3 stiles + 1×4 rail + 1×2 cap) on 3 walls + <strong>4" primed MDF crown</strong> on new 1/2" ceiling drywall; W2-N on North drywall.</td></tr>'
+        '<td><strong>Pine board-and-batten wainscot, top at finished countertop height</strong> (36" target; new 9-1/2" base + 22-1/4" 1×3 stiles + 1×4 rail + 1×2 cap) on 3 walls + <strong>4" primed MDF crown</strong> on new 1/2" ceiling drywall; W2-N on North drywall.</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'
@@ -1416,7 +1416,7 @@ def build_sheets() -> str:
         '</div>'
         '<table><thead><tr><th>Item</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
         '<tr><td><strong>W2-N</strong></td><td class="num"><strong>5-3/4" E</strong> of bare<br>west studs (5-1/2"<br>to 6-1/2", never more)<br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI in 1/2" drywall, on new 2x blocking (not the corner post). Finished check: 4-1/8" to 5-1/8" E of the stone face. Reach to the range edge about 22-5/8" (24" max).</td></tr>'
-        '<tr><td><strong>Stiles 1 to 4</strong></td><td class="num">West edges at<br>25-5/8", 54-3/4",<br>83-7/8", 113" E</td><td>Four 1×3 (2-1/2" × 22-1/4") pine stiles. Rail and cap cut 89-7/8" (wainscot starts 1/8" off the counter).</td></tr>'
+        '<tr><td><strong>Stiles 1 to 4</strong></td><td class="num">West edges at<br>25-5/8", 54-3/4",<br>83-7/8", 113" E</td><td>Four 1×3 (2-1/2" × 22-1/4") pine stiles. Rail and cap 89-7/8" (1/8" off the counter); the base runs to the B18 side.</td></tr>'
         '<tr><td><strong>Bays KN-B1 to KN-B3</strong></td><td class="num">26-5/8" clear each</td><td>9-1/2" to 31-3/4" AFF; take any measurement difference in the middle bay.</td></tr>'
         '<tr><td><strong>N-LOW</strong></td><td class="num"><strong>70-9/16" E</strong><br><strong>13-1/2" AFF</strong></td><td>OPEN: 20A GFCI on a kitchen small-appliance circuit, electrician to confirm. Centered in bay KN-B2, above the base.</td></tr>'
         '<tr><td><strong>SW-ENTRY</strong></td><td class="num">109-1/2" E (6" W)<br>48" AFF</td><td>2-gang box for 2 plain dimmers (circuit 8); 9-3/4" above the cap.</td></tr>'
@@ -1529,7 +1529,7 @@ def build_sheets() -> str:
         '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush with joist bottoms along parallel walls, at East 13"–27-1/2" N and both hood returns; two 3" screws per end.</td></tr>'
         '<tr><td><strong>West Ledge Blocking &amp; Cleats</strong></td><td>2×6 blocking: two 3" screws through each stud. Cleats: #12 screws, 1-1/2" long max. Backer: 1-1/4" cement-board screws. Both stop inside the blocking. Notch the backer around the cleat legs. Nail plates where cables cross.</td></tr>'
         '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" nails into joists, blocking and top plate, 16" on center (ceiling only over the Subpanel). Pre-drill return tips; 2 coats shellac on cut MDF.</td></tr>'
-        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Rail and baseboard: two 15-ga 2-1/2" nails per stud. Cap: 18-ga 2" brads into the rail every 8"–12", plus 15-ga 2-1/2" angled at studs. Stiles: 18-ga 2" brads + 23-ga pins (1-3/8" max), opposing angles.</td></tr>'
+        '<tr><td><strong>Base, Rail, Cap &amp; Stiles</strong></td><td>Rail and baseboard: two 15-ga 2-1/2" nails per stud. Cap: 18-ga 2" brads into the rail every 8"–12", plus 15-ga 2-1/2" angled at studs. Stiles: 18-ga 2" brads + 23-ga pins (1-3/8" max), opposing angles.</td></tr>'
         '</tbody></table>'
         '</div>'
         '<div class="col">'
@@ -1538,9 +1538,9 @@ def build_sheets() -> str:
         '<li>Walls and ceiling open: electrician finishes all kitchen rough-in per the kitchen electrical plan (low outlets once confirmed); add ceiling crown blocking, West ledge blocking and cleats; record tape checks; clear the close-in hold (inspection, old South-wall recess sealed, Dining Subpanel side entry, Southeast cabinet tape check).</li>'
         '<li>Hang, tape, and prime new 1/2" ceiling &amp; wall drywall (+ West 1/2" HardieBacker); re-tape finished ceiling AFF.</li>'
         '<li>Set base cabinets, counters and the 9" West stone ledge; tile the range wall up to the last course below the crown.</li>'
-        '<li>Pre-prime pine wainscot backs/ends; shellac-seal cut MDF crown ends.</li>'
+        '<li>Pre-prime pine backs, ends and the ripped base edge; shellac-seal cut MDF crown ends.</li>'
         '<li>Verify hood height and upper shroud (KW-06). Mark the crown baseline from a scrap held at its spring angle; hang the crown (coped inside corners, 1/2"-clear hood returns); tile the top course tight under C-6L / C-6R, or before the crown if the tile would stand proud of its bottom edge.</li>'
-        '<li>Fit the new 9-1/2" base: North, Step, Nook, fridge pier.</li>'
+        '<li>After the floor is in, fit the new base: North (to B18 side), Step, Nook, pier.</li>'
         '<li>Laser the installed counter; set the cap to it; nail rail, cap, stiles.</li>'
         '<li>Fill, caulk (1/8" flexible joint at counter), HEPA-sand, and enamel paint.</li>'
         '</ol>'
@@ -1566,9 +1566,9 @@ def build_sheets() -> str:
         '<tr><td><strong>G5: Kit. Stiles</strong></td><td>1×3 pine <strong>#1320683</strong></td><td class="num">14 ft 10 in (2 bays: 16 ft 8-1/4 in)</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '<tr><td><strong>G5: Kit. Rail</strong></td><td>1×4 pine <strong>#333365</strong></td><td class="num">15 ft 1-1/8 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '<tr><td><strong>G5: Kit. Cap</strong></td><td>1×2 pine <strong>#1320682</strong></td><td class="num">15 ft 1-1/8 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G5: Kit. Base</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">16 ft 3-3/4 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Base</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">16 ft 3-5/8 in + fit</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '</tbody></table>'
-        '<p class="small">*G1 takes 66 if the Dining North wall is 3 bays; G2 takes 20 if there is no frame behind the bed. Groups 1 to 3 frames: 96 sticks, or 92 with a 2-bay Dining North and no frame behind the bed. **Or 6 × 12-ft sticks (1 South scarf).</p>'
+        '<p class="small">*G1 takes 66 if the Dining North wall is 3 bays; G2 takes 20 if there is no frame behind the bed. Groups 1 to 3 frames: 96 sticks, or 92 with a 2-bay Dining North and no frame behind the bed. The North base is fitted to the B18 cabinet side on site. **Or 6 × 12-ft sticks (1 South scarf).</p>'
         '</div>'
         '<div class="col">'
         '<h2>Pre-Cut Field Tape Checklist (Fill ____ First)</h2>'
@@ -1584,7 +1584,7 @@ def build_sheets() -> str:
         '<tr><td><strong>9</strong></td><td>West range width, Zephyr shroud centerline, hood height &amp; upper shroud</td><td class="num">66-1/4" / 33-1/8"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>10</strong></td><td>East wall width, 14-1/2" pier &amp; Subpanel mark</td><td class="num">126-1/4"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>11</strong></td><td>South wall width &amp; window head-to-ceiling gap</td><td class="num">147" / 13-7/16"</td><td class="num">____ "</td></tr>'
-        '<tr><td><strong>12</strong></td><td>New 9-1/2" base top, after the finished floor: North, Step, Nook and pier</td><td class="num">9-1/2"</td><td class="num">____</td></tr>'
+        '<tr><td><strong>12</strong></td><td>New 9-1/2" base top, after the finished floor: North, Step, Nook and pier</td><td class="num">9-1/2"</td><td class="num">____ "</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'
