@@ -23,9 +23,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `561b6bac1b74617fd4b8a2532b3a6a8e742cb9416c505d405b74d10b86a038c4` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `1d2f14889b133d9cd6d078b55762a7b1e1444fb65f1cadb9dff22ff60d7f471d` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `6933b076f104301729ddeb39f66478bdd05665a95c598d20a0ee3fb12acafb24` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `05c62c56f85a17d3fba935e3bf0d470844d6221b4ad4f426cca0acb15f19e2f9` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `7e5d1388389182a607b49278f63c68602db6be705228f4b7f06d5fba36a722b0` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `df4d94e6e052f81c86228f69e8c6bd16de2a0be88112e9923ba93cb71057ecad` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -120,6 +120,33 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
 - Build and Reader each recommend: keep the wainscot at 36", and build the West nook as 2 bays. Both are still Tisa's decisions, along with:
   - the Group 1 frame profile;
   - whether the whole-unit rollup stays on this kitchen plan.
+
+## Review (16 Dec 2026, round 2): FAIL, second fix pass done
+
+- Same route and receipt file (round 2 section). Candidate `93afb66`. 0 candidate bytes changed.
+- Results:
+  - Records: PASS WITH FIXES (3 blocking).
+  - Build: FAIL (6 blocking).
+  - Reader: FAIL (14 blocking).
+- All three agree the height ruling is carried on every sheet and nothing prints the 45" or 41" to 42" options.
+- The blocking items were checked in the generator before fixing. All were real. The main ones:
+  - KW-02 still printed W2-N at "6\" E" and a 90" wainscot.
+  - The whole-unit rollup was not marked OPEN.
+  - KW-11 row 6 printed a 23" reach limit (the limit is 24").
+  - The two hood return tips cannot come from Stick 1's 6-1/4" offcut.
+  - The ledge blocking and cleats had no fasteners.
+  - KW-10 Step 1 listed only three rough-in boxes.
+  - Several crew-facing codes had no definition: pie-safe, cable B, cabinet catalogue codes, revision tags, KS-1/KS-2/KS-B1.
+  - Labels crossed lines on KW-01, KW-03, KW-04, KW-05, KW-07 and KW-08.
+- Second fix pass, commit `549b79f`:
+  - Every blocking item is fixed.
+  - So are most non-blocking items: KW-11 lengths in feet and inches, slab OPEN on KW-06, plain cabinet names, the crown baseline and bottom-edge check, and the G2 "20 to 22" sticks.
+- Not done:
+  - A South wall elevation (non-blocking).
+  - A printed "no glue" line: the house rules ban unused-item notes, so KW-10 says "Mechanical Only".
+  - A recommendation printed beside the owner's open items: they are Tisa's to decide.
+- Checks: generator audit 0 findings; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
+- Review round 3 follows on the same route.
 
 ## Preview to Tisa
 
