@@ -23,9 +23,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `cdb7dac2dddca013dd553351204b37ec1b2be36782d28f81cba2513d7b962f12` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `2e94bda0ce81fe0c91b2c9f2e1def31844093a2000da3fb0814b45a7d6222cb7` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `70f98c67740d910a33cf89e2ca98b571da1e9cb27011738b417c4134922a524c` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `fa77988319dbcc2e1b49d9a647ab6ffeb06c535f7bde5e8883871c012b27249f` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `3466cc90686b076d6fe01e7030341a80b799b547c0f01204ca8f181e9c7c0833` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `25e499e87a2442de716180e48d75167883bb5d7d092a6f351ad6420b99c8fb79` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -167,6 +167,29 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
     - the cap nail length.
 - Checks: generator audit 0 findings; `check_print_sheets.py` 0; all 12 pages rasterized and looked at.
 - Review round 4 follows on the final candidate.
+
+## Review (16 Dec 2026, round 4): Blocking None on all three roles
+
+- Candidate `331c9ce`.
+- Results:
+  - Build: PASS, Blocking: None (chat `7604cf96f5521f03`).
+  - Reader: PASS, Blocking: None (chat `ed4703c90660eb68`).
+  - Records: PASS, Blocking: None (chat `80b88fd973ae3399`).
+- Records found a newer owner ruling in `kitchen/SPEC.md` §4 and CURRENT-DECISIONS: Tisa, 16 Dec 2026, 18:45 PT, `[RUL-20261216-10]` and `-11`.
+  - Her words: "the kitchen has no molding at all whatsoever and no picture frame molding. what's being built out is a board and batten moulding plan".
+  - Why: the kitchen walls and ceiling were completely demoed.
+  - The decision row names this plan (PR 68) as affected.
+
+## Owner ruling carried (commit `ec9dc1f`)
+
+- Every piece of Kitchen trim is new:
+  - The 9-1/2" base is new 1×12, ripped: 3 sticks, drawn on KW-10 and ordered on KW-11 (16 ft 3-3/4 in).
+  - KW-03 and KW-10 Step 6 now say "new base".
+  - KW-11 row 12 is now a new-base height check.
+  - KW-00 adds the lock note "All Kitchen Trim Is New".
+- "Shaker" wording on the sheets becomes "board-and-batten" (the stiles are the battens). The stack and sizes do not change.
+- Checks: generator audit 0; `check_print_sheets.py` 0; all 12 pages rasterized and looked at.
+- Review round 5 runs on this candidate.
 
 ## Preview to Tisa
 
