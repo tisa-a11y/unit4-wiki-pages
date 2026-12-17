@@ -1,7 +1,7 @@
 # Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan · Builder Plan R1 (EN) · SAVE POINT
 
 - **Status:** STAGED for Tisa's review. English only. Not merged, not published. Draft PR on branch `kitchen-walnut-shelf-blocking-plan` (brief named this branch; the overlay's `feat/<slug>-<date>` pattern was not used).
-- **Written:** 2026-12-16 18:46 PST; updated 19:05 PST for the pie-safe slit method (`date`).
+- **Written:** 2026-12-16 18:46 PST; updated 19:01 PST for the pie-safe slit method; draft PR 70 (`date`).
 - **Author runtime:** Claude Code subagent, Anthropic Claude Opus 5.5 (`claude-opus-5-5`), started by the Unit 4 PM seat (Claude Code, Fable 5.2).
 - **Not yet done (plan-producer §6):** presentation to Tisa at review start, the three-role review, Guided and Interactive plans, Spanish. No served phone preview route exists for unmerged plan pages (overlay).
 
