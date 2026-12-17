@@ -18,7 +18,7 @@
     "menuTitleEn": "Hallway trim Builder Plan (R5)",
     "menuTitleEs": "Plano de obra de molduras: Pasillo (R5)",
     "menuTitleRu": "Рабочий план молдингов: Коридор (R5)",
-    "menuNoteEn": "2-1/2\" gallery rail · middle North panel locked · H1 on Face R",
+    "menuNoteEn": "2-1/2\" gallery rail · middle North panel locked · H1 on circuit 12 opposite bathroom",
     "menuNoteEs": "Riel 2-1/2\" · marco central norte fijo · H1 en Cara R",
     "menuNoteRu": "Рейка 2-1/2\" · центральная северная панель · H1 на стене R"
   },
@@ -129,7 +129,7 @@
   },
   {
     "title": "e-4-en.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (Packet E-4 · 6 Pages; use R14 Part 1 for breaker numbers) · English",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuit 12) · English",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · inglés",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · английский",
     "id": "u4-packet-e-4-en",
@@ -145,13 +145,13 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuit 12; wiring is one pass",
     "menuNoteEs": "Use la parte 1 para los números de interruptor",
     "menuNoteRu": "Номера автоматов см. en la parte 1"
   },
   {
     "title": "e-4-es.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (Packet E-4 · 6 Pages; use R14 Part 1 for breaker numbers) · Spanish",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuit 12) · Spanish",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · español",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · испанский",
     "id": "u4-packet-e-4-es",
@@ -167,7 +167,7 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuit 12; wiring is one pass",
     "menuNoteEs": "Use la parte 1 para los números de interruptor",
     "menuNoteRu": "Номера автоматов см. en la parte 1"
   },
