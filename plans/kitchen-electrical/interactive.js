@@ -1158,13 +1158,14 @@
   function editions(){
     const l=L(),lg=S.lang==='es'?'es':'en',n=S.step;
     const partLbl=S.lang==='es'?'PDF Parte '+n:'Part '+n+' PDF';
-    const fullLbl=S.lang==='es'?'PDF completo (28 h.)':'Full PDF (27 pp)';
+    const fullLbl=S.lang==='es'?'PDF completo (28 h.)':'Full PDF (24 pp)';
     return '<nav class="ke-editions" aria-label="'+esc(l.interactive)+'"><a href="packets/g-'+n+'-'+lg+'.pdf">'+esc(partLbl)+'</a><a href="diy-'+lg+'.pdf">'+esc(fullLbl)+'</a><a href="diy-'+lg+'.html">'+esc(l.guidedPlan)+'</a><a href="builder-'+lg+'.html">'+esc(l.builder)+'</a><span aria-current="page">'+esc(l.interactive)+'</span></nav>';
   }
 
   /* ---------- Render and live refresh ---------- */
-  /* Crew-facing change box, 16 Dec 2026 (electrical/SPEC.md Rev R15). */
+  /* Crew-facing change box (removed on English 17 Dec 2026 per owner review; kept on held Spanish). */
   function changeBox(){
+    if(S.lang==='en')return '';
     const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Toda la unidad se cablea y se conecta en una sola pasada.','No hay espera de Etapa 2.','El alimentador entra por el costado sur del Subtablero.','Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','The whole unit is wired and connected in one pass.','There is no Stage 2 hold.','The feeder enters the south side of the Dining Subpanel.','Conduit A and Conduit D are not installed.'];
     return '<div role="alert" class="ke-change" style="border:4px solid #b00020;background:#fff0f0;color:#000;padding:10px 14px;margin:0 0 12px;font:600 15px/1.4 system-ui,sans-serif"><div style="font-size:18px;color:#b00020">'+esc(t[0])+'</div><ul style="margin:.3em 0 0 1.1em;padding:0">'+t.slice(1).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   }
