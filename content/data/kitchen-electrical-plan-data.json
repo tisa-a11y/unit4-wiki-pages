@@ -853,42 +853,31 @@
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 9.0,
-      "aff_in": 39.5,
-      "box_type": "1-gang adjustable box (or a tile ring), not a 4 in square box, mounted horizontal; box front flush with the 3/4 in stone over 1/2 in backer; the only cutout in the 9 in stone strip; 20A TR GFCI on LINE only",
+      "aff_in": null,
+      "box_type": "Counter outlet box on the west range wall, left in place (do not lower), changed to horizontal orientation; set out flush with the finished tile (a tile ring, if used, must suit a horizontal box); 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
-      "provenance": "owner-locked",
-      "crew_note_en": "9 in north of the south step, center 39-1/2 in up, under the stone ledge. In this stud bay only the 2x6 ledge blocking starts at 41 in so the box top clears it.",
+      "provenance": "owner-locked (2026-12-17): west wall counter outlets stay in place and change to horizontal; kitchen/SPEC.md & electrical/SPEC.md",
+      "crew_note_en": "About 9 in north of the south step (4 to 14 in), over the left 18 in base cabinet: leave the box in place, do not lower it, and change it to horizontal orientation. Measure where the box is on site; no height is printed here. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan.",
       "crew_note_es": "A 9 pulg. al norte del quiebre sur, centro a 39-1/2 pulg., bajo la repisa de piedra. Solo en este espacio el bloque de 2x6 empieza a 41 pulg. para que libre la caja.",
-      "orientation": "horizontal",
-      "height_source": "Owner record 2026-12-16 (Kitchen 9-in stone ledge; counter outlets lowered), CURRENT-DECISIONS 2026-12-16, electrical/SPEC.md circuits 1-2"
+      "orientation": "horizontal"
     },
     {
       "id": "W2",
       "circuit": "SA-B",
       "space": 2,
-      "wall": "north",
-      "datum_ref": "east_from_bare_west_stud_face",
-      "station_in": 5.75,
-      "aff_in": 39.5,
-      "box_type": "1-gang deep new-work box mounted horizontal, flush in the 1/2 in drywall of the North partition wall, on new 2x horizontal blocking between the north-wall corner post and the next north-wall stud (blocking faces flush with the studs, blocking top at the box bottom, about 38-3/8 in AFF +t); never fastened to the corner post; cable B enters the box's west end level from the centred corner-post hole; 20A TR GFCI on LINE only",
+      "wall": "west",
+      "datum_ref": "north_from_south_step_corner",
+      "station_in": 57.0,
+      "aff_in": null,
+      "box_type": "Counter outlet box on the west range wall, left in place (do not lower; do not move to the north wall), changed to horizontal orientation; set out flush with the finished tile (a tile ring, if used, must suit a horizontal box); 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
-      "provenance": "owner-locked move (2026-12-16); window corrected to the bare west studs by the root seat (reach arithmetic), electrical/SPEC.md",
-      "crew_note_en": "Moved off the west wall (2026-12-16): north wall, centre 5-3/4 in east of the BARE west wall stud face (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in east of the finished stone face), centre 39-1/2 in up. Reach check: 18-1/4 in (range-side counter end to the finished north wall, as drawn) plus the finished stone face to the West 2 centre is about 22-5/8 in at the aim and must be 23-1/2 in or less (code maximum 24 in). Before close-in the electrician tapes both legs from the framing, allows for the finishes (north wall 1/2 in drywall; west wall about 1-3/8 in of backer, bed and stone) and records the finished sum. The corner post's east face must be no more than about 4-1/2 in from the bare west studs (a 1-1/2 or 3 in post is fine; a 4 in post fits with the centre at 6 in or more). Corner post more than 4-1/2 in: stop and ask before cutting.",
+      "provenance": "owner-locked (2026-12-17): west wall counter outlets stay in place on the west wall and change to horizontal; W2-N withdrawn; kitchen/SPEC.md & electrical/SPEC.md",
+      "crew_note_en": "About 57 in north of the south step (52 to 62 in), over the right 18 in base cabinet on the west range wall: leave the box in place, do not lower it, do not move it to the north wall, and change it to horizontal orientation. Measure where the box is on site; no height is printed here. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan.",
       "crew_note_es": "Sale del muro oeste (16 dic 2026): muro norte, centro a 5-3/4 pulg. al este de la cara de los postes SIN FORRAR del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. al este de la cara terminada de la piedra), centro a 39-1/2 pulg. Revisión de alcance: 18-1/4 pulg. (fin de la cubierta del lado de la estufa al muro norte terminado) más la cara terminada de la piedra al centro de Oeste 2 da unas 22-5/8 pulg. y debe ser 23-1/2 pulg. o menos (máximo del código 24 pulg.). Antes de cerrar, el electricista mide ambos tramos desde la estructura, suma los acabados y anota la suma terminada. La cara este del poste de la esquina debe quedar a no más de unas 4-1/2 pulg. de los postes sin forrar. Poste de esquina a más de 4-1/2 pulg.: detente y pregunta antes de cortar.",
       "orientation": "horizontal",
       "station_range_in": [
-        5.5,
-        6.5
-      ],
-      "height_source": "Owner record 2026-12-16 (Kitchen 9-in stone ledge; counter outlets lowered), CURRENT-DECISIONS 2026-12-16, electrical/SPEC.md circuits 1-2",
-      "finished_face_equivalent_in": [
-        4.125,
-        5.125
-      ],
-      "field_open": [
-        "West wall length 66-1/4 in is wall to wall, not taped",
-        "Stone thickness and setting bed on the west wall",
-        "Where the north-wall corner post's east face is"
+        52.0,
+        62.0
       ]
     },
     {
@@ -1100,8 +1089,8 @@
       "note": "One drilled row at 30 in carries circuit 2 cable A and circuits 4 and 5, hidden behind the base cabinets, above the estimated 22 in pipe run and under the pie-safe recess."
     },
     "west_wall": {
-      "sa_c_band_in": 39.5,
-      "note": "Cable B runs level at 39-1/2 in from West 1 round the northwest corner to West 2 (north wall), below the 2x6 stone-ledge blocking (40-1/4 to 45-3/4 in; 41 in in the West 1 bay). Keep clear of 68-86 in and 104-121.5 in hood solid blocking bands and 8-10 in center 6 in duct chase"
+      "sa_c_band_in": null,
+      "note": "Cable B runs level through centered mid-stud holes across the range wall behind the range from W1 to W2, staying below any ledge blocking (a drop into a box either passes behind the blocking >= 1-1/4 in from the stud faces or comes down the next bay and enters from the side; 1/16 in steel nail plates where hole edge < 1-1/4 in from stud face). Keep clear of 68-86 in and 104-121.5 in hood solid blocking bands, the brass gas stub, and the 8-10 in center 6 in duct chase"
     }
   },
   "material_takeoff_baseline_zero_prices": {
@@ -1162,11 +1151,10 @@
         "GD-R"
       ],
       "plain_tr_20a_ref_flush_box": 1,
-      "one_gang_deep_plastic_new_work_wall_boxes": 7,
-      "one_gang_adjustable_box_or_tile_ring_w1": 1,
-      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W2, REF-1 (flush) and the range outlet box RG-CAB (deep, in the right base); W1 is a 1-gang adjustable box (or tile ring), flush with the 3/4 in stone",
+      "one_gang_deep_plastic_new_work_wall_boxes": 8,
+      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2 (W1 and W2 stay in place on the west range wall, changed to horizontal), REF-1 (flush) and the range outlet box RG-CAB (deep, in the right base)",
       "hood_box_hd1": "0 to buy: already installed; stays as it is",
-      "west_wall_tile_rings_w1_w2": "W1 only: a 1-gang adjustable box or a tile ring, not a 4 in square box, box front flush with the 3/4 in stone over 1/2 in backer. W2 is on the north wall, flush in 1/2 in drywall.",
+      "west_wall_tile_rings_w1_w2": "Optional, 2 if used (W1, W2 on the west range wall); must suit a horizontal box. Both boxes stay in place and are changed to horizontal; this wall is not closed with board until told.",
       "two_gang_deep_plastic_new_work_sink_box_dw_gd": 1,
       "pneumatic_sink_deck_air_switch_kit_gd": "0 or 1: owner choice, open (1 only with option A, a disposal)",
       "two_gang_deep_plastic_new_work_entry_dimmer_box": 1,
@@ -1193,7 +1181,7 @@
       "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
       "box_policy": "Every wall box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device. Every attic junction box is a metal 4 in square box, bonded with the ground pigtail to its green screw (owner ruling 2026-12-09). Also metal: the future 240 V range box (for the conduit ground). The hood box is already installed and stays as it is.",
-      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row and the 39-1/2 in cable B run from W1 round the northwest corner to W2; count on site.",
+      "steel_nail_plates_note": "1/16 in steel nail plates on every stud where a hole edge is within 1-1/4 in of a stud face on the 30 in sink-wall row and the level cable B run across the range wall from W1 to W2; count on site.",
       "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) one plain 15A TR outlet. The range plugs in here.",
       "plastic_snap_in_cable_connectors_panel": "7, one per knockout: lower north side 1 and 3; lower south side 2 cable A, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. 11 to 14: four 12/2 cables in two listed 2-cable NM clamps at the top, north half, two per top-plate hole. Plus insulated-throat EMT connectors: 1 or 2 at the panel (B, and C if run, 1-1/4 in) and the same at the boxes.",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
@@ -1385,7 +1373,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. W1 is 9 in north of the step, center 39-1/2 in AFF. A second 12/2 runs level at 39-1/2 in from W1 through holes drilled in the middle of each stud, round the northwest corner (corner posts drilled centered) to W2 on the north wall, centre 5-3/4 in east of the bare west wall studs (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in from the finished stone face), center 39-1/2 in AFF, entering the box's west end level from the centred corner-post hole. It stays below the 2x6 stone-ledge blocking and passes behind it at least 1-1/4 in from the stud faces where it must; a steel nail plate wherever a hole edge is under 1-1/4 in from a face, kept below the blocking. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west range wall) goes straight up out of the top of the panel into the attic with circuits 6 and 7, directly across to the point above W1 (no attic splices), and straight down into W1 (left of the range, about 9 in north of the step). A second 12/2 runs level through centered mid-stud holes across the wall behind the range to W2 (right of the range, about 57 in north of the step). Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation (measure where they are on site; no height is printed here). The level run stays below any ledge blocking, and a drop into a box either passes behind the blocking at least 1-1/4 in from the stud faces or comes down the next bay and enters from the side; fit a 1/16 in steel nail plate wherever a hole edge is within 1-1/4 in of a stud face. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Dos cables 12/2 salen del Subtablero en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. W1 va a 9 pulg. del quiebre, centro a 39-1/2 pulg. Un segundo 12/2 va a nivel a 39-1/2 pulg. desde W1 por orificios a la mitad de cada montante, da vuelta en la esquina noroeste (postes de la esquina barrenados al centro) hasta W2 en el muro norte, centro a 5-3/4 pulg. al este de los postes sin forrar del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. desde la cara terminada de la piedra), centro a 39-1/2 pulg., entrando a nivel por el extremo oeste de la caja desde el barreno centrado del poste de la esquina. Queda debajo del bloque de 2x6 de la repisa de piedra y pasa detrás de él al menos a 1-1/4 pulg. de la cara de los montantes donde haga falta; placa de acero donde la orilla del barreno quede a menos de 1-1/4 pulg., abajo del bloque. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
@@ -1430,14 +1418,14 @@
       "breaker_amps": 20,
       "cut_length_ft": 53.0,
       "box_type": "Deep 1-gang 22 cu in",
-      "mud_ring_in": "1/2\" drywall (S1, S2, W2) & 3/4\" stone (W1: 1-gang adjustable box or tile ring)",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & tile over 1/2\" backer (W1, W2 left in place, horizontal; wall stays open until told)",
       "from_node": "Dining Subpanel (#2)",
-      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at 39-1/2 in round the northwest corner to W2 on the north wall.",
+      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level through mid-stud holes behind the range to W2 on the west wall.",
       "wall_id": "south",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
-      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: about 57 in level to the northwest corner plus 6 in along the north wall, plus makeup (8 ft). Measure on site.",
-      "w1_w2_cut_length_ft": 8.0
+      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs behind the range plus makeup (6 ft). Measure on site.",
+      "w1_w2_cut_length_ft": 6.0
     },
     {
       "sp": 3,
@@ -1882,7 +1870,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west range wall) goes straight up out of the top of the panel into the attic with circuits 6 and 7, directly across to the point above W1 (no attic splices), and straight down into W1 (left of the range, about 9 in north of the step). A second 12/2 runs level through centered mid-stud holes across the wall behind the range to W2 (right of the range, about 57 in north of the step). Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation (measure where they are on site; no height is printed here). The level run stays below any ledge blocking, and a drop into a box either passes behind the blocking at least 1-1/4 in from the stud faces or comes down the next bay and enters from the side; fit a 1/16 in steel nail plate wherever a hole edge is within 1-1/4 in of a stud face. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Dos cables 12/2 salen del Subtablero en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
@@ -1923,12 +1911,12 @@
         ]
       ],
       "cut_length_ft": 53.0,
-      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at 39-1/2 in round the northwest corner to W2 on the north wall.",
-      "mud_ring_in": "1/2\" drywall (S1, S2, W2) & 3/4\" stone (W1: 1-gang adjustable box or tile ring)",
+      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level through mid-stud holes behind the range to W2 on the west wall.",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & tile over 1/2\" backer (W1, W2 left in place, horizontal; wall stays open until told)",
       "from_node": "Dining Subpanel (#2)",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
-      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs plus makeup (6 ft).",
+      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs behind the range plus makeup (6 ft). Measure on site.",
       "box_type": "Deep 1-gang 22 cu in",
       "w1_w2_cut_length_ft": 6.0
     },
@@ -2686,7 +2674,7 @@
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 53,
-      "mud_ring_or_box": "1/2 in drywall (S1, S2, W2) + W1 1-gang adjustable box or tile ring in the 3/4 in stone",
+      "mud_ring_or_box": "1/2 in drywall (S1, S2) + W1 & W2 left in place on the west range wall, changed to horizontal (wall stays open until told)",
       "yoke_termination": "Two cables joined in the panel with a pigtail to the 20 A breaker and neutral. Every counter outlet a 20A GFCI on LINE only; pigtails carry power on.",
       "sharpie_tag_en": "#2 COUNTER #2 SOUTH + WEST (CABLE A: S1/S2 · CABLE B: W1/W2)",
       "sharpie_tag_es": "#2 CUBIERTA #2 SUR + OESTE (CABLE A: S1/S2 · CABLE B: W1/W2)"
@@ -3416,7 +3404,7 @@
           "ru": ""
         },
         "instruction": {
-          "en": "Cable B (circuit 2) drops into West 1, the left counter outlet, then a level run at 39-1/2″ through the stud centres, round the northwest corner, goes on to West 2 on the north wall. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range outlet box, low in the right base cabinet; the range plugs in there, and there is no outlet behind the range. Use a 15 A GFCI outlet on LINE only, LOAD covered, with a standard 15 A AFCI breaker. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
+          "en": "Cable B (circuit 2) drops into West 1, the left counter outlet, then runs level through centered mid-stud holes across the wall behind the range (staying below any ledge blocking) to West 2, the right counter outlet on the west wall. Leave both west wall counter outlet boxes in place, do not lower them, do not move the right-hand one to the north wall, and change both to horizontal orientation. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range outlet box, low in the right base cabinet; the range plugs in there, and there is no outlet behind the range. Use a 15 A GFCI outlet on LINE only, LOAD covered, with a standard 15 A AFCI breaker. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
           "es": "El cable B (circuito 2) baja a Oeste 1, el contacto izquierdo, y un tramo a nivel a 39-1/2″ por el centro de los postes, por la esquina noroeste, sigue a Oeste 2 en el muro norte. Los dos son contactos GFCI en LINE con puentes, como en Este 1 y Este 2. El circuito 6 baja a la caja del contacto de la estufa, abajo en el gabinete derecho; la estufa se conecta ahí y no hay contacto detrás de la estufa. Usa un contacto GFCI de 15 A solo en LINE, LOAD cubierto, con pastilla AFCI estándar de 15 A. El circuito 7 baja por su propio hueco a la caja de la campana: fase a negro, neutro a blanco, tierra a verde, con abrazadera.",
           "ru": ""
         },
@@ -3668,12 +3656,12 @@
         "guard": {
           "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
           "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-          "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+          "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "check": {
           "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
           "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-          "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+          "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "instruction": {
           "en": "Before the walls close, start at the Dining Subpanel and follow every cable to where it ends. Tick each row; write down anything that differs.",
@@ -3691,7 +3679,7 @@
             "focus": "kitchen",
             "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
             "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-            "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+            "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
           }
         ]
       }

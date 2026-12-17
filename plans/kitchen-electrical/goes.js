@@ -47,7 +47,7 @@
     {box:true,go:2,what:'East 1 position',range:'4″ to 18″ north of the SE corner, and East 1 plus South 1 (each measured from the corner) no more than 48″',governs:'Code: every counter point within 24″ of an outlet, measured along the wall and around the corner',code:'CEC 210.52(C)(1)',start:'10″',who:'Electrician, within the range'},
     {box:true,go:2,what:'East 2 position',range:'30″ to 52″ north of the SE corner, and no more than 48″ from East 1',governs:'Code: 24″ coverage up to the fridge space at 54″',code:'CEC 210.52(C)(1)',start:'45″',who:'Electrician, within the range'},
     {box:true,go:2,what:'Fridge outlet',range:'68″ to 79″ north of the SE corner, near the north (left) edge of the fridge space, behind the fridge; center 12″ above the finished floor, a flush box',governs:'Fridge manual: its own grounded outlet, no extension cord, 2″ gap at the back, so a flush box. Owner: near the north edge, for reach; center 12″ up',start:'78″, 12″ up',who:'Electrician, along the wall within the range; the height is set'},
-    {go:2,what:'Counter outlet heights',range:'East 1, East 2, South 1, South 2: center 6″ above the counter (42″ above the floor on a 36″ counter). West 1 and West 2: center 3 1/2″ above the counter (39 1/2″ up), under the stone ledge. The plate clear of the stone or tile edge',governs:'Owner: these heights are set. Code: box no more than 20″ above the counter. If the counter is not 36″, measure from the actual counter',code:'CEC 210.52(C)(3)',start:'6″ above the counter (42″ up); range wall 3 1/2″ above (39 1/2″ up)',who:'Set by the owner; the electrician checks the counter height'},
+    {go:2,what:'Counter outlet heights',range:'East 1, East 2, South 1, South 2: center 6″ above the counter (42″ up on a 36″ counter). West 1 and West 2: leave in place on the west wall, horizontal (measure on site)',governs:'Owner: East and South set; West 1 and West 2 stay in place. Code: box no more than 20″ above the counter. Measure from the actual counter',code:'CEC 210.52(C)(3)',start:'East & South 6″ above counter (42″ up); West 1 & 2 stay in place',brief:'East & South 6″ above counter (42″); West 1 & 2 stay in place',who:'Set by the owner; electrician checks counter height'},
     {go:2,what:'Runs for circuits 1 and 3',range:'CTR 1 (#1) exits lower north, drops outside the no-screw strip, and turns south to East 1 in its own holes at 24″–34″ above the finished floor. Rise into East 1 from below. The separate East 1–East 2 leg runs level at box height (42″). Home run outside the panel strip (53″ and up). REF (#3): its own holes, 24″–34″. Both runs 2″ or more from the 30″ row.',governs:'Code: hole edge 1 1/4″ from each stud face or a steel nail plate. The strip behind the panel: owner rule',code:'CEC 300.4(A)(1)',start:'CTR 1 home run: 34″ (34¾″ on bare wood if t = ¾″). East 1–East 2: 42″ at box height. REF: 24″.',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 1 position',range:'27″ to 38″ west of the SE corner, on the new cover wall, measured around the pipe',governs:'Code: 24″ coverage, with East 1 around the corner. The room: the pipe at about 20″, the cover wall from 26″',code:'CEC 210.52(C)(1)',start:'30″',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 2 position',range:'48″ to 58″ west of the SE corner, on the new cover wall',governs:'Code: 24″ coverage to the sink base at 75″. The room: the cover wall ends at 59″',code:'CEC 210.52(C)(1)',start:'55″',who:'Electrician, within the range'},
@@ -55,9 +55,9 @@
     {box:true,go:3,what:'Under-sink box',range:'78 1/2″ to 80″ west of the SE corner, inside the 33″ sink base (75″ to 108″; follows the cabinet order; confirm when the cabinets are set), east of the drain; center 14″ to 20″ up',governs:'SPEC: wholly inside the sink base (the cover plate is about 4 9/16″ wide; the base’s east side takes 75″ to 75 3/4″); aim 79″, never less than 78 1/2″. Set from the delivered cabinet or the vendor’s final drawing, never behind the dishwasher (51″ to 75″); set it with the plumber so it clears the water supplies and the trap; the dishwasher cord must reach. No disposal: the right outlet stays for a tenant',start:'79″, 15″ up',who:'Electrician, within the range'},
     {go:3,what:'Drilled row height',range:'28″ to 32″, one level route for cable A, 4 and 5: stapled to the back of the new 3 1/2″ cover-wall wood studs inside the empty rear cavity, or centered holes in solid studs (3/4″ for 1 cable, 7/8″ to 1″ for 2, 1″ for 3 max), at least 2″ from the holes for circuits 1 and 3',governs:'The room: below the outlets, clear of the pipe at about 20″ (identify it first) and dead flues (keep wire off metal; fire-block cavity top and bottom). Code: hole edge 1 1/4″ from each stud face or a hammered 1/16″ pronged steel nail plate',code:'CEC 300.4(A)(1) & (D)',start:'30″',who:'Electrician, within the range'},
     {go:1,what:'Holes through the top plate above the panel',range:'Sealed with fire caulk; up to four 2-wire cables in one sealed hole (eight wires at 70%, never above the 60 °C value: 12/2 still carries 20 A, 14/2 15 A); five or more need another hole; one hole for each conduit',governs:'Code: three or more cables in one sealed hole are derated together; fire caulk at every top plate hole into the attic',code:'CEC 334.80',codeNote:' (fireblocking: CBC, section to confirm)',start:'At the north end, beside the stud, the bundle (cable B, 6, 7) and 8, each in its own hole; 11 to 14 in two holes, two cables per hole; one hole for each spare conduit (B, and C if run); 9 and 10 (HVAC contractor) in one hole at the south end',brief:'North: bundle, 8, 11–14 (2 holes). Top: B (C if run). South: 9, 10',who:'Electrician, within the limits'},
-    {box:true,go:4,what:'West 1 and West 2 positions',range:'West 1: 4″ to 14″ north of the step, over the left base; the only hole in the 9″ stone strip. West 2: on the north wall, centre 5 3/4″ east of the bare west wall studs, 5 1/2″ to 6 1/2″ from the bare studs, never more (about 4 1/8″ to 5 1/8″ from the finished stone face). Both centered 3 1/2″ above the counter (39 1/2″ up), under the stone ledge. West 2 on new 2× blocking, never on the corner post; corner post more than 4 1/2″ from the bare west studs: stop and ask before cutting',governs:'Code: each counter piece 12″ or wider gets an outlet, every point within 24″ along the wall line, box no more than 20″ above the counter. Reach: 18 1/4″ (range-side counter end to the finished north wall) plus the finished stone face to the West 2 centre, about 22 5/8″ at the aim, 23 1/2″ or less (code maximum 24″); before close-in the electrician tapes both legs from the framing, allows for the finishes (north wall 1/2″ drywall; west wall about 1 3/8″ of backer, bed and stone) and records the finished sum. Owner: West 2 moves to the north wall; both under the stone ledge. Clear of the range sides',code:'CEC 210.52(C)(1) and (C)(3)',start:'West 1 9″; West 2 5 3/4″ east of the bare west studs; both 39 1/2″ up',who:'Electrician, within the range; the heights are set'},
+    {box:true,go:4,what:'West 1 and West 2 positions',range:'Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation. Along the west wall: West 1 is left of the range (4″ to 14″ north of the step, over the left base) and West 2 is right of the range (52″ to 62″ north of the step, over the right base). Measure where both boxes are on site (no height printed here). The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan',governs:'Owner: both boxes stay in place on the west range wall and change to horizontal. Code: each counter piece 12″ or wider gets an outlet, every point within 24″ along the wall line, box no more than 20″ above the counter. Clear of the range sides',code:'CEC 210.52(C)(1) and (C)(3)',start:'West 1 about 9″, West 2 about 57″ north of the step (stay in place, horizontal)',brief:'Stay in place (about 9″ & 57″), horizontal',who:'Stay in place per owner; measure on site'},
     {box:true,go:4,what:'Range outlet, in the right base',range:'Back wall of the right base (48″ to 66″ north of the step): 50″ to 64″; center 12″ to 20″ up, clear of the drawer slides, reachable with the door open',governs:'Owner: the range plugs in inside the right base; the left base has the gas connection. Range manual (Viking VGCC5304BSS): a 4′ cord (pages 8 and 12) that leaves the range in a band 4 3/8″ high along the floor of the range opening (page 13) and passes into the right base low on its side, so the box sits low, near the range side',start:'52″, 12″ up',who:'Electrician, within the range'},
-    {go:4,what:'Cable B cut-over, West 1 to West 2',range:'Level at 39 1/2″ from West 1 through the middle of each stud, round the northwest corner (corner posts drilled centered) to West 2 on the north wall; below the 2×6 stone-ledge blocking (40 1/4″ up; 41″ in the West 1 bay)',governs:'Code: a steel nail plate wherever a hole edge is closer than 1 1/4″ to a stud face; plates stay below the blocking so the cleat screws hit wood. Clear of the gas outlet',code:'CEC 300.4(A)(1)',start:'39 1/2″, the box height',who:'Electrician; the height is set'},
+    {go:4,what:'Cable B cut-over, West 1 to West 2',range:'Level through centered 3/4″ mid-stud holes across the range wall behind the range from West 1 to West 2 (24″ to 46″ above the floor, staying below any ledge blocking and below the 68″ hood blocking, clear of the gas stub). Any drop into a box passes behind blocking at least 1 1/4″ from the stud faces or drops down the next bay and enters from the side',governs:'SPEC: level run stays below any ledge blocking; wall stays open until told. Code: hole edge at least 1 1/4″ from each stud face, or fit a 1/16″ steel nail plate',code:'CEC 300.4(A)(1) & (D)',start:'36″ counter line (below any ledge blocking)',brief:'Level behind range, below ledge blocking',who:'Electrician, below any ledge blocking'},
     {go:4,what:'Attic path for the bundle',range:'A diagonal through holes drilled at mid-height in the joists where shorter, or along the joists. Holes at least 2″ from top and bottom, edge 1 1/4″ from the wood edge, 1″ holes for the bundle (3/4″ for one cable), never wider than a third of the joist depth, out of the bearing ends',governs:'SPEC attic limits. No attic box, no splice in the attic',start:'The diagonal, on a straight line marked first',brief:'The diagonal, if shorter',who:'Electrician'},
     {go:4,what:'Range-wall conduit and covered box',range:'One empty metal conduit from the attic down the range wall to a covered metal box behind the range, clear of the gas outlet; left empty with a pull string for potential future 240 V range upgrades',governs:'SPEC: stays empty now; future 240 V range wires pull later as stranded THHN/THWN-2 in conduit all the way, never Romex',start:'Empty 1″ EMT for future 240 V; box low (about 42″ north of the step, 6″ up)',brief:'Empty 1″ EMT (future 240 V); box 42″, 6″ up',who:'Electrician'},
     {go:1,what:'Where circuits 11 to 14 splice in the attic',range:'In a metal junction box above the insulation, reachable from the attic walkway, fastened to a joist side, bonded, sized by box fill',governs:'Code: junction boxes stay reachable without opening a finished surface',code:'CEC 314.29',start:'Now: the common box (11, 12), the bathroom box (13), the laundry box (14), each home run straight into its space',brief:'Now: common, bathroom and laundry boxes',who:'Electrician'}
@@ -91,8 +91,7 @@
     b+=T(X(W)-12,Y(H-pc)+4,'Subpanel (back)','tag','end');
     b+=sq(X(W-dv('S1').station_in),Y(H),'South 1','middle',0,24)+sq(X(W-dv('S2').station_in),Y(H),'South 2','middle',0,38)+sq(X(W-dv('DW-GD').station_in),Y(H),'Under sink','middle',0,24);
     const wx=X(W-N);
-    for(const [id,lab,dy,anc,dx] of [['W1','West 1',4],['RG-CAB','Range outlet (right base)',4,'start',10]]){const v=dv(id);if(v)b+=sq(wx,Y(A-v.station_in),lab,anc||'end',dx||-10,dy);}
-    {const v=dv('W2');if(v)b+=sq(X(W-N+v.station_in),Y(0),'West 2','end',-10,-10);}
+    for(const [id,lab,dy,anc,dx] of [['W1','West 1',4],['W2','West 2',8],['RG-CAB','Range outlet (right base)',4,'start',10]]){const v=dv(id);if(v)b+=sq(wx,Y(A-v.station_in),lab,anc||'end',dx||-10,dy);}
     const sw=dv('SW-ENTRY');if(sw)b+=sq(X(W-sw.station_in),Y(0),'Entry dimmers','middle',0,-12);
     /* ceiling lights: the draft layout (positions not fixed; set by the owner once the cabinets are in) */
     for(const v of d.kitchen_devices.filter(v=>v.wall==='ceiling'))b+='<circle cx="'+X(W-v.east_west_x_in)+'" cy="'+Y(H-v.south_north_y_in)+'" r="'+(v.id==='P1'?7:5.5)+'" fill="#fff" stroke="#15766a" stroke-width="2" stroke-dasharray="3 2"/>';
@@ -592,79 +591,43 @@
     return svg(480,384,'Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 11 to 14, 8 Lights, spare conduits B and C (optional) and HVAC; Conduits A and D not installed; flanking doorframe studs and recessed blocking, existing bottom cables stay.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
   }
 
-  /* West range wall, facing west (south step on the left). Stations north from the south end of the 66 1/4 in range bay. 5 units per inch. */
+  /* West range wall, facing west (south step on the left). Stations north from the south end of the 66 1/4 in range bay. */
   function westElev(d){
     const g=d.room_geometry_in,w=g.walls.west,Lw=w.range_run_length_in,C=g.counter_height_aff,k=3.5,ox=60,top=88,oy=26;
     const X=s=>ox+s*k,Y=h=>oy+(top-h)*k,hc=w.hood_and_chase;
-    const v=id=>dev(d,id),WH=v('W1').aff_in,w1=v('W1').station_in;
+    const v=id=>dev(d,id),WY=43,w1=v('W1').station_in,w2=v('W2').station_in;
     let b='<rect x="'+X(0)+'" y="'+Y(top)+'" width="'+Lw*k+'" height="'+top*k+'" class="shell"/>',lab='';
     b+=R(X(0),Y(C),18*k,C*k,'cab')+R(X(48),Y(C),18*k,C*k,'cab')+R(X(18),Y(36),30*k,36*k,'appliance');
     lab+=M(X(9),Y(30),['Left','base'],'tiny','middle',12)+M(X(57),Y(30),['Right','base'],'tiny','middle',12)+T(X(26),Y(22),'Range','tiny');
     const cb=67.5,ct=hc.hood_canopy_top_at_67_5_aff_in,sw=hc.chimney_shroud_clear_w_in;
     b+=R(X(18),Y(ct),30*k,(ct-cb)*k,'appliance')+R(X(33-sw/2),Y(top),sw*k,(top-ct)*k,'opening');
     lab+=T(X(25),Y(74),'Hood','tiny');
-    /* 2×6 stone-ledge blocking, 40 1/4″ to 45 3/4″ (41″ in the West 1 bay), and the steel cleats at 43 3/4″ */
-    const BL0=40.25,BL1=45.75,BLW1=41,CLEAT=43.75;
-    b+='<rect x="'+X(0)+'" y="'+Y(BL1)+'" width="'+Lw*k+'" height="'+(BL1-BL0)*k+'" fill="#efe1c4" stroke="#8a6a3a" stroke-width="1" stroke-dasharray="4 3"/>';
-    b+='<rect x="'+X(4)+'" y="'+Y(BL0)+'" width="'+10*k+'" height="'+(BLW1-BL0)*k+'" fill="#fffefa"/>';
-    b+=L(X(0),Y(CLEAT),X(Lw),Y(CLEAT),'dash');
     const zone=(a,z0,h0,h1)=>'<rect x="'+X(a)+'" y="'+Y(h1)+'" width="'+(z0-a)*k+'" height="'+(h1-h0)*k+'" fill="#bfe6d6" stroke="#15766a" stroke-width="1"/>';
-    b+=zone(4,14,WH-1.5,WH+1.5)+zone(50,64,12,20);
-    /* routes: cable B down into West 1, then level at the box height round the northwest corner */
-    b+=P([[X(w1),Y(top)],[X(w1),Y(WH)]],CABLE)+P([[X(w1),Y(WH)],[X(Lw),Y(WH)]],CABLE);
-    b+='<path d="M'+(X(Lw)-1)+' '+(Y(WH)-5)+' L'+(X(Lw)+7)+' '+Y(WH)+' L'+(X(Lw)-1)+' '+(Y(WH)+5)+' Z" fill="#15766a"/>';
+    b+=zone(4,14,WY-1.5,WY+1.5)+zone(52,62,WY-1.5,WY+1.5)+zone(50,64,12,20);
+    /* routes: cable B down into West 1, then level behind the range (below any ledge blocking) to West 2 */
+    b+=P([[X(w1),Y(top)],[X(w1),Y(WY)]],CABLE)+P([[X(w1),Y(WY)],[X(w2),Y(WY)]],CABLE);
     b+=P([[X(52),Y(top)],[X(52),Y(12)]],CABLE);
     /* the range cord: leaves the range in its connection band along the floor, into the right base low on its side */
     b+='<rect x="'+X(18)+'" y="'+Y(4.375)+'" width="'+30*k+'" height="'+4.375*k+'" fill="#f3e9c8" stroke="#9a7b3c" stroke-width="1" stroke-dasharray="3 2"/>';
     b+=P([[X(21),Y(2.2)],[X(48.75),Y(2.2)],[X(52),Y(12)-6]],'fill="none" stroke="#7a5a2a" stroke-width="2" stroke-dasharray="2 3"');
     b+=P([[X(35.25),Y(top)],[X(35.25),Y(84.5)]],CABLE);
     b+=P([[X(42),Y(top)],[X(42),Y(6)+5]],'fill="none" stroke="#35524d" stroke-width="3" stroke-dasharray="9 4"');
-    b+=R(X(w1)-7,Y(WH)-4,14,8,'symbol')+R(X(52)-4,Y(12)-7,8,14,'symbol')+R(X(35.25)-6,Y(84.5)-4,12,8,'symbol');
+    b+=R(X(w1)-7,Y(WY)-4,14,8,'symbol')+R(X(w2)-7,Y(WY)-4,14,8,'symbol')+R(X(52)-4,Y(12)-7,8,14,'symbol')+R(X(35.25)-6,Y(84.5)-4,12,8,'symbol');
     b+='<rect x="'+(X(42)-6)+'" y="'+(Y(6)-6)+'" width="12" height="12" fill="#fff" stroke="#35524d" stroke-width="1.6"/>';
-    lab+=T(X(w1)+8,Y(60),'West 1','tag','start')+L(X(w1)+6,Y(60)+2,X(w1)+2,Y(WH)-5,'leader');
-    lab+=T(X(Lw)-4,Y(BL1)-5,'2×6 ledge blocking, cleats at '+inch(CLEAT),'tiny','end');
+    lab+=T(X(w1)+6,Y(55),'West 1','tag','start')+L(X(w1)+5,Y(54),X(w1)+2,Y(WY)-5,'leader');
+    lab+=T(X(54.5),Y(55),'West 2','tag','start')+L(X(w2),Y(53),X(w2),Y(WY)-5,'leader');
     const RX=X(Lw)+16;
     lab+=L(X(35.25)+7,Y(84.5),RX-4,Y(84.5),'leader')+T(RX,Y(84.5)+4,'Hood box, existing · #7','small','start');
-    lab+=T(RX,Y(WH)+4,'#2 cable B: down into West 1,','small','start')+T(RX,Y(WH)+18,'level at '+inch(WH)+' round the corner','small','start')+T(RX,Y(WH)+32,'to West 2 on the north wall','small','start');
+    lab+=L(X(w2)+8,Y(WY),RX-4,Y(WY),'leader')+T(RX,Y(WY)-6,'West 1 & West 2 · #2 cable B: leave boxes in place,','small','start')+T(RX,Y(WY)+8,'change both to horizontal (measure on site);','small','start')+T(RX,Y(WY)+22,'level run behind range stays below ledge blocking','small','start');
     lab+=L(X(52)+5,Y(12),RX-4,Y(18),'leader')+T(RX,Y(18)+4,'Range outlet · #6, in the right base:','small','start')+T(RX,Y(18)+18,'the range plugs in here','small','start');
     lab+=L(X(42)+7,Y(6),RX-4,Y(6),'leader')+T(RX,Y(6)+4,'Future range: empty conduit','small','start')+T(RX,Y(6)+18,'to a covered metal box','small','start');
     lab+=T(X(33),Y(0)+14,'Range cord, 4′: band 4 3/8″ up','tag');
-    for(const h of [12,36,WH,BL1,67.5,84.5]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
+    for(const h of [12,36,67.5,84.5]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
     lab+=T(X(0),Y(top)-10,'South (step corner)','datum','start')+T(X(Lw),Y(top)-10,'North','datum','end');
     const sy=Y(0)+30;b+=L(X(0),sy,X(Lw),sy,'dim');
     const tick=(s,row)=>{b+=L(X(s),sy-4,X(s),sy+4,'dim');lab+=T(X(s),sy+16+row*14,inch(s),'tiny');};
-    [0,18,33,48,66.25].forEach(s=>tick(s,0));[w1,42,52].forEach(s=>tick(s,1));
-    return svg(720,sy+38,'West range wall facing west: boxes, runs, the stone-ledge blocking and the empty conduit',b+lab);
-  }
-  /* North wall, west end, facing north (the range wall corner on the left), equal scale: West 2 after the move.
-     Measured east from the BARE west wall stud face (0); the finished stone face sits about 1 3/8″ east of it. */
-  function northReturnElev(d){
-    const g=d.room_geometry_in,C=g.counter_height_aff,w2=dev(d,'W2'),WH=w2.aff_in,st=w2.station_in,rg=w2.station_range_in||[st,st];
-    const FIN=1.375,BT=WH-1.125,r1=n=>Math.round(n*10)/10;/* finish build-up on the west wall; blocking top at the box bottom */
-    const k=6,ox=200,top=50,oy=46,len=30,X=s=>ox+s*k,Y=h=>oy+(top-h)*k;
-    let b='<rect x="'+X(0)+'" y="'+Y(top)+'" width="'+len*k+'" height="'+top*k+'" class="shell"/>',lab='';
-    b+='<rect x="'+X(0)+'" y="'+Y(top)+'" width="'+r1(3.5*k)+'" height="'+r1(top*k)+'" fill="none" stroke="#7a5a2a" stroke-width="1.2" stroke-dasharray="4 3"/>';
-    b+='<rect x="'+X(0)+'" y="'+Y(top)+'" width="'+r1(FIN*k)+'" height="'+r1((top-C)*k)+'" fill="#e6e0d4" stroke="#8a7b62" stroke-width="1"/>';
-    b+=R(X(FIN),Y(C),(24-FIN)*k,C*k,'cab');lab+=M(X(13),Y(20),['Right base','(its side)'],'tiny','middle',12);
-    b+=L(X(FIN),Y(C),X(24),Y(C),'floor');
-    b+='<rect x="'+X(3.5)+'" y="'+Y(BT)+'" width="'+r1(12.5*k)+'" height="'+r1(1.5*k)+'" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.2"/>';
-    b+='<rect x="'+X(rg[0])+'" y="'+Y(WH+1.5)+'" width="'+r1(Math.max((rg[1]-rg[0])*k,3))+'" height="'+r1(3*k)+'" fill="#bfe6d6" stroke="#15766a" stroke-width="1"/>';
-    b+=P([[X(0)-14,Y(WH)],[X(st)-2.25*k,Y(WH)]],CABLE);
-    b+=R(r1(X(st)-2.25*k),r1(Y(WH)-1.125*k),r1(4.5*k),r1(2.25*k),'symbol');
-    b+=L(X(0),Y(top),X(0),Y(0),'floor');
-    lab+=T(X(st)+3*k,Y(WH)+4,'West 2','tag','start');
-    lab+=M(X(0)-24,Y(WH)-44,['Cable B from West 1,','round the corner,','level into the box’s west end'],'tiny','end',12);
-    lab+=M(X(0)-60,Y(0)+26+72,['Corner post (dashed): east face 4 1/2″ or less from the bare studs','(1 1/2″ or 3″ fine; 4″ with the centre at 6″ or more).','Corner post more than 4 1/2″: stop and ask before cutting.'],'tiny','start',12);
-    const NX=X(len)+18;
-    lab+=M(NX,Y(24),['2× blocking, top at','the box bottom (~'+num(BT)+'″)'],'tiny','start',11)+L(NX-4,Y(23.4),X(13),Y(BT),'leader');
-    lab+=M(NX,Y(WH)-30,['West 2, centre '+num(st)+'″ east of the BARE','west wall studs ('+num(rg[0])+'″ to '+num(rg[1])+'″, never more);','about '+num(rg[0]-FIN)+'″ to '+num(rg[1]-FIN)+'″ east of the finished','stone face. Flush in 1/2″ drywall, on','new 2× blocking, never on the corner post'],'tiny','start',13);
-    lab+=M(NX,Y(12),['Reach: 18 1/4″ (range-side counter end to the','finished north wall) + stone face to the','West 2 centre ≈ '+num(18.25+st-FIN)+'″; 23 1/2″ or less','(code maximum 24″). The electrician tapes both','legs before close-in and records the sum.'],'tiny','start',13);
-    for(const h of [C,WH]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
-    lab+=T(X(0)-4,Y(top)-8,'Bare west studs (0″)','datum','end')+T(X(len),Y(top)-8,'East →','datum','end');
-    const sy=Y(0)+26;b+=L(X(0),sy,X(len),sy,'dim');
-    for(const [s,row] of [[0,0],[FIN,2],[rg[0],0],[st,1],[rg[1],3],[24,0]]){b+=L(X(s),sy-4,X(s),sy+4,'dim');lab+=T(X(s),sy+16+row*13,inch(s),'tiny');}
-    lab+=T(X(0)-6,sy+16+26,'stone face →','tiny','end');
-    return svg(720,sy+104,'North wall at its west end, facing north: West 2 after its move, centre '+num(st)+' inches east of the bare west wall studs, '+num(WH)+' inches up',b+lab);
+    [0,18,33,48,w2,66.25].forEach(s=>tick(s,0));[w1,42,52].forEach(s=>tick(s,1));
+    return svg(720,sy+38,'West range wall facing west: West 1 and West 2 stay in place and change to horizontal, Cable B level behind the range, range outlet in right base, hood box, and empty future-range conduit',b+lab);
   }
   /* Attic view, north up: the bundle from above the panel to the range wall. */
   function atticView(d){
@@ -1018,8 +981,8 @@
   function placementWest(d){
     const v=id=>dev(d,id),hd=v('HD-1');
     return table(PLACE_HEAD,[
-      ['West 1','#2 cable B, GFCI outlet; on to West 2',cStart(v('W1').station_in,'north',v('W1').aff_in),'Along the wall: 4″ to 14″, over the left base; the only hole in the 9″ stone strip.<br>Height: center '+inch(v('W1').aff_in)+' up, set, under the stone ledge. In this stud bay only, the 2×6 blocking starts at 41″ so the box top clears it: measure the real box first.','Horizontal; front flush with the 3/4″ stone over 1/2″ backer (1-gang adjustable box or tile ring, not a 4″ square box)','Code (CEC 210.52(C)(1)): the 18″ counter left of the range needs an outlet'],
-      ['West 2, on the north wall','#2 cable B, GFCI outlet, last on cable B',cStart(v('W2').station_in,'east of the bare west wall studs',v('W2').aff_in),'Along the north wall: 5 1/2″ to 6 1/2″ from the bare west wall studs, never more (about 4 1/8″ to 5 1/8″ from the finished stone face).<br>Height: center '+inch(v('W2').aff_in)+' up, set.','Horizontal; flush in 1/2″ drywall, on new 2× blocking between the corner post and the next north-wall stud (top at the box bottom, about 38 3/8″); never on the corner post; cable B into its west end, level. Corner post more than 4 1/2″ from the bare studs: stop and ask before cutting','Code (CEC 210.52(C)(1)): the 18″ counter right of the range. Reach: 18 1/4″ plus the stone face to the West 2 centre, about 22 5/8″, 23 1/2″ or less (code maximum 24″); the electrician tapes both legs before close-in and records the finished sum. Owner: moved off the range wall'],
+      ['West 1','#2 cable B, GFCI outlet on LINE only; on to West 2','About '+inch(v('W1').station_in)+' north; <strong>leave box in place</strong> (do not lower; measure on site)','Along the wall: 4″ to 14″, left of the range over the left base.<br>Height: not printed here; leave the box in place and measure on site.','Horizontal; set out flush with the finished tile (horizontal tile ring if used)','Owner: leave both west wall counter outlet boxes in place and change both to horizontal. Code (CEC 210.52(C)(1)): the 18″ counter left of the range needs an outlet'],
+      ['West 2','#2 cable B, GFCI outlet on LINE only, last on cable B','About '+inch(v('W2').station_in)+' north; <strong>leave box in place</strong> (do not lower; do not move to north wall; measure on site)','Along the wall: 52″ to 62″, right of the range over the right base on the west wall.<br>Height: not printed here; leave the box in place and measure on site.','Horizontal; set out flush with the finished tile (horizontal tile ring if used)','Owner: stays in place on the west range wall (do not move to the north wall) and changes to horizontal. Code (CEC 210.52(C)(1)): the 18″ counter right of the range needs an outlet'],
       ['Range outlet','#6: 15 A GFCI outlet on LINE only (standard 15 A AFCI breaker); the range plugs in here',inch(v('RG-CAB').station_in)+' north, back wall of the right base; '+inch(v('RG-CAB').aff_in)+' up ('+inch(v('RG-CAB').aff_in+T_FLOOR)+' from the bare subfloor)','Along the wall: 50″ to 64″.<br>Height: 12″ to 20″ up, clear of the drawer slides.','Vertical','Owner: inside the right base (the left base has the gas). Range manual: the 4′ cord leaves along the floor and enters the right base low on its side; low and near the range side, it reaches with slack'],
       ['Hood box','#7, the hood wired straight in',inch(hd.station_in)+' north: the hood centerline '+inch(hd.hood_cl_in)+' plus '+inch(hd.offset_from_hood_cl_in)+'; '+inch(hd.aff_in)+' up','Already installed; it stays. Height band 83″ to 86″.','Existing flush 1-gang','Kitchen SPEC. The centerline and the box are measured from the same zero, the step corner'],
       ['Future 240 V range box','Empty 1″ EMT to a covered metal box (no wires now)','About 42″ north, 6″ up','North half of the range space, low, clear of the gas outlet.','Covered','Stays empty with a pull string for potential future 240 V range upgrades (stranded THHN/THWN-2 pulled later in conduit all the way)']
@@ -1027,7 +990,7 @@
   }
   function cableTable4(d,l){
     return table(['Circuit','Cable','Breaker','Route','Plan length'],[
-      ['2B · Range counters',B.wirePill(d,2,l),'20 A AFCI (splits with 2A in panel)','Top north snap-on connector, stapled up north stud, together across attic, stapled down left base bay into West 1, level at 39 1/2″ round the northwest corner to West 2 on the north wall','about '+route(d,2).cable_b_cut_length_ft+' ft, plus about '+route(d,2).w1_w2_cut_length_ft+' ft'],
+      ['2B · Range counters',B.wirePill(d,2,l),'20 A AFCI (splits with 2A in panel)','Top north snap-on connector, stapled up north stud, together across attic, stapled down left base bay into West 1, then level through mid-stud holes behind the range (below any ledge blocking) to West 2 on the west wall','about '+route(d,2).cable_b_cut_length_ft+' ft, plus about '+route(d,2).w1_w2_cut_length_ft+' ft'],
       ['6 · Oven / range',B.wirePill(d,6,l),'15 A AFCI (GFCI outlet in right base)','Top north with 2B & 7, stapled up north stud, together across attic, stapled down right base bay to oven/range outlet',len(d,6)],
       ['7 · Vent hood',B.wirePill(d,7,l),'15 A AFCI, handle lock','Top north with 2B & 6, stapled up north stud, together across attic, down inside chimney cover to vent hood box',len(d,7)],
       ['Future 240 V upgrade','Empty 1″ EMT, pull string','None now (empty)','From the attic down the range wall to the covered metal box; stays empty for potential future 240 V range upgrades','—']
@@ -1048,9 +1011,9 @@
     b+='<path d="M'+r1(X(W)+12)+' '+Y(74)+' V'+Y(102)+' H'+X(3)+' V'+Y(12)+'" fill="none" stroke="#15766a" stroke-width="4" stroke-linejoin="round"/>';
     for(const h of [79,90])b+='<line x1="'+X(W)+'" y1="'+Y(h)+'" x2="'+r1(X(W)+16)+'" y2="'+Y(h)+'" stroke="#172d2c" stroke-width="2.4"/>';
     for(const h of [89,66,50,30,18])b+='<line x1="'+r1(X(0)-7)+'" y1="'+Y(h)+'" x2="'+r1(X(0)+8)+'" y2="'+Y(h)+'" stroke="#172d2c" stroke-width="2.4"/>';
-    b+=R(r1(X(0)-3),r1(Y(84.5)-4),10,8,'symbol')+R(r1(X(0)-3),r1(Y(39.5)-4),10,8,'symbol')+R(r1(X(0)-3),r1(Y(12)-5),8,10,'symbol');
+    b+=R(r1(X(0)-3),r1(Y(84.5)-4),10,8,'symbol')+R(r1(X(0)-3),r1(Y(43)-4),10,8,'symbol')+R(r1(X(0)-3),r1(Y(12)-5),8,10,'symbol');
     lab+=T(r1(X(0)-14),r1(Y(84.5)+4),'7 · Vent hood (84 1/2″)','small','end');
-    lab+=T(r1(X(0)-14),r1(Y(39.5)+4),'2B · Counters (39 1/2″)','small','end');
+    lab+=T(r1(X(0)-14),r1(Y(43)+4),'2B · Counters (in place)','small','end');
     lab+=T(r1(X(0)-14),r1(Y(12)+4),'6 · Oven / range (12″)','small','end');
     lab+=T(r1(X(W)+32),Y(88),'1. Exit top & staple','label','start')+T(r1(X(W)+32),Y(81),'up north stud to ceiling','small','start');
     lab+=T(X(W/2),Y(107),'2. Travel together across ceiling joists: 2B (counters), 6 (oven/range), 7 (vent hood)','label','middle');
@@ -1058,12 +1021,10 @@
     return svg(720,r1(Y(0)+16),'East-to-west section: 2B, 6 and 7 stapled up the subpanel stud, traveling together across the ceiling, and stapled down the range-wall studs',b+lab);
   }
   function builderWest(d,l){
-    const s1=page(d,l,'go4-boxes','Part 4: Range Wall — Boxes','Facing west, the south step on the left. Every spot is measured '+W_ZERO+'; heights from the finished floor.',
-      fig(westElev(d),'West range wall from inside, equal scale. 2B serves counter outlet West 1, then runs level round the northwest corner to West 2; 6 serves the oven/range outlet in the right base; 7 serves the vent hood. Tan band: the 2×6 stone-ledge blocking; dashed line: the steel cleats.')+
+    const s1=page(d,l,'go4-boxes','Part 4: Range Wall — Boxes','Facing west, the south step on the left. Every spot is measured '+W_ZERO+'; leave both west wall counter outlet boxes in place, do not lower them, do not move the right-hand one to the north wall, and change both to horizontal orientation.',
+      fig(westElev(d),'West range wall from inside, equal horizontal scale. West 1 (left of range) and West 2 (right of range) stay in place on the west wall and change to horizontal (schematic counter-zone placement shown; no height is printed — measure on site). 2B drops into West 1, then runs level behind the range to West 2; 6 serves the oven/range outlet in the right base; 7 serves the vent hood.')+
+      note('Stone ledge &amp; wall close-in','<p>The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan.</p>','hold')+
       placementWest(d));
-    const s1b=page(d,l,'go4-north','Part 4: Range Wall — West 2 on the North Wall','West 2 leaves the range wall. Facing north, the range wall corner on the left; measured east from the bare west wall studs (the finished stone face is about 1 3/8″ further east); heights from the finished floor.',
-      fig(northReturnElev(d),'North wall at its west end, facing north, equal horizontal and vertical scale: West 2 after its move off the range wall. Pale band: where West 2 may move (5 1/2″ to 6 1/2″ from the bare studs). Open on site: the 66 1/4″ west wall length (wall to wall, not taped), the stone thickness and setting bed, and where the corner post’s east face is. Corner post more than 4 1/2″ from the bare studs: stop and ask before cutting.')+
-      '<h2>Cable B to West 2</h2>'+ul(['From West 1, cable B runs level at '+inch(dev(d,'W1').aff_in)+' through the middle of each stud, round the northwest corner (drill the corner posts centered), into West 2.','It stays below the 2×6 stone-ledge blocking; where it must pass the blocking it sits at least 1 1/4″ back from the stud faces.','A steel nail plate wherever a hole edge is under 1 1/4″ from a face, kept below the blocking so the cleat screws hit wood.']));
     const s2=page(d,l,'go4-bundle','Part 4: Range Wall — Attic Route','2B (range-wall counter circuits), 6 (oven/range) and 7 (vent hood) exit the top north knockout, are stapled up the north stud to the ceiling, travel together across the attic, and drop down the range-wall studs.',
       fig(atticProfileSvg(),'Vertical path (equal scale): 1) exit panel top with snap-on plastic connector and staple up north stud; 2) travel together across ceiling joists; 3) drop down range-wall bays and staple to studs.')+
       fig(atticView(d),'Attic plan from above, north up: 2B (counters), 6 (oven/range) and 7 (vent hood) stay together across the ceiling until each drops into its range-wall bay.')+
@@ -1071,21 +1032,21 @@
         '<strong>Up & down the studs</strong>: fasten with insulated staples within 8″–12″ of the panel/boxes and every 4 1/2′ along the stud (at most 2 cables under one staple).',
         '<strong>Across the ceiling</strong>: 1″ centered mid-height joist holes (at least 2″ from top/bottom, under 1/3 joist depth) or stapled along joists; 1×2 guard strips within 6′ of hatch; fire caulk both top-plate holes.'
       ])+'</div></div>');
-    const s3=page(d,l,'go4-cables','Part 4: Range Wall — Wire Sizes & Conduit','Special wire-size check (one 12/2 cable and two 14/2 cables), empty conduit for potential future 240 V upgrades, and range protection options.',
+    const s3=page(d,l,'go4-cables','Part 4: Range Wall — Wire Sizes & Conduit','Special wire-size check (one 12/2 cable and two 14/2 cables), empty conduit for potential future 240 V upgrades, and range protection.',
       note('Special callout: two of these three cables are a different size (white 14/2)','<p><strong>2B</strong> (range-wall counter circuits) is <strong>yellow 12/2</strong> (20 A), while <strong>two of these cables are a different size — white 14/2</strong> (15 A): <strong>6</strong> (oven / range) and <strong>7</strong> (vent hood). Also note that the <strong>1″ metal conduit behind the range stays empty</strong> (pull string only) for <strong>potential future 240 V upgrades</strong>.</p>','hold')+
-      fig(runPicture([['2B · Counters (12/2)',[['West 1','9″ north'],['West 2','north wall, 5 3/4″ east of bare studs']]],['6 · Oven/range (14/2)',[['Range outlet, right base','52″, 12″ up']]],['7 · Vent hood (14/2)',[['Vent hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4: 2B (yellow 12/2) and the two white 14/2 cables (6 oven/range and 7 vent hood)'),'2B is yellow 12/2 (20 A); 6 and 7 are white 14/2 (15 A).')+
+      fig(runPicture([['2B · Counters (12/2)',[['West 1','~9″ north, stays'],['West 2','~57″ north, stays']]],['6 · Oven/range (14/2)',[['Range outlet, right base','52″, 12″ up']]],['7 · Vent hood (14/2)',[['Vent hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4: 2B (yellow 12/2) and the two white 14/2 cables (6 oven/range and 7 vent hood)'),'2B is yellow 12/2 (20 A); 6 and 7 are white 14/2 (15 A).')+
       cableTable4(d,l)+
       fig(RANGE_OPTIONS(),'Range protection decided: standard 15 A AFCI breaker with a 15 A GFCI outlet in the right base cabinet. Feed lands on LINE; LOAD stays taped.'));
     const s4=page(d,l,'go4-check','Part 4: Range Wall — Choices & Check','What is set on site in this part, the owner’s open choices, what to bring, and the check before the walls close.',
       '<h2>Field decisions in this part</h2>'+fieldRest(4)+
       '<h2>Owner choices that touch this part</h2>'+ownerTable(4)+
-      '<div class="two even"><div><h2>Equipment & Supplies for part 4</h2><p>Compact impact driver (or right-angle drill), 3/4″ and 1″ stubby auger bits (1/4″ hex), also for the attic joists; gauge block, laser, tape; nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); a 1-gang adjustable box (or tile ring) for West 1, a 1-gang plastic new-work box for West 2 and a deep 1-gang plastic new-work box for the range outlet; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
-        'Each box inside its range, measured from the step corner and written on the stud.',
+      '<div class="two even"><div><h2>Equipment & Supplies for part 4</h2><p>Compact impact driver (or right-angle drill), 3/4″ and 1″ stubby auger bits (1/4″ hex), also for the attic joists; gauge block, laser, tape; 1/16″ steel nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); West 1 and West 2 counter boxes stay in place and change to horizontal (horizontal tile rings if needed); a deep 1-gang plastic new-work box for the range outlet; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
+        'West 1 and West 2 left in place on the west wall (not lowered, not moved to the north wall), changed to horizontal, and their positions measured from the step corner and written down; this wall is not closed with board until told.',
         'The range outlet box low in the right base, near the range side, so the 4′ cord reaches.',
-        'Cable B, 6 and 7 unbroken from panel to box: no attic box, no splice.',
+        'Cable B, 6 and 7 unbroken from panel to box: no attic box, no splice; level run behind the range stays below any ledge blocking, with 1/16″ nail plates where a hole edge is within 1 1/4″ of a stud face.',
         '2B in yellow 12/2 and both 6 and 7 in white 14/2; 1″ conduit behind range left empty with pull string for potential future 240 V upgrades; labels at both ends.'
       ])+'</div></div>');
-    return s1+s1b+s2+s3+s4;
+    return s1+s2+s3+s4;
   }
   function guidedWest(d,l){
     const s1=page(d,l,'g-go4-plan','Part 4 · West range wall','One part: circuit 2 cable B and circuits 6 and 7 leave the panel top together, cross the attic, and drop into the range wall. Set four boxes and one empty conduit.',
@@ -1095,18 +1056,18 @@
     const s2=page(d,l,'g-go4-boxes','Part 4 · Set the range wall boxes','Face the range wall, the south step on your left. Measure along the wall '+W_ZERO+'.',
       fig(westElev(d),'Start at the dark mark; move only inside the light box.')+
       '<div class="two even"><div><h2>Boxes</h2>'+ul([
-        '<strong>West 1</strong>, sideways. Start 9″, 8″ above the counter (44″ up).<br>Along the wall: 4″ to 14″.<br>Height: 6″ to 12″ above the counter.',
-        '<strong>West 2</strong>, sideways. Start 57″, 8″ above the counter.<br>Along the wall: 52″ to 62″.<br>Height: 6″ to 12″ above the counter.',
+        '<strong>West 1</strong>, horizontal. Leave in place (about 9″ north of the step); do not lower.<br>Along the wall: 4″ to 14″.',
+        '<strong>West 2</strong>, horizontal. Leave in place on the west wall (about 57″ north of the step); do not lower; do not move to the north wall.<br>Along the wall: 52″ to 62″.',
         '<strong>Range outlet</strong>, back wall of the right base; the range plugs in here. Start 52″, 12″ up.<br>Along the wall: 50″ to 64″.<br>Height: 12″ to 20″, clear of the drawer slides.'
       ])+'</div><div><h2>Behind the range</h2>'+ul([
         '<strong>Hood box</strong>: already in, at 35 1/4″ (the hood centerline 33″ plus 2 1/4″), 84 1/2″ up. Leave it.',
         '<strong>Future 240 V range box</strong>: a covered metal box at about 42″, 6″ up, on an empty 1″ metal conduit with a pull string, meant for potential future 240 V upgrades (stranded THHN/THWN-2 pulled later, never Romex).'
       ])+'<h2>Owner choice, open: step wall</h2><p>'+OWNER[4].options+' Nothing on the range wall changes either way.</p></div></div>',true);
     const s3=page(d,l,'g-go4-pull','Part 4 · Pull, label and check','Pull the three cables one at a time, then check the part.',
-      fig(runPicture([['#2 B · 20 A · yellow 12/2',[['West 1','9″ north'],['West 2','north wall, 5 3/4″ east of bare studs']]],['#6 · 15 A · white 14/2',[['Range outlet, right base','52″, 12″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4'),'Each cable, from the panel to its boxes in order.')+
+      fig(runPicture([['#2 B · 20 A · yellow 12/2',[['West 1','~9″ north, stays'],['West 2','~57″ north, stays']]],['#6 · 15 A · white 14/2',[['Range outlet, right base','52″, 12″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4'),'Each cable, from the panel to its boxes in order.')+
       '<div class="two even"><div><h2>Pull</h2>'+ul([
         'Out the panel top through one knockout and one top plate hole, all three together.',
-        'Cable B: down into West 1; a second piece level at 39 1/2″ round the corner to West 2 on the north wall.',
+        'Cable B: down into West 1; a second piece level behind the range (below any ledge blocking) to West 2 on the west wall.',
         'Circuit 6: down into the range outlet box in the right base.',
         'Circuit 7: down inside the chimney cover to the hood box.',
         'No attic box, no splice in the attic.'
@@ -1125,7 +1086,7 @@
     ['Subpanel','Lower south: 2A, 4, 5. South side: 80 A feeder (1″ EMT, centred 1-3/8″ bore in the south stud). Lower north (left from kitchen): 1 and 3, separate listed NM connectors. Top: spare conduit B (range) and C if run, plus 8, 2B/6/7 and 11 to 14 (two per hole). Bottom: existing branch cables stay (listed connectors). Conduits A and D not installed. No rear entry.','Listed connectors on every side, top and existing bottom knockout; doorframe-stud holes centered with 1/16″ nail plates within 1-1/4″; recessed-blocking cables at least 1-1/4″ behind stud faces (never on a stud face); 36″ labeled coils; top-plate holes fire-caulked'],
     ['Fridge wall','East 1, East 2, fridge outlet','CTR 1 (#1) straight down into East 1 and level at 42″ to East 2; REF (#3) level at 24″; centered auger holes at least 2″ from the 30″ row with 1/16″ nail plates'],
     ['South wall','South 1, South 2, under-sink box','30″ route (stapled behind new cover-wall studs clear of dead flues, or centered 1″ holes with 1/16″ nail plates); South 1 plus East 1 48″ or less; under-sink box east of drain, never behind dishwasher'],
-    ['Range wall','West 1, West 2 (north wall), range outlet in right base, hood box, empty future-240 V box','2B in yellow 12/2 and both 6 & 7 in white 14/2; West 1 flush with the stone, West 2 flush in drywall, both 39 1/2″ up; cable B below the ledge blocking or at least 1 1/4″ behind its face; range outlet low in right base; 1″ metal conduit left empty with pull string for potential future 240 V upgrades'],
+    ['Range wall','West 1, West 2, range outlet in right base, hood box, empty future-240 V box','2B in yellow 12/2 and both 6 & 7 in white 14/2; West 1 and West 2 left in place on the west wall (not lowered, not moved to the north wall) and changed to horizontal; cable B level behind the range below any ledge blocking, with 1/16″ nail plates where a hole edge is within 1 1/4″ of a stud face; this wall is not closed with board until told; range outlet low in right base; 1″ metal conduit left empty with pull string for potential future 240 V upgrades'],
     ['Attic','2B, 6, 7 together across ceiling; Kitchen Light Box (4-11/16″, the four room-light feeds spliced now); JB-COMMON, JB-BATH, JB-LAUNDRY spliced now; spare conduit box B (and C if run)','2B, 6, 7 stapled up north stud, traveling together unbroken across ceiling, stapled down range-wall studs; entry box and its three cables up through the top plate (no ceiling holes: the lights wait for the cabinets); 1×2 guard strips within 6′ of hatch']
   ];
   function builderBeforeClose(d,l){
@@ -1133,8 +1094,8 @@
       '<h2>Wall by wall</h2>'+table(['Where','Boxes and cables','True before cover'],WALL_CHECKS)+
       '<div class="two even"><div><h2>On every wall</h2>'+ul([
         'Each box center inside its range, the measurement written on the stud beside it.',
-        'Counter outlets horizontal: 42″ up on the fridge and sink walls, 39 1/2″ up for West 1 and West 2.',
-        'Box fronts set for the finish: 1/2″ drywall, or the 3/4″ stone over 1/2″ backer at West 1.',
+        'Counter outlets horizontal: 42″ up on the fridge and sink walls; West 1 and West 2 stay in place on the west range wall and change to horizontal.',
+        'Box fronts set for the finish: 1/2″ drywall, or tile over 1/2″ backer on the range wall (range wall is not closed with board until told).',
         'Holes 3/4″ to 1″ centered in the stud; drilled, never notched; a nail plate wherever a hole edge is closer than 1 1/4″ to a face.',
         'Staples every 4 1/2′ and near each box; two cables at most under one staple.',
         'Every cable labeled at both ends with its circuit and its box.'
@@ -1167,8 +1128,8 @@
     ['South 2','#2 A','20 A GFCI outlet','LINE only','Horizontal'],
     ['Under-sink, left','#4','20 A GFCI outlet','LINE only; grounds joined with #5','Dishwasher cord. Hots and neutrals of 4 and 5 never touch'],
     ['Under-sink, right','#5','15 A GFCI outlet','LINE only; grounds joined with #4','No disposal installed: the outlet stays for a tenant’s use'],
-    ['West 1','#2 B','20 A GFCI outlet','Pigtail: on to West 2','Horizontal; front flush with the stone'],
-    ['West 2 (north wall)','#2 B','20 A GFCI outlet','LINE only','Horizontal; flush in drywall'],
+    ['West 1','#2 B','20 A GFCI outlet','Pigtail: on to West 2','Horizontal; box stays in place on the west wall, flush with the finished tile'],
+    ['West 2','#2 B','20 A GFCI outlet','LINE only','Horizontal; box stays in place on the west wall, flush with the finished tile'],
     ['Range outlet, right base','#6','15 A GFCI outlet','LINE only','Standard 15 A AFCI breaker; GFCI outlet in right base cabinet. The range plugs in here'],
     ['Hood','#7','Hood wired straight in','From the existing hood box into the hood’s wiring box','Handle lock on breaker 7'],
     ['Future 240 V range box','None now','Blank cover','None','1″ metal conduit stays empty (pull string inside) for potential future 240 V upgrades'],
@@ -1184,7 +1145,7 @@
      (24 cu in). Per box: each 12 AWG wire 2 1/4, each 14 AWG 2; each device twice its largest wire; all grounds once
      (the largest); the snap-in connectors once, as the project checker counts them. */
   const WALL_FILL=[
-    ['East 1, South 1, West 1','Two 12/2 (in, and on to the next box)','4 wires 9 + device 4 1/2 + grounds 2 1/4 + connectors 2 1/4','18','1-gang deep plastic new-work; West 1: 1-gang adjustable box (or tile ring), flush with the stone'],
+    ['East 1, South 1, West 1','Two 12/2 (in, and on to the next box)','4 wires 9 + device 4 1/2 + grounds 2 1/4 + connectors 2 1/4','18','1-gang deep plastic new-work (West 1 stays in place on the west wall, horizontal)'],
     ['East 2, South 2, West 2; fridge','One 12/2','4 1/2 + 4 1/2 + 2 1/4 + 2 1/4','13 1/2','1-gang deep; the fridge 1-gang regular, flush'],
     ['Under the sink','12/2 (4) and 14/2 (5), two outlets','wires 4 1/2 + 4; devices 4 1/2 + 4; grounds 2 1/4; connectors 2 1/4','21 1/2','Deep 2-gang plastic new-work'],
     ['Range outlet','One 14/2','4 + 4 + 2 + 2','12','Deep 1-gang plastic new-work'],
@@ -1197,7 +1158,7 @@
       '<h2>Wall-box fill</h2>'+table(['Box','Cables','Count, cu in','Needed, cu in','Box'],WALL_FILL)+'<p class="legend">CEC 314.16(B), section to confirm: each 12 AWG wire 2 1/4 cu in, each 14 AWG 2; each device twice its largest wire; all grounds once; the snap-in connectors once. Use a box marked inside at least the needed volume.</p>'+
       '<div class="two even"><div><h2>For every device</h2>'+ul(DEVICE_RULES)+'</div><div><h2>Plates and finish</h2>'+ul([
         'Plates horizontal on the six counter outlets; plain plates elsewhere.',
-        'Range wall: West 1 plate tight to the 3/4″ stone; no gap behind it.',
+        'Range wall: West 1 and West 2 plates tight to the finished tile; no gap behind them.',
         'Fridge and range: check each appliance plugs in and pushes back flush.'
       ])+'<h2>Bring</h2><p>The devices and plates in the part 8 takeoff, a GFCI tester, a voltage tester, labels, the panel directory card.</p></div></div>');
   }
@@ -1222,7 +1183,7 @@
     ['Circuit 2','Counter #2. Splits in the panel: cable A to the south wall, cable B up with 6 and 7','1, 3, 4'],
     ['The bundle','2 cable B, 6 and 7 unbroken across the attic; no south or west kitchen attic box','4'],
     ['Counter outlets','Each its own GFCI outlet on LINE only, horizontal, placed within the code limits','2–4'],
-    ['Counter outlet heights','Centers 42″ up on the fridge and sink walls; West 1 and West 2 at 39 1/2″, under the stone ledge; West 2 on the north wall, 5 3/4″ east of the bare west wall studs (5 1/2″ to 6 1/2″), reach 23 1/2″ or less','2–4'],
+    ['Counter outlet heights','Centers 42″ up on the fridge and sink walls; West 1 and West 2 stay in place on the west range wall (not lowered, not moved to the north wall) and change to horizontal (measure on site)','2–4'],
     ['Fridge outlet','Its own circuit; a flush box near the north edge, 12″ up; protected at the breaker','2'],
     ['Sink','33″ sink base at 75″–108″, centre 91 1/2″ from the SE corner (follows the cabinet order; confirm when the cabinets are set); under-sink box at 78 1/2″–80″, inside the sink base, never behind the dishwasher (51″–75″)','3'],
     ['Disposal','None installed; circuit 5 and the right under-sink outlet go in for a tenant’s use; no wall switch','3'],
@@ -1248,7 +1209,7 @@
       ['#1','Yellow 12/2','Panel to East 1, East 1 to East 2',r(1).cut_length_ft],
       ['#2 cable A','Yellow 12/2','Panel to South 1, on to South 2',r(2).cable_a_cut_length_ft],
       ['#2 cable B','Yellow 12/2','Panel, attic, West 1',r(2).cable_b_cut_length_ft],
-      ['#2, West 1 to West 2','Yellow 12/2','Level round the northwest corner',r(2).w1_w2_cut_length_ft],
+      ['#2, West 1 to West 2','Yellow 12/2','Level behind the range',r(2).w1_w2_cut_length_ft],
       ['#3','Yellow 12/2','Panel to the fridge outlet',r(3).cut_length_ft],
       ['#4','Yellow 12/2','Panel to the under-sink box',r(4).cut_length_ft],
       ['#5','White 14/2','Panel to the under-sink box',r(5).cut_length_ft],
@@ -1272,7 +1233,7 @@
     ['GFCI outlets','20 A ×7 (East 1, East 2, South 1, South 2, West 1, West 2, under-sink left); 15 A ×2 (under-sink right, range in right base)'],
     ['Plain outlets','20 A ×1 (fridge); tamper-resistant'],
     ['Dimmers','Plain wall dimmers ×2 (recessed lights, sink pendant); model open'],
-    ['Wall boxes','1-gang deep plastic new-work ×5 (counter outlets); 1-gang adjustable ×1 (West 1, flush with the stone); 1-gang flush ×1 (fridge); deep 1-gang ×1 (range outlet, in the right base); deep 2-gang ×2 (under the sink; entry dimmers); ceiling lights: counted once the owner sets the layout (draft: 5 recessed downlights with their own junction boxes, 1 metal pendant box); hood box: none, it stays'],
+    ['Wall boxes','1-gang deep plastic new-work ×6 (counter outlets; West 1 and West 2 stay in place on the west wall, changed to horizontal); 1-gang flush ×1 (fridge); deep 1-gang ×1 (range outlet, in the right base); deep 2-gang ×2 (under the sink; entry dimmers); ceiling lights: counted once the owner sets the layout (draft: 5 recessed downlights with their own junction boxes, 1 metal pendant box); hood box: none, it stays'],
     ['Panel conduits','1-1/4″ EMT 1 or 2 × 10 ft (B, and C if run; not yet decided); couplings; connectors and straps; washers; pull strings'],
     ['Attic metal boxes','Kitchen Light Box 4-11/16″ × 2-1/8″ (42 cu in; the four room-light feeds spliced now) + JB-CONDUIT-B 6″ × 6″ × 4″ (and JB-CONDUIT-C if run), blank covers, ground screws, backer board'],
     ['Future 240 V upgrade','Empty 1″ EMT down the range wall, connectors, straps, covered metal box, pull string (stays empty now)'],
@@ -1419,7 +1380,7 @@
     'East 1 position':{id:'E1',kind:'box',wall:'east',min:4,max:18,start:10},
     'East 2 position':{id:'E2',kind:'box',wall:'east',min:30,max:52,start:45},
     'Fridge outlet':{id:'REF-1',kind:'box',wall:'east',min:68,max:79,start:78,hmin:12,hmax:12,hstart:12},
-    'Counter outlet heights':{id:'counterH',kind:'height',min:6,max:6,start:6,codeMax:20,west:3.5},
+    'Counter outlet heights':{id:'counterH',kind:'height',min:6,max:6,start:6,codeMax:20},
     'Runs for circuits 1 and 3':{id:'runs12',kind:'runs',min:24,max:34,start1:34,start2:24,clear:2,strip:53},
     'South 1 position':{id:'S1',kind:'box',wall:'south',min:27,max:38,start:30},
     'South 2 position':{id:'S2',kind:'box',wall:'south',min:48,max:58,start:55},
@@ -1427,9 +1388,9 @@
     'Under-sink box':{id:'DW-GD',kind:'box',wall:'south',min:78.5,max:80,start:79,hmin:14,hmax:20,hstart:15},
     'Drilled row height':{id:'row',kind:'level',min:28,max:32,start:30,clear:2},
     'Holes through the top plate above the panel':{id:'holes',kind:'holes',max:4},
-    'West 1 and West 2 positions':{id:'W',kind:'pair',wall:'west',boxes:[{id:'W1',min:4,max:14,start:9},{id:'W2',wall:'north',min:5.5,max:6.5,start:5.75}]},
+    'West 1 and West 2 positions':{id:'W',kind:'pair',wall:'west',boxes:[{id:'W1',min:4,max:14,start:9},{id:'W2',min:52,max:62,start:57}]},
     'Range outlet, in the right base':{id:'RG-CAB',kind:'box',wall:'west',min:50,max:64,start:52,hmin:12,hmax:20,hstart:12},
-    'Cable B cut-over, West 1 to West 2':{id:'cutB',kind:'level',min:39.5,max:39.5,start:39.5,block:40.25},
+    'Cable B cut-over, West 1 to West 2':{id:'cutB',kind:'level',min:24,max:46,start:36,block:68},
     'Attic path for the bundle':{id:'attic',kind:'choice'},
     'Range-wall conduit and covered box':{id:'conduit',kind:'fixed',at:42,up:6},
     'Where circuits 11 to 14 splice in the attic':{id:'stage2box',kind:'note'},
