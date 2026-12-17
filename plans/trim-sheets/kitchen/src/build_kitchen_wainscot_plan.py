@@ -428,10 +428,24 @@ def svg_vertical_sections() -> str:
 
     g.rect(ox - 3, Y1(36.0), bw + 6, 0.75 * s1, fill=C['crownfill'], stroke=C['crown'], sw=1.5)
     g.rect(ox, Y1(35.25), bw, 3.5 * s1, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    # Edwardian add-on: under-cap 1-3/8" base cap + 45°-mitered 3/4" interior cove-bead frame
+    g.rect(ox - 2.5, Y1(35.25), bw + 5, 1.375 * s1, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
     g.rect(ox, Y1(31.75), 2.5 * s1, 22.25 * s1, fill=C['newfill'], stroke=C['primary'], sw=1.4)
     g.rect(ox + bw - 2.5 * s1, Y1(31.75), 2.5 * s1, 22.25 * s1, fill=C['newfill'], stroke=C['primary'], sw=1.4)
-    g.text(ox + bw / 2, Y1(23.5), '22-1/4"', size=12.0, weight=700, fill=C['primary'], anchor='middle')
-    g.text(ox + bw / 2, Y1(18.5), 'smooth bay', size=11.5, fill=C['primary'], anchor='middle')
+    cb_x = ox + 2.5 * s1
+    cb_w = bw - 5.0 * s1
+    cb_y = Y1(31.75)
+    cb_h = 22.25 * s1
+    cb_t = 0.75 * s1
+    g.rect(cb_x, cb_y, cb_w, cb_h, fill='none', stroke=C['open'], sw=1.1, dash='3 2')
+    g.rect(cb_x + cb_t, cb_y + cb_t, cb_w - 2 * cb_t, cb_h - 2 * cb_t, fill='none', stroke=C['open'], sw=1.3, dash='4 2')
+    g.line(cb_x, cb_y, cb_x + cb_t, cb_y + cb_t, stroke=C['open'], sw=1.0)
+    g.line(cb_x + cb_w, cb_y, cb_x + cb_w - cb_t, cb_y + cb_t, stroke=C['open'], sw=1.0)
+    g.line(cb_x, cb_y + cb_h, cb_x + cb_t, cb_y + cb_h - cb_t, stroke=C['open'], sw=1.0)
+    g.line(cb_x + cb_w, cb_y + cb_h, cb_x + cb_w - cb_t, cb_y + cb_h - cb_t, stroke=C['open'], sw=1.0)
+    g.text(ox + bw / 2, Y1(24.2), '22-1/4" bay', size=12.0, weight=700, fill=C['primary'], anchor='middle')
+    g.text(ox + bw / 2, Y1(19.2), '(+ cove-bead', size=11.2, fill=C['open'], anchor='middle')
+    g.text(ox + bw / 2, Y1(14.8), 'add-on frame)', size=11.2, fill=C['open'], anchor='middle')
     g.rect(ox, Y1(9.5), bw, 9.5 * s1, fill=C['basefill'], stroke=C['base'], sw=1.3)
     g.text(ox + bw / 2, Y1(4.75) + 4, '9-1/2" baseboard', size=12.0, weight=700, anchor='middle', halo=True)
 
@@ -457,10 +471,10 @@ def svg_vertical_sections() -> str:
         else:
             g.text(xr + 14, yy + 4, lbl, size=12.2, weight=700 if m in (121.5, 36.0) else None)
 
-    # Panel 2 (Top Right): Enlarged 36" Primed-MDF Board-and-Batten Stack
+    # Panel 2 (Top Right): Enlarged 36" Stack + Ornate Edwardian Add-Ons
     g.line(434, 14, 434, 488, stroke=C['border'], sw=1.2)
-    g.text(452, 24, '2. 36" Primed-MDF Board-and-Batten Stack (Recommended)', size=13.5, weight=700, fill=C['primary'])
-    g.text(452, 42, '3/4" primed MDF S4S boards + 1-1/2" cap; rip only base & 1 corner batten', size=12.0, fill=C['muted'])
+    g.text(452, 24, '2. 36" Stack + Ornate Edwardian Trim Add-Ons', size=13.5, weight=700, fill=C['primary'])
+    g.text(452, 41, 'Dashed amber profiles show Edwardian base-cap & box cove-bead choices', size=11.8, fill=C['open'])
     sx = 490
     s2 = 5.8
     Y2 = lambda v: 58 + (38.0 - v) * s2
@@ -470,21 +484,35 @@ def svg_vertical_sections() -> str:
     g.rect(sx, Y2(31.75), 8, 22.25 * s2, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(sx, Y2(35.25), 8, 3.5 * s2, fill=C['railfill'], stroke=C['primary'], sw=1.6)
     g.rect(sx, Y2(36.0), 16, 0.75 * s2, fill=C['crownfill'], stroke=C['crown'], sw=1.8)
+    # Edwardian Add-On A: 11/16" x 1-3/8" base cap tucked flush under 3/4" lip of 1x2 flat cap
+    g.poly([(sx + 8, Y2(35.25)), (sx + 15.3, Y2(35.25)), (sx + 15.0, Y2(34.75)),
+            (sx + 11.2, Y2(34.25)), (sx + 8, Y2(33.875))],
+           fill=C['opensoft'], stroke=C['open'], sw=1.6)
+    # Edwardian Add-On B: 1/2" x 3/4" cove-bead inside 22-1/4" box (stepped back behind 3/4" batten)
+    g.poly([(sx, Y2(31.75)), (sx + 5.4, Y2(31.75)), (sx + 4.2, Y2(31.3)), (sx, Y2(31.0))],
+           fill=C['opensoft'], stroke=C['open'], sw=1.4)
+    g.poly([(sx, Y2(9.5)), (sx + 5.4, Y2(9.5)), (sx + 4.2, Y2(9.95)), (sx, Y2(10.25))],
+           fill=C['opensoft'], stroke=C['open'], sw=1.4)
     g.circle(sx + 8, Y2(0.0), 2.8, fill=C['open'])
 
-    g.line(sx + 16, Y2(35.6), sx + 38, Y2(36.4), stroke=C['crown'], sw=1.1)
-    g.text(sx + 42, Y2(36.4) + 4, '1×2 primed MDF cap (3/4" × 1-1/2"): 3/4" front lip', size=12.2, weight=700, fill=C['crown'])
+    g.line(sx + 16, Y2(35.7), sx + 38, Y2(36.9), stroke=C['crown'], sw=1.1)
+    g.text(sx + 42, Y2(36.9) + 4, '1×2 flat cap (3/4" × 1-1/2") flush w/ 36" counter', size=12.0, weight=700, fill=C['crown'])
 
-    g.line(sx + 8, Y2(33.2), sx + 38, Y2(31.2), stroke=C['primary'], sw=1.1)
-    g.text(sx + 42, Y2(31.2) + 4, '1×4 primed MDF top rail (3-1/2" tall): two 15-ga nails/stud', size=12.2, weight=700, fill=C['primary'])
+    g.line(sx + 15, Y2(34.6), sx + 38, Y2(32.5), stroke=C['open'], sw=1.2)
+    g.text(sx + 42, Y2(32.5) + 4, 'Add-on: 11/16" × 1-3/8" base cap flush under cap lip', size=11.8, weight=700, fill=C['open'])
 
-    g.line(sx + 8, Y2(20.5), sx + 38, Y2(20.5), stroke=C['primary'], sw=1.1)
-    g.text(sx + 42, Y2(20.5) + 4, '1×3 primed MDF battens (22-1/4" tall × 2-1/2" wide)', size=12.2, weight=700, fill=C['primary'])
-    g.text(sx + 42, Y2(20.5) + 19, '18-ga 2" brads + 23-ga pins (1-3/8" max) at opposing angles', size=11.8, fill=C['muted'])
+    g.line(sx + 8, Y2(32.8), sx + 38, Y2(28.0), stroke=C['primary'], sw=1.1)
+    g.text(sx + 42, Y2(28.0) + 4, '1×4 top rail (3-1/2" tall): two 15-ga nails/stud', size=11.8, weight=700, fill=C['primary'])
 
-    g.line(sx + 8, Y2(5.2), sx + 38, Y2(5.2), stroke=C['base'], sw=1.1)
-    g.text(sx + 42, Y2(5.2) + 4, '9-1/2" baseboard (1×12 primed MDF ripped; seal ripped edge)', size=12.2, weight=700)
-    g.text(sx + 42, Y2(5.2) + 20, 'Elastomeric paintable caulk bead along finished floor joint', size=11.8, weight=700, fill=C['open'])
+    g.line(sx + 5.4, Y2(31.3), sx + 38, Y2(23.5), stroke=C['open'], sw=1.1, dash='3 2')
+    g.text(sx + 42, Y2(23.5) + 4, 'Add-on: 1/2" × 3/4" cove-bead mitered inside 6 boxes', size=11.8, weight=700, fill=C['open'])
+
+    g.line(sx + 8, Y2(18.0), sx + 38, Y2(18.0), stroke=C['primary'], sw=1.1)
+    g.text(sx + 42, Y2(18.0) + 4, '1×3 vertical battens (22-1/4" tall × 2-1/2" wide)', size=11.8, weight=700, fill=C['primary'])
+
+    g.line(sx + 8, Y2(5.4), sx + 38, Y2(6.5), stroke=C['base'], sw=1.1)
+    g.text(sx + 42, Y2(6.5) + 4, '9-1/2" baseboard (ripped 1×12; seal cut edge)', size=11.8, weight=700)
+    g.text(sx + 42, Y2(6.5) + 19, 'Elastomeric caulk bead along finished floor joint', size=11.5, weight=700, fill=C['open'])
 
     # Panel 3 (Bottom Right): 4" Primed MDF Ceiling Crown on New 1/2" Ceiling Drywall
     g.rect(452, 298, 514, 190, fill='#fafbfa', stroke=C['border'], sw=1.2, rx=5)
@@ -538,6 +566,7 @@ def svg_north_wall() -> str:
     # Baseboard runs to 24" cabinet side (91-1/2"); rail and cap start 1/8" off 25-1/2" counter nose (89-7/8")
     g.rect(X(24.0), Y(9.5), 91.5 * s, 9.5 * s, fill=C['basefill'], stroke=C['base'], sw=1.3)
     g.rect(X(25.625), Y(35.25), 89.875 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X(25.625), Y(35.25), 89.875 * s, 1.375 * s, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
     g.rect(X(25.625), Y(36.0), 89.875 * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
 
     bays = [26.625, 26.625, 26.625]
@@ -546,11 +575,21 @@ def svg_north_wall() -> str:
         g.rect(X(cur), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
         if idx < 3:
             bw_in = bays[idx]
+            bx0 = X(cur + 2.5)
+            by0 = Y(31.75)
+            bwp = bw_in * s
+            bhp = 22.25 * s
+            ct = 0.75 * s
+            g.rect(bx0 + ct, by0 + ct, bwp - 2 * ct, bhp - 2 * ct, fill='none', stroke=C['open'], sw=1.2, dash='4 2')
+            g.line(bx0, by0, bx0 + ct, by0 + ct, stroke=C['open'], sw=0.9)
+            g.line(bx0 + bwp, by0, bx0 + bwp - ct, by0 + ct, stroke=C['open'], sw=0.9)
+            g.line(bx0, by0 + bhp, bx0 + ct, by0 + bhp - ct, stroke=C['open'], sw=0.9)
+            g.line(bx0 + bwp, by0 + bhp, bx0 + bwp - ct, by0 + bhp - ct, stroke=C['open'], sw=0.9)
             cx = cur + 2.5 + bw_in / 2
-            y1, y2, y3 = (28.7, 25.5, 22.3) if idx == 1 else (27.8, 24.4, 21.0)
-            g.text(X(cx), Y(y1), f'North bay {idx + 1}', size=12.2, weight=700, fill=C['primary'], anchor='middle', halo=True)
-            g.text(X(cx), Y(y2), f'{inch(bw_in)} wide', size=11.8, fill=C['fg'], anchor='middle', halo=True)
-            g.text(X(cx), Y(y3), '22-1/4" tall', size=11.5, fill=C['muted'], anchor='middle', halo=True)
+            y1, y2, y3 = (28.3, 25.2, 22.1) if idx == 1 else (27.6, 24.3, 21.0)
+            g.text(X(cx), Y(y1), f'North bay {idx + 1}', size=12.0, weight=700, fill=C['primary'], anchor='middle', halo=True)
+            g.text(X(cx), Y(y2), f'{inch(bw_in)} wide', size=11.6, fill=C['fg'], anchor='middle', halo=True)
+            g.text(X(cx), Y(y3), '22-1/4" tall', size=11.3, fill=C['muted'], anchor='middle', halo=True)
             cur += 2.5 + bw_in
 
     # Low wall outlet (approximate spot, not set)
@@ -567,8 +606,10 @@ def svg_north_wall() -> str:
     g.text(X(92), Y(68), 'Entry dimmer switch (approx., not set)', size=12.2, weight=700, fill=C['open'], anchor='end', halo=True)
     g.text(X(92), Y(68) + 16, 'near northeast corner · above 36" cap', size=11.8, fill=C['muted'], anchor='end', halo=True)
 
-    # Clean upper-wall callout showing open painted drywall
-    g.text(X(58), Y(86), 'Open painted 1/2" drywall above 36" cap', size=12.5, fill=C['muted'], italic=True, anchor='middle')
+    # Clean upper-wall callout showing open painted drywall + Edwardian add-ons
+    g.text(X(58), Y(88), 'Open painted 1/2" drywall above 36" cap', size=12.5, fill=C['muted'], italic=True, anchor='middle')
+    g.line(X(51), Y(34.6), X(51), Y(43.5), stroke=C['open'], sw=1.1)
+    g.text(X(51), Y(45.5), 'Dashed amber: Edwardian under-cap base cap & interior box cove-bead', size=11.4, weight=700, fill=C['open'], anchor='middle', halo=True)
 
     y_d1 = Y(0) + 24
     y_d2 = Y(0) + 50
@@ -607,10 +648,12 @@ def svg_step_and_nook() -> str:
 
     g.rect(X1(0), Y(9.5), L1 * s, 9.5 * s, fill=C['basefill'], stroke=C['base'], sw=1.3)
     g.rect(X1(0), Y(35.25), L1 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X1(0), Y(35.25), (L1 + 0.68) * s, 1.375 * s, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
     g.rect(X1(0), Y(36.0), (L1 + 0.75) * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
     g.rect(X1(0), Y(31.75), 0.75 * s, 22.25 * s, fill=C['ctx'], stroke=C['fg'], sw=1.0)
     g.rect(X1(0.75), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X1(L1 - 2.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X1(4.0), Y(31.0), 24.25 * s, 20.75 * s, fill='none', stroke=C['open'], sw=1.2, dash='4 2')
     g.text(X1(L1 / 2), Y(26.2), 'Step bay', size=12.2, weight=700, fill=C['primary'], anchor='middle', halo=True)
     g.text(X1(L1 / 2), Y(21.2), '25-3/4" wide', size=12.0, anchor='middle', halo=True)
     g.text(X1(L1 / 2), Y(16.4), '22-1/4" tall', size=11.5, fill=C['muted'], anchor='middle', halo=True)
@@ -645,11 +688,14 @@ def svg_step_and_nook() -> str:
     # Base, rail, cap (cap self-returns 1/8" north of South casing) & battens
     g.rect(X2(1.0), Y(9.5), (L2 - 1.0) * s, 9.5 * s, fill=C['basefill'], stroke=C['base'], sw=1.3)
     g.rect(X2(1.0), Y(35.25), (L2 - 1.0) * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X2(1.125), Y(35.25), (L2 - 1.125) * s, 1.375 * s, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
     g.rect(X2(1.125), Y(36.0), (L2 - 1.125) * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
     g.rect(X2(1.0), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X2(28.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X2(L2 - 3.25), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X2(L2 - 0.75), Y(31.75), 0.75 * s, 22.25 * s, fill=C['ctx'], stroke=C['fg'], sw=1.0)
+    g.rect(X2(4.25), Y(31.0), 23.5 * s, 20.75 * s, fill='none', stroke=C['open'], sw=1.2, dash='4 2')
+    g.rect(X2(31.75), Y(31.0), 24.0 * s, 20.75 * s, fill='none', stroke=C['open'], sw=1.2, dash='4 2')
 
     for cx in (16.0, 43.75):
         g.text(X2(cx), Y(28.6), 'Equal nook bay', size=11.8, weight=700, fill=C['primary'], anchor='middle', halo=True)
@@ -827,13 +873,13 @@ def svg_joinery_details() -> str:
     g.text(cx + 110, cy + 40, '1-1/2" proud cap: 45° mitered self-return', size=11.8, weight=700, fill=C['crown'])
     g.text(cx + 110, cy + 56, 'stops 1/8" shy of Edwardian casing face', size=11.5, fill=C['crown'])
 
-    g.text(506, 238, '• Confirm reused South rear-door casing is set first, then tape clear Nook span.', size=12.0)
-    g.text(506, 256, '• Never square-butt a 1-1/2" proud cap into historic casing: a 45° returned', size=12.0)
-    g.text(506, 272, '  end closes the profile cleanly and keeps the inward rear door clear.', size=12.0, weight=700, fill=C['lock'])
+    g.text(506, 236, '• Confirm reused South rear-door casing is set first, then tape clear Nook span.', size=11.8)
+    g.text(506, 253, '• Never square-butt a 1-1/2" proud cap into historic casing: a 45° returned', size=11.8)
+    g.text(506, 269, '  end closes the cap (and any under-cap base cap) cleanly off the door.', size=11.8, weight=700, fill=C['lock'])
 
-    # DETAIL 3 (Bottom Left): Wainscot Cap Flush with 36" Countertop & Step 45° Outside Return
-    g.text(18, 324, 'Detail 3 · Wainscot Cap Flush at Countertop & Step 45° Return', size=13.0, weight=700, fill=C['primary'])
-    g.text(18, 341, 'North wall elevation at 25-1/2" counter nose (set laser from installed counter)', size=12.0, fill=C['muted'])
+    # DETAIL 3 (Bottom Left): Wainscot Cap Flush with 36" Countertop & Edwardian Add-Ons
+    g.text(18, 324, 'Detail 3 · Cap Flush at Countertop + Edwardian Under-Cap & Cove-Bead', size=13.0, weight=700, fill=C['primary'])
+    g.text(18, 341, 'North wall elevation at 25-1/2" counter nose (dashed amber shows Edwardian add-ons)', size=11.8, fill=C['muted'])
     kx, ky = 38, 382
     g.rect(kx, ky + 16, 146, 118, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
     g.rect(kx, ky, 162, 16, fill=C['stonefill'], stroke=C['fg'], sw=1.6)
@@ -842,14 +888,20 @@ def svg_joinery_details() -> str:
     wx0 = kx + 166
     g.rect(wx0, ky, 220, 10, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
     g.rect(wx0, ky + 10, 220, 42, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(wx0, ky + 10, 220, 16, fill=C['opensoft'], stroke=C['open'], sw=1.3, dash='4 2')
     g.rect(wx0, ky + 52, 32, 82, fill=C['newfill'], stroke=C['primary'], sw=1.5)
-    g.text(wx0 + 114, ky + 35, '1×4 Top Rail (31-3/4"–35-1/4")', size=12.2, weight=700, fill=C['primary'], anchor='middle')
-    g.text(wx0 + 126, ky + 94, 'North bay 1 drywall', size=12.0, fill=C['muted'], anchor='middle')
+    g.rect(wx0 + 32, ky + 52, 188, 10, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
+    g.rect(wx0 + 32, ky + 62, 10, 72, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
+    g.line(wx0 + 32, ky + 52, wx0 + 42, ky + 62, stroke=C['open'], sw=1.1)
+    g.text(wx0 + 114, ky + 22, 'Add-on: 1-3/8" base cap under cap', size=11.3, weight=700, fill=C['open'], anchor='middle')
+    g.text(wx0 + 114, ky + 43, '1×4 Top Rail (31-3/4"–35-1/4")', size=11.8, weight=700, fill=C['primary'], anchor='middle')
+    g.text(wx0 + 132, ky + 92, 'Add-on: 45° cove-bead', size=11.5, weight=700, fill=C['open'], anchor='middle')
+    g.text(wx0 + 132, ky + 108, 'inside Bay 1 drywall', size=11.5, fill=C['muted'], anchor='middle')
     g.line(kx, ky, wx0 + 224, ky, stroke=C['crimson'], sw=1.2, dash='6 3')
     g.text(wx0 + 108, ky - 8, 'Continuous laser line flush with installed counter', size=12.0, weight=700, fill=C['crimson'], anchor='middle')
-    g.text(18, 538, '• Leave 1/8" flexible caulk joint where 1×2 cap meets stone counter nose.', size=12.0)
-    g.text(18, 556, '• Baseboard runs under counter overhang to butt the 24" cabinet side.', size=12.0)
-    g.text(18, 574, '• At the Step outside corner (range side), end rail and cap in a 45° return.', size=12.0)
+    g.text(18, 536, '• Leave 1/8" flexible caulk joint where 1×2 cap (and base cap) meets counter.', size=11.8)
+    g.text(18, 553, '• Baseboard runs under counter overhang to butt the 24" cabinet side.', size=11.8)
+    g.text(18, 570, '• At Step outside corner (range side), wrap rail, cap & base cap in a 45° return.', size=11.8)
 
     # DETAIL 4 (Bottom Right): 4" MDF Ceiling Crown 45° Self-Returns at 8-5/8" Range-Hood Shroud
     g.text(506, 324, 'Detail 4 · Ceiling Crown 45° Self-Returns at 8-5/8" Hood Shroud', size=13.0, weight=700, fill=C['crown'])
@@ -1103,32 +1155,31 @@ li {
   background: #ffffff;
   display: inline-block;
 }
-.photo-grid-4 {
+.photo-grid-6 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 14px;
-  margin-top: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 11px;
+  margin-top: 5px;
 }
 .photo-card {
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 6px 8px;
   background: #fbfcfa;
-  display: grid;
-  grid-template-columns: 206px 1fr;
-  gap: 11px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 .photo-frame {
-  width: 206px;
-  height: 178px;
+  width: 100%;
+  height: 138px;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  padding: 3px;
 }
 .photo-frame img {
   max-width: 100%;
@@ -1139,23 +1190,17 @@ li {
   display: block;
 }
 .photo-meta h3 {
-  font-size: 10.5pt;
+  font-size: 9.8pt;
   font-weight: 700;
   color: var(--primary);
-  margin: 0 0 5px;
-  line-height: 1.2;
+  margin: 0 0 2px;
+  line-height: 1.18;
 }
 .photo-meta p {
-  font-size: 9.8pt;
-  line-height: 1.3;
-  margin: 0 0 5px;
-  color: var(--fg);
-}
-.photo-meta .photo-src {
-  font-size: 8.6pt;
-  line-height: 1.22;
-  color: var(--muted);
+  font-size: 8.9pt;
+  line-height: 1.24;
   margin: 0;
+  color: var(--fg);
 }
 table {
   width: 100%;
@@ -1168,6 +1213,18 @@ th, td {
   font-size: 10pt;
   line-height: 1.25;
   vertical-align: top;
+}
+table.compact-tbl { margin: 3px 0 6px; }
+table.compact-tbl th, table.compact-tbl td {
+  padding: 3.5px 6px;
+  font-size: 9.3pt;
+  line-height: 1.2;
+}
+ol.compact-list { margin: 0; padding-left: 18px; }
+ol.compact-list li {
+  font-size: 9.4pt;
+  line-height: 1.22;
+  margin-bottom: 2.5px;
 }
 th {
   background: var(--primary);
@@ -1267,8 +1324,9 @@ def build_sheets() -> str:
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Only 3 Open Walls Get 36" Wainscot:</strong> cap top meets the installed countertop flush (36" AFF target) across the <strong>North wall (89-7/8")</strong>, <strong>Step return (31-1/2")</strong>, and <strong>West rear-door nook (59-3/4", 2 equal bays)</strong>.</div>'
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Verified Area Behind &amp; Beside Fridge (Sheet 7):</strong> per the Haier QJS15HYRFS manual (2" rear condenser air clearance), install <strong>no 36" wainscot</strong> behind the 28" fridge or on the 14-1/2" pier. Run <strong>9-1/2" × 3/4" baseboard continuously (42-1/2")</strong> from the 18" cabinet side to the reused Hallway door casing.</div>'
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Factory-Primed MDF Approved:</strong> use factory-primed MDF S4S boards (1×3 battens, 1×4 top rail, 1×2 flat cap, 1×12 ripped to 9-1/2" base) and 4" primed MDF ceiling crown. Double-seal all cut and ripped MDF edges with shellac primer before nailing.</div>'
-        f'<div class="note">{badge("rec", "RECOMMENDED")} <strong>Board-and-Batten Stack Makeup:</strong> 9-1/2" base + 22-1/4" vertical 1×3 battens + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap (Sheet 2 photos &amp; Sheet 4 sections).</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>Reused Original Edwardian Door Casings:</strong> Kitchen walls and ceiling were demoed so all wall/ceiling trim is new, meeting reused sculpted Edwardian doorway casings at the Southwest rear door and Northeast hallway opening (Details 1 &amp; 2 on Sheet 8).</div>'
+        f'<div class="note">{badge("rec", "RECOMMENDED")} <strong>Board-and-Batten Stack:</strong> 9-1/2" base + 22-1/4" vertical 1×3 battens + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap (Sheets 2 &amp; 4).</div>'
+        f'<div class="note">{badge("prop", "ADD-ON CHOICE")} <strong>Ornate Edwardian Trim Upgrade (Sheets 2, 4, 8 &amp; 10):</strong> add <strong>11/16" × 1-3/8" base-cap moulding</strong> tucked flush underneath the 1×2 flat cap lip (+3 × 8-ft sticks) and/or <strong>1/2" × 3/4" cove-bead trim</strong> mitered at 45° inside all 6 panel boxes (+8 × 8-ft sticks), keeping the 36" counter-flush top unchanged.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Reused Original Edwardian Door Casings:</strong> all new Kitchen trim meets reused sculpted Edwardian doorway casings at the Southwest rear door and Northeast hallway opening (Details 1 &amp; 2 on Sheet 8).</div>'
         '</div>'
         '</div>'
         '<div class="col">'
@@ -1285,37 +1343,43 @@ def build_sheets() -> str:
 
     # --- SHEET 2: REAL-LIFE MOULDING PROFILES & FINISHED LOOK ---
     p_bb = PHOTOS['finished_board_and_batten']
+    p_edw = PHOTOS['ornate_edwardian_cove_boxes']
+    p_bc = PHOTOS['primed_basecap_cove_bead']
     p_s4s = PHOTOS['primed_mdf_s4s_board']
     p_crn = PHOTOS['primed_mdf_4in_crown']
     p_ret = PHOTOS['installed_crown_return']
     bodies.append(
         '<div class="body">'
-        '<h2>Real-Life Moulding Profiles &amp; Finished Look Reference</h2>'
-        '<p style="margin:0 0 6px">Real photographs showing the factory-primed MDF profiles and finished install look for the Kitchen\'s <strong>36" counter-height board-and-batten wainscot</strong> and <strong>4" Colonial ceiling crown</strong> (style and profile reference photos, not Unit 4 as-built camera photos).</p>'
-        '<div class="photo-grid-4">'
+        '<h2>Real-Life Moulding Profiles &amp; Finished Look (Base vs. Ornate Edwardian Add-Ons)</h2>'
+        '<p style="margin:0 0 4px">Real photographs showing the primed MDF profiles, clean base board-and-batten build, and <strong>ornate Edwardian under-cap base-cap + interior box cove-bead add-on choices</strong> (style and profile reference photos, not Unit 4 as-built camera photos).</p>'
+        '<div class="photo-grid-6">'
         '<div class="photo-card">'
         f'<div class="photo-frame"><img src="{p_bb["data_uri"]}" alt="Finished half-wall board-and-batten wainscot with flat ledge cap"></div>'
-        '<div class="photo-meta"><h3>1. Finished Board-and-Batten &amp; Flat Ledge Cap</h3>'
-        '<p>Shows the finished half-wall build: flat bottom baseboard, vertical <strong>1×3 battens</strong>, smooth painted drywall bays (with low outlets sitting clear inside a bay), horizontal <strong>1×4 top rail</strong>, and proud <strong>1×2 flat cap</strong> set flush with the installed Kitchen countertop.</p>'
-        '<p class="photo-src">Real-life finished board-and-batten wall reference photo.</p></div></div>'
+        '<div class="photo-meta"><h3>1. Base Build: Flat Board-and-Batten</h3>'
+        '<p>Clean Shaker base framework: flat 9-1/2" base, vertical <strong>1×3 battens</strong>, smooth bays (outlets clear), <strong>1×4 rail</strong>, and <strong>1×2 flat cap</strong> flush with countertop.</p></div></div>'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_edw["data_uri"]}" alt="Close-up of white wainscoting with 45-degree mitered cove-bead trim inside the boxes"></div>'
+        '<div class="photo-meta"><h3>2. Ornate Edwardian Look: Box Cove-Bead</h3>'
+        '<p><strong>Add-on choice:</strong> 45°-mitered <strong>cove-bead trim nested inside each wainscot box</strong> (steps back behind 3/4" stiles/rails, keeping low outlets clear inside bays).</p></div></div>'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_bc["data_uri"]}" alt="Primed white Edwardian base-cap and cove-bead moulding profile"></div>'
+        '<div class="photo-meta"><h3>3. Edwardian Base-Cap &amp; Cove-Bead Profile</h3>'
+        '<p><strong>Add-on choice:</strong> <strong>11/16" × 1-3/8" base cap</strong> tucks flush under the 3/4" overhang of the 1×2 flat cap; smaller <strong>1/2" × 3/4" cove-bead</strong> miters inside all 6 boxes.</p></div></div>'
         '<div class="photo-card">'
         f'<div class="photo-frame"><img src="{p_s4s["data_uri"]}" alt="Factory-primed white MDF square-edge S4S board stock"></div>'
-        '<div class="photo-meta"><h3>2. Primed MDF Square-Edge Boards (S4S)</h3>'
-        '<p>Crisp square-edge factory-primed white MDF stock used for the <strong>1×3 battens</strong> (2-1/2"), <strong>1×4 top rail</strong> (3-1/2"), <strong>1×2 flat cap</strong> (3/4" × 1-1/2"), and ripped <strong>1×12 baseboard</strong> (9-1/2"). Brush <strong>2 coats of shellac primer</strong> onto every raw cut or ripped MDF core edge.</p>'
-        '<p class="photo-src">Real product photo showing primed face and raw MDF cut core.</p></div></div>'
+        '<div class="photo-meta"><h3>4. Primed MDF Square-Edge Boards (S4S)</h3>'
+        '<p>Factory-primed white MDF S4S boards for <strong>1×3 battens</strong>, <strong>1×4 rail</strong>, <strong>1×2 flat cap</strong>, and ripped <strong>1×12 base</strong>; seal cut raw cores with 2 coats shellac.</p></div></div>'
         '<div class="photo-card">'
         f'<div class="photo-frame"><img src="{p_crn["data_uri"]}" alt="4-inch factory-primed white MDF Colonial ceiling crown moulding and cross-section profile"></div>'
-        '<div class="photo-meta"><h3>3. 4" Primed MDF Colonial Ceiling Crown</h3>'
-        '<p>Sculpted <strong>4" factory-primed white MDF crown</strong> profile (117-1/2" to 121-1/2" AFF across all 6 Kitchen walls). Snap a 4" drop line on finished drywall and nail at 16" spacing into wall plates and flat 2×4 perimeter ceiling blocking.</p>'
-        '<p class="photo-src">Real product photo and true profile silhouette.</p></div></div>'
+        '<div class="photo-meta"><h3>5. 4" Primed MDF Colonial Ceiling Crown</h3>'
+        '<p>Sculpted <strong>4" primed MDF crown</strong> (117-1/2" to 121-1/2" AFF across all 6 walls), nailed at 16" spacing into wall plates and flat 2×4 perimeter blocking.</p></div></div>'
         '<div class="photo-card">'
         f'<div class="photo-frame"><img src="{p_ret["data_uri"]}" alt="Installed white Colonial ceiling crown showing a 45-degree mitered self-return end and coped inside corner"></div>'
-        '<div class="photo-meta"><h3>4. Installed Ceiling Crown: 45° Return &amp; Corner</h3>'
-        '<p>Shows how the white Colonial crown finishes at the ceiling line: a clean <strong>45° mitered self-return end</strong> (used <strong>1/2" clear on both sides of the 8-5/8" metal hood shroud</strong> on the West range wall) and a tight coped 90° inside corner.</p>'
-        '<p class="photo-src">Real-life installed ceiling crown photo (CC BY reference).</p></div></div>'
+        '<div class="photo-meta"><h3>6. Installed Crown: 45° Return &amp; Corner</h3>'
+        '<p>Finished white crown showing a <strong>45° mitered self-return end</strong> (used <strong>1/2" clear on both sides of the 8-5/8" hood shroud</strong>) and a coped 90° inside corner.</p></div></div>'
         '</div>'
-        '<div class="box lock" style="margin-top:9px"><div class="box-t">How These Profiles Meet the Reused Original Edwardian Doorway Casings (Sheet 8)</div>'
-        '<p style="margin:0">All new primed MDF boards paint out in matching satin/semi-gloss trim enamel alongside the reused sculpted Edwardian casings at the Northeast hallway opening and Southwest rear door: square-butt 3/4" boards against a thicker plinth (7/8"+), ease a 45° bevel against a thinner moulded casing edge (5/8"–3/4"), and end the 1-1/2" proud wainscot cap in a 45° self-return 1/8" shy of the door casing.</p></div>'
+        '<div class="box open" style="margin-top:7px"><div class="box-t">' + f'{badge("prop", "ADD-ON CHOICE")} ' + 'Why Both Edwardian Add-Ons Fit Without Changing Any Base Board Heights</div>'
+        '<p style="margin:0">Because the <strong>1×2 flat cap overhangs the 1×4 top rail by 3/4"</strong>, an <strong>11/16" × 1-3/8" base cap</strong> mounts directly onto the upper face of the 1×4 rail flush (within 1/16") under the flat cap lip, and <strong>1/2" × 3/4" cove-bead</strong> pins inside the 6 finished boxes — leaving the 36" counter-flush top and 22-1/4" batten cuts untouched.</p></div>'
         '</div>'
     )
 
@@ -1344,8 +1408,8 @@ def build_sheets() -> str:
         '<div class="body">'
         f'<div class="svg-wrap">{svg_vertical_sections()}</div>'
         '<div class="grid-2" style="height:auto;margin-top:8px">'
-        f'<div class="box lock" style="margin:0"><div class="box-t">{badge("lock", "LOCKED")} Cap Flush With Counter · {badge("rec", "RECOMMENDED")} Stack Makeup</div>'
-        '<p>Standard surfaced 1×3 (2-1/2" wide), 1×4 (3-1/2" tall), and 1×2 (3/4" × 1-1/2") primed MDF boards stack over a 9-1/2" ripped 1×12 base to <strong>36" AFF</strong>. Finish open drywall bays to smooth Level 5 before trim. Set final batten cut length from the installed countertop (counter height minus 3/4" cap minus 3-1/2" rail minus base height) so the cap meets the counter dead-flush.</p></div>'
+        f'<div class="box lock" style="margin:0"><div class="box-t">{badge("lock", "LOCKED")} Cap Flush With Counter · {badge("prop", "ADD-ON CHOICE")} Edwardian Trim</div>'
+        '<p>1×3 battens, 1×4 rail, and 1×2 flat cap stack over a 9-1/2" ripped 1×12 base to <strong>36" AFF</strong> flush with the countertop. <strong>Edwardian add-ons (Panel 2):</strong> tuck an <strong>11/16" × 1-3/8" base cap</strong> onto the 1×4 rail face flush under the 3/4" flat-cap lip, and/or miter <strong>1/2" × 3/4" cove-bead</strong> inside all 6 smooth Level 5 drywall boxes.</p></div>'
         '<div class="box open" style="margin:0"><div class="box-t">Primed-MDF Moisture Sealing &amp; Ceiling Baseline</div>'
         '<p>Before nailing, brush <strong>2 coats of shellac or urethane primer</strong> onto every raw MDF crosscut, 45° miter, and the ripped bottom edge of the 9-1/2" baseboard. Seal the baseboard-to-floor joint with paintable elastomeric caulk against wet mopping. Hang and tape new 1/2" ceiling drywall before snapping the 4" crown baseline.</p></div>'
         '</div>'
@@ -1361,13 +1425,14 @@ def build_sheets() -> str:
         '<div class="box lock"><div class="box-t">3 Equal Bays Flush With Countertop</div>'
         '<p style="margin:0">Cap meets the 25-1/2" counter nose flush (<strong>1/8" caulk joint</strong>). Range counter outlets stay on the West wall, leaving North drywall clean.</p>'
         '</div>'
-        '<table><thead><tr><th>Part</th><th class="num">Measurement</th><th>Placement &amp; Fit Rule</th></tr></thead><tbody>'
+        '<table class="compact-tbl"><thead><tr><th>Part</th><th class="num">Measurement</th><th>Placement &amp; Fit Rule</th></tr></thead><tbody>'
         '<tr><td><strong>Baseboard</strong></td><td class="num">91-1/2" long<br>0"–9-1/2" AFF</td><td>Runs under counter overhang to butt the 24" cabinet side.</td></tr>'
         '<tr><td><strong>Four Battens</strong></td><td class="num">25-5/8", 54-3/4",<br>83-7/8", 113" east</td><td>1×3 (2-1/2" × 22-1/4") primed MDF; west edges from NW corner.</td></tr>'
         '<tr><td><strong>Three Bays</strong></td><td class="num">26-5/8" wide<br>22-1/4" tall</td><td>Smooth painted bays; absorb small tape variance in Bay 2.</td></tr>'
-        '<tr><td><strong>Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet inside a bay (~13-1/2" AFF); check actual box so battens clear plate.</td></tr>'
+        '<tr><td><strong>Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet (~13-1/2" AFF); check actual box so battens &amp; trim clear plate.</td></tr>'
         '<tr><td><strong>Entry Switch</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> 2-gang dimmers near NE corner (~48" AFF), well above 36" cap.</td></tr>'
         '<tr><td><strong>Ceiling Crown</strong></td><td class="num">115-1/2" span<br>117-1/2"–121-1/2"</td><td>Unbroken 4" MDF stick across new ceiling drywall (coped).</td></tr>'
+        '<tr><td><strong>Edwardian Add-On</strong></td><td class="num">89-7/8" cap<br>+ 3 box frames</td><td><strong>Add-on choice:</strong> 11/16"×1-3/8" base cap flush under 1×2 cap + 45° cove-bead inside all 3 boxes.</td></tr>'
         '</tbody></table>'
         '<div class="box open"><div class="box-t">Field Tape Check Before Cutting</div>'
         '<p style="margin:0">Once counter is set, tape counter depth (____ in.) and remaining clear North wall (____ in.), then divide into 3 equal bays.</p></div>'
@@ -1381,16 +1446,17 @@ def build_sheets() -> str:
         f'<div class="col"><div class="svg-wrap">{svg_step_and_nook()}</div></div>'
         '<div class="col">'
         '<h2>Open Walls 2 &amp; 3: Step Return &amp; West Nook</h2>'
-        '<table><thead><tr><th>Element</th><th class="num">Measurement</th><th>Layout &amp; Joinery Rule</th></tr></thead><tbody>'
-        '<tr><td><strong>Step Return Bay</strong></td><td class="num">25-3/4" wide<br>22-1/4" tall</td><td>Nook wainscot runs into inside corner (3/4" thick); Step butts its face so the single Step bay matches Nook rhythm.</td></tr>'
-        '<tr><td><strong>Step Outside End</strong></td><td class="num">45° return<br>at 31-1/2" east</td><td>End rail, cap, and baseboard in a 45° mitered return flush against the left 18" range-wall base cabinet side.</td></tr>'
-        '<tr><td><strong>West Nook Bays</strong></td><td class="num">2 equal bays<br>22-1/4" tall</td><td>Two equal bays (~25-1/4" to 25-3/4" clear after deducting reused South door casing thickness) separated by one center batten.</td></tr>'
-        '<tr><td><strong>Inside Corner Batten</strong></td><td class="num">3-1/4" wide<br>22-1/4" tall</td><td>Rip from Stick 3 of 1×4; install tight in nook corner so Step batten butts it and both walls show 2-1/2" faces.</td></tr>'
-        '<tr><td><strong>Reused SW Casing</strong></td><td class="num">0" south end<br>(Detail 2, Sheet 8)</td><td>Scribe south batten &amp; base to face of reused Edwardian rear-door casing; end 1-1/2" cap in a 45° self-return 1/8" shy.</td></tr>'
-        '<tr><td><strong>Nook Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet (~13-1/2" AFF); check actual box so battens clear plate.</td></tr>'
+        '<table class="compact-tbl"><thead><tr><th>Element</th><th class="num">Measurement</th><th>Layout &amp; Joinery Rule</th></tr></thead><tbody>'
+        '<tr><td><strong>Step Return Bay</strong></td><td class="num">25-3/4" wide<br>22-1/4" tall</td><td>Nook wainscot runs into inside corner (3/4" thick); Step butts its face so the Step bay matches Nook bays.</td></tr>'
+        '<tr><td><strong>Step Outside End</strong></td><td class="num">45° return<br>at 31-1/2" east</td><td>End rail, cap, and baseboard in a 45° mitered return flush against the left 18" range base cabinet side.</td></tr>'
+        '<tr><td><strong>West Nook Bays</strong></td><td class="num">2 equal bays<br>22-1/4" tall</td><td>Two equal bays (~25-1/4" to 25-3/4" clear after deducting reused South door casing) split by one center batten.</td></tr>'
+        '<tr><td><strong>Corner Batten</strong></td><td class="num">3-1/4" wide<br>22-1/4" tall</td><td>Rip from Stick 3 of 1×4; set tight in nook corner so Step batten butts it and both walls show 2-1/2" faces.</td></tr>'
+        '<tr><td><strong>Reused SW Casing</strong></td><td class="num">0" south end<br>(Detail 2, Sheet 8)</td><td>Scribe south batten &amp; base to reused Edwardian rear-door casing; end 1-1/2" cap in a 45° return 1/8" shy.</td></tr>'
+        '<tr><td><strong>Nook Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> Nook outlet (~13-1/2" AFF); verify box clears center batten &amp; box trim.</td></tr>'
+        '<tr><td><strong>Edwardian Add-On</strong></td><td class="num">Under-cap &amp;<br>3 box frames</td><td><strong>Add-on choice:</strong> base cap wraps 45° returns under 1×2 cap; 45° cove-bead inside Step + 2 Nook boxes.</td></tr>'
         '</tbody></table>'
-        '<div class="box"><div class="box-t">Rear-Door Swing &amp; Casing Check</div>'
-        '<p>Confirm reused Southwest Edwardian door casing is installed before cutting Nook rails. Test the inward 25-7/8" × 78-5/8" rear door swing and knob clearance against the 1-1/2" cap (add a hinge-pin stop if needed).</p></div>'
+        '<div class="box" style="padding:6px 9px;margin-bottom:0"><div class="box-t">Rear-Door Swing &amp; Casing Check</div>'
+        '<p style="margin:0;font-size:9.4pt">Confirm reused Southwest Edwardian door casing is installed before cutting Nook rails. Test inward 25-7/8" × 78-5/8" rear door swing and knob clearance against the 1-1/2" cap (add a hinge-pin stop if needed).</p></div>'
         '</div>'
         '</div>'
     )
@@ -1429,14 +1495,15 @@ def build_sheets() -> str:
     bodies.append(
         '<div class="body">'
         f'<div class="svg-wrap">{svg_stick_cut_maps()}</div>'
-        '<div class="grid-2" style="height:auto;margin-top:8px">'
+        '<div class="grid-2" style="height:auto;margin-top:5px">'
         '<div class="col">'
         '<h2>Mechanical Fastening Schedule</h2>'
-        '<table><thead><tr><th style="width:32%">Trim Part</th><th>Fasteners (No Construction Glue)</th></tr></thead><tbody>'
+        '<table class="compact-tbl"><thead><tr><th style="width:31%">Trim Part</th><th>Fasteners (Mechanical Only)</th></tr></thead><tbody>'
         '<tr><td><strong>Ceiling Blocking</strong></td><td>Flat 2×4 blocks flush with joist bottoms along parallel walls, East 13"–27-1/2" north, and hood returns; two 3" wood screws per end.</td></tr>'
         '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" finish nails into ceiling joists/blocking and wall top plate at 16" spacing (ceiling blocking ONLY over Subpanel strip). Pre-drill return tips.</td></tr>'
         '<tr><td><strong>1×4 Rail &amp; Base</strong></td><td>Two 15-ga 2-1/2" finish nails into every wall stud (keep nails clear of marked electrical cable zones).</td></tr>'
         '<tr><td><strong>1×2 Cap &amp; Battens</strong></td><td>Cap: 18-ga 2" brads down into top rail every 8"–12" + 15-ga 2-1/2" at studs. Battens: 18-ga 2" brads top/bottom + angled 23-ga pins (1-3/8" max).</td></tr>'
+        '<tr><td><strong>Edwardian Add-Ons</strong></td><td>Under-cap base cap: 18-ga 1-1/2" brads into 1×4 rail + 23-ga pins at 45° returns. Box cove-bead: 23-ga 1-1/4" pins angled into board edges.</td></tr>'
         '</tbody></table>'
         '</div>'
         '<div class="col">'
@@ -1455,24 +1522,26 @@ def build_sheets() -> str:
         '<div class="grid-2">'
         '<div class="col">'
         '<h2>Kitchen Material &amp; Total Stick Takeoff</h2>'
-        '<p>Kitchen-only totals (16 sticks total), allowing 1/8" saw kerf per cut and full-length single-piece wall runs.</p>'
-        '<table><thead><tr><th>Part</th><th>Approved Material &amp; Size</th><th class="num">Net Total</th><th class="num">Order Total</th></tr></thead><tbody>'
+        '<p style="margin-bottom:4px">Core Kitchen totals (<strong>16 sticks</strong>) plus <strong>Ornate Edwardian Trim Add-Ons</strong> (+3 and/or +8 sticks if chosen).</p>'
+        '<table class="compact-tbl"><thead><tr><th>Part</th><th>Material &amp; Size</th><th class="num">Net Total</th><th class="num">Order Total</th></tr></thead><tbody>'
         '<tr><td><strong>Ceiling Crown</strong></td><td>4" factory-primed MDF crown</td><td class="num">45 ft 6 in</td><td class="num"><strong>4 × 16-ft</strong>*</td></tr>'
         '<tr><td><strong>Vertical Battens</strong></td><td>1×3 primed MDF S4S (3/4" × 2-1/2")</td><td class="num">14 ft 10 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '<tr><td><strong>Top Rail + Corner</strong></td><td>1×4 primed MDF S4S (3/4" × 3-1/2")</td><td class="num">17 ft 0 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '<tr><td><strong>Wainscot Cap</strong></td><td>1×2 primed MDF S4S (3/4" × 1-1/2")</td><td class="num">15 ft 3 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
         '<tr><td><strong>9-1/2" Baseboard</strong></td><td>1×12 primed MDF S4S (rip to 9-1/2")**</td><td class="num">18 ft 9-1/4 in</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        f'<tr style="background:#fbf2e1"><td><strong>Under-Cap Base Cap</strong></td><td>{badge("prop", "ADD-ON")} 11/16"×1-3/8" primed base cap under cap</td><td class="num">15 ft 3 in</td><td class="num"><strong>+3 × 8-ft</strong></td></tr>'
+        f'<tr style="background:#fbf2e1"><td><strong>Box Cove-Bead</strong></td><td>{badge("prop", "ADD-ON")} 1/2"×3/4" primed cove-bead (6 boxes)</td><td class="num">48 ft 6 in</td><td class="num"><strong>+8 × 8-ft</strong></td></tr>'
         '</tbody></table>'
-        '<p class="small">*Or 6 × 12-ft crown sticks with 1 scarf joint on the 147" South wall. **Solid finger-jointed primed pine 1×12 may be substituted 1-for-1 for the 3 floor baseboard sticks if preferred.</p>'
+        '<p class="small" style="margin-bottom:6px">*Or 6 × 12-ft crown sticks (1 South scarf). **Solid primed pine 1×12 may substitute 1-for-1 for the 3 floor baseboard sticks.</p>'
         '<h2>Kitchen Trim Order of Work (7 Steps)</h2>'
-        '<ol>'
-        '<li>While ceiling joists are open, add flat 2×4 perimeter crown blocking (including Subpanel strip and hood returns) and record open-wall electrical cable zones.</li>'
+        '<ol class="compact-list">'
+        '<li>While ceiling joists are open, add flat 2×4 perimeter crown blocking (Subpanel strip + hood returns) and record cable zones.</li>'
         '<li>Hang, tape, and prime new 1/2" ceiling and wall drywall (finish open wainscot bays to smooth Level 5).</li>'
-        '<li>Install base cabinets, countertops, finished flooring, and confirm reused Southwest and Northeast Edwardian doorway casings are set.</li>'
-        '<li>Rip the three 1×12 baseboard sticks to 9-1/2" and one 22-1/4" corner batten to 3-1/4"; double-seal all ripped and cut MDF edges with shellac primer.</li>'
-        '<li>Snap the 4" crown baseline on finished walls and install ceiling crown (coped inside corners; 45° self-returns 1/2" off 8-5/8" hood shroud; ceiling nails only over Subpanel).</li>'
-        '<li>Fit 9-1/2" baseboard across North wall, Step, West nook, and continuously across the 42-1/2" East fridge and pier zone, meeting reused Edwardian casings per Sheet 8.</li>'
-        '<li>Laser-level from the installed countertop, install top rail, flat cap, and vertical battens, caulk floor and counter joints, fill nail holes, and apply trim enamel.</li>'
+        '<li>Install cabinets, countertops, finished flooring, and confirm reused Southwest and Northeast Edwardian door casings are set.</li>'
+        '<li>Rip the three 1×12 baseboard sticks to 9-1/2" and one 22-1/4" corner batten to 3-1/4"; double-seal all cut MDF edges with shellac.</li>'
+        '<li>Snap the 4" crown baseline and hang ceiling crown (coped corners; 45° returns 1/2" off 8-5/8" hood shroud; ceiling nails over Subpanel).</li>'
+        '<li>Fit 9-1/2" baseboard across North, Step, Nook, and continuously across the 42-1/2" East fridge + pier zone, meeting reused casings per Sheet 8.</li>'
+        '<li>Laser from counter, nail rail, flat cap &amp; battens (plus under-cap base cap and 45°-mitered box cove-bead if chosen), caulk, and paint.</li>'
         '</ol>'
         '</div>'
         '<div class="col">'
