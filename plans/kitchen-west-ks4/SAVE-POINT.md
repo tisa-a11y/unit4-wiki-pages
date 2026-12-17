@@ -1,3 +1,5 @@
+ON HOLD by the owner, 2026-12-17 01:21 PT, until she has more information; work stopped at this commit
+
 # Kitchen West Range Wall: Stone Ledge Configuration & Blocking · Builder Plan R1 (EN) · SAVE POINT
 
 - **Status:** STAGED working draft for owner review. Not merged, not published to `main`.
