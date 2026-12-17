@@ -43,8 +43,7 @@
       "PROPOSED": ["PROPOSED", "PROPUESTO", "ПРЕДЛОЖЕНО"],
       "OPEN": ["OPEN", "ABIERTO", "ОТКРЫТО"],
       "SPARE": ["SPARE", "RESERVA", "РЕЗЕРВ"],
-      "HVAC CONTRACTOR": ["HVAC", "CLIMA", "HVAC"],
-      "BY OTHERS (NEXT)": ["HVAC", "CLIMA", "HVAC"]
+      "HVAC CONTRACTOR": ["HVAC", "CLIMA", "HVAC"]
     }[sl.status] || [String(sl.status || ""), String(sl.status || ""), String(sl.status || "")];
     return state.lang === "es" ? m[1] : (state.lang === "ru" ? m[2] : m[0]);
   }
@@ -162,7 +161,7 @@
     var Sp = 9.0, px0 = 309.25, py0 = 86.0;
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Subpanel Equal-Scale Elevation and Equal-Scale Stud-Bay Plan Section">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="21" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (EATON BRP20L125G · EQUAL H &amp; V SCALE) &amp; SOUTH-SIDE FEEDER</text>' +
+      '<text x="280" y="21" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (BRP20L125G · EQUAL X &amp; Y SCALE) &amp; SOUTH-SIDE FEEDER</text>' +
       /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121-1/2" @ 2.45 px/in) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
       /* 77"-121-1/2" AFF: 14.5" x 44.5" Riser Behind Wall (exact 1:1) */
@@ -180,7 +179,7 @@
       '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(48).toFixed(1) + '" text-anchor="middle" font-size="6.5" font-weight="700" fill="#334155">65" CL (54"–76")</text>' +
       /* Right: Strict 1:1 Top-Down Horizontal Plan Cutaway of 14.5" x 4.5" Stud Bay (scaleX === scaleY === 9.0 px/in) */
       '<rect x="216" y="38" width="326" height="296" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
-      '<text x="379" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">TOP-DOWN STUD BAY PLAN SECTION (EQUAL H &amp; V SCALE · NOT FULL SIZE)</text>' +
+      '<text x="379" y="56" text-anchor="middle" font-size="7.8" font-weight="800" fill="#991b1b">TOP-DOWN STUD BAY SECTION (EQUAL X &amp; Y SCALE)</text>' +
       '<text x="388" y="76" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">Dining Side (1/2" Drywall · Flush Cover · Collar Open)</text>' +
       '<rect x="' + px0.toFixed(1) + '" y="' + py0.toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>' +
       '<rect x="' + px0.toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (1.5 * Sp).toFixed(1) + '" height="' + (4.5 * Sp).toFixed(1) + '" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>' +
@@ -190,7 +189,7 @@
       '<rect x="' + (px0 + 1.5 * Sp).toFixed(1) + '" y="' + (py0 + 4.38 * Sp).toFixed(1) + '" width="' + (14.5 * Sp).toFixed(1) + '" height="' + (0.62 * Sp).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>' +
       '<line x1="' + px0.toFixed(1) + '" y1="' + (py0 + 5.0 * Sp).toFixed(1) + '" x2="' + (px0 + 17.5 * Sp).toFixed(1) + '" y2="' + (py0 + 5.0 * Sp).toFixed(1) + '" stroke="#dc2626" stroke-width="2.4"/>' +
       '<rect x="' + px0.toFixed(1) + '" y="' + (py0 + 5.0 * Sp).toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1"/>' +
-      '<text x="388" y="' + (py0 + 5.5 * Sp + 12).toFixed(1) + '" text-anchor="middle" font-size="7.3" font-weight="800" fill="#991b1b">Kitchen Side: 5/8" Gap + 1/16" Steel Plates (53"–77" No-Screw)</text>' +
+      '<text x="379" y="' + (py0 + 5.5 * Sp + 12).toFixed(1) + '" text-anchor="middle" font-size="7.0" font-weight="800" fill="#991b1b">Kitchen Side: 1/2" Drywall + 1/16" Steel Plates (53"–77" No-Screw)</text>' +
       '<text x="234" y="176" font-size="8.0" font-weight="800" fill="#0369a1">• South-Side Feeder: 80 A (3× #4 + #8 Cu in 1" EMT)</text>' +
       '<text x="234" y="194" font-size="8.0" font-weight="800" fill="#b45309">• Keep Dining Collar Open Until South Feeder Lands</text>' +
       '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#0f766e">• Top Spares: 1 or 2× 1-1/4" EMT (B Center, Optional C)</text>' +
@@ -248,7 +247,7 @@
   function buildStep3BusbarSvg() {
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 286" role="img" aria-label="Step 3 Subpanel Floating Neutral, AFCI Pigtail, and Bonded Ground Bar Schematic">' +
       '<rect x="0" y="0" width="560" height="286" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 3 · SCHEMATIC EXAMPLE · VERIFY ACTUAL BREAKER NEUTRAL AND TERMINAL LABELS</text>' +
+      '<text x="280" y="22" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 3 · SCHEMATIC EXAMPLE · VERIFY BREAKER NEUTRAL &amp; TERMINAL LABELS</text>' +
       '<rect x="28" y="36" width="504" height="234" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>' +
       '<text x="280" y="54" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">80 A / #4 AWG CU SOUTH-SIDE FEEDER (L1 · L2 · N · #8 EGC IN 1" EMT)</text>' +
       /* Left: Isolated Floating Neutral Bar */
@@ -507,7 +506,7 @@
   function renderSlotInspector() {
     var sl = SLOTS[state.selSlot - 1] || SLOTS[0];
     var sv = state.lang === "es" ? sl.servesEs : (state.lang === "ru" ? sl.servesRu : sl.servesEn);
-    return '<details id="u4-circuit-inspector" class="u4h-card"' + (state.inspectorOpen ? " open" : "") + ' style="margin-top:12px;padding:10px 14px;">' +
+    return '<details id="u4-circuit-detail" class="u4h-card"' + (state.detailOpen ? " open" : "") + ' style="margin-top:12px;padding:10px 14px;">' +
       '<summary style="cursor:pointer;font-weight:700;color:var(--accent);">📋 ' +
         esc(t("Space #" + sl.sp + " (" + slotName(sl) + ") & Full 20-Space Breaker Table ▾", "Espacio #" + sl.sp + " (" + slotName(sl) + ") y Tabla Completa de 20 Espacios ▾", "Место #" + sl.sp + " и полная таблица 20 мест ▾")) +
       '</summary>' +
@@ -623,8 +622,8 @@
 
     var priorDrawings = host.querySelector("#u4-working-drawings");
     if (priorDrawings) state.drawingsOpen = priorDrawings.open;
-    var priorInspector = host.querySelector("#u4-circuit-inspector");
-    if (priorInspector) state.inspectorOpen = priorInspector.open;
+    var priorDetail = host.querySelector("#u4-circuit-detail");
+    if (priorDetail) state.detailOpen = priorDetail.open;
     var body = "";
     if (state.showAll) {
       steps.forEach(function (s, i) { body += renderSingleStep(s, i, steps.length); });

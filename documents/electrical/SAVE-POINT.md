@@ -1,7 +1,7 @@
 # SAVE POINT · Unit 4 Electrical Master Sheets & Whole-Unit Electrical Builder Plan (One-Pass Update, `unit4-3d4`)
 
-- **Date (`date -u`):** `2026-12-17T10:25:00Z` (`2026-12-17 02:25 PT` · Step 2 On-Screen Pages, Kitchen Ceiling Lights Sync & Superseded Packet Links on `electrical-r15-one-pass-redraw`, continuing task `unit4-3d4`, Draft PR `#71`)
-- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T10:25:00Z`
+- **Date (`date -u`):** `2026-12-17T10:33:00Z` (`2026-12-17 02:33 PT` · Step 3 Human Readability Audit & Author Spec-vs-Sheet Self-Review Table on `electrical-r15-one-pass-redraw`, continuing task `unit4-3d4`, Draft PR `#71`)
+- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T10:33:00Z`
 - **Author Seat & Model:** Google Antigravity desktop (`ag-mbp-4db2e1f7`), **Gemini 4 Carbon (High)** (`0` subagents used).
 - **Handoff Chain:** Owner record `to-triage/2026-12-16_tisa_owner_Dining-Subpanel-Single-Pass-Whole-Unit-Wiring-Greenlight` (`1rzzSULsNphPz4y6OJRxOF7OVI3eF47iwAvMDYSS2yR8`) -> `electrical/SPEC.md` (lines 3–64 & 127–151) & `kitchen/SPEC.md` (lines 216–227) -> `03 Audits/2026-12-16_Root_Electrical-R15-One-Pass-Redraw_Handoff-to-Antigravity.md` & `03 Audits/2026-12-17_Root_Breaker-Number-Reconciliation_Sweep_R1.md` -> existing plan task `unit4-3d4` (`unit4-ehd` closed into `unit4-3d4`; `unit4-d34.5` folded in).
 - **Scope & Spanish Hold:** Updates `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` + `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` (`12` pages exact), `plans/whole-unit-electrical/*`, `plans/dining-subpanel/whole-unit-elec-guide.js` (byte-identical to `plans/whole-unit-electrical/whole-unit-elec-guide.js`) & `plans/dining-subpanel/index.html`, and `content/data/whole-unit-electrical-master-data.json`. Spanish editions are skipped/on hold per owner directive (`2026-12-17`: `"skip the spanish for now"`). Rev R14 and Rev R9 files below remain untouched on disk as history.
@@ -15,7 +15,7 @@
 | `plans/whole-unit-electrical/builder-en.html` | Whole-Unit Electrical Builder Plan HTML (EN, synced from generator) | 12 sheets | `cf18d6bf12e7dd5b33956f5dc6c728ff243e1ae9facaf7c6d33540a87254f789` |
 | `plans/whole-unit-electrical/builder-en.pdf` | Plain-Chrome Whole-Unit Electrical Builder Plan PDF (EN; was 17 pages w/ notice) | 12 pages | `a410e9606c769800c12bfbb6585b42542d8bcaa1638b4de875f3a7ae56a387a3` |
 | `documents/electrical/src/build_electrical_master_r15_en.py` | Python 3 stdlib generator for both `_EN.html` and `builder-en.html` | — | `2b356f429bfa89c196c3f83cafda150c21f8412b07d130da16517e4685122480` |
-| `plans/whole-unit-electrical/whole-unit-elec-guide.js` & `plans/dining-subpanel/whole-unit-elec-guide.js` | Byte-identical 3-step interactive subpanel guide scripts (`SLOTS` synced via `tools/panel_view.py build`) | — | `ecbf07513e218638b5774192529eebdd3bcde68831e8c38f3ae1a7d9c7d47f60` |
+| `plans/whole-unit-electrical/whole-unit-elec-guide.js` & `plans/dining-subpanel/whole-unit-elec-guide.js` | Byte-identical 3-step interactive subpanel guide scripts (`SLOTS` synced via `tools/panel_view.py build`; mobile Step 1 SVG clipping fixed) | — | `b5c2405100b9a68d9426408a778073aab2383e694ee000b45648a3b44b345512` |
 | `plans/whole-unit-electrical/index.html` & `plans/dining-subpanel/index.html` | Reconciled on-screen interactive pages (temporary out-of-date notices removed; active one-pass hold strip unhidden) | — | `599cd386f9f2f899...` / `73fa4df0cc1dbf6b...` |
 | `plans/whole-unit-electrical/master-details.js` | Reconciled working-drawings loader (`E-02, E-03, E-06, E-07, E-08, E-10`) | — | `e91913368e3092f0f2bb8b681a59b1c404cdceee728742a5d5fce123e9b11752` |
 | `content/data/whole-unit-electrical-master-data.json` | Canonical 20-space whole-unit electrical master data (updated with draft 5-can `R1–R5` + `P1` kitchen ceiling lights & 33″ sink base) | — | `10947313b4bb7afb49408a6263934ad4bb2bb74fbd6c36fe361e21c164f96ac7` |
@@ -44,6 +44,10 @@
 | **18** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-18`) | **`SPARE-18` Open spare:** grouped at bottom (right 2-pole pair w/ 16; filler plate) |
 | **19** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-19`) | **`SPARE-19` Open spare:** grouped at bottom (1 or 2 top `1-1/4"` EMT spares B & optional C; Conduits A & D retired) |
 | **20** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-20`) | **`SPARE-20` Open spare:** grouped at bottom (`6` open spares `15–20`; `0` smoke/CO or low-voltage breakers) |
+
+## Step 3 Author Spec-vs-Sheet Self-Review & Human Readability Summary
+
+All 12 sheets (`E-01`–`E-12`, Portrait Letter `12` pages exact, `<= 1001px < 1002px`, `0` SVG text collisions) and both interactive plan surfaces (`/plans/whole-unit-electrical/` and `/plans/dining-subpanel/` at `1440×900` desktop and `390×844` mobile, `0px` horizontal overflow, `0` JS errors) were visually inspected as rendered PNGs against `electrical/SPEC.md` (lines 3–64 & 135–151), `kitchen/SPEC.md` (lines 216–227), the Kitchen Recessed Lighting & Sink Pendant Plan (`1rsZ8TJHLkePuQI7BRAvS0iv938tJ0Xk3PruGsMZnZ5I`), and `unit4-d34.5` (attic spine & old-panel circuit retirement). Full row-by-row self-review table is recorded in `plans/whole-unit-electrical/SAVE-POINT.md` §4. Superseded packets `u4-packet-e-4-{en,es}` and `2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN` are marked `history: true` (`pin: false`) across `electrical`, `hallway`, `bedroom`, `living-dining`, and `paint-floors`, replaced by `2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN` (`12` pages). Spanish editions remain untouched on hold per owner `2026-12-17` directive.
 
 ---
 
