@@ -2,7 +2,7 @@
   "room": "living-dining",
   "title": "Living and Dining",
   "revision": "R3",
-  "issue_date": "2026-12-14",
+  "issue_date": "2026-12-15",
   "geometry_basis": "living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html (R1, 2026-12-02) and its schedule CSV — every frame size and position reused unchanged",
   "datums": {
     "base_top": 9.5,
@@ -10,7 +10,7 @@
     "high_face_symbol": 2.0,
     "ceiling": 121.5,
     "reveal": 4.0,
-    "frame_face_nominal": 1.25,
+    "frame_face_nominal": 1.75,
     "note": "Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums. Faces and projections are not recorded."
   },
   "implied_casing_in": 4.5,
@@ -1362,22 +1362,10 @@
   },
   "shortlist": [
     {
-      "name": "EverTrue 589-8WHW (Lowe’s #105671)",
-      "size": "1-1/4\" face × 3/8\" projection",
+      "name": "Ornamental Mouldings OML43-8FTWHW (Lowe’s #123318) — LOCKED",
+      "size": "1-3/4\" face × 3/4\" projection",
       "material": "Unfinished solid white hardwood, 8 ft",
-      "check": "Matched in SF Lowe’s #3095 aisle; prime and seal all faces, backs and cut ends before nailing."
-    },
-    {
-      "name": "Ornamental Mouldings 589",
-      "size": "1-1/4\" face × 3/8\" projection",
-      "material": "Solid poplar hardwood, 8 ft",
-      "check": "Shallow 3/8\" projection sits cleanly below original door casings."
-    },
-    {
-      "name": "House of Fara 719",
-      "size": "1-1/4\" face × 11/32\" projection",
-      "material": "Solid basswood hardwood, 8 ft",
-      "check": "Crisp beaded edge; prime all faces, backs and cut ends before tape-fit."
+      "check": "Locked matching profile for Living + Dining (0 LF chair rail); prime and seal all faces, backs and cut ends before nailing."
     }
   ],
   "sources": [

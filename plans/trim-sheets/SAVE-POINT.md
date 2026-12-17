@@ -71,3 +71,8 @@ b6811ecbf661  src/data/unit-plan.json
 python3 -B src/build_sheet_sets.py --refit --pdf
 python3 -B src/tools/check_sheet_sets.py
 ```
+
+## 2026-12-15 Owner Lock — Living + Dining Profile Locked to Lowe's #123318
+- Owner locked `Ornamental Mouldings OML43-8FTWHW` (`Lowe's Item #123318`, `3/4 in. T × 1-3/4 in. W × 8 ft` unfinished solid white hardwood Colonial moulding) for Living Room + Dining Room together (`0 LF` chair rail; `64` sticks 2-bay DN / `66` sticks 3-bay DN).
+- Updated `living-dining.json` (`frame_face_nominal: 1.75`, locked shortlist), `details.py` (`1-3/4 in.` proportional frame elevations, corner detail, projection/4-in margin check, `EL-1` Subpanel clear inside `1-3/4 in.` frame `11-1/4 in.` below / `22-1/4 in.` above / `~10-1/2 in.` sides), `build_sheet_sets.py`, `es_translate.py`, and `update_wiki_documents_json.py`.
+- Rebuilt all 8 EN + ES HTMLs and Letter-landscape PDFs (`15 + 16 + 11 + 10 = 52 EN + 52 ES = 104` sheets); `check_sheet_sets.py` (`CHECKS PASS`, `0` findings across `3,174` labels) and `check_print_sheets.py` (`PRINT SHEETS PASS`, `0` findings).

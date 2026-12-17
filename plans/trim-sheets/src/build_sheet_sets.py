@@ -36,7 +36,7 @@ import build_trim_update as B  # noqa: E402
 from pagekit import ev  # noqa: E402
 from trimdraw import inch  # noqa: E402
 
-ISSUE_DATE = '14 Dec 2026'
+ISSUE_DATE = '15 Dec 2026'
 ADDRESS = '1231 11th Ave, Unit 4'
 FACE_WORD = {'N': 'north', 'S': 'south', 'E': 'east', 'W': 'west'}
 CHROME = (os.environ.get('CHROME') or next((c for c in ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
@@ -386,9 +386,9 @@ def how_to_read(plan, room_note):
                     f'{ev("unk", "Field")} write in from tape.</p></div>')
 
 
-def fastening_table(include_rail=False, include_pocket=False, include_infill=False):
+def fastening_table(include_rail=False, include_pocket=False, include_infill=False, frame_label='1-1/4" picture-frame moulding on plaster walls'):
     rows = [
-        ('1-1/4" picture-frame moulding on plaster walls',
+        (frame_label,
          '18-ga 2" finish brads into located studs (at least 3/4" wood bite), plus 23-ga headless pins in opposing angled pairs every 6" to 8" into wood lath between studs (verify plaster depth).'),
     ]
     if include_pocket:
@@ -427,7 +427,7 @@ def order_of_work_list(color_word, has_infill=False):
 
 def ld_combined_takeoff_table():
     return (
-        '<table><thead><tr><th>Living + Dining matching 1-1/4" profile</th><th class="num">Frames (pieces)</th>'
+        '<table><thead><tr><th>Living + Dining locked 1-3/4" profile (Lowe’s #123318)</th><th class="num">Frames (pieces)</th>'
         '<th class="num">Net length</th><th class="num">With 15% buffer</th><th class="num">8-ft sticks (packed / order)</th></tr></thead><tbody>'
         '<tr><td><strong>Living Room</strong> (LN, LW, LS; 103-1/2" rail, 58-1/2" uppers, no chair rail)</td><td class="num">15 (60 pcs)</td>'
         '<td class="num">194-1/2 LF</td><td class="num">223-2/3 LF</td><td class="num"><strong>28 packed</strong> / 30 order</td></tr>'
@@ -452,11 +452,11 @@ def living_room():
     p.set_walls([W[k] for k in ('LN', 'LW', 'LS')])
     n_sized = sum(len(W[k]['frames']) for k in ('LN', 'LW', 'LS'))
     cover = [
-        p.blk(f'<h1>Living Room trim — Builder Plan</h1><p class="lead">Two tiers of 1-1/4 in. picture-frame moulding on three framed walls (LN, LS, LW) with no middle chair rail; '
+        p.blk(f'<h1>Living Room trim — Builder Plan</h1><p class="lead">Two tiers of locked 3/4 in. by 1-3/4 in. picture-frame moulding (Ornamental Mouldings OML43-8FTWHW, Lowe’s #123318) on three framed walls (LN, LS, LW) with no middle chair rail; '
               f'East bay window wall stays paint only (0 frames, 0 outlets). Individual-room Builder Plan, Revision R3, {ISSUE_DATE}.</p>'
-              '<p><strong>Matching profile rule:</strong> Living Room and Dining Room must use the exact same matching 1-1/4 in. picture-frame moulding profile, with no middle chair rail in either room.</p>', 'lead'),
+              '<p><strong>Matching profile rule:</strong> Living Room and Dining Room are locked to the exact same 3/4 in. by 1-3/4 in. solid white hardwood profile (OML43-8FTWHW, Lowe’s #123318), with no middle chair rail in either room.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Locked decisions for the Living Room</div>'
-              + locked_line('No middle chair rail in Living Room or Dining Room (0 LF chair rail); two tiers of ready-made 1-1/4 in. hardwood picture-frame moulding matching Dining Room.')
+              + locked_line('No middle chair rail in Living Room or Dining Room (0 LF chair rail); two tiers of 3/4 in. by 1-3/4 in. solid white hardwood Colonial moulding (Ornamental Mouldings OML43-8FTWHW, Lowe’s #123318) matching Dining Room.')
               + locked_line('Living Room vertical datum: 9-1/2 in. baseboard top to 103-1/2 in. upper-rail underside (94 in. clear wall space). Lower frames run 13-1/2 to 37 in. (23-1/2 in. H); 4 in. open gap (37 to 41 in.); upper frames run 41 to 99-1/2 in. (58-1/2 in. H).')
               + locked_line('Living south fireplace wall (170 in. taped): 3 upper and 2 lower frames spaced 4 in. plumb off the 65 in. mantel shelf ends (44-1/2 in. flanks plus 65 by 43-1/4 in. LS-U2 overmantel), cut to fit on site.')
               + locked_line('Original 9-1/2 in. baseboard, door and window casings, and 103-1/2 in. upper rail stay; fasten new frames with brads and 23-ga pins.')
@@ -466,7 +466,7 @@ def living_room():
         p.blk('<div class="box open"><div class="box-t">Open field checks and owner selections</div>'
               + open_line('Living north (LN) bay layout: 27 / 54 / 27 in. (1 : 2 : 1, drawn) versus three equal 36 in. frames per row, plus taping full wall width, north switch edge (clashes with LN-U1), and L-N1 station.', 'Sheet LR-02.')
               + open_line('Living west (LW) pocket-pier clear widths to widest flared head-casing ear tips, and local rail height check on LN and LW.', 'Sheet LR-04.')
-              + open_line('8 in. clear object height above 48-1/4 in. mantel shelf (LS-U2 bottom 56-1/4 in. AFF), final 1-1/4 in. hardwood profile pick, cover-plate style, and white color-drench shade and sheen sample boards.', 'Sheets LR-03, LR-05, LR-06.')
+              + open_line('8 in. clear object height above 48-1/4 in. mantel shelf (LS-U2 bottom 56-1/4 in. AFF), cover-plate style, and white color-drench shade and sheen sample boards.', 'Sheets LR-03, LR-05, LR-06.')
               + '</div>', 'op'),
         p.brk('How to read this plan; sheet list'),
         how_to_read(p, 'Wall LS (170 in.) is field-taped; walls LN and LW await horizontal tape before cutting.'),
@@ -481,7 +481,7 @@ def living_room():
     p.sheet('LR-00', 'Cover: locked rules & field checks', cover)
     p.sheet('LR-01', 'Vertical heights & frame corners', [
         p.fig('fig-lr-stack', '<strong>Living Room typical bay (103-1/2 in. rail datum).</strong> 9-1/2 + 4 + 23-1/2 + 4 + 58-1/2 + 4 adds to 103-1/2 in. (94 in. clear wall space above 9-1/2 in. baseboard; no chair rail).'),
-        p.fig('fig-ld-proj', '<strong>Casing projection check.</strong> Hold cut hardwood sample against existing door casing so frame profile sits shallower than casing edge.'),
+        p.fig('fig-ld-proj', '<strong>Casing and 4 in. margin check.</strong> Every 3/4 in. by 1-3/4 in. frame holds a 4 in. margin clear of door casings and baseboard.'),
         p.blk('<div class="box"><div class="box-t">Adjusting frame sizes when taped spans differ</div>'
               '<p>Hold every 4 in. reveal and let frame widths absorb horizontal differences (frames narrower than 12 in. stay plain wall). If local rail height on LN or LW differs from 103-1/2 in., upper frames absorb the vertical difference to hold the 4 in. top reveal.</p></div>'),
         p.fig('fig-ld-corner', '<strong>Typical mitred frame corner</strong> (left) and <strong>wall tape-fit sequence</strong> (right).'),
@@ -529,13 +529,13 @@ def living_room():
         p.blk(f'<p><strong>{n_sized} frames across Living Room walls LN, LW and LS (103-1/2 in. rail datum; 0 LF chair rail).</strong></p>', 'wide'),
         p.blk(f'<table>{head}<tbody>{body}</tbody></table>', 'wide'),
         p.h('Living + Dining combined matching-profile takeoff (kerf-aware 8-ft sticks)',
-            'Calculated with 1/2 in. end-squaring trim (95-1/2 in. usable per 8-ft stick) and 1/8 in. saw kerf per cut. Living and Dining use the exact same 1-1/4 in. profile.'),
+            'Calculated with 1/2 in. end-squaring trim (95-1/2 in. usable per 8-ft stick) and 1/8 in. saw kerf per cut. Living and Dining share locked 3/4 in. × 1-3/4 in. profile (OML43-8FTWHW, Lowe’s #123318).'),
         p.blk(ld_combined_takeoff_table(), 'wide'),
         p.brk('Stock, fastening & order of work'),
-        p.h('Matched 1-1/4 in. solid hardwood stock candidates'),
-        p.blk(f'<table><thead><tr><th>Profile candidate</th><th>Size</th><th>Material</th><th>Notes</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
+        p.h('Locked Living + Dining 1-3/4 in. solid hardwood stock'),
+        p.blk(f'<table><thead><tr><th>Locked profile</th><th>Size</th><th>Material</th><th>Notes</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
         p.h('Fastening and wood-sealing schedule'),
-        p.blk(fastening_table(include_rail=False, include_pocket=True, include_infill=False), 'wide'),
+        p.blk(fastening_table(include_rail=False, include_pocket=True, include_infill=False, frame_label='1-3/4" picture-frame moulding (3/4" thick)'), 'wide'),
         p.h('Site order of work (10 steps)'),
         p.blk(order_of_work_list('white', has_infill=False), 'wide'),
     ], cont=['Stock, fastening & order of work', 'Fastening & site order of work'])
@@ -551,11 +551,11 @@ def dining_room():
     p.set_walls([W[k] for k in ('DN', 'DE', 'DS', 'DW')])
     n_sized = sum(len(W[k]['frames']) for k in ('DN', 'DE', 'DS', 'DW'))
     cover = [
-        p.blk(f'<h1>Dining Room trim — Builder Plan</h1><p class="lead">Two tiers of 1-1/4 in. picture-frame moulding on four walls (DN, DE, DS, DW) with no middle chair rail. '
+        p.blk(f'<h1>Dining Room trim — Builder Plan</h1><p class="lead">Two tiers of locked 3/4 in. by 1-3/4 in. picture-frame moulding (Ornamental Mouldings OML43-8FTWHW, Lowe’s #123318) on four walls (DN, DE, DS, DW) with no middle chair rail. '
               f'Individual-room Builder Plan, Revision R3, {ISSUE_DATE}.</p>'
-              '<p><strong>Matching profile rule:</strong> Dining Room and Living Room must use the exact same matching 1-1/4 in. picture-frame moulding profile, with no middle chair rail in either room.</p>', 'lead'),
+              '<p><strong>Matching profile rule:</strong> Dining Room and Living Room are locked to the exact same 3/4 in. by 1-3/4 in. solid white hardwood profile (OML43-8FTWHW, Lowe’s #123318), with no middle chair rail in either room.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Locked decisions for the Dining Room</div>'
-              + locked_line('No middle chair rail in Dining Room or Living Room (0 LF chair rail); two tiers of ready-made 1-1/4 in. hardwood picture-frame moulding matching Living Room.')
+              + locked_line('No middle chair rail in Dining Room or Living Room (0 LF chair rail); two tiers of 3/4 in. by 1-3/4 in. solid white hardwood Colonial moulding (Ornamental Mouldings OML43-8FTWHW, Lowe’s #123318) matching Living Room.')
               + locked_line('Dining Room vertical datums: 9-1/2 in. baseboard top and 104 in. upper-rail underside (94-1/2 in. clear wall space). Lower frames run 13-1/2 to 37 in. (23-1/2 in. H); 4 in. open gap (37 to 41 in.); upper frames run 41 to 100 in. (59 in. H).')
               + locked_line('Dining south built-in 3-bay buffet (145-11/16 in. taped wall, 76-1/4 by 54-1/2 in. buffet mantel over 72 in. base): over-buffet frame DS-U2 matches 76-1/4 in. mantel width (37-1/2 in. H), and flanks hold 4 in. plumb off mantel ends.')
               + locked_line('Original 9-1/2 in. baseboard, casings and 104 in. upper rail stay; held former Kitchen doorway infill on DW gets 9-1/2 in. primed pine baseboard infill (check salvaged South piece first) and matched upper-rail infill once closed.')
@@ -566,7 +566,7 @@ def dining_room():
               + open_line('Dining north (DN) bay count across about 97 in. clear run: two equal 42-1/2 in. bays (drawn) versus three equal 27 in. frames per row, plus switch clearance east of Hall casing.', 'Sheet DR-02.')
               + open_line('Re-tape Dining south (DS) left and right side gaps directly from corners to 76-1/4 in. mantel ends before cutting flank frames; confirm 8 in. object clearance above 54-1/2 in. buffet.', 'Sheet DR-04.')
               + open_line('Hold DW frames (DW-U1, DW-L1, DW-U2, DW-L2) until former Kitchen doorway closes and wall is taped; use 23-ga short angled pins only across the 53 to 121-1/2 in. Subpanel riser bay.', 'Sheet DR-05.')
-              + open_line('Final 1-1/4 in. hardwood profile pick (shared with Living Room), cover-plate style, and white color-drench shade and sheen sample boards.', 'Sheets DR-06, DR-07.')
+              + open_line('Cover-plate style, and white color-drench shade and sheen sample boards.', 'Sheets DR-06, DR-07.')
               + '</div>', 'op'),
         p.brk('How to read this plan; sheet list'),
         how_to_read(p, 'Wall DS (145-11/16 in.) is field-taped; walls DN, DE and DW await horizontal field tape.'),
@@ -580,7 +580,7 @@ def dining_room():
     p.sheet('DR-00', 'Cover: locked rules & field checks', cover)
     p.sheet('DR-01', 'Vertical heights & frame corners', [
         p.fig('fig-ld-stack', '<strong>Dining Room typical bay (104 in. rail datum).</strong> 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 adds to 104 in. (94-1/2 in. clear wall space; no chair rail).'),
-        p.fig('fig-ld-proj', '<strong>Casing projection check.</strong> Hold cut hardwood sample against existing door casing so frame profile sits shallower than casing edge.'),
+        p.fig('fig-ld-proj', '<strong>Casing and 4 in. margin check.</strong> Every 3/4 in. by 1-3/4 in. frame holds a 4 in. margin clear of door casings and baseboard.'),
         p.blk('<div class="box"><div class="box-t">Adjusting frame sizes when taped spans differ</div>'
               '<p>Hold every 4 in. reveal and let frame widths absorb horizontal differences (frames narrower than 12 in. stay plain wall). Keep lines parallel to the retained baseboard and 104 in. upper rail.</p></div>'),
         p.fig('fig-ld-corner', '<strong>Typical mitred frame corner</strong> (left) and <strong>wall tape-fit sequence</strong> (right).'),
@@ -640,13 +640,13 @@ def dining_room():
               'Held DW former doorway infill additionally requires 1 stick of 9-1/2 in. primed pine baseboard (if salvaged piece is not used) and 1 stick of matched upper-rail infill once closed.</p>', 'wide'),
         p.blk(f'<table>{head}<tbody>{body}</tbody></table>', 'wide'),
         p.h('Living + Dining combined matching-profile takeoff (kerf-aware 8-ft sticks)',
-            'Calculated with 1/2 in. end-squaring trim (95-1/2 in. usable per 8-ft stick) and 1/8 in. saw kerf per cut. Dining and Living use the exact same 1-1/4 in. profile.'),
+            'Calculated with 1/2 in. end-squaring trim (95-1/2 in. usable per 8-ft stick) and 1/8 in. saw kerf per cut. Dining and Living share locked 3/4 in. × 1-3/4 in. profile (OML43-8FTWHW, Lowe’s #123318).'),
         p.blk(ld_combined_takeoff_table(), 'wide'),
         p.brk('Stock, fastening & order of work'),
-        p.h('Matched 1-1/4 in. solid hardwood stock candidates'),
-        p.blk(f'<table><thead><tr><th>Profile candidate</th><th>Size</th><th>Material</th><th>Notes</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
+        p.h('Locked Living + Dining 1-3/4 in. solid hardwood stock'),
+        p.blk(f'<table><thead><tr><th>Locked profile</th><th>Size</th><th>Material</th><th>Notes</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
         p.h('Fastening and wood-sealing schedule'),
-        p.blk(fastening_table(include_rail=False, include_pocket=True, include_infill=True), 'wide'),
+        p.blk(fastening_table(include_rail=False, include_pocket=True, include_infill=True, frame_label='1-3/4" picture-frame moulding (3/4" thick)'), 'wide'),
         p.h('Site order of work (10 steps)'),
         p.blk(order_of_work_list('white', has_infill=True), 'wide'),
     ], cont=['Stock, fastening & order of work', 'Fastening & site order of work'])

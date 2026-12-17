@@ -213,7 +213,7 @@ def living_dining_page():
                dict(y0=104, y1=106, kind='ret', label='')],
         marks_aff=[0, 9.5, 13.5, 37, 41, 100, 104],
         from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (100, '+90-1/2"'), (104, '+94-1/2" confirmed')],
-        notes=['37" to 41" AFF: open 4" reveal, no chair rail.'])
+        notes=['37" to 41" AFF: open 4" reveal, no chair rail.'], face_in=1.75)
     fig(stack, 'Dining height stack', 'fig-ld-stack')
 
     lr_stack = D.stack_strip(
@@ -224,18 +224,20 @@ def living_dining_page():
                dict(y0=103.5, y1=105.5, kind='ret', label='')],
         marks_aff=[0, 9.5, 13.5, 37, 41, 99.5, 103.5],
         from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (99.5, '+90"'), (103.5, '+94" Living datum')],
-        notes=['Living datum: 103-1/2" rail (94" clear; 58-1/2" uppers).'])
+        notes=['Living datum: 103-1/2" rail (94" clear; 58-1/2" uppers).'], face_in=1.75)
     fig(lr_stack, 'Living height stack', 'fig-lr-stack')
 
     for k in ('LN', 'LW', 'LS', 'DN', 'DS', 'DE', 'DW'):
         fig(elevation(W[k], dat, f'ld-{k.lower()}'), f'Wall {k}', f'fig-ld-{k.lower()}')
-    fig(D.frame_corner('ld-corner'), 'Frame corner', 'fig-ld-corner')
+    fig(D.frame_corner('ld-corner', face_in=1.75,
+                       locked_lines=['1-3/4" locked face × 3/4" thick', '(OML43-8FTWHW · Lowe’s #123318)']),
+        'Frame corner', 'fig-ld-corner')
     fig(D.overmantel('ld-overmantel'), 'Overmantel', 'fig-ld-overmantel')
     fig(D.subpanel_bay('ld-subpanel'), 'Subpanel bay', 'fig-ld-subpanel')
     fig(D.pocket_pier('ld-pier'), 'Pocket pier', 'fig-ld-pier')
     fig(D.device_rule('ld-device', circuit_num='11'), 'Living outlet rule', 'fig-ld-device')
     fig(D.device_rule('dr-device', circuit_num='12'), 'Dining outlet rule', 'fig-dr-device')
-    fig(D.projection_order('ld-proj', with_rail=False), 'Projection check', 'fig-ld-proj')
+    fig(D.projection_order('ld-proj', with_rail=False, locked_ld=True), 'Projection check', 'fig-ld-proj')
     fig(legend('ld-legend', schematic=True, outlets=('plate', 'exist', 'patch')), 'Legend', 'fig-ld-legend')
 
     html = page('Unit 4 — Living & Dining Trim Builder Plan (R3, EN)',

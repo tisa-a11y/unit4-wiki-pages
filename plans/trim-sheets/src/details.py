@@ -7,7 +7,7 @@ no construction adhesive, clean trade separation).
 from trimdraw import Svg, C, fr, inch, hdim, vdim, band_path, spread, FRAME_STYLE, SOLID
 
 
-def stack_strip(fid, title, bands, marks_aff, from_base=None, top=110, scale=4.3, width_in=34, notes=None):
+def stack_strip(fid, title, bands, marks_aff, from_base=None, top=110, scale=4.3, width_in=34, notes=None, face_in=1.25):
     """Vertical strip of one typical bay at equal horizontal and vertical scale."""
     notes = notes or []
     ML, MT, MB = (162 if from_base else 30), 42, 18 + 14 * len(notes)
@@ -29,9 +29,9 @@ def stack_strip(fid, title, bands, marks_aff, from_base=None, top=110, scale=4.3
                    stroke=st[0], sw=st[3], dash=st[2])
         elif k == 'frame':
             fx, fw = X0 + 4 * scale, Wp - 8 * scale
-            g.path(band_path(fx, y, fw, hh, 1.25 * scale), fill=st[1], rule='evenodd')
+            g.path(band_path(fx, y, fw, hh, face_in * scale), fill=st[1], rule='evenodd')
             g.rect(fx, y, fw, hh, stroke=st[0], sw=st[3], dash=st[2])
-            g.rect(fx + 1.25 * scale, y + 1.25 * scale, fw - 2.5 * scale, hh - 2.5 * scale, stroke=st[0], sw=0.7,
+            g.rect(fx + face_in * scale, y + face_in * scale, fw - 2 * face_in * scale, hh - 2 * face_in * scale, stroke=st[0], sw=0.7,
                    dash='2 2')
         if b.get('label'):
             g.text(X0 + Wp / 2, y + hh / 2 + 4, b['label'], size=b.get('size', 10.5), anchor='middle',
@@ -153,12 +153,12 @@ def scarf_zones(fid, walls):
     return g.render()
 
 
-def frame_corner(fid):
+def frame_corner(fid, face_in=1.25, locked_lines=None):
     """Typical frame corner (long point, sight opening, tape line) and the tape-fit order."""
     w, h = 880, 332
     g = Svg(w, h, fid, 'Typical frame corner and tape-fit order')
     s = 30.0
-    f = 1.25
+    f = face_in
 
     # PF-1 (left region)
     g.text(16, 22, 'PF-1  Typical frame corner (every frame)', size=13, weight=700)
@@ -176,10 +176,10 @@ def frame_corner(fid):
     g.line(ox - 3, oy - 3, ox - 26, oy - 30, stroke=C['fg'], sw=0.8)
     g.lines(ox - 30, oy - 46, ['outside long point'], size=11, anchor='end', weight=700)
     g.lines(ox - 30, oy - 32, ['(pencil line and', 'schedule size)'], size=10.5, anchor='end')
-    vdim(g, ox + 5.6 * s + 14, oy, oy + f * s, '1-1/4"', size=10.67, color=C['primary'], weight=700)
-    tx, ty = ox + f * s + 14, oy + f * s + 26
+    vdim(g, ox + 5.6 * s + 14, oy, oy + f * s, inch(f), size=10.67, color=C['primary'], weight=700)
+    tx, ty = ox + f * s + 14, oy + f * s + 22
     g.text(tx, ty, 'Sight opening: outside minus twice face', size=11, weight=700)
-    g.lines(tx, ty + 17, ['1-1/4" nominal face width', '(confirm bought hardwood stick)'], size=10.67,
+    g.lines(tx, ty + 17, locked_lines or ['1-1/4" nominal face width', '(confirm bought hardwood stick)'], size=10.67,
             fill=C['primary'])
     g.lines(tx, ty + 51, ['profile high edge faces outward', 'moulding sits inside the pencil line'], size=10.5,
             fill=C['muted'])
@@ -256,7 +256,7 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5, circuit_num='11'):
     return g.render()
 
 
-def projection_order(fid, with_rail=True):
+def projection_order(fid, with_rail=True, locked_ld=False):
     """Diagrammatic section (not to scale): projection order check against retained casing."""
     w, h = 480, 262
     g = Svg(w, h, fid, 'Projection order check against existing casings (diagram, not to scale)')
@@ -264,8 +264,11 @@ def projection_order(fid, with_rail=True):
     wx = 86
     g.rect(wx - 22, 40, 22, 170, fill=f'url(#{fid}-cut)', stroke=C['fg'], sw=1.1)
     g.text(wx - 28, 126, 'wall', size=10.5, fill=C['muted'], anchor='end')
+    frame_item = (('New 1-3/4" frame moulding', 84, 14, 24, 'new', '3/4" locked (OML43-8FTWHW)')
+                  if locked_ld else
+                  ('New 1-1/4" frame moulding', 84, 12, 12, 'new', '3/8" or 11/32" candidate'))
     items = [('Retained upper rail', 48, 16, 30, 'ret', 'measure on wall'),
-             ('New 1-1/4" frame moulding', 84, 12, 12, 'new', '3/8" or 11/32" candidate'),
+             frame_item,
              ('New middle chair rail' if with_rail else None, 116, 16, 22, 'new', '9/16" to 5/8" candidate'),
              ('Retained door casing edge', 150, 22, 30, 'ret', 'measure on wall'),
              ('Retained 9-1/2" baseboard', 186, 24, 34, 'ret', 'measure on wall')]
@@ -281,6 +284,8 @@ def projection_order(fid, with_rail=True):
     y = 232
     if with_rail:
         y = g.note(12, y, 'rec', 'Spec', ['Hold cut sample against casing: frame sits shallower than rail and casing.'], lead=13)
+    elif locked_ld:
+        y = g.note(12, y, 'lock', 'LOCKED', ['4" margin keeps 3/4" frames clear of casings and base.'], lead=13)
     else:
         y = g.note(12, y, 'rec', 'Spec', ['Hold cut sample against casing: 3/8" frame sits shallower than casing edge.'], lead=13)
     g.note(12, y - 2, 'unk', 'Field', ['Check existing casing and baseboard top thickness on each wall.'], lead=13)
@@ -294,7 +299,7 @@ def device_rule(fid, circuit_num='11'):
     g = Svg(w, h, fid, 'Outlets: horizontal plate in the 4 in. gap or suitable existing opening')
     g.text(12, 22, 'DV-2  Outlets: horizontal plate in 4" gap, or suitable existing opening', size=13, weight=700)
     top, bot = 40.0, 2.0
-    f = 1.25
+    f = 1.75
     Y = lambda v: 64 + (top - v) * s
     panels = (('new', 'New opening in 4" gap', 'horizontal 4-1/2" × 2-3/4" plate', 160),
               ('reuse', 'Kept existing opening', 'horizontal plate; patch unused holes', 450))
@@ -364,7 +369,7 @@ def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
     g.rect(X(m0), Y(shelf), (m1 - m0) * s, 2.25 * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
     cl = (m0 + m1) / 2
     st = FRAME_STYLE['locked']
-    f = 1.25
+    f = 1.75
     a, b = m0, m1
     yb, yt = 56.25, 99.5
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
@@ -422,7 +427,7 @@ def subpanel_bay(fid):
     g.rect(X(x_lo), Y(106), (x_hi - x_lo) * s, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
     g.line(X(0), Y(y_hi) - 6, X(0), Y(y_lo) + 6, stroke=C['fg'], sw=1.1, dash='7 3 1.5 3')
     g.text(X(0) - 7, Y(42), '0"', size=10.67, anchor='end', weight=700)
-    f = 1.25
+    f = 1.75
     a, b, yb, yt = 4.0, 43.75, 41.0, 100.0
     st = FRAME_STYLE['proposed']
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
@@ -436,10 +441,10 @@ def subpanel_bay(fid):
     g.line(X(23.875), Y(ct + 4), X(23.875), Y(cb - 4), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
     g.line(X(c0 - 2.5), Y(65), X(c1 + 2.5), Y(65), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
     g.lines(X(23.875), Y(66.5), ['Subpanel', 'cover'], size=10.5, anchor='middle', weight=700, halo=True)
-    vdim(g, X(23.875) + 22, Y(cb), Y(yb + f), '11-3/4"', size=10.5, color=C['open'], weight=700)
-    vdim(g, X(23.875) + 22, Y(yt - f), Y(ct), '22-3/4"', size=10.5, color=C['open'], weight=700)
-    hdim(g, X(a + f), X(c0), Y(58), 'about 11"', size=10.5, color=C['open'], weight=700)
-    hdim(g, X(c1), X(b - f), Y(58), 'about 11"', size=10.5, color=C['open'], weight=700)
+    vdim(g, X(23.875) + 22, Y(cb), Y(yb + f), '11-1/4"', size=10.5, color=C['open'], weight=700)
+    vdim(g, X(23.875) + 22, Y(yt - f), Y(ct), '22-1/4"', size=10.5, color=C['open'], weight=700)
+    hdim(g, X(a + f), X(c0), Y(58), 'about 10-1/2"', size=10.5, color=C['open'], weight=700)
+    hdim(g, X(c1), X(b - f), Y(58), 'about 10-1/2"', size=10.5, color=C['open'], weight=700)
     hdim(g, X(0), X(23.875), Y(y_lo) + 16, '23-7/8" to panel centre', size=10.5)
     xr = X(x_hi)
     marks = [41, 54, 65, 76, 100, 104]
@@ -451,7 +456,7 @@ def subpanel_bay(fid):
     y = 66
     y = g.note(nx, y, 'rec', 'Spec', ['Subpanel centre 23-7/8" from window casing', 'edge at 65" AFF. Cover 54" to 76" AFF.',
                                       '0 outlets on this wall.'])
-    y = g.note(nx, y, 'inf', 'Calc', ['Clear inside 1-1/4" frame: 11-3/4" below,', '22-3/4" above, about 11" each side.'])
+    y = g.note(nx, y, 'inf', 'Calc', ['Clear inside 1-3/4" frame: 11-1/4" below,', '22-1/4" above, about 10-1/2" each side.'])
     y = g.note(nx, y, 'unk', 'Field', ['Measure installed Subpanel cover width', 'and projection once doorway closes.'])
     y = g.note(nx, y, 'hold', 'HOLD', ['No-nail riser bay (53" to 121-1/2" AFF):', 'fasten DW-U1 top rail with 23-ga angled', 'headless pins only (no brads or screws).'])
     g.note(nx, y, 'rec', 'Spec', ['Fit DW-U1 and DW-L1 after doorway infill', 'closes; keep DW-U1 unbroken around cover.'])
@@ -474,7 +479,7 @@ def pocket_pier(fid):
     # Opposing angled 23-ga pins stopping inside lath
     g.line(196, 163, 206, 125, stroke=C['fg'], sw=1.4)
     g.line(220, 163, 210, 125, stroke=C['fg'], sw=1.4)
-    g.text(256, 156, 'New 1-1/4" frame piece', size=10.5, fill=C['primary'], weight=700)
+    g.text(256, 156, 'New 1-3/4" frame piece', size=10.5, fill=C['primary'], weight=700)
     g.line(201, 134, 128, 176, stroke=C['fg'], sw=0.7)
     g.text(40, 190, '23-ga opposing angled pins stop inside lath', size=10.5)
     vdim(g, x1 + 16, 116, 144, 'wall', size=10.67, color=C['open'], weight=700)
