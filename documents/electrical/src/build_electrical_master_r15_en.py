@@ -235,13 +235,13 @@ def svg_e01_unit_plan() -> str:
     g.append(f'<polyline points="{pts([(264, 40), (264, 83)])}" fill="none" stroke="{TEAL}" stroke-width="1.8" marker-end="url(#arrTeal)"/>')
     g.append(f'<polyline points="{pts([(297, 72), (312, 72), (312, 22)])}" fill="none" stroke="{TEAL}" stroke-width="1.9" marker-end="url(#arrTeal)"/>')
 
-    # Kitchen Runs (#1, #3 from lower north side; 2A, #4, #5 from lower south side to 79" W; 2B, #6, #7 overhead to W1 & W2-N)
+    # Kitchen Runs (#1, #3 from lower north side; 2A, #4, #5 from lower south side to 79" W; 2B, #6, #7 overhead to W1 & W2)
     g.append(f'<polyline points="{pts([(144, 210), (138, 210), (138, 224), (144, 224)])}" fill="none" stroke="{TEAL}" stroke-width="2.1"/>')
     g.append(f'<polyline points="{pts([(144, 208), (138, 208), (138, 156), (144, 156)])}" fill="none" stroke="{TEAL}" stroke-width="2.1"/>')
     g.append(f'<polyline points="{pts([(144, 220), (135, 220), (135, 231), (68, 231)])}" fill="none" stroke="{TEAL}" stroke-width="2.2" marker-end="url(#arrTeal)"/>')
     g.append(f'<polyline points="{pts([(144, 202), (132, 202), (132, 140), (36, 140)])}" fill="none" stroke="{TEAL}" stroke-width="2.1" stroke-dasharray="6 3" marker-end="url(#arrTeal)"/>')
 
-    # 5. Physical Device Symbols (W2-N placed at North return X=37.25, Y=110; DW/GD at 79" W -> X=68)
+    # 5. Physical Device Symbols (W1 & W2 both stay on West range wall X=33; DW/GD at 79" W -> X=68)
     for kx, ky, hz in [
         (145, 224, False),
         (145, 189, False),
@@ -250,8 +250,8 @@ def svg_e01_unit_plan() -> str:
         (92, 232, True),
         (68, 232, True),
         (33, 165, False),
-        (37.3, 110, True),
-        (33, 122, False),
+        (33, 117, False),
+        (33, 125, False),
     ]:
         g.append(outlet_sym(X(kx), Y(ky), TEAL, hz))
 
@@ -558,7 +558,7 @@ def svg_e03_split_strip() -> str:
     o.append(f'<line x1="76" y1="50" x2="90" y2="50" stroke="{RUST}" stroke-width="2.6"/>')
     o.append(f'<polyline points="170,44 190,44" fill="none" stroke="{TEAL}" stroke-width="2.2" marker-end="url(#arrTeal)"/>')
     o.append(f'<polyline points="170,57 190,57" fill="none" stroke="{TEAL}" stroke-width="2.2" marker-end="url(#arrTeal)"/>')
-    o.append(txt(195, 47, "2B top bundle (w/ 6, 7) to W1, W2-N", fs=9.9, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
+    o.append(txt(195, 47, "2B top bundle (w/ 6, 7) to W1, W2", fs=9.9, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
     o.append(txt(195, 62, "2A lower south KO (30″) to S1, S2", fs=9.9, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
     o.append(txt(18, 84, "One #12 pigtail on lug; neutrals join in 2nd Wago 221-413 to Load-N.", fs=10.0, fw=600, fill=MUTED, anchor="start", halo=False))
 
@@ -838,7 +838,7 @@ def svg_e05_kitchen_south_full() -> str:
 
 
 # ---------------------------------------------------------------------------
-# E-06: MEASURED WEST RANGE WALL (39 1/2" W1 + 2x6 LEDGE + W2-N) & DRAFT 5-CAN + P1 LIGHTS
+# E-06: MEASURED WEST RANGE WALL (W1 & W2 ON WEST WALL, HORIZONTAL, NO HEIGHT SET) & DRAFT 5-CAN + P1 LIGHTS
 # ---------------------------------------------------------------------------
 def svg_e06_kitchen_west_lights() -> str:
     W, H = 780, 366
@@ -852,15 +852,18 @@ def svg_e06_kitchen_west_lights() -> str:
     def Y(aff: float) -> float:
         return fy - aff * s
 
-    o = [svg_open(W, H, "Kitchen West range wall with 9-inch stone ledge blocking, North-return W2-N inset, and draft 5-can plus P1 kitchen lighting plan")]
+    o = [svg_open(W, H, "Kitchen West range wall with horizontal W1 and W2 counter boxes, HardieBacker extent, and draft 5-can plus P1 kitchen lighting plan")]
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f4f7f5" rx="4"/>')
 
-    o.append(txt(16, 17, "West range wall & North-return W2-N (equal scale)", fs=12.4, fw=800, anchor="start"))
+    o.append(txt(16, 17, "West range wall (facing west, equal scale)", fs=12.2, fw=800, anchor="start"))
     o.append(txt(wx0 - 8, 33, "AFF", fs=10.0, fw=800, fill=MUTED, anchor="end", halo=False))
     o.append(txt(wx0, 33, "S step (0″)", fs=10.2, fw=800, fill=TEAL_DARK, anchor="start"))
     o.append(txt(wx0 + ww + 4, 33, "NW (66 1/4″)", fs=10.2, fw=750, fill=MUTED, anchor="end"))
 
     o.append(f'<rect x="{wx0:.1f}" y="{Y(121.5):.1f}" width="{ww:.1f}" height="{121.5*s:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="2.2"/>')
+    # 1/2" HardieBacker 500 across full width above 36" counter line, plus floor-to-counter behind range (15"..51" N)
+    o.append(f'<rect x="{WX(0):.1f}" y="{Y(117.5):.1f}" width="{ww:.1f}" height="{81.5*s:.1f}" fill="#f2efe7" stroke="none"/>')
+    o.append(f'<rect x="{WX(15):.1f}" y="{Y(36):.1f}" width="{36*s:.1f}" height="{36*s:.1f}" fill="#f2efe7" stroke="#b9ad96" stroke-width="1" stroke-dasharray="3 2"/>')
 
     # Left base (0..18" gas shutoff keep-out), Viking 30" range (18..48"), Right base (48..66.25")
     o.append(f'<rect x="{WX(0):.1f}" y="{Y(36):.1f}" width="{18*s:.1f}" height="{36*s:.1f}" fill="url(#noBoxHatch)" stroke="{RUST}" stroke-width="1.3"/>')
@@ -871,39 +874,36 @@ def svg_e06_kitchen_west_lights() -> str:
     o.append(txt(WX(28.5), Y(13), "30″", fs=10.5, fw=750, fill=METAL_LINE))
     o.append(f'<rect x="{WX(48):.1f}" y="{Y(36):.1f}" width="{18.25*s:.1f}" height="{36*s:.1f}" fill="#eaf1ed" stroke="#75928b"/>')
 
-    # 2x6 stone-ledge blocking (40 1/4" to 45 3/4" AFF; 41" in W1 bay) & cleats at 43 3/4"
-    o.append(f'<rect x="{WX(0):.1f}" y="{Y(45.75):.1f}" width="{ww:.1f}" height="{5.5*s:.1f}" fill="#efe1c4" stroke="{WOOD_LINE}" stroke-width="1.1" stroke-dasharray="3 2"/>')
-    o.append(f'<line x1="{WX(0):.1f}" y1="{Y(43.75):.1f}" x2="{WX(66.25):.1f}" y2="{Y(43.75):.1f}" stroke="{WOOD_LINE}" stroke-width="1.1" stroke-dasharray="4 2"/>')
-
     # Zephyr Savona hood canopy + chimney
     o.append(f'<polygon points="{WX(18):.1f},{Y(67.5):.1f} {WX(48):.1f},{Y(67.5):.1f} {WX(37.3):.1f},{Y(75):.1f} {WX(28.7):.1f},{Y(75):.1f}" fill="#dce6e3" stroke="{METAL_LINE}" stroke-width="1.5"/>')
     o.append(f'<rect x="{WX(28.7):.1f}" y="{Y(121.5):.1f}" width="{8.625*s:.1f}" height="{46.5*s:.1f}" fill="#eef3f2" stroke="{METAL_LINE}" stroke-dasharray="4 2"/>')
 
-    # Allowed zones: W1 at 39 1/2" AFF (4"-14" N), RG-1 in right base (50"-64" N x 12"-20" AFF)
-    o.append(f'<rect x="{WX(4):.1f}" y="{Y(41):.1f}" width="{10*s:.1f}" height="{3*s:.1f}" fill="{MINT_ZONE}" stroke="{TEAL}"/>')
+    # Allowed zone for RG-1 in right base (50"-64" N x 12"-20" AFF); W1 & W2 stay near current spots on West wall (horizontal, no height printed)
     o.append(f'<rect x="{WX(50):.1f}" y="{Y(20):.1f}" width="{14*s:.1f}" height="{8*s:.1f}" fill="{MINT_ZONE}" stroke="{BLUE_RUN}"/>')
 
-    # Attic bundle drops: 2B into W1 (39 1/2") then level round NW corner to W2-N!
-    o.append(f'<polyline points="{WX(9):.1f},{Y(121.5):.1f} {WX(9):.1f},{Y(39.5):.1f} {WX(66.25):.1f},{Y(39.5):.1f}" fill="none" stroke="{TEAL}" stroke-width="2.4" marker-end="url(#arrTeal)"/>')
+    # Schematic y for W1 & W2 (stay near current West-wall counter spots, made horizontal; no height figure printed)
+    wy_box = Y(44.0)
+    o.append(f'<polyline points="{WX(9):.1f},{Y(121.5):.1f} {WX(9):.1f},{wy_box:.1f} {WX(57):.1f},{wy_box:.1f}" fill="none" stroke="{TEAL}" stroke-width="2.4" marker-end="url(#arrTeal)"/>')
     o.append(f'<line x1="{WX(33):.1f}" y1="{Y(121.5):.1f}" x2="{WX(33):.1f}" y2="{Y(84.5):.1f}" stroke="{PURPLE_RUN}" stroke-width="2.2"/>')
     o.append(f'<line x1="{WX(56):.1f}" y1="{Y(121.5):.1f}" x2="{WX(56):.1f}" y2="{Y(14):.1f}" stroke="{BLUE_RUN}" stroke-width="2.2"/>')
     o.append(f'<line x1="{WX(42):.1f}" y1="{Y(121.5):.1f}" x2="{WX(42):.1f}" y2="{Y(8):.1f}" stroke="{AMBER}" stroke-width="2.2" stroke-dasharray="4 2"/>')
 
-    o.append(outlet_sym(WX(9), Y(39.5), TEAL, True))
+    o.append(outlet_sym(WX(9), wy_box, TEAL, True))
+    o.append(outlet_sym(WX(57), wy_box, TEAL, True))
     o.append(outlet_sym(WX(33), Y(84.5), PURPLE_RUN, False))
     o.append(outlet_sym(WX(56), Y(14), BLUE_RUN, True))
     o.append(jbox_sym(WX(42), Y(8), 9.5))
 
-    o.append(txt(WX(14.5), Y(51), "W1 (39 1/2″)", fs=10.2, fw=800, fill=TEAL_DARK, anchor="start"))
+    o.append(txt(WX(9), Y(52.5), "W1", fs=10.2, fw=800, fill=TEAL_DARK))
+    o.append(txt(WX(57), Y(52.5), "W2", fs=10.2, fw=800, fill=TEAL_DARK))
 
-    # Left AFF Height Axis
-    for hv in (0, 14, 36, 39.5, 45.75, 67.5, 84.5, 121.5):
+    # Left AFF Height Axis (no height printed for W1/W2 or ledge!)
+    for hv in (0, 14, 36, 67.5, 84.5, 121.5):
         hy = Y(hv)
         o.append(f'<line x1="{wx0-6:.1f}" y1="{hy:.1f}" x2="{wx0:.1f}" y2="{hy:.1f}" stroke="{INK}" stroke-width="1.2"/>')
-        lbl_map = {39.5: "39 1/2″", 45.75: "45 3/4″", 67.5: "67 1/2″", 84.5: "84 1/2″", 121.5: "121 1/2″"}
+        lbl_map = {67.5: "67 1/2″", 84.5: "84 1/2″", 121.5: "121 1/2″"}
         hs = lbl_map.get(hv, f"{int(hv)}″")
-        dy = 9 if hv == 36 else (0 if hv == 39.5 else (-2 if hv == 45.75 else 4))
-        o.append(txt(wx0 - 8, hy + dy, hs, fs=9.6, fw=700, anchor="end", halo=False))
+        o.append(txt(wx0 - 8, hy + 4, hs, fs=9.6, fw=700, anchor="end", halo=False))
 
     # Bottom station bar for West wall
     wx1 = wx0 + ww
@@ -915,52 +915,34 @@ def svg_e06_kitchen_west_lights() -> str:
         o.append(txt(sx, ay + 14, st_s, fs=9.9, fw=700, halo=False))
     o.append(txt(wx0 + ww / 2, ay + 30, "Inches North from S step (0″)", fs=10.2, fw=650, fill=MUTED, halo=False))
 
-    # Middle Inset Card [236..420]: North-Return W2-N Detail (reused from plans/kitchen-electrical northReturnElev!)
-    o.append(f'<rect x="236" y="42" width="184" height="310" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
-    o.append(txt(246, 59, "North return: W2-N (Facing N)", fs=11.0, fw=800, fill=TEAL_DARK, anchor="start", halo=False))
-    # Mini North-return elevation at equal scale (k=4.6 px/in, 0..24" E of bare west studs, 30..48" AFF)
-    nk = 4.8
-    nx0, nfy = 266.0, 178.0
-
-    def NX(e_in: float) -> float:
-        return nx0 + e_in * nk
-
-    def NY(aff: float) -> float:
-        return nfy - (aff - 28.0) * nk
-
-    o.append(f'<rect x="{NX(0):.1f}" y="{NY(48):.1f}" width="{24*nk:.1f}" height="{20*nk:.1f}" fill="#fbfcfa" stroke="{INK}" stroke-width="1.5"/>')
-    # Corner post dashed (0..3.5" E), stone finish build-up (0..1.375" E), counter top 36"
-    o.append(f'<rect x="{NX(0):.1f}" y="{NY(48):.1f}" width="{3.5*nk:.1f}" height="{20*nk:.1f}" fill="none" stroke="{WOOD_LINE}" stroke-dasharray="3 2"/>')
-    o.append(f'<rect x="{NX(0):.1f}" y="{NY(48):.1f}" width="{1.375*nk:.1f}" height="{12*nk:.1f}" fill="#e6e0d4" stroke="#8a7b62"/>')
-    o.append(f'<rect x="{NX(1.375):.1f}" y="{NY(36):.1f}" width="{(24-1.375)*nk:.1f}" height="{8*nk:.1f}" fill="#eaf1ed" stroke="#75928b"/>')
-    # New 2x blocking below W2-N (top at ~38 3/8" AFF)
-    o.append(f'<rect x="{NX(3.5):.1f}" y="{NY(38.375):.1f}" width="{12*nk:.1f}" height="{1.5*nk:.1f}" fill="{WOOD}" stroke="{WOOD_LINE}"/>')
-    # Cable B level round corner at 39 1/2" into W2-N at 5 3/4" E of bare west studs
-    o.append(f'<line x1="{NX(0)-10:.1f}" y1="{NY(39.5):.1f}" x2="{NX(5.75):.1f}" y2="{NY(39.5):.1f}" stroke="{TEAL}" stroke-width="2.4"/>')
-    o.append(outlet_sym(NX(5.75), NY(39.5), TEAL, True))
-    o.append(txt(NX(9.2), NY(39.5) + 3, "W2-N (5 3/4″ E)", fs=9.8, fw=800, fill=TEAL_DARK, anchor="start"))
-    o.append(txt(NX(0), NY(48) - 5, "0″ bare studs", fs=9.2, fw=750, anchor="start", halo=False))
+    # Middle Card [232..422]: Current West Range Wall Rules (W1 & W2 stay on West wall, HardieBacker, OPEN ledge)
+    o.append(f'<rect x="232" y="42" width="190" height="310" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
+    o.append(txt(242, 60, "West range wall rules", fs=11.4, fw=800, fill=TEAL_DARK, anchor="start", halo=False))
 
     wn_notes = [
-        ("• W2 moved off West tile to North", INK, 650),
-        ("  1/2″ drywall: 5 3/4″ E of bare", TEAL_DARK, 750),
-        ("  west studs (5 1/2″–6 1/2″ E max;", INK, 650),
-        ("  4 1/8″–5 1/8″ E of stone face).", INK, 600),
-        ("• Center 39 1/2″ AFF (+3/4″ subfl.)", TEAL_DARK, 750),
-        ("  on new 2× blocking (top ~38 3/8″),", INK, 600),
-        ("  never on corner post (stop & ask", RUST, 700),
-        ("  if post east face exceeds 4 1/2″).", RUST, 700),
-        ("• Reach (CEC 210.52(C)): 18 1/4″ +", INK, 600),
-        ("  4 3/8″ gives ~22 5/8″ (23 1/2″", INK, 650),
-        ("  max, under 24″ code limit).", INK, 650),
-        ("• West 2×6 ledge blocking 40 1/4″", WOOD_LINE, 700),
-        ("  to 45 3/4″ (41″ in W1 bay), cleats", INK, 600),
-        ("  43 3/4″; cables 1 1/4″+ behind.", INK, 600),
+        ("• Counter boxes W1 & W2:", TEAL_DARK, 800),
+        ("  Stay about where they are on", INK, 650),
+        ("  the West wall & turn horizontal", INK, 650),
+        ("  (no height printed; field-tape", INK, 600),
+        ("  current spots; do NOT move", RUST, 750),
+        ("  W2 onto the North wall).", RUST, 750),
+        ("• Wall board (0 stud shims):", TEAL_DARK, 800),
+        ("  1/2″ HardieBacker floor-to-crown", INK, 650),
+        ("  behind range (30″ + a few in.", INK, 600),
+        ("  each side) & across whole wall", INK, 600),
+        ("  above counter; 1/2″ drywall", INK, 600),
+        ("  behind the two base cabinets.", INK, 600),
+        ("• Ledge & blocking (OPEN):", WOOD_LINE, 800),
+        ("  3 ledge forms open; set blocking", INK, 600),
+        ("  ~2″ above taped boxes once", INK, 600),
+        ("  picked; hold board closure.", RUST, 750),
+        ("• Details: Kitchen Electrical Plan", TEAL_DARK, 750),
+        ("  & West Range Wall Plan.", TEAL_DARK, 750),
     ]
-    wny = 196
+    wny = 80
     for ntxt, ncol, nfw in wn_notes:
-        o.append(txt(244, wny, ntxt, fs=9.6, fw=nfw, fill=ncol, anchor="start", halo=False))
-        wny += 11.2
+        o.append(txt(240, wny, ntxt, fs=9.6, fw=nfw, fill=ncol, anchor="start", halo=False))
+        wny += 14.2
 
     # Right Card [430..770]: Circuit 8 DRAFT 5-Can Recessed + P1 Sink Pendant Plan (North up)
     o.append(f'<rect x="430" y="10" width="340" height="342" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
@@ -1389,7 +1371,7 @@ def svg_e09_bath_and_laundry_measured() -> str:
 # ---------------------------------------------------------------------------
 def svg_e10_attic_hall_and_one_pass() -> str:
     W, H = 780, 294
-    o = [svg_open(W, H, "Attic 1x2 wood cable guard strips, Hallway Options A and B, and Rev R15 one-pass direct NM-B home runs and splices")]
+    o = [svg_open(W, H, "Attic 1x2 wood cable guard strips, Hallway Options A and B, and one-pass direct NM-B home runs and splices")]
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f4f7f5" rx="4"/>')
 
     # Top-Left [10..376, y=10..138]: 1x2 Wood Guard Strips Cross-Section (exact from R14)
@@ -1747,14 +1729,14 @@ footer {
 def sheet_wrap(code: str, idx: int, total: int, title: str, intro: str, body: str) -> str:
     return f"""<section class="sheet canvas-page" id="{esc(code)}">
   <div class="kicker">
-    <span>1231 11th Ave · Unit 4 Electrical · Builder Plan</span>
-    <span><span class="sheet-badge">{esc(code)}</span> &nbsp; Rev R15 · Issued 16 Dec 2026</span>
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">{esc(code)}</span> &nbsp; One-Pass Wiring</span>
   </div>
   <h1>{esc(title)}</h1>
   <p class="intro">{intro}</p>
   {body}
   <footer>
-    <span>Unit 4 Electrical · Builder Plan · Rev R15 (One Pass)</span>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
     <span>Sheet {esc(code)} · Page {idx} of {total}</span>
   </footer>
 </section>"""
@@ -1780,11 +1762,11 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
       </div>
       <div>
         <table>
-          <thead><tr><th>Sheet</th><th>Scope in this Rev R15 Builder set</th><th>Circuits</th></tr></thead>
+          <thead><tr><th>Sheet</th><th>Scope in this Builder Plan</th><th>Circuits</th></tr></thead>
           <tbody>
             <tr><td><strong>E-02, E-03</strong></td><td>Dining Subpanel knockouts, back view, 1–2 spares &amp; 1–20 directory</td><td>1 to 20</td></tr>
             <tr><td><strong>E-04, E-05</strong></td><td>Kitchen East fridge wall (42″ AFF) &amp; South 33″ sink run</td><td>1, 2A, 3, 4, 5</td></tr>
-            <tr><td><strong>E-06</strong></td><td>Kitchen West stone-ledge wall, W2-N &amp; draft 5-can + P1 lights</td><td>2B, 6, 7, 8</td></tr>
+            <tr><td><strong>E-06</strong></td><td>Kitchen West range wall (W1, W2) &amp; draft 5-can + P1 lights</td><td>2B, 6, 7, 8</td></tr>
             <tr><td><strong>E-07, E-08</strong></td><td>Room daisy chains &amp; 4″ horizontal trim band (one pass)</td><td>11, 12</td></tr>
             <tr><td><strong>E-09, E-10</strong></td><td>Bath, Laundry, 5 (or 6) metal attic boxes, room lights &amp; roles</td><td>13, 14, 8</td></tr>
             <tr><td><strong>E-11, E-12</strong></td><td>Open owner choices, OEM manuals, one-pass takeoff &amp; checks</td><td>All</td></tr>
@@ -1796,7 +1778,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     sheets.append(sheet_wrap(
         "E-01", 1, total,
         "E-01 · Whole-unit electrical floor plan, one-pass scope and sheet index",
-        "Twelve-sheet Rev R15 Builder reference: Stage 1/Stage 2 split, Conduits A and D, and THHN transition splices are retired; spaces 1 to 8 and 11 to 14 wire and land in one pass.",
+        "Twelve-sheet Whole-Unit Electrical Builder Plan: two-stage split, Conduits A and D, and THHN transition splices are retired; spaces 1 to 8 and 11 to 14 wire and land in one pass.",
         b1,
     ))
 
@@ -1851,18 +1833,18 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     sheets.append(sheet_wrap(
         "E-02", 2, total,
         "E-02 · Dining Subpanel knockouts, back view and above-panel boxes",
-        "Unified one-pass panel views (shared with Kitchen Electrical Part 1): south-side 80 A feeder, side/top NM-B exits, 1 or 2 top 1 1/4″ EMT spares (B, and C if run), and Conduits A & D retired.",
+        "Unified one-pass panel views (shared with the Kitchen Electrical Plan): south-side 80 A feeder, side/top NM-B exits, 1 or 2 top 1 1/4″ EMT spares (B, and C if run), and Conduits A & D retired.",
         b2,
     ))
 
     # ---------------- E-03: Complete 1-20 Breaker Directory (Fits 1 Page Exact!) ----------------
     rows_e03 = [
         ("1", "Counter #1", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Lower N side", status_pill("s1", "One pass"), "Kitchen east counter: E1 (10″ N) then E2 (45″ N) at 42″ AFF, horiz. GFCI on LINE"),
-        ("2", "Counter #2", "20 A AFCI (BRN120AFCS)", wire_pill("y", "12/2 ×2 Yel."), "2A S / 2B top", status_pill("s1", "One pass"), "Splits in panel (Wago 221-413): 2A south S1, S2 (42″) & 2B west W1, north W2-N (39 1/2″)"),
+        ("2", "Counter #2", "20 A AFCI (BRN120AFCS)", wire_pill("y", "12/2 ×2 Yel."), "2A S / 2B top", status_pill("s1", "One pass"), "Splits in panel (Wago 221-413): 2A south S1, S2 (42″) & 2B west W1, W2 (horiz., stay near current spots; see Kitchen Electrical & West Range Wall plans)"),
         ("3", "Refrigerator", "20 A Dual-Func. (BRN120A1CS)", wire_pill("y", "Yellow 12/2"), "Lower N side", status_pill("s1", "One pass"), "Haier QJS15HYRFS: flush 1-gang plastic box at 12″ AFF near north edge (78″ N)"),
-        ("4", "Dishwasher", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Lower S (30″)", status_pill("op", "OPEN"), "24″ dishwasher (51″–75″ W, model OPEN): left under-sink 20 A GFCI at 79″ W, LINE only"),
+        ("4", "Dishwasher", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Lower S (30″)", status_pill("s1", "One pass"), "24″ dishwasher (51″–75″ W, model OPEN): left under-sink 20 A GFCI at 79″ W, LINE only"),
         ("5", "Disposal out.", "15 A AFCI (BRN115AFCS)", wire_pill("w", "White 14/2"), "Lower S (30″)", status_pill("s1", "One pass"), "Unswitched right under-sink 15 A GFCI on LINE for tenant future disposal (none installed)"),
-        ("6", "Gas range", "15 A AFCI or GFCI brk (OPEN)", wire_pill("w", "White 14/2"), "Top N bundle", status_pill("op", "OPEN"), "Viking VGCC5304BSS: 4 ft cord plugs in right base (50″–64″ N; AFCI+GFCI rec. or GFCI brk)"),
+        ("6", "Gas range", "15 A AFCI (BRN115AFCS)", wire_pill("w", "White 14/2"), "Top N bundle", status_pill("s1", "One pass"), "Viking VGCC5304BSS: 4 ft cord plugs in right-base 15 A GFCI outlet (50″–64″ N; no box behind range)"),
         ("7", "Range hood", "15 A AFCI + handle lock", wire_pill("w", "White 14/2"), "Top N bundle", status_pill("s1", "One pass"), "Zephyr Savona ZSA-E30AS: hardwired in existing hood box at 83″–86″ AFF + BRLWCS lock"),
         ("8", "Unit lights", "15 A AFCI (BRN115AFCS)", wire_pill("w", "White 14/2"), "Top N (2 1/2″)", status_pill("s1", "One pass"), "Kitchen Light Box: SW-ENTRY (draft 5× 4″ cans + P1) + Dining, Living, Bed, Hall spliced live now"),
         ("9", "Attic furnace", "Per nameplate (HVAC)", wire_pill("g", "HVAC scope"), "Top S (1″)", status_pill("hv", "HVAC"), "Carrier/Bryant attic furnace & service disconnect by HVAC contractor (filler plate until hookup)"),
@@ -1965,11 +1947,11 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         b5,
     ))
 
-    # ---------------- E-06: Kitchen West Range Wall, W2-N & Draft 5-Can + P1 Lights ----------------
+    # ---------------- E-06: Kitchen West Range Wall (W1 & W2) & Draft 5-Can + P1 Lights ----------------
     rows_e06 = [
-        ("W1", "2B · Counter #2", "9″ N of S step (4″–14″ N)", "39 1/2″ AFF (40 1/4″ subfl.)", "1-gang adjustable box / tile ring", "20 A horiz. GFCI on LINE flush in 9″ stone riser; 2×6 blocking starts at 41″ here"),
-        ("W2-N", "2B · North return", "5 3/4″ E of bare W studs (5 1/2″–6 1/2″)", "39 1/2″ AFF (40 1/4″ subfl.)", "Horiz. 1-gang plastic on 2× block", "Flush in North 1/2″ drywall (never on corner post); tape reach under 23 1/2″ pre-close"),
-        ("RG-1", "6 · Gas range", "56″ N of S step (50″–64″ N)", "12″–20″ AFF (+3/4″ subfl.)", "1-gang plastic on right base back", "Viking VGCC5304BSS 4 ft cord plugs in right base (prot. OPEN: AFCI+GFCI rec. or GFCI brk)"),
+        ("W1", "2B · Counter #2", "Left counter bay (stay near current spot)", "Field-tape spot (no height set)", "Horiz. 1-gang plastic (22 cu in)", "20 A horiz. GFCI on LINE; stays on West wall — see Kitchen Electrical & West Range Wall plans"),
+        ("W2", "2B · Counter #2", "Right counter bay (stay near current spot)", "Field-tape spot (no height set)", "Horiz. 1-gang plastic (22 cu in)", "20 A horiz. GFCI on LINE; stays on West wall (not North) — see Kitchen Electrical & West Range Wall plans"),
+        ("RG-1", "6 · Gas range", "56″ N of S step (50″–64″ N)", "12″–20″ AFF (+3/4″ subfl.)", "1-gang plastic on right base back", "15 A GFCI outlet on LINE for Viking 4 ft cord (15 A AFCI breaker BRN115AFCS; no box behind range)"),
         ("Fut. 240 V", "Conduit B path", "42″ N (clear of 0″–18″ gas bay)", "6″–18″ AFF (+3/4″ subfl.)", "Empty 1″ EMT to 4-11/16″ metal box", "Pull string + blank cover; future stranded THHN via JB-CONDUIT-B (no wire now)"),
         ("HD-1", "7 · Range hood", "33″ ± 2 1/4″ N of S step", "83″–86″ AFF (+3/4″ subfl.)", "Existing flush 1-gang set 1″ proud", "Zephyr Savona ZSA-E30AS hardwired inside chimney + BRLWCS breaker lock"),
         ("SW-ENTRY", "8 · Lights (now)", "6″ W of NE corner, North wall", "48″ AFF (48 3/4″ subfl.)", "Deep 2-gang plastic (22 / 34 cu in)", "Install box + 3× 14/2 cables before North wall closes; two plain dimmers (model OPEN)"),
@@ -1982,19 +1964,19 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b6 = f"""
     <figure>
       {svg_e06_kitchen_west_lights()}
-      <figcaption>Left &amp; Center: West range wall (1/2″ drywall meeting 1/2″ HardieBacker 500 behind range, 2×6 stone-ledge blocking 40 1/4″–45 3/4″ AFF with cleats at 43 3/4″, cables 1 1/4″+ behind stud faces) and W2-N moved onto North drywall. Right: Circuit 8 draft 5-downlight (R1: 85 1/2 W, 93 N; R2: 30 W, 93 N; R3: 30 W, 36 N; R4: 85 1/2 W, 36 N [22″+ off P1]; R5: 130 W, 36 N) + P1 (91 1/2 W, 13 N) plan.</figcaption>
+      <figcaption>Left &amp; Center: West range wall (W1 and W2 stay about where they are on the West wall and turn horizontal, no height printed; 1/2″ HardieBacker 500 runs floor-to-crown behind the range plus full width above counter, with 1/2″ drywall behind the two base cabinets and 0 stud shims; hold board closure until ledge form &amp; blocking set — see Kitchen Electrical Plan &amp; West Range Wall Plan). Right: Circuit 8 draft 5-downlight (R1: 85 1/2 W, 93 N; R2: 30 W, 93 N; R3: 30 W, 36 N; R4: 85 1/2 W, 36 N [22″+ off P1]; R5: 130 W, 36 N) + P1 (91 1/2 W, 13 N) plan.</figcaption>
     </figure>
     <table class="compact-table">
       <thead>
-        <tr><th>Box</th><th>Circuit</th><th>Station &amp; field window</th><th>Center height (+t)</th><th>Box specification</th><th>Appliance / fixture &amp; protection notes</th></tr>
+        <tr><th>Box</th><th>Circuit</th><th>Station &amp; field window</th><th>Center height</th><th>Box specification</th><th>Appliance / fixture &amp; protection notes</th></tr>
       </thead>
       <tbody>{tr_e06}</tbody>
     </table>
     """
     sheets.append(sheet_wrap(
         "E-06", 6, total,
-        "E-06 · Kitchen West stone-ledge wall, North W2-N & draft lights (2B, 6, 7 & 8)",
-        "Unbroken north-edge attic bundle (2B, 6, 7) with 39 1/2″ AFF W1 & W2-N; Circuit 8 roughs in SW-ENTRY now and sets ceiling holes after cabinets are installed.",
+        "E-06 · Kitchen West range wall (W1, W2, range, hood) & draft lights (2B, 6, 7 & 8)",
+        "Unbroken north-edge attic bundle (2B, 6, 7) with W1 and W2 horizontal on the West wall (see Kitchen Electrical Plan & West Range Wall Plan); Circuit 8 sets ceiling holes after cabinets install.",
         b6,
     ))
 
@@ -2139,14 +2121,13 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     # ---------------- E-11: Open Owner Choices & Complete Direct OEM Manual Directory ----------------
     open_rows = [
         ("1 · Top spare conduits", "Run 1 spare (Conduit B 1 1/4″ center) vs 2 spares (B + Conduit C 2 5/8″ S)", "Conduit B & JB-CONDUIT-B set; seal C KO if 1", "Two 1 1/4″ spares (B & C)"),
-        ("2 · Range protection (6)", "Opt. A: 15 A GFCI in right base + AFCI brk; Opt. B: TR outlet + GFCI/DF brk", "Right-base box (50″–64″ N) & 14/2 now", "Opt. A (per Viking manual)"),
-        ("3 · Dishwasher (Brk 4)", "24″ finished-front dishwasher (51″–75″ W; model not chosen yet)", "20 A 12/2 & left under-sink GFCI at 79″ W", "Confirm model pre-hookup"),
-        ("4 · Kitchen lights (8)", "2 plain dimmers + draft 5× 4″ cans (R1–R5) & P1 pendant (91 1/2″ W, models OPEN)", "SW-ENTRY + 3 cables pre-drywall; holes after cabs", "Plain sliders; 9″ shade"),
-        ("5 · Kitchen N & step walls", "Low/counter outlet on North / Step walls (on 1 or 2), or fixed-cabinet rule", "Settle spacing rule w/ electrician pre-drywall", "Electrician check pre-close"),
-        ("6 · Attic outlet (Brk 10)", "Opt. A: HVAC contractor installs; Opt. B: our crew runs 12/2 GFCI", "Space 10 & S-top KO reserved (attic lt HVAC)", "Option A (HVAC contractor)"),
-        ("7 · Room switches & Hall (8)", "Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds", "Neutral at switches; trace kept laundry light", "Dimmers; Hall Opt. A"),
-        ("8 · Bath T1, V1 & BLT (13)", "T1 Opt. A horiz. 13″ vs B vert. 14″; shift V1 to 6″–13″ N; BLT fixture OPEN", "Confirm V1 move & T1 box depth pre-drywall", "T1 Opt. A; V1 at 10″ N"),
-        ("9 · Closet low-volt. & runs", "Bedroom closet low-voltage cable; unmeasured 11–14 home runs & 1×2 strips", "Route low-volt. to attic; measure real runs", "Coil spare; measure runs"),
+        ("2 · Dishwasher (Brk 4)", "24″ finished-front dishwasher (51″–75″ W; model not chosen yet)", "20 A 12/2 & left under-sink GFCI at 79″ W", "Confirm model pre-hookup"),
+        ("3 · Kitchen lights (8)", "2 plain dimmers + draft 5× 4″ cans (R1–R5) & P1 pendant (91 1/2″ W, models OPEN)", "SW-ENTRY + 3 cables pre-drywall; holes after cabs", "Plain sliders; 9″ shade"),
+        ("4 · West ledge & N/step walls", "West ledge form (3 forms) & blocking (~2″ above taped W1, W2); N/step wall rule", "W1 & W2 stay on West wall (horiz.); hold West board", "Pick ledge form; check N/step"),
+        ("5 · Attic outlet (Brk 10)", "Opt. A: HVAC contractor installs; Opt. B: our crew runs 12/2 GFCI", "Space 10 & S-top KO reserved (attic lt HVAC)", "Option A (HVAC contractor)"),
+        ("6 · Room switches & Hall (8)", "Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds", "Neutral at switches; trace kept laundry light", "Dimmers; Hall Opt. A"),
+        ("7 · Bath T1, V1 & BLT (13)", "T1 Opt. A horiz. 13″ vs B vert. 14″; shift V1 to 6″–13″ N; BLT fixture OPEN", "Confirm V1 move & T1 box depth pre-drywall", "T1 Opt. A; V1 at 10″ N"),
+        ("8 · Closet low-volt. & runs", "Bedroom closet low-voltage cable; unmeasured 11–14 home runs & 1×2 strips", "Route low-volt. to attic; measure real runs", "Coil spare; measure runs"),
     ]
     tr_open = "".join(
         f"<tr><td class='nowrap'><strong>{esc(i)}</strong></td><td>{esc(op)}</td><td>{esc(sh)}</td><td class='nowrap'>{esc(rc)}</td></tr>"
@@ -2201,7 +2182,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         for r, m, req, links in manuals
     )
     b11 = f"""
-    <h2>Open owner choices (printed as OPEN with one recommendation; Disposal settled — no disposal installed)</h2>
+    <h2>Open owner choices (printed as OPEN with one recommendation; Disposal &amp; Range protection settled)</h2>
     <table class="compact-table">
       <thead><tr><th>Open item</th><th>Viable options in this set</th><th>Built now either way</th><th>Recommended</th></tr></thead>
       <tbody>{tr_open}</tbody>
@@ -2211,7 +2192,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
       <thead><tr><th>Role / circuit</th><th>Exact make &amp; model</th><th>Key electrical requirement</th><th>Project library PDFs</th></tr></thead>
       <tbody>{tr_man}</tbody>
     </table>
-    <p><strong>Old-panel retirement direction:</strong> Retire and blank all old-panel circuits except the existing <strong>laundry-closet light circuit</strong> (physical trace &amp; breaker label unverified; do not disconnect until traced; re-feed mapping of formerly reused outlets/lights unresolved). Two 10-year Kidde P3010CU alarms and the bedroom-closet low-voltage cable take 0 subpanel spaces.</p>
+    <p><strong>Old-panel retirement direction:</strong> Retire and blank all old-panel circuits except the existing <strong>laundry-closet light circuit</strong> (physical trace &amp; breaker label unverified; do not disconnect until traced; room outlets now wire on circuits 11 and 12, bathroom on 13, laundry on 14, and non-kitchen room lights join circuit 8 in the Kitchen Light Box in one pass). Two 10-year Kidde P3010CU alarms and the bedroom-closet low-voltage cable take 0 subpanel spaces.</p>
     """
     sheets.append(sheet_wrap(
         "E-11", 11, total,
@@ -2227,9 +2208,9 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("80 A feeder (electrician)", "3× #4 AWG Cu + 1× #8 AWG Cu ground in 1″ EMT into south-side KO via centered 1 3/8″ south-stud bore, plastic insulating bushing", "Electrician south-side run"),
         ("Spare EMT & fittings", "1 or 2× 10 ft of 1 1/4″ EMT (Conduit B, and C if run) + 1× 10 ft of 1″ EMT (future range wall drop), insulated connectors, steel plate strap, pull strings (A, D & #12 THHN retired)", "2 or 3 EMT sticks + fittings"),
         ("Bonded metal boxes", "1 or 2× 6×6×4″ screw-cover (B, and C if run); 4× 4-11/16″×2-1/8″ + covers (Light, Common, Bath + future range wall box); 1× 4″×2-1/8″ (stock, Laundry); ground screws; backer", "5 or 6 attic + 1 wall metal"),
-        ("Plastic wall/ceiling boxes", "20–22+ cu in 1-gang boxes (1 adjustable/stone ring at W1; MSB1G 18 1/2 cu in on 1-cable ends only), 3× deep 2-gang (32–34 cu in), 2× 4″ round sconce (1 1/2″+ deep), 5× 4″ IC JA8 cans + metal P1 box", "Verify onsite stock first"),
-        ("Eaton BR pigtail breakers", "BRP20L125G on site; 5× BRN120AFCS (1, 2, 4, 11, 12), 3–4× BRN115AFCS (5, 7, 8, +6 Opt. A), 2–3× BRN120A1CS/115A1CS (3, 14, +6 Opt. B), 1× BR120 (13), 1× BRLWCS (#7), filler plates", "12 owner breakers + lock"),
-        ("Devices, Wagos & framing", "8–9× 20 A GFTR2, 1–2× 15 A GFTR1, 12× 20 A TR, MS-VPS2H, plain switches/dimmers, 2× Kidde P3010CU; Wago 221-412/413/415; 1/16″ nail plates, fire caulk, 2×6 ledge & 2×4 crown blocking, 1×2 wood guard strips", "Measure runs / verify stock"),
+        ("Plastic wall/ceiling boxes", "20–22+ cu in 1-gang boxes (MSB1G 18 1/2 cu in on 1-cable ends only), 3× deep 2-gang (32–34 cu in), 2× 4″ round sconce (1 1/2″+ deep), 5× 4″ IC JA8 cans + metal P1 box", "Verify onsite stock first"),
+        ("Eaton BR pigtail breakers", "BRP20L125G on site; 5× BRN120AFCS (1, 2, 4, 11, 12), 4× BRN115AFCS (5, 6, 7, 8), 2× BRN120A1CS (3, 14), 1× BR120 (13), 1× BRLWCS (#7), filler plates", "12 owner breakers + lock"),
+        ("Devices, Wagos & framing", "8× 20 A GFTR2, 2× 15 A GFTR1 (5, 6), 12× 20 A TR, MS-VPS2H, plain switches/dimmers, 2× Kidde P3010CU; Wago 221-412/413/415; 1/16″ nail plates, fire caulk, West ledge blocking (OPEN) & 2×4 crown blocking, 1×2 wood guard strips", "Measure runs / verify stock"),
     ]
     tr_to = "".join(
         f"<tr><td class='nowrap'><strong>{esc(k)}</strong></td><td>{esc(d)}</td><td class='nowrap'><strong>{esc(q)}</strong></td></tr>"
@@ -2245,8 +2226,8 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
       <div class="callout">
         <strong>Pre-close check — Kitchen, blocking &amp; subpanel bay:</strong>
         <ul>
-          <li>Subfloor build-up <strong>+t (~3/4″)</strong> confirmed; E1/E2/S1/S2 at <strong>42″ AFF</strong>; W1 &amp; W2-N (5 3/4″ E of bare W studs, taped reach under 23 1/2″) at <strong>39 1/2″ AFF</strong>; under-sink 2-gang at <strong>78 1/2″–80″ W</strong>.</li>
-          <li>East <strong>13″–27 1/2″ N × 53″–77″ AFF</strong> screw-free; flat 2×4 crown blocking (13″–27 1/2″ N) &amp; West 2×6 stone-ledge blocking (40 1/4″–45 3/4″, 41″ at W1) set; cables 1 1/4″+ behind stud faces.</li>
+          <li>Subfloor build-up <strong>+t (~3/4″)</strong> confirmed; E1/E2/S1/S2 at <strong>42″ AFF</strong>; West range wall <strong>W1 &amp; W2</strong> stay near current West-wall spots (made horizontal, field-taped — see Kitchen Electrical Plan &amp; West Range Wall Plan); under-sink 2-gang at <strong>78 1/2″–80″ W</strong>.</li>
+          <li>East <strong>13″–27 1/2″ N × 53″–77″ AFF</strong> screw-free; flat 2×4 crown blocking (13″–27 1/2″ N); West <strong>1/2″ HardieBacker</strong> floor-to-crown behind range + full width above counter (1/2″ drywall behind base cabinets; hold board until ledge form &amp; blocking set); cables 1 1/4″+ behind stud faces.</li>
           <li>SW-ENTRY + 3 cables roughed in; <strong>no kitchen ceiling light holes</strong> until cabinets are in. Keep Dining subpanel stud-bay collar open for south-side feeder &amp; top spares.</li>
         </ul>
       </div>
@@ -2273,7 +2254,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unit 4 Electrical · Builder Plan (Rev R15 · EN)</title>
+  <title>Unit 4 Whole-Unit Electrical · Builder Plan (EN)</title>
   <style>{CSS}</style>
   <link rel="stylesheet" href="{esc(vendor_prefix)}/u4-live-ai-widget.css">
   <link rel="stylesheet" href="{esc(vendor_prefix)}/u4-pin-dragger.css">
