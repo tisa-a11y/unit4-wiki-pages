@@ -1,3 +1,9 @@
+# SAVE POINT · Unit 4 Whole-Unit Electrical Master Sheets · Rev R15 (WIP Single-Pass Redraw on `electrical-r15-one-pass-redraw`) & Rev R14 History · 16 Dec 2026
+
+> **WIP Save Point (`unit4-ehd`, branch `electrical-r15-one-pass-redraw`):** Redrawing whole-unit electrical master sheets (`E-01`–`E-12`), `plans/whole-unit-electrical/`, `plans/dining-subpanel/`, and `#electrical` from Rev R14 (two-stage split) to **Rev R15 (whole unit wired and connected in one pass)** per owner record `to-triage/2026-12-16_tisa_owner_Dining-Subpanel-Single-Pass-Whole-Unit-Wiring-Greenlight` (`1rzzSULsNphPz4y6OJRxOF7OVI3eF47iwAvMDYSS2yR8`), `electrical/SPEC.md` Rev R15, and root handoff `03 Audits/2026-12-16_Root_Electrical-R15-One-Pass-Redraw_Handoff-to-Antigravity.md`. Rev R14 files below remain untouched on disk as history.
+
+---
+
 # SAVE POINT · Unit 4 Whole-Unit Electrical Master Sheets · Rev R14 (EN + ES Published) & Legacy Panel View · 10 Dec 2026
 
 Date (`date -u`): `2026-12-10T16:00:00Z` (`2026-12-10` PT · Published `Rev R14` EN + ES 12-sheet Builder Plan on `main`, bead `unit4-jbo`).
