@@ -92,15 +92,28 @@ def txt(
     anchor: str = "middle",
     halo: bool = True,
     halo_col: str = PAPER,
+    bg: bool = False,
 ) -> str:
-    stroke = (
-        f' paint-order="stroke" stroke="{halo_col}" stroke-width="4.2" stroke-linejoin="round"'
-        if halo
-        else ""
-    )
-    return (
+    _ = halo
+    fw_std = 700 if fw >= 650 else 400
+    t_el = (
         f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" '
-        f'font-size="{fs:g}" font-weight="{fw}" fill="{fill}"{stroke}>{esc(s)}</text>'
+        f'font-size="{fs:g}" font-weight="{fw_std}" fill="{fill}">{esc(s)}</text>'
+    )
+    if not bg:
+        return t_el
+    w = len(s) * fs * 0.57 + 5.0
+    h = fs * 1.14
+    ry = y - fs * 0.86
+    if anchor == "start":
+        rx = x - 2.5
+    elif anchor == "end":
+        rx = x - w + 2.5
+    else:
+        rx = x - w / 2.0
+    return (
+        f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        f'rx="2" fill="{halo_col}" fill-opacity="0.90"/>{t_el}'
     )
 
 
@@ -177,10 +190,9 @@ def svg_e01_unit_plan() -> str:
     lbl.append(txt(X(243), Y(18), "Tub", fs=10.5, fw=650, fill="#355861", halo=False))
     # Laundry WashTower
     g.append(f'<rect x="{X(284):.1f}" y="{Y(8):.1f}" width="{27*s:.1f}" height="{28*s:.1f}" fill="#e4e7ee" stroke="{METAL_LINE}" stroke-dasharray="3 2"/>')
-    # Attic Hatch, 24" OSB Walkway, Attic Furnace overhead outline
+    # Attic Hatch and 24" OSB Walkway (attic furnace, outlet & lights removed from electrical plan)
     g.append(f'<polyline points="{pts([(112, 74), (168, 74), (168, 232)])}" fill="none" stroke="#cdb688" stroke-width="8" stroke-linecap="square" opacity="0.4"/>')
     g.append(f'<rect x="{X(100):.1f}" y="{Y(56):.1f}" width="{24*s:.1f}" height="{36*s:.1f}" fill="{RUST_SOFT}" stroke="{RUST}" stroke-width="1.6" stroke-dasharray="4 2"/>')
-    g.append(f'<rect x="{X(154):.1f}" y="{Y(242):.1f}" width="{28*s:.1f}" height="{26*s:.1f}" fill="#ece9f2" stroke="{METAL_LINE}" stroke-width="1.2" stroke-dasharray="3 2"/>')
 
     # Door openings
     for dx0, dy0, dw, dh in [
@@ -274,14 +286,14 @@ def svg_e01_unit_plan() -> str:
 
     # Breaker 12 outlets
     b12_pts = [
-        ("O-1", 252, 144, 10, 16, "start"),
+        ("O-1", 252, 144, 13, 15, "start"),
         ("O-2", 172, 295, 0, 17, "middle"),
         ("O-3", 270, 295, 0, 17, "middle"),
         ("H1", 236, 139, -10, -8, "end"),
     ]
     for oid, ox_i, oy_i, dx, dy, anc in b12_pts:
         g.append(outlet_sym(X(ox_i), Y(oy_i), PURPLE_RUN, True))
-        lbl.append(txt(X(ox_i) + dx, Y(oy_i) + dy, oid, fs=11, fw=800, fill=PURPLE_RUN, anchor=anc))
+        lbl.append(txt(X(ox_i) + dx, Y(oy_i) + dy, oid, fs=11, fw=800, fill=PURPLE_RUN, anchor=anc, bg=(oid == "O-1")))
 
     for bx_i, by_i in [(210, 48), (277, 73), (264, 86)]:
         g.append(outlet_sym(X(bx_i), Y(by_i), TEAL, False))
@@ -297,37 +309,35 @@ def svg_e01_unit_plan() -> str:
     # Clean Leader Lines in Open Space
     g.append(f'<line x1="{X(143):.1f}" y1="{Y(225):.1f}" x2="{X(122):.1f}" y2="{Y(254):.1f}" stroke="{RUST}" stroke-width="1.3"/>')
     g.append(f'<line x1="{X(152):.1f}" y1="{Y(221):.1f}" x2="{X(126):.1f}" y2="{Y(274):.1f}" stroke="{AMBER}" stroke-width="1.2"/>')
-    g.append(f'<line x1="{X(154):.1f}" y1="{Y(256):.1f}" x2="{X(128):.1f}" y2="{Y(293):.1f}" stroke="{METAL_LINE}" stroke-width="1.1" stroke-dasharray="2 2"/>')
     g.append(f'<line x1="{X(285):.1f}" y1="{Y(136):.1f}" x2="{X(298):.1f}" y2="{Y(112):.1f}" stroke="{AMBER}" stroke-width="1.2"/>')
     g.append(f'<line x1="{X(258):.1f}" y1="{Y(31):.1f}" x2="{X(202):.1f}" y2="{Y(18):.1f}" stroke="{AMBER}" stroke-width="1.2"/>')
     g.append(f'<line x1="{X(297):.1f}" y1="{Y(69):.1f}" x2="{X(297):.1f}" y2="{Y(-4):.1f}" stroke="{AMBER}" stroke-width="1.2" stroke-dasharray="2 2"/>')
 
     # Top Label Layer
     lbl.append(txt(X(110), Y(49), "Landing", fs=11.5, fw=650, fill=MUTED))
-    lbl.append(txt(X(110), Y(101), "24×36 Hatch (hold)", fs=10.8, fw=750, fill=RUST))
+    lbl.append(txt(X(110), Y(96), "24×36 Hatch (hold)", fs=10.5, fw=750, fill=RUST, bg=True))
     lbl.append(txt(X(89), Y(165), "Kitchen", fs=13.5, fw=800, fill=TEAL_DARK))
     lbl.append(txt(X(89), Y(178), "One pass (#1–#8)", fs=11, fw=700, fill=TEAL_DARK))
-    lbl.append(txt(X(236), Y(66), "Bath #13", fs=11.5, fw=750, fill=TEAL_DARK))
-    lbl.append(txt(X(296), Y(50), "Laundry", fs=10.2, fw=750, fill=TEAL_DARK))
-    lbl.append(txt(X(296), Y(62), "(#14)", fs=10.2, fw=750, fill=TEAL_DARK))
+    lbl.append(txt(X(236), Y(66), "Bath #11", fs=11.5, fw=750, fill=TEAL_DARK))
+    lbl.append(txt(X(296), Y(50), "Laundry", fs=9.4, fw=750, fill=TEAL_DARK, bg=True, halo_col="#eef3f1"))
+    lbl.append(txt(X(296), Y(62), "(#12)", fs=9.8, fw=750, fill=TEAL_DARK))
     lbl.append(txt(X(198), Y(114), "Hallway", fs=12, fw=700))
 
     lbl.append(txt(X(416), Y(52), "Bedroom", fs=13.5, fw=800))
-    lbl.append(txt(X(416), Y(67), "Leg 11A: B3 to B1, B2", fs=10.8, fw=700, fill=BLUE_RUN))
+    lbl.append(txt(X(416), Y(67), "Leg 9A: B3 to B1, B2", fs=10.8, fw=700, fill=BLUE_RUN))
 
-    lbl.append(txt(X(241), Y(206), "Dining room", fs=13.5, fw=800))
-    lbl.append(txt(X(241), Y(221), "Leg 12A: O-1 to O-2, O-3", fs=10.6, fw=700, fill=PURPLE_RUN))
+    lbl.append(txt(X(246), Y(206), "Dining room", fs=13.5, fw=800))
+    lbl.append(txt(X(248), Y(221), "Leg 10A: O-1 to O-2, O-3", fs=10.4, fw=700, fill=PURPLE_RUN))
 
     lbl.append(txt(X(424), Y(210), "Living room", fs=13.5, fw=800))
-    lbl.append(txt(X(424), Y(225), "Leg 11B: LN-1 to LS-W, LS-E", fs=10.8, fw=700, fill=BLUE_RUN))
+    lbl.append(txt(X(424), Y(225), "Leg 9B: LN-1 to LS-W, LS-E", fs=10.8, fw=700, fill=BLUE_RUN))
 
     # Open SW Courtyard Callouts (shifted inward so left edge stays 20px+ inside x=0)
     lbl.append(txt(X(120), Y(257), "Dining Subpanel (80 A S.)", fs=10.8, fw=800, fill=RUST, anchor="end"))
     lbl.append(txt(X(124), Y(277), "Light Box & Box B (+C)", fs=10.6, fw=750, fill=AMBER, anchor="end"))
-    lbl.append(txt(X(126), Y(296), "Attic furnace above (#9)", fs=10.4, fw=650, fill=MUTED, anchor="end"))
 
     # Attic J-Box Callouts
-    lbl.append(txt(X(300), Y(111), "Box JB-COMMON", fs=10.8, fw=800, fill=AMBER, anchor="start"))
+    lbl.append(txt(X(300), Y(111), "Box JB-COMMON", fs=10.8, fw=800, fill=AMBER, anchor="start", bg=True))
     lbl.append(txt(X(199), Y(18), "Box JB-BATH", fs=10.8, fw=800, fill=AMBER, anchor="end"))
     lbl.append(txt(X(297), Y(-8), "Box JB-LAUNDRY", fs=10.5, fw=800, fill=AMBER))
 
@@ -344,10 +354,10 @@ def svg_e01_unit_plan() -> str:
 
     leg_lines = [
         (70, TEAL, "", "arrTeal", "Kitchen 1–8 & lights"),
-        (92, BLUE_RUN, "", "arrBlue", "Brk 11 attic hops (6)"),
-        (114, PURPLE_RUN, "", "arrPurp", "Brk 12 attic hops (4)"),
+        (92, BLUE_RUN, "", "arrBlue", "Brk 9 attic hops (6)"),
+        (114, PURPLE_RUN, "", "arrPurp", "Brk 10 attic hops (4)"),
         (136, TEAL, "4 3", "arrTeal", "Room lights (#8 live)"),
-        (158, AMBER, "", "arrAmb", "11–14 12/2 home runs"),
+        (158, AMBER, "", "arrAmb", "9–12 12/2 home runs"),
     ]
     for ly, col, dsh, mk, ltxt in leg_lines:
         da = f' stroke-dasharray="{dsh}"' if dsh else ""
@@ -370,7 +380,7 @@ def svg_e01_unit_plan() -> str:
     g.append(txt(596, 321, "Attic spine above Hall/Dining", fs=10.6, fw=600, fill=MUTED, anchor="start", halo=False))
     g.append(txt(596, 335, "is a shared physical pathway,", fs=10.6, fw=600, fill=MUTED, anchor="start", halo=False))
     g.append(txt(596, 349, "never a shared circuit or", fs=10.6, fw=650, fill=INK, anchor="start", halo=False))
-    g.append(txt(596, 363, "neutral: 11–14 each pull", fs=10.6, fw=650, fill=INK, anchor="start", halo=False))
+    g.append(txt(596, 363, "neutral: 9–12 each pull", fs=10.6, fw=650, fill=INK, anchor="start", halo=False))
     g.append(txt(596, 376, "their own 12/2 to panel now.", fs=10.6, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
 
     # Bottom Scale & Summary Strip [18..772, y=388..434]
@@ -380,7 +390,7 @@ def svg_e01_unit_plan() -> str:
         tx = 32 + ft_tick * 12 * s
         g.append(f'<line x1="{tx:.1f}" y1="408" x2="{tx:.1f}" y2="420" stroke="{INK}" stroke-width="1.8"/>')
         g.append(txt(tx, 403, f"{ft_tick} ft", fs=10.8, fw=700, halo=False))
-    g.append(txt(180, 407, "One pass active now: Kitchen 1 to 8 + rooms 11 to 14 + room lights on 8 wired and landed in NM-B.", fs=11.2, fw=750, fill=TEAL_DARK, anchor="start", halo=False))
+    g.append(txt(180, 407, "One pass active now: Kitchen 1 to 8 + rooms 9 to 12 + room lights on 8 wired and landed in NM-B.", fs=11.2, fw=750, fill=TEAL_DARK, anchor="start", halo=False))
     g.append(txt(180, 424, "80 A feeder enters south-side KO (1″ EMT); 1 or 2 top 1 1/4″ EMT spares (B, and C if run; A & D retired).", fs=11.1, fw=650, fill=INK, anchor="start", halo=False))
 
     g.append("</svg>")
@@ -392,8 +402,8 @@ def svg_e01_unit_plan() -> str:
 #       (panelRomexSvg + panelBackSvg + atticRow — identical geometry & exits)
 # ---------------------------------------------------------------------------
 def svg_ke_panel_romex_front() -> str:
-    """Exact port of plans/kitchen-electrical/goes.js panelRomexSvg() (480x384)."""
-    return """<svg role="img" aria-label="Front of Dining Subpanel from dining room: South left (80 A feeder high, 2A/4/5 lower), North right (3 and 1 lower), top spare conduits C (if 2nd spare) and B plus HVAC, 8 Lights, 11 to 14 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Front of Dining Subpanel from dining room</title><g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">
+    """One-pass Dining Subpanel front view (480x384; 1-12 active, 13-20 spares, 0 attic HVAC)."""
+    return """<svg role="img" aria-label="Front of Dining Subpanel from dining room: South left (80 A feeder high, 2A/4/5 lower), North right (3 and 1 lower), top spare conduits C (if 2nd spare) and B plus 8 Lights, 9 to 12 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Front of Dining Subpanel from dining room</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
   <text class="ke-label" x="240" y="14" text-anchor="middle">Front · from dining room (65″ AFF center)</text>
   <text class="ke-tiny" x="240" y="27" text-anchor="middle">(from the kitchen: north is left)</text>
   <rect x="148" y="116" width="184" height="10" fill="#e8d9b5" stroke="#7a5a2a"/>
@@ -419,9 +429,6 @@ def svg_ke_panel_romex_front() -> str:
   <path d="M178 276 L146 276" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="272" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="280" text-anchor="end">5 · Disposal</text>
   <path d="M302 232 L334 232" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="228" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="236" text-anchor="start">3 · Fridge</text>
   <path d="M302 264 L334 264" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="260" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="268" text-anchor="start">1 · East counters</text>
-  <path d="M185 148 L185 101" fill="none" stroke="#98a8a4" stroke-width="2" stroke-dasharray="6 4"/>
-  <path d="M189 148 L189 101" fill="none" stroke="#98a8a4" stroke-width="2" stroke-dasharray="6 4"/>
-  <text class="ke-tiny" x="178" y="105" text-anchor="end">HVAC</text>
   <path d="M204 148 L204 78" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="200" y="144" width="8" height="5" fill="#35524d"/>
   <path d="M204 78 L192 78" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="188" y="82" text-anchor="end">C · 1 1/4″ EMT · OPEN 2nd</text>
   <path d="M236 148 L236 44" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="232" y="144" width="8" height="5" fill="#35524d"/>
@@ -432,7 +439,7 @@ def svg_ke_panel_romex_front() -> str:
   <path d="M271 148 L271 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M277 148 L277 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M280 148 L280 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
-  <path d="M281 82 L286 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="290" y="86" text-anchor="start">11–14 · 4 cables, 2 holes</text>
+  <path d="M281 82 L286 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="290" y="86" text-anchor="start">9–12 · 4 cables, 2 holes</text>
   <path d="M288 148 L288 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M292 148 L292 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M296 148 L296 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
@@ -447,8 +454,8 @@ def svg_ke_panel_romex_front() -> str:
 
 
 def svg_ke_panel_back() -> str:
-    """Exact port of plans/kitchen-electrical/goes.js panelBackSvg() (480x384)."""
-    return """<svg role="img" aria-label="Back of Dining Subpanel seen from the kitchen: North on the left (3 and 1 lower), South on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 11 to 14, 8 Lights, spare conduits B and C and HVAC; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Back of Dining Subpanel seen from the kitchen</title><g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">
+    """One-pass Dining Subpanel back view from kitchen (480x384; 1-12 active, 13-20 spares, 0 attic HVAC)."""
+    return """<svg role="img" aria-label="Back of Dining Subpanel seen from the kitchen: North on the left (3 and 1 lower), South on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 9 to 12, 8 Lights, spare conduits B and C; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Back of Dining Subpanel seen from the kitchen</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
   <text class="ke-label" x="240" y="14" text-anchor="middle">Back · seen from kitchen</text>
   <text class="ke-tiny" x="240" y="27" text-anchor="middle">(from the kitchen: north is left)</text>
   <rect x="148" y="116" width="184" height="10" fill="#e8d9b5" stroke="#7a5a2a"/>
@@ -485,16 +492,13 @@ def svg_ke_panel_back() -> str:
   <path d="M203 148 L203 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M209 148 L209 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M212 148 L212 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
-  <path d="M199 82 L194 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="190" y="86" text-anchor="end">11–14 · 4 cables, 2 holes</text>
+  <path d="M199 82 L194 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="190" y="86" text-anchor="end">9–12 · 4 cables, 2 holes</text>
   <path d="M224 148 L224 62" fill="none" stroke="#15766a" stroke-width="2.4"/>
   <path d="M224 62 L212 62" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="208" y="66" text-anchor="end">8 · Lights</text>
   <path d="M244 148 L244 44" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="240" y="144" width="8" height="5" fill="#35524d"/>
   <path d="M244 44 L256 44" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="260" y="48" text-anchor="start">B · 1 1/4″ EMT · future range</text>
   <path d="M276 148 L276 78" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="272" y="144" width="8" height="5" fill="#35524d"/>
   <path d="M276 78 L288 78" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="292" y="82" text-anchor="start">C · 1 1/4″ EMT · OPEN 2nd</text>
-  <path d="M291 148 L291 101" fill="none" stroke="#98a8a4" stroke-width="2" stroke-dasharray="6 4"/>
-  <path d="M295 148 L295 101" fill="none" stroke="#98a8a4" stroke-width="2" stroke-dasharray="6 4"/>
-  <text class="ke-tiny" x="302" y="105" text-anchor="start">HVAC</text>
   <path d="M260 298 L260 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="257" y="295" width="6" height="5" fill="#35524d"/>
   <path d="M282 298 L282 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="279" y="295" width="6" height="5" fill="#35524d"/>
   <text class="ke-tiny" x="292" y="320" text-anchor="start">Existing bottom cables stay</text>
@@ -505,8 +509,8 @@ def svg_ke_panel_back() -> str:
 
 
 def svg_ke_attic_row() -> str:
-    """Exact port of plans/kitchen-electrical/goes.js atticRow() (560x358)."""
-    return """<svg role="img" aria-label="Subpanel from the dining room: 80 A feeder enters the South (left) side; spare conduits B (future range) and C (OPEN 2nd) and light cable 8 leave the top; circuits 11 to 14 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed." viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg"><title>Attic backer board and top-plate holes above Dining Subpanel</title><g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">
+    """Above-panel attic backer board & top-plate view (560x358; 9-12 direct home runs)."""
+    return """<svg role="img" aria-label="Subpanel from the dining room: 80 A feeder enters the South (left) side; spare conduits B (future range) and C (OPEN 2nd) and light cable 8 leave the top; circuits 9 to 12 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed." viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg"><title>Attic backer board and top-plate holes above Dining Subpanel</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
   <rect x="12" y="23" width="536" height="110" fill="#efe4c8" stroke="#b59a63"/>
   <rect x="12" y="151" width="536" height="12" fill="#e8d9b5" stroke="#7a5a2a"/>
   <rect x="196" y="185" width="166" height="62" rx="3" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"/>
@@ -532,7 +536,7 @@ def svg_ke_attic_row() -> str:
   <rect x="286" y="88" width="36" height="31" rx="3" fill="#fff7df" stroke="#35524d" stroke-width="1.6" stroke-dasharray="4 3"/><text class="ke-label" x="304" y="108.5" text-anchor="middle">Lt</text>
   <path d="M246 48 L236 48" fill="none" stroke="#35524d" stroke-width="1.2"/><text class="ke-tiny" x="232" y="52" text-anchor="end">B · 1 1/4″ EMT · future range</text>
   <path d="M196 104 L186 104" fill="none" stroke="#35524d" stroke-width="1.2"/><text class="ke-tiny" x="182" y="108" text-anchor="end">C · 1 1/4″ EMT · OPEN 2nd</text>
-  <path d="M356 48 L366 48" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="370" y="52" text-anchor="start">11–14 · 4 × 12/2</text><text class="ke-tiny" x="370" y="66" text-anchor="start">2 per hole, to</text><text class="ke-tiny" x="370" y="80" text-anchor="start">their attic boxes</text>
+  <path d="M356 48 L366 48" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="370" y="52" text-anchor="start">9–12 · 4 × 12/2</text><text class="ke-tiny" x="370" y="66" text-anchor="start">2 per hole, to</text><text class="ke-tiny" x="370" y="80" text-anchor="start">their attic boxes</text>
   <path d="M322 104 L332 104" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="370" y="108" text-anchor="start">Lt: 4 room lights</text><text class="ke-tiny" x="370" y="122" text-anchor="start">spliced live now</text>
   <text class="ke-tag" x="280" y="302" text-anchor="middle">Conduits A and D: not installed</text>
   <text class="ke-tiny" x="280" y="317" text-anchor="middle">OPEN: 1 or 2 spare conduits (B alone, or B and C)</text>
@@ -641,9 +645,9 @@ def svg_e04_kitchen_east_full() -> str:
     o.append(outlet_sym(EX(45), Y(42), TEAL, True))
     o.append(outlet_sym(EX(78), Y(12), BLUE_RUN, False))
 
-    o.append(txt(EX(9.5), Y(48.5), "E1 (#1)", fs=11.2, fw=800, fill=TEAL_DARK))
-    o.append(txt(EX(44), Y(48.5), "E2 (#1)", fs=11.2, fw=800, fill=TEAL_DARK))
-    o.append(txt(EX(74), Y(11), "Ref (#3)", fs=11.5, fw=800, fill=BLUE_RUN, anchor="start"))
+    o.append(txt(EX(14.5), Y(48.5), "E1 (#1)", fs=10.8, fw=800, fill=TEAL_DARK, bg=True))
+    o.append(txt(EX(44), Y(48.5), "E2 (#1)", fs=11.2, fw=800, fill=TEAL_DARK, bg=True))
+    o.append(txt(EX(74.5), Y(11), "Ref (#3)", fs=11.0, fw=800, fill=BLUE_RUN, anchor="start", bg=True))
 
     # Left Vertical Height Axis (AFF — 42" counter height!)
     for h_val in (0, 12, 24, 34, 42, 53, 77, 121.5):
@@ -743,7 +747,7 @@ def svg_e05_kitchen_south_full() -> str:
 
     # Window & Rear Door
     o.append(f'<rect x="{SX(73):.1f}" y="{Y(86):.1f}" width="{34*s:.1f}" height="{40*s:.1f}" fill="#dfeef2" stroke="#567881" stroke-width="1.5"/>')
-    o.append(txt(SX(90), Y(66), "Window (46″ sill)", fs=11.3, fw=700, fill="#355861"))
+    o.append(txt(SX(90), Y(66), "Window (46″ sill)", fs=9.5, fw=700, fill="#355861"))
     o.append(f'<rect x="{SX(116):.1f}" y="{Y(84):.1f}" width="{28*s:.1f}" height="{84*s:.1f}" fill="#e6eff1" stroke="#5b7c85" stroke-dasharray="5 3"/>')
     o.append(txt(SX(130), Y(48), "Rear door", fs=11.3, fw=700, fill="#3b5b63"))
     o.append(txt(SX(130), Y(40), "+ casing", fs=10.8, fw=650, fill="#3b5b63"))
@@ -779,8 +783,8 @@ def svg_e05_kitchen_south_full() -> str:
     o.append(outlet_sym(SX(55), Y(42), TEAL, True))
     o.append(f'<rect x="{SX(79)-8:.1f}" y="{Y(15)-4:.1f}" width="16" height="8" rx="1.5" fill="{BLUE_RUN}" stroke="#fff" stroke-width="1.2"/>')
 
-    o.append(txt(SX(31), Y(49.5), "S1 (#2A)", fs=11.5, fw=800, fill=TEAL_DARK))
-    o.append(txt(SX(55.5), Y(49.5), "S2 (#2A)", fs=11.5, fw=800, fill=TEAL_DARK))
+    o.append(txt(SX(31.5), Y(49.5), "S1 (#2A)", fs=11.2, fw=800, fill=TEAL_DARK, bg=True))
+    o.append(txt(SX(55.5), Y(49.5), "S2 (#2A)", fs=11.2, fw=800, fill=TEAL_DARK, bg=True))
     o.append(txt(SX(83), Y(26.5), "2-gang 79″", fs=10.3, fw=800, fill=BLUE_RUN, anchor="start"))
     o.append(txt(SX(83), Y(19.5), "(#4, #5)", fs=10.1, fw=750, fill=BLUE_RUN, anchor="start"))
 
@@ -898,8 +902,8 @@ def svg_e06_kitchen_west_lights() -> str:
     o.append(outlet_sym(WX(56), Y(14), BLUE_RUN, True))
     o.append(jbox_sym(WX(42), Y(8), 9.5))
 
-    o.append(txt(WX(9), Y(52.5), "W1", fs=10.2, fw=800, fill=TEAL_DARK))
-    o.append(txt(WX(57), Y(52.5), "W2", fs=10.2, fw=800, fill=TEAL_DARK))
+    o.append(txt(WX(4.5), Y(52.5), "W1", fs=10.0, fw=800, fill=TEAL_DARK, anchor="start", bg=True))
+    o.append(txt(WX(62.5), Y(52.5), "W2", fs=10.0, fw=800, fill=TEAL_DARK, anchor="end", bg=True))
 
     # Left AFF Height Axis (no height printed for W1/W2 or ledge!)
     for hv in (0, 14, 36, 67.5, 84.5, 121.5):
@@ -997,7 +1001,7 @@ def svg_e06_kitchen_west_lights() -> str:
     o.append(txt(KX(55.5) + 10, KY(221) + 4, "P1 (91 1/2″ W)", fs=10.0, fw=800, fill=PURPLE_RUN, anchor="start"))
 
     o.append(txt(KX(143), ky0 - 8, "SW-ENTRY: 2 plain dimmers (6″ W of NE, 48″ AFF)", fs=10.2, fw=750, fill=TEAL_DARK, anchor="end"))
-    o.append(txt(KX(138), KY(183), "Kitchen Light Box", fs=9.8, fw=750, fill=AMBER, anchor="end"))
+    o.append(txt(KX(138), KY(183), "Kitchen Light Box", fs=9.5, fw=750, fill=AMBER, anchor="end", bg=True))
     o.append(txt(442, 304, "Draft spots: drill no ceiling holes & set no P1 box until", fs=9.8, fw=750, fill=RUST, anchor="start", halo=False))
     o.append(txt(442, 319, "ceiling drywall & cabinets install (only SW-ENTRY + 3 cables", fs=9.7, fw=650, fill=INK, anchor="start", halo=False))
     o.append(txt(442, 334, "now). Old main light, flush mounts & 87″ pendant cancelled.", fs=9.7, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
@@ -1011,11 +1015,11 @@ def svg_e06_kitchen_west_lights() -> str:
 # ---------------------------------------------------------------------------
 def svg_e07_breaker11_plan_and_band() -> str:
     W, H = 780, 336
-    o = [svg_open(W, H, "Breaker 11 Living Room and Bedroom zoomed plan with doors, closet, box-to-box attic hops, and 4-inch trim-band detail")]
+    o = [svg_open(W, H, "Breaker 9 Living Room and Bedroom zoomed plan with doors, closet, box-to-box attic hops, and 4-inch trim-band detail")]
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f4f7f5" rx="4"/>')
 
     o.append(f'<rect x="10" y="10" width="474" height="316" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
-    o.append(txt(22, 28, "Breaker 11 box-to-box attic daisy chains (North up, equal scale)", fs=12.6, fw=800, anchor="start", halo=False))
+    o.append(txt(22, 28, "Breaker 9 box-to-box attic daisy chains (North up, equal scale)", fs=12.6, fw=800, anchor="start", halo=False))
 
     s = 0.85
     ox, oy = 128.0 - 270 * s, 46.0
@@ -1065,12 +1069,12 @@ def svg_e07_breaker11_plan_and_band() -> str:
     ]:
         o.append(outlet_sym(X(xi), Y(yi), col, True))
 
-    o.append(txt(X(326.7), Y(46), "Closet", fs=8.8, fw=700, fill=WOOD_LINE, halo=False))
+    o.append(txt(X(326.7), Y(46), "Closet", fs=7.8, fw=700, fill=WOOD_LINE, halo=False))
     o.append(txt(X(283), Y(106), "Hall", fs=10.2, fw=650, fill=MUTED))
     o.append(txt(X(399), Y(275), "Fireplace", fs=10.5, fw=700, fill=WOOD_LINE))
     o.append(txt(X(282), Y(262), "No-box", fs=10.5, fw=750, fill=RUST, anchor="end"))
     o.append(txt(X(282), Y(274), "pocket", fs=10.5, fw=750, fill=RUST, anchor="end"))
-    o.append(txt(X(274), Y(146), "Box JB-COMMON", fs=10.8, fw=800, fill=AMBER, anchor="end"))
+    o.append(txt(X(268), Y(146), "Box JB-COMMON", fs=10.6, fw=800, fill=AMBER, anchor="end"))
 
     o.append(txt(X(340), Y(119), "Hop 1 (24 ft)", fs=10.5, fw=750, fill=BLUE_RUN))
     o.append(txt(X(366), Y(66), "Hop 2 (31 ft)", fs=10.5, fw=750, fill=BLUE_RUN, anchor="start"))
@@ -1080,7 +1084,7 @@ def svg_e07_breaker11_plan_and_band() -> str:
     o.append(txt(X(350), Y(214), "Hop 2 (39 ft)", fs=10.5, fw=750, fill=TEAL_DARK, anchor="start"))
     o.append(txt(X(402), Y(251), "Hop 3 (28 ft)", fs=10.5, fw=750, fill=TEAL_DARK))
 
-    o.append(txt(X(404), Y(126), "B3 (reused)", fs=11, fw=800, fill=BLUE_RUN, anchor="start"))
+    o.append(txt(X(404), Y(126), "B3 (reused)", fs=10.8, fw=800, fill=BLUE_RUN, anchor="start", bg=True))
     o.append(txt(X(356), Y(-7), "B1", fs=11.5, fw=800, fill=BLUE_RUN))
     o.append(txt(X(424), Y(-7), "B2", fs=11.5, fw=800, fill=BLUE_RUN))
     o.append(txt(X(422), Y(157), "LN-1", fs=11.5, fw=800, fill=TEAL_DARK, anchor="start"))
@@ -1130,11 +1134,11 @@ def svg_e07_breaker11_plan_and_band() -> str:
 # ---------------------------------------------------------------------------
 def svg_e08_breaker12_plan() -> str:
     W, H = 780, 316
-    o = [svg_open(W, H, "Breaker 12 Dining Room and Hallway zoomed plan with doors and box-to-box attic hops at equal scale")]
+    o = [svg_open(W, H, "Breaker 10 Dining Room and Hallway zoomed plan with doors and box-to-box attic hops at equal scale")]
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f4f7f5" rx="4"/>')
 
     o.append(f'<rect x="10" y="10" width="430" height="296" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
-    o.append(txt(22, 28, "Breaker 12 box-to-box attic runs (North up, equal scale)", fs=12.6, fw=800, anchor="start", halo=False))
+    o.append(txt(22, 28, "Breaker 10 box-to-box attic runs (North up, equal scale)", fs=12.6, fw=800, anchor="start", halo=False))
 
     s = 0.94
     ox, oy = 128.0 - 138 * s, 44.0 - 52 * s
@@ -1181,25 +1185,25 @@ def svg_e08_breaker12_plan() -> str:
     ]:
         o.append(outlet_sym(X(xi), Y(yi), col, True))
 
-    o.append(txt(X(243), Y(71), "Bath (#13)", fs=10.5, fw=650, fill=MUTED, halo=False))
+    o.append(txt(X(243), Y(71), "Bath (#11)", fs=10.5, fw=650, fill=MUTED, halo=False))
     o.append(txt(X(237), Y(98), "Bath door", fs=9.8, fw=650, fill=MUTED))
-    o.append(txt(X(221), Y(292), "Built-in hutch", fs=10.5, fw=700, fill=WOOD_LINE, halo=False))
+    o.append(txt(X(221), Y(292), "Built-in hutch", fs=9.2, fw=700, fill=WOOD_LINE, halo=False))
     o.append(txt(X(138), Y(211), "Dining Subpanel", fs=11, fw=750, fill=RUST, anchor="end"))
     o.append(txt(X(138), Y(225), "(no West outlets)", fs=10.5, fw=650, fill=RUST, anchor="end"))
-    o.append(txt(X(304), Y(110), "Box JB-COMMON", fs=10.8, fw=800, fill=AMBER, anchor="start"))
+    o.append(txt(X(309), Y(110), "Box JB-COMMON", fs=10.6, fw=800, fill=AMBER, anchor="start"))
 
     o.append(txt(X(258), Y(115), "Hall leg (19 ft)", fs=10.5, fw=750, fill=BLUE_RUN))
-    o.append(txt(X(282), Y(175), "Hop 1", fs=9.8, fw=750, fill=PURPLE_RUN, anchor="middle"))
+    o.append(txt(X(276), Y(175), "Hop 1", fs=9.6, fw=750, fill=PURPLE_RUN, anchor="middle", bg=True))
     o.append(txt(X(206), Y(180), "Hop 2 (31 ft)", fs=10.3, fw=750, fill=PURPLE_RUN))
     o.append(txt(X(225), Y(253), "Hop 3 (25 ft)", fs=10.5, fw=750, fill=PURPLE_RUN))
 
     o.append(txt(X(229), Y(131), "H1", fs=11.5, fw=800, fill=BLUE_RUN, anchor="end"))
-    o.append(txt(X(262), Y(158), "O-1", fs=11.2, fw=800, fill=PURPLE_RUN, anchor="end"))
+    o.append(txt(X(251), Y(158), "O-1", fs=10.8, fw=800, fill=PURPLE_RUN, anchor="end", bg=True))
     o.append(txt(X(172), Y(312), "O-2", fs=11.5, fw=800, fill=PURPLE_RUN))
     o.append(txt(X(272), Y(312), "O-3", fs=11.5, fw=800, fill=PURPLE_RUN))
 
     o.append(f'<rect x="450" y="10" width="320" height="296" rx="4" fill="{PAPER}" stroke="{LINE}"/>')
-    o.append(txt(464, 29, "Breaker 12 & closed-plaster craft rules", fs=12.8, fw=800, anchor="start", halo=False))
+    o.append(txt(464, 29, "Breaker 10 & closed-plaster craft rules", fs=12.8, fw=800, anchor="start", halo=False))
     b12_notes = [
         ("1. Separate stud bays for O-1 and H1:", PURPLE_RUN, 750),
         ("   O-1 (Dining North pier) and H1 (Hall facing Bath)", INK, 600),
@@ -1217,7 +1221,7 @@ def svg_e08_breaker12_plan() -> str:
         ("   conductors test dead and are pulled back.", INK, 650),
         ("5. Trim-band datum & JB-COMMON live splice:", INK, 750),
         ("   Center 2″ above existing 9 1/2″ baseboard (no +t);", INK, 600),
-        ("   splice 12A+12B on Wago 221-413 to Space 12 now.", TEAL_DARK, 700),
+        ("   splice 10A+10B on Wago 221-413 to Space 10 now.", TEAL_DARK, 700),
     ]
     ny = 51
     for ntxt, ncol, nfw in b12_notes:
@@ -1259,7 +1263,7 @@ def svg_e09_bath_and_laundry_measured() -> str:
     o.append(txt(BX(72), Y(8), "Tub", fs=11, fw=750, fill="#355861", halo=False))
 
     o.append(f'<rect x="{BX(20):.1f}" y="{Y(96):.1f}" width="{36*s:.1f}" height="{96*s:.1f}" fill="url(#noBoxHatch)" stroke="{RUST}" stroke-width="1.3" stroke-dasharray="4 2"/>')
-    o.append(txt(BX(38), Y(86), "36″ tub zone", fs=10.2, fw=750, fill=RUST))
+    o.append(txt(BX(38), Y(86), "36″ tub zone", fs=9.0, fw=750, fill=RUST, bg=True))
 
     o.append(f'<rect x="{BX(6):.1f}" y="{Y(50):.1f}" width="{7*s:.1f}" height="{4*s:.1f}" fill="{MINT_ZONE}" stroke="{TEAL}" stroke-width="1.2"/>')
     o.append(outlet_sym(BX(9.5), Y(48), TEAL, True))
@@ -1267,11 +1271,11 @@ def svg_e09_bath_and_laundry_measured() -> str:
     o.append(f'<rect x="{BX(14.88):.1f}" y="{Y(73.62):.1f}" width="{15.75*s:.1f}" height="{23.62*s:.1f}" rx="12" fill="{TEAL_SOFT}" stroke="{TEAL_DARK}" stroke-width="1.5"/>')
     o.append(txt(BX(22.75), Y(59), "B19", fs=10.5, fw=800, fill=TEAL_DARK, halo=False))
 
-    for st_s, slb in [(7.5, "B20-R"), (38.0, "B20-L")]:
+    for st_s, slb, anc_s, dx_s in [(7.5, "B20-R", "start", -8), (38.0, "B20-L", "middle", 0)]:
         o.append(f'<circle cx="{BX(st_s):.1f}" cy="{Y(65):.1f}" r="4.5" fill="{TEAL}" stroke="#fff" stroke-width="1.1"/>')
-        o.append(txt(BX(st_s), Y(72.5), slb, fs=9.8, fw=800, fill=TEAL_DARK))
+        o.append(txt(BX(st_s) + dx_s, Y(72.5), slb, fs=9.4, fw=800, fill=TEAL_DARK, anchor=anc_s, bg=True))
 
-    o.append(txt(BX(1.5), Y(35), "V1 safe", fs=9.8, fw=800, fill=TEAL_DARK, anchor="start"))
+    o.append(txt(BX(1.5), Y(35), "V1 safe", fs=8.8, fw=800, fill=TEAL_DARK, anchor="start"))
     o.append(txt(BX(24.5), Y(46.5), "×", fs=12.5, fw=800, fill=RUST, halo=False))
     o.append(txt(BX(54), Y(26), "× old 24 1/2″", fs=9.5, fw=750, fill=RUST, anchor="end"))
 
@@ -1431,9 +1435,9 @@ def svg_e10_attic_hall_and_one_pass() -> str:
     o.append(txt(22, 164, "One-pass live splices & direct NM-B home runs (Conduits A & D and THHN transition retired)", fs=12.4, fw=800, anchor="start", halo=False))
 
     for cy_b, cnm, htxt in [
-        (176, "JB-COMMON (32 5/8 / 42)", "2× 12/2 (#11, #12)"),
-        (206, "JB-BATH (22 1/2 / 42)", "1× 12/2 (#13)"),
-        (236, "JB-LAUNDRY (13 1/2 / 30 1/4)", "1× 12/2 (#14)"),
+        (176, "JB-COMMON (32 5/8 / 42)", "2× 12/2 (#9, #10)"),
+        (206, "JB-BATH (22 1/2 / 42)", "1× 12/2 (#11)"),
+        (236, "JB-LAUNDRY (13 1/2 / 30 1/4)", "1× 12/2 (#12)"),
         (264, "Light Box (29 / 42 cu in)", "1× 14/2 (#8 + 4 rms)"),
     ]:
         col_b = TEAL if "Light" in cnm else AMBER
@@ -1447,7 +1451,7 @@ def svg_e10_attic_hall_and_one_pass() -> str:
     # Top-Plate & Clamps Gate Box [358..556]
     o.append(f'<rect x="358" y="176" width="198" height="104" rx="4" fill="#fbf4e2" stroke="{WOOD_LINE}" stroke-width="1.6"/>')
     o.append(txt(457, 194, "North-half top plate & clamps", fs=11.4, fw=800, fill=WOOD_LINE, halo=False))
-    o.append(txt(457, 211, "• 11–14: 2 fire-caulked holes", fs=10.5, fw=700, halo=False))
+    o.append(txt(457, 211, "• 9–12: 2 fire-caulked holes", fs=10.5, fw=700, halo=False))
     o.append(txt(457, 226, "  (2 cables/hole, 2× 2-cable clamps)", fs=10.1, fw=650, fill=MUTED, halo=False))
     o.append(txt(457, 243, "• #8 Light: own 3/4″ hole + clamp", fs=10.4, fw=700, fill=TEAL_DARK, halo=False))
     o.append(txt(457, 260, "• 2B, 6, 7: N edge 1″ hole + clamp", fs=10.4, fw=700, fill=TEAL_DARK, halo=False))
@@ -1458,11 +1462,11 @@ def svg_e10_attic_hall_and_one_pass() -> str:
     # Dining Subpanel Box [588..758]
     o.append(f'<rect x="588" y="176" width="170" height="104" rx="4" fill="{METAL}" stroke="{INK}" stroke-width="1.8"/>')
     o.append(txt(673, 195, "Dining Subpanel", fs=12.0, fw=800, halo=False))
-    o.append(txt(673, 212, "Land 1–8 & 11–14 now", fs=10.8, fw=750, fill=TEAL_DARK, halo=False))
+    o.append(txt(673, 212, "Land 1–12 now", fs=10.8, fw=750, fill=TEAL_DARK, halo=False))
     o.append(txt(673, 228, "South KO: 80 A feeder", fs=10.6, fw=750, fill=RUST, halo=False))
     o.append(txt(673, 244, "(3× #4 + #8 Cu, 1″ EMT)", fs=10.0, fw=650, fill=MUTED, halo=False))
     o.append(txt(673, 260, "Main-lug-only (80 A brk", fs=10.0, fw=650, halo=False))
-    o.append(txt(673, 274, "downstairs; 15–20 spare)", fs=10.0, fw=650, halo=False))
+    o.append(txt(673, 274, "downstairs; 13–20 spare)", fs=10.0, fw=650, halo=False))
 
     o.append("</svg>")
     return "".join(o)
@@ -1496,7 +1500,7 @@ html, body {
   margin: 0;
   padding: 0;
   background: transparent;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 10.4pt;
   line-height: 1.24;
   color: var(--ink);
@@ -1555,12 +1559,12 @@ html, body {
   padding: 1px 7px;
   border-radius: 3px;
   font-size: 9.3pt;
-  font-weight: 750;
+  font-weight: 700;
 }
 h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 15.8pt;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.015em;
   margin: 3px 0 2px;
@@ -1568,7 +1572,7 @@ h1 {
 }
 h2 {
   font-size: 10.4pt;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.16;
   margin: 4px 0 2px;
   color: var(--teal-dark);
@@ -1609,8 +1613,8 @@ figure svg {
   margin: 0 auto;
 }
 .ke-label { font-size: 14.2px; font-weight: 700; }
-.ke-small, .ke-tag { font-size: 13px; font-weight: 650; }
-.ke-tiny { font-size: 12px; font-weight: 600; }
+.ke-small, .ke-tag { font-size: 13px; font-weight: 700; }
+.ke-tiny { font-size: 12px; font-weight: 400; }
 figcaption {
   font-size: 9.2pt;
   color: var(--muted);
@@ -1648,7 +1652,7 @@ th, td {
 thead th {
   background: #e6efec;
   color: var(--ink);
-  font-weight: 750;
+  font-weight: 700;
   border-bottom: 1.5px solid var(--teal);
 }
 tbody tr:nth-child(even) { background: #f8fbf9; }
@@ -1754,7 +1758,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b1 = f"""
     <figure>
       {svg_e01_unit_plan()}
-      <figcaption>Architectural floor plan from above (North up, equal horizontal and vertical scale). Every active branch circuit (1 to 8 and 11 to 14, plus all four non-kitchen room-light feeds joining Circuit 8 in the Kitchen Light Box) is pulled, spliced, and landed in NM-B cable in one pass before walls close.</figcaption>
+      <figcaption>Architectural floor plan from above (North up, equal horizontal and vertical scale). Every active branch circuit (spaces 1 to 12, plus all four non-kitchen room-light feeds joining Circuit 8 in the Kitchen Light Box) is pulled, spliced, and landed in NM-B cable in one pass before walls close.</figcaption>
     </figure>
     <div class="two">
       <div class="callout hold">
@@ -1771,8 +1775,8 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
             <tr><td><strong>E-02, E-03</strong></td><td>Dining Subpanel knockouts, back view, 1–2 spares &amp; 1–20 directory</td><td>1 to 20</td></tr>
             <tr><td><strong>E-04, E-05</strong></td><td>Kitchen East fridge wall (42″ AFF) &amp; South 33″ sink run</td><td>1, 2A, 3, 4, 5</td></tr>
             <tr><td><strong>E-06</strong></td><td>Kitchen West range wall (W1, W2) &amp; draft 5-can + P1 lights</td><td>2B, 6, 7, 8</td></tr>
-            <tr><td><strong>E-07, E-08</strong></td><td>Room daisy chains &amp; 4″ horizontal trim band (one pass)</td><td>11, 12</td></tr>
-            <tr><td><strong>E-09, E-10</strong></td><td>Bath, Laundry, 5 (or 6) metal attic boxes, room lights &amp; roles</td><td>13, 14, 8</td></tr>
+            <tr><td><strong>E-07, E-08</strong></td><td>Room daisy chains &amp; 4″ horizontal trim band (one pass)</td><td>9, 10</td></tr>
+            <tr><td><strong>E-09, E-10</strong></td><td>Bath, Laundry, 5 (or 6) metal attic boxes, room lights &amp; roles</td><td>11, 12, 8</td></tr>
             <tr><td><strong>E-11, E-12</strong></td><td>Open owner choices, OEM manuals, one-pass takeoff &amp; checks</td><td>All</td></tr>
           </tbody>
         </table>
@@ -1782,7 +1786,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     sheets.append(sheet_wrap(
         "E-01", 1, total,
         "E-01 · Whole-unit electrical floor plan, one-pass scope and sheet index",
-        "Twelve-sheet Whole-Unit Electrical Builder Plan: two-stage split, Conduits A and D, and THHN transition splices are retired; spaces 1 to 8 and 11 to 14 wire and land in one pass.",
+        "Twelve-sheet Whole-Unit Electrical Builder Plan: two-stage split, Conduits A and D, and THHN transition splices are retired; spaces 1 to 12 wire and land in one pass, with spaces 13 to 20 as eight open spares.",
         b1,
     ))
 
@@ -1792,11 +1796,11 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("Lower south side", "Circuits 2A, 4, 5 (30″ row)", "Left from Dining, right from Kitchen: three listed NM connectors spaced 2″+ vertically; 1/16″ nail plates", "3 NM"),
         ("South side (2 5/8″ down)", "80 A main feeder (1″ EMT)", "3× #4 + 1× #8 Cu through centered 1 3/8″ bore in 13″ N south stud, plastic insulating bushing (never north)", "1 EMT"),
         ("Top, north edge (1″ from N)", "Range bundle: 2B, 6, 7", "3-cable listed snap-on connector into one fire-caulked 1″ top-plate hole (unbroken across attic)", "1 NM"),
-        ("Top, north half (1″–4″ N)", "Circuits 11, 12, 13, 14", "Four Yellow 12/2 home runs in two listed 2-cable NM clamps & two fire-caulked top-plate holes (2/hole)", "2 NM"),
+        ("Top, north half (1″–4″ N)", "Circuits 9, 10, 11, 12", "Four Yellow 12/2 home runs in two listed 2-cable NM clamps & two fire-caulked top-plate holes (2/hole)", "2 NM"),
         ("Top, north-inner (~2 1/2″ N)", "Circuit 8 unit lights", "White 14/2 in listed connector via 3/4″ hole straight to Kitchen Light Box (4-11/16″ metal, 42 cu in)", "1 NM"),
         ("Top, center (7 1/8″)", "Conduit B (1 1/4″ EMT)", "Primary empty spare to JB-CONDUIT-B (6×6×4″ metal, 144 cu in, pull string) for future 240 V range", "1 EMT"),
         ("Top, south-ctr (2 5/8″ S)", "Conduit C (1 1/4″ EMT, OPEN)", "Second empty spare to JB-CONDUIT-C (6×6×4″ metal, 144 cu in); seal KO if only 1 spare run (A & D retired)", "0 or 1"),
-        ("Top S (1″) & Bottom KOs", "9 & 10 HVAC · Bottom cables", "Top south reserved for HVAC contractor (filler plates now); existing bottom cables stay in listed clamps", "HVAC / as run"),
+        ("Top S (1″) & Bottom KOs", "Closed top S · Bottom cables", "Top south 1/2–3/4″ factory KOs stay closed; existing bottom cables stay in listed clamps", "As run"),
     ]
     tr_e02 = "".join(
         f"<tr><td class='nowrap'><strong>{esc(w)}</strong></td><td class='nowrap'>{esc(c)}</td><td>{esc(d)}</td><td class='nowrap'>{esc(n)}</td></tr>"
@@ -1851,15 +1855,14 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("6", "Gas range", "15 A AFCI (BRN115AFCS)", wire_pill("w", "White 14/2"), "Top N bundle", status_pill("s1", "One pass"), "Viking VGCC5304BSS: 4 ft cord plugs in right-base 15 A GFCI outlet (50″–64″ N; no box behind range)"),
         ("7", "Range hood", "15 A AFCI + handle lock", wire_pill("w", "White 14/2"), "Top N bundle", status_pill("s1", "One pass"), "Zephyr Savona ZSA-E30AS: hardwired in existing hood box at 83″–86″ AFF + BRLWCS lock"),
         ("8", "Unit lights", "15 A AFCI (BRN115AFCS)", wire_pill("w", "White 14/2"), "Top N (2 1/2″)", status_pill("s1", "One pass"), "Kitchen Light Box: SW-ENTRY (draft 5× 4″ cans + P1) + Dining, Living, Bed, Hall spliced live now"),
-        ("9", "Attic furnace", "Per nameplate (HVAC)", wire_pill("g", "HVAC scope"), "Top S (1″)", status_pill("hv", "HVAC"), "Carrier/Bryant attic furnace & service disconnect by HVAC contractor (filler plate until hookup)"),
-        ("10", "Attic outlet", "OPEN: HVAC or crew", wire_pill("g", "OPEN owner"), "Top S (1″)", status_pill("op", "OPEN"), "120 V GFCI service outlet within 25 ft of furnace; attic utility light by contractors"),
-        ("11", "Rooms A", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Living (LN-1, LS-W, LS-E) + Bedroom (B3, B1, B2) horiz., spliced in JB-COMMON to Space 11 now"),
-        ("12", "Rooms B", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Dining (O-1, O-2, O-3; no West panel-wall outlets) + Hall H1, spliced in JB-COMMON to Space 12 now"),
-        ("13", "Bathroom", "20 A thermal-mag (BR120)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces, BLT, BFAN), JB-BATH to Space 13 now"),
-        ("14", "Laundry", "20 A Dual-Func. (BRN120A1CS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "LG WKG101HVA WashTower 20 A duplex at 18″ AFF back wall, JB-LAUNDRY (or unbroken) to Space 14"),
-        ("15, 17", "Spare pair L", "Open 2-pole pair (left)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Left-bank 240 V pair (future 240 V range via 1 1/4″ Conduit B after 80 A feeder load check)"),
-        ("16, 18", "Spare pair R", "Open 2-pole pair (right)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Right-bank 240 V pair grouped at bottom of bus (filler plates installed)"),
-        ("19, 20", "Spares bot.", "Two open single spaces", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Bottom spaces (6 open spares 15–20; smoke/CO alarms & closet low-voltage take 0 spaces)"),
+        ("9", "Rooms A", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Living (LN-1, LS-W, LS-E) + Bedroom (B3, B1, B2) horiz., spliced in JB-COMMON to Space 9 now"),
+        ("10", "Rooms B", "20 A AFCI (BRN120AFCS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Dining (O-1, O-2, O-3; no West panel-wall outlets) + Hall H1, spliced in JB-COMMON to Space 10 now"),
+        ("11", "Bathroom", "20 A thermal-mag (BR120)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces, BLT, BFAN), JB-BATH to Space 11 now"),
+        ("12", "Laundry", "20 A Dual-Func. (BRN120A1CS)", wire_pill("y", "Yellow 12/2"), "Top N (2 holes)", status_pill("s1", "One pass"), "LG WKG101HVA WashTower 20 A duplex at 18″ AFF back wall, JB-LAUNDRY (or unbroken) to Space 12"),
+        ("13, 15", "Spare pair L1", "Open 2-pole pair (left)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Left-bank 240 V pair (future 240 V range via 1 1/4″ Conduit B after 80 A feeder load check)"),
+        ("14, 16", "Spare pair R1", "Open 2-pole pair (right)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Right-bank 240 V pair grouped at bottom of bus (filler plates installed)"),
+        ("17, 19", "Spare pair L2", "Open 2-pole pair (left)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Second left-bank 240 V pair grouped at bottom of bus (filler plates installed)"),
+        ("18, 20", "Spare pair R2", "Open 2-pole pair (right)", wire_pill("g", "Conduit B / C"), "Top EMT", status_pill("hv", "Spare"), "Bottom spaces (8 open spares 13–20 for up to four 2-pole breakers; alarms & low-voltage take 0 spaces)"),
     ]
     tr_e03 = "".join(
         f"<tr><td class='nowrap'><strong>{sp}</strong></td><td>{esc(nm)}</td>"
@@ -1889,7 +1892,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     sheets.append(sheet_wrap(
         "E-03", 3, total,
         "E-03 · Complete 1 to 20 Dining Subpanel breaker directory",
-        "Gap-free 1 to 20 single-pass schedule: 1 to 8 kitchen & unit lights, 9 and 10 HVAC contractor, 11 to 14 rooms landed directly in Yellow 12/2 now, and 15 to 20 open spares.",
+        "Gap-free 1 to 20 single-pass schedule: 1 to 8 kitchen & unit lights, 9 to 12 rooms, bathroom & laundry landed directly in Yellow 12/2 now, and 13 to 20 eight open spares.",
         b3,
     ))
 
@@ -1984,14 +1987,14 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         b6,
     ))
 
-    # ---------------- E-07: Breaker 11 (Living & Bedroom — One Pass) ----------------
+    # ---------------- E-07: Breaker 9 (Living & Bedroom — One Pass) ----------------
     rows_e07 = [
-        ("B3", "11A · Hop 1 (24 ft)", "Bedroom South wall", "Existing baseboard spot (tape)", "Existing spot, horiz.", "Replace old box w/ 20+ cu in old-work plastic once old wire dead"),
-        ("B1", "11A · Hop 2 (31 ft)", "Bedroom North headboard", "Start 14 1/16″ E of closet (10″–28″ E)", "4″ band (~11 1/2″ off floor)", "West bedside; center 2″ above existing 9 1/2″ base (5/8″ clear)"),
-        ("B2", "11A · Hop 3 (24 ft)", "Bedroom North headboard", "Start 14 1/16″ W of NE (10″–28″ W)", "4″ band (~11 1/2″ off floor)", "East bedside; mirrors B1 across 122 1/8″ headboard wall"),
-        ("LN-1", "11B · Hop 1 (27 ft)", "Living North wall", "Start ~70″ E of hall door (58″–84″ E)", "4″ band (~11 1/2″ off floor)", "Offset at least 1 stud bay from B3; clear of 33″ pocket cavity"),
-        ("LS-W", "11B · Hop 2 (39 ft)", "Living South (170″ taped)", "West pier ctr (24″–76″ E of SW)", "4″ band (~11 1/2″ off floor)", "West of fireplace; attic drill-down w/ fire caulk or local patch"),
-        ("LS-E", "11B · Hop 3 (28 ft)", "Living South (170″ taped)", "East pier ctr (12″–48″ E of firepl.)", "4″ band (~11 1/2″ off floor)", "East of fireplace; end of Living leg (East bay stays clear)"),
+        ("B3", "9A · Hop 1 (24 ft)", "Bedroom South wall", "Existing baseboard spot (tape)", "Existing spot, horiz.", "Replace old box w/ 20+ cu in old-work plastic once old wire dead"),
+        ("B1", "9A · Hop 2 (31 ft)", "Bedroom North headboard", "Start 14 1/16″ E of closet (10″–28″ E)", "4″ band (~11 1/2″ off floor)", "West bedside; center 2″ above existing 9 1/2″ base (5/8″ clear)"),
+        ("B2", "9A · Hop 3 (24 ft)", "Bedroom North headboard", "Start 14 1/16″ W of NE (10″–28″ W)", "4″ band (~11 1/2″ off floor)", "East bedside; mirrors B1 across 122 1/8″ headboard wall"),
+        ("LN-1", "9B · Hop 1 (27 ft)", "Living North wall", "Start ~70″ E of hall door (58″–84″ E)", "4″ band (~11 1/2″ off floor)", "Offset at least 1 stud bay from B3; clear of 33″ pocket cavity"),
+        ("LS-W", "9B · Hop 2 (39 ft)", "Living South (170″ taped)", "West pier ctr (24″–76″ E of SW)", "4″ band (~11 1/2″ off floor)", "West of fireplace; attic drill-down w/ fire caulk or local patch"),
+        ("LS-E", "9B · Hop 3 (28 ft)", "Living South (170″ taped)", "East pier ctr (12″–48″ E of firepl.)", "4″ band (~11 1/2″ off floor)", "East of fireplace; end of Living leg (East bay stays clear)"),
     ]
     tr_e07 = "".join(
         f"<tr><td><strong>{esc(i)}</strong></td><td class='nowrap'>{esc(hp)}</td><td class='nowrap'>{esc(w)}</td><td>{esc(st)}</td><td class='nowrap'>{esc(h)}</td><td>{esc(n)}</td></tr>"
@@ -2000,7 +2003,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b7 = f"""
     <figure>
       {svg_e07_breaker11_plan_and_band()}
-      <figcaption>Breaker 11 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Bedroom leg 11A (79 ft) and Living leg 11B (94 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 11 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
+      <figcaption>Breaker 9 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Bedroom leg 9A (79 ft) and Living leg 9B (94 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 9 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
     </figure>
     <table class="compact-table">
       <thead>
@@ -2011,17 +2014,17 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     """
     sheets.append(sheet_wrap(
         "E-07", 7, total,
-        "E-07 · Breaker 11 (one pass): Living Room & Bedroom daisy chains",
-        "Six horizontal 20 A tamper-resistant outlets on two box-to-box attic legs from JB-COMMON, spliced through to Space 11 in the same pass.",
+        "E-07 · Breaker 9 (one pass): Living Room & Bedroom daisy chains",
+        "Six horizontal 20 A tamper-resistant outlets on two box-to-box attic legs from JB-COMMON, spliced through to Space 9 in the same pass.",
         b7,
     ))
 
-    # ---------------- E-08: Breaker 12 (Dining & Hallway H1 — One Pass) ----------------
+    # ---------------- E-08: Breaker 10 (Dining & Hallway H1 — One Pass) ----------------
     rows_e08 = [
-        ("O-1", "12A · Hop 1 (18 ft)", "Dining North wall", "Start ~73 3/8″ E of NW (62″–86″ E pier)", "4″ band (~11 1/2″ off floor)", "East of Hall-Dining doorway; keep at least 1 stud bay offset from H1"),
-        ("O-2", "12A · Hop 2 (31 ft)", "Dining South wall", "West pier ctr (12″–34″ E of SW corner)", "4″ band (~11 1/2″ off floor)", "West of built-in hutch; tape real hutch edge before cutting"),
-        ("O-3", "12A · Hop 3 (25 ft)", "Dining South wall", "East pier ctr (12″–30″ E of hutch)", "4″ band (~11 1/2″ off floor)", "East of built-in hutch; clear of 33″ pocket-door cavity"),
-        ("H1", "12B · Hall leg (19 ft)", "Hallway facing Bath", "Across from Bath door (~78″–96″ E of Kit.)", "4″ band above existing base", "Hallway wall opposite Bath door; original 9 1/2″ baseboard kept"),
+        ("O-1", "10A · Hop 1 (18 ft)", "Dining North wall", "Start ~73 3/8″ E of NW (62″–86″ E pier)", "4″ band (~11 1/2″ off floor)", "East of Hall-Dining doorway; keep at least 1 stud bay offset from H1"),
+        ("O-2", "10A · Hop 2 (31 ft)", "Dining South wall", "West pier ctr (12″–34″ E of SW corner)", "4″ band (~11 1/2″ off floor)", "West of built-in hutch; tape real hutch edge before cutting"),
+        ("O-3", "10A · Hop 3 (25 ft)", "Dining South wall", "East pier ctr (12″–30″ E of hutch)", "4″ band (~11 1/2″ off floor)", "East of built-in hutch; clear of 33″ pocket-door cavity"),
+        ("H1", "10B · Hall leg (19 ft)", "Hallway facing Bath", "Across from Bath door (~78″–96″ E of Kit.)", "4″ band above existing base", "Hallway wall opposite Bath door; original 9 1/2″ baseboard kept"),
     ]
     tr_e08 = "".join(
         f"<tr><td><strong>{esc(i)}</strong></td><td class='nowrap'>{esc(hp)}</td><td class='nowrap'>{esc(w)}</td><td>{esc(st)}</td><td class='nowrap'>{esc(h)}</td><td>{esc(n)}</td></tr>"
@@ -2030,7 +2033,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b8 = f"""
     <figure>
       {svg_e08_breaker12_plan()}
-      <figcaption>Breaker 12 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Dining leg 12A (O-1 to O-2 to O-3, ~74 ft) and Hallway leg 12B (H1, ~19 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 12 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
+      <figcaption>Breaker 10 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Dining leg 10A (O-1 to O-2 to O-3, ~74 ft) and Hallway leg 10B (H1, ~19 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 10 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
     </figure>
     <table>
       <thead>
@@ -2045,20 +2048,20 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     """
     sheets.append(sheet_wrap(
         "E-08", 8, total,
-        "E-08 · Breaker 12 (one pass): Dining Room & Hallway H1 daisy chains",
-        "Four horizontal 20 A tamper-resistant outlets on two legs from JB-COMMON (three in Dining with West subpanel wall kept clear, plus Hallway H1), landed on Space 12 now.",
+        "E-08 · Breaker 10 (one pass): Dining Room & Hallway H1 daisy chains",
+        "Four horizontal 20 A tamper-resistant outlets on two legs from JB-COMMON (three in Dining with West subpanel wall kept clear, plus Hallway H1), landed on Space 10 now.",
         b8,
     ))
 
-    # ---------------- E-09: Bathroom (#13) & Laundry (#14) — One Pass ----------------
+    # ---------------- E-09: Bathroom (#11) & Laundry (#12) — One Pass ----------------
     rows_e09 = [
-        ("V1", "13 · Branch 1 (18 ft)", "Bath West wall", "10″ N target (6″–13″ N safe zone)", "48″ AFF", "1-gang plastic (22 cu in)", "20 A slim GFCI (GFTR2); feeds BFAN on LOAD (clears 20″–56″ tub zone & B19)"),
-        ("BFAN", "13 · From V1 LOAD (14 ft)", "Bath NW ceiling", "12 1/2″ E of W, 15″ S of N", "121 1/2″", "Integral fan j-box", "Panasonic WhisperSense FV-0511VQC1 (motion + humidity)"),
-        ("T1", "13 · Branch 2 (22 ft)", "Bath East wall", "73 7/16″ S of tub (68″–78″ S)", "13″ A / 14″ B", "1-gang plastic (2 7/8″ build)", "20 A slim GFCI on LINE (bidet; leg roughed in); Opt. A horiz. / B vert. OPEN"),
-        ("BSW", "13 · Branch 3 (16 ft)", "South East pier", "16 5/16″ W of SE (12″–20″ W)", "48″ AFF", "Deep 2-gang plastic (32 cu in)", "Gang 1: Lutron MS-VPS2H (white lead to neutral); Gang 2: B20 switch"),
-        ("BLT", "13 · From BSW G1 (16 ft)", "Bath ceiling", "36 1/16″ E of W, 45″ S of N", "121 1/2″", "Southwire MSBFAN (24 cu in)", "Main ceiling fixture (model not chosen yet), switched by MS-VPS2H"),
-        ("B20-R / L", "13 · From BSW G2 (26 ft)", "Bath West wall", "7 1/2″ N (R) & 38″ N (L)", "65″ AFF", "Two 4″ round plastic (1 1/2″+ deep)", "AllModern Evelien sconces (R/L facing mirror, 18+ cu in), 4× GE T10 LEDs"),
-        ("LAUN", "14 · To Space 14 now", "Laundry East back", "18 1/8″ S ctr (14″–22″ S)", "18″ AFF (+3/4″)", "Roughed-in 1-gang (stays)", "Plain 20 A TR duplex for LG WKG101HVA; JB-LAUNDRY (or unbroken) to BRN120A1CS"),
+        ("V1", "11 · Branch 1 (18 ft)", "Bath West wall", "10″ N target (6″–13″ N safe zone)", "48″ AFF", "1-gang plastic (22 cu in)", "20 A slim GFCI (GFTR2); feeds BFAN on LOAD (clears 20″–56″ tub zone & B19)"),
+        ("BFAN", "11 · From V1 LOAD (14 ft)", "Bath NW ceiling", "12 1/2″ E of W, 15″ S of N", "121 1/2″", "Integral fan j-box", "Panasonic WhisperSense FV-0511VQC1 (motion + humidity)"),
+        ("T1", "11 · Branch 2 (22 ft)", "Bath East wall", "73 7/16″ S of tub (68″–78″ S)", "13″ A / 14″ B", "1-gang plastic (2 7/8″ build)", "20 A slim GFCI on LINE (bidet; leg roughed in); Opt. A horiz. / B vert. OPEN"),
+        ("BSW", "11 · Branch 3 (16 ft)", "South East pier", "16 5/16″ W of SE (12″–20″ W)", "48″ AFF", "Deep 2-gang plastic (32 cu in)", "Gang 1: Lutron MS-VPS2H (white lead to neutral); Gang 2: B20 switch"),
+        ("BLT", "11 · From BSW G1 (16 ft)", "Bath ceiling", "36 1/16″ E of W, 45″ S of N", "121 1/2″", "Southwire MSBFAN (24 cu in)", "Main ceiling fixture (model not chosen yet), switched by MS-VPS2H"),
+        ("B20-R / L", "11 · From BSW G2 (26 ft)", "Bath West wall", "7 1/2″ N (R) & 38″ N (L)", "65″ AFF", "Two 4″ round plastic (1 1/2″+ deep)", "AllModern Evelien sconces (R/L facing mirror, 18+ cu in), 4× GE T10 LEDs"),
+        ("LAUN", "12 · To Space 12 now", "Laundry East back", "18 1/8″ S ctr (14″–22″ S)", "18″ AFF (+3/4″)", "Roughed-in 1-gang (stays)", "Plain 20 A TR duplex for LG WKG101HVA; JB-LAUNDRY (or unbroken) to BRN120A1CS"),
     ]
     tr_e09 = "".join(
         f"<tr><td class='nowrap'><strong>{esc(d)}</strong></td><td>{esc(c)}</td><td>{esc(w)}</td><td>{esc(s)}</td><td class='nowrap'>{esc(h)}</td><td>{esc(bx)}</td><td>{esc(n)}</td></tr>"
@@ -2067,7 +2070,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b9 = f"""
     <figure>
       {svg_e09_bath_and_laundry_measured()}
-      <figcaption>Measured interior elevations and Bathroom locator at equal X and Y scale. Circuit 13 (20 A BR120, AFCI-exempt bathroom branch per CEC 210.12(B), ~112 ft in-room Yellow 12/2) splices live in JB-BATH on Wago 221-415 to the Space 13 home run (measure run); Circuit 14 (18″ AFF WashTower only) splices in JB-LAUNDRY or runs unbroken to Space 14 now.</figcaption>
+      <figcaption>Measured interior elevations and Bathroom locator at equal X and Y scale. Circuit 11 (20 A BR120, AFCI-exempt bathroom branch per CEC 210.12(B), ~112 ft in-room Yellow 12/2) splices live in JB-BATH on Wago 221-415 to the Space 11 home run (measure run); Circuit 12 (18″ AFF WashTower only) splices in JB-LAUNDRY or runs unbroken to Space 12 now.</figcaption>
     </figure>
     <table class="compact-table">
       <thead>
@@ -2081,7 +2084,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     """
     sheets.append(sheet_wrap(
         "E-09", 9, total,
-        "E-09 · Breakers 13 & 14 (one pass): Bathroom and Laundry elevations",
+        "E-09 · Breakers 11 & 12 (one pass): Bathroom and Laundry elevations",
         "Measured Bathroom West vanity wall (0″–96″ prohibited 36″ tub zone and safe 6″–13″ N V1 zone), East Toilet T1 options, Bath plan locator, and 18″ AFF Laundry outlet.",
         b9,
     ))
@@ -2091,9 +2094,9 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("JB-CONDUIT-B", "Above panel (top ctr B)", "6″×6″×4″ screw-cover metal", "144", "0 (17 1/2)", "Empty now (future 3× #6 + 1× #10 range: 3×5 + 2 1/2; resize CEC 314.28 if #4+)", "Pull string, blank cover"),
         ("JB-CONDUIT-C (OPEN)", "Above panel (2 5/8″ S)", "6″×6″×4″ screw-cover metal", "144", "0", "Installed if 2 top spares are run (OPEN: 1 or 2 spares; seal KO if 1 spare)", "Pull string, blank cover"),
         ("Kitchen Light Box", "Above panel, N end (#8)", "4-11/16″×2-1/8″ metal", "42", "29", "6× 14/2 spliced live now: 12×2 (24) + 6 EGC [1 1/2×2] (3) + clamp (2)", "6× Wago 221-415 (2 bridged/bus)"),
-        ("JB-COMMON", "Attic spine (11 & 12)", "4-11/16″×2-1/8″ metal", "42", "32 5/8", "6× 12/2 live now (4 legs + 2 home runs): 12×2 1/4 (27) + 6 EGC (3 3/8) + clamp (2 1/4)", "4× 221-413 + 2× 221-415 + jumper"),
-        ("JB-BATH", "Above Bath (#13)", "4-11/16″×2-1/8″ metal", "42", "22 1/2", "4× 12/2 live now (V1, T1, BSW + Space 13 run): 8×2 1/4 (18) + 4 EGC (2 1/4) + clamp (2 1/4)", "3× Wago 221-415"),
-        ("JB-LAUNDRY", "Above Laundry (#14)", "4″×2-1/8″ metal (stock)", "30 1/4", "13 1/2", "2× 12/2 live now (18″ leg + Space 14 run, or unbroken): 4×2 1/4 (9) + EGC (2 1/4) + clamp (2 1/4)", "2× 221-412 + 1× 221-413"),
+        ("JB-COMMON", "Attic spine (9 & 10)", "4-11/16″×2-1/8″ metal", "42", "32 5/8", "6× 12/2 live now (4 legs + 2 home runs): 12×2 1/4 (27) + 6 EGC (3 3/8) + clamp (2 1/4)", "4× 221-413 + 2× 221-415 + jumper"),
+        ("JB-BATH", "Above Bath (#11)", "4-11/16″×2-1/8″ metal", "42", "22 1/2", "4× 12/2 live now (V1, T1, BSW + Space 11 run): 8×2 1/4 (18) + 4 EGC (2 1/4) + clamp (2 1/4)", "3× Wago 221-415"),
+        ("JB-LAUNDRY", "Above Laundry (#12)", "4″×2-1/8″ metal (stock)", "30 1/4", "13 1/2", "2× 12/2 live now (18″ leg + Space 12 run, or unbroken): 4×2 1/4 (9) + EGC (2 1/4) + clamp (2 1/4)", "2× 221-412 + 1× 221-413"),
     ]
     tr_e10 = "".join(
         f"<tr><td class='nowrap'><strong>{esc(b)}</strong></td><td>{esc(l)}</td><td>{esc(sz)}</td><td class='num'>{esc(cp)}</td><td class='num'><strong>{esc(fl)}</strong></td><td>{esc(cb)}</td><td>{esc(wg)}</td></tr>"
@@ -2112,7 +2115,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     </table>
     <div class="callout">
       <strong>Who does what (one pass):</strong>
-      <p><strong>Licensed electrician:</strong> verify meter-bank demand, upgrade Unit 4 main from 40 A to 100 A and replace worn tenant mains as existing service conductors allow, verify 100 A bus/conductors feeding the 80 A 2-pole subpanel breaker, blank retired old-panel circuits keeping only the traced laundry-closet light, verify water/gas bonding, run 1″ EMT 80 A south-side feeder, set panel flush at 65″ AFF (floating neutral, bonded ground bar), and land/torque breakers 1–8, 11–14 + source/fault-current/1–20 labels. <strong>Crew (greenlit now) / electrician:</strong> pull &amp; tag all 12/2 and 14/2 runs (18″ panel tails, 8″ box tails), splice attic boxes &amp; drop 11–14 via two north-half fire-caulked holes, confirm who sets top spare B (+C if run), capture open-wall tape photos.</p>
+      <p><strong>Licensed electrician:</strong> verify meter-bank demand, upgrade Unit 4 main from 40 A to 100 A and replace worn tenant mains as existing service conductors allow, verify 100 A bus/conductors feeding the 80 A 2-pole subpanel breaker, blank retired old-panel circuits keeping only the traced laundry-closet light, verify water/gas bonding, run 1″ EMT 80 A south-side feeder, set panel flush at 65″ AFF (floating neutral, bonded ground bar), and land/torque breakers 1–12 + filler plates on spares 13–20 + source/fault-current/1–20 labels. <strong>Crew (greenlit now) / electrician:</strong> pull &amp; tag all 12/2 and 14/2 runs (18″ panel tails, 8″ box tails), splice attic boxes &amp; drop 9–12 via two north-half fire-caulked holes, confirm who sets top spare B (+C if run), capture open-wall tape photos.</p>
     </div>
     """
     sheets.append(sheet_wrap(
@@ -2128,10 +2131,9 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("2 · Dishwasher (Brk 4)", "24″ finished-front dishwasher (51″–75″ W; model not chosen yet)", "20 A 12/2 & left under-sink GFCI at 79″ W", "Confirm model pre-hookup"),
         ("3 · Kitchen lights (8)", "2 plain LED+ dimmers + draft 5× 4″ regressed ICAT JA8 cans & P1 (7″–11″ shade, 68″–72″ AFF)", "SW-ENTRY + 3 cables now; holes & P1 box after cabs", "Plain sliders; ~9″ shade"),
         ("4 · West ledge & N/step walls", "West ledge form (3 forms) & blocking (~2″ above taped W1, W2); N/step wall rule", "W1 & W2 stay on West wall (horiz.); hold West board", "Pick ledge form; check N/step"),
-        ("5 · Attic outlet (Brk 10)", "Opt. A: HVAC contractor installs; Opt. B: our crew runs 12/2 GFCI", "Space 10 & S-top KO reserved (attic lt HVAC)", "Option A (HVAC contractor)"),
-        ("6 · Room switches & Hall (8)", "Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds", "Neutral at switches; trace kept laundry light", "Dimmers; Hall Opt. A"),
-        ("7 · Bath T1, V1 & BLT (13)", "T1 Opt. A horiz. 13″ vs B vert. 14″; shift V1 to 6″–13″ N; BLT fixture OPEN", "Confirm V1 move & T1 box depth pre-drywall", "T1 Opt. A; V1 at 10″ N"),
-        ("8 · Closet low-volt. & runs", "Bedroom closet low-voltage cable; unmeasured 11–14 home runs & 1×2 strips", "Route low-volt. to attic; measure real runs", "Coil spare; measure runs"),
+        ("5 · Room switches & Hall (8)", "Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds", "Neutral at switches; trace kept laundry light", "Dimmers; Hall Opt. A"),
+        ("6 · Bath T1, V1 & BLT (11)", "T1 Opt. A horiz. 13″ vs B vert. 14″; shift V1 to 6″–13″ N; BLT fixture OPEN", "Confirm V1 move & T1 box depth pre-drywall", "T1 Opt. A; V1 at 10″ N"),
+        ("7 · Closet low-volt. & runs", "Bedroom closet low-voltage cable; unmeasured 9–12 home runs & 1×2 strips", "Route low-volt. to attic; measure real runs", "Coil spare; measure runs"),
     ]
     tr_open = "".join(
         f"<tr><td class='nowrap'><strong>{esc(i)}</strong></td><td>{esc(op)}</td><td>{esc(sh)}</td><td class='nowrap'>{esc(rc)}</td></tr>"
@@ -2147,7 +2149,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         (
             "Branch breakers",
             "Eaton BRN120AFCS, BRN115AFCS, BRN120A1CS, BR120",
-            "BRN coiled white pigtail to neutral bar; BR120 on #13",
+            "BRN coiled white pigtail to neutral bar; BR120 on #11",
             mlink("Eaton-Type-BR-AFCI-DF-Breaker-Spec-Sheet.pdf", "Breakers PDF"),
         ),
         (
@@ -2169,16 +2171,16 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
             f"{mlink('Zephyr-ZSA-E30AS-Installation-Manual.pdf', 'Zephyr PDF')} · {mlink('InSinkErator-Badger-Disposal-Installation-Manual.pdf', 'Disp. Ref')} · {mlink('InSinkErator-SinkTop-Air-Switch-STS-Installation-Manual.pdf', 'Air Ref')}",
         ),
         (
-            "Bath (#13) & mirror",
+            "Bath (#11) & mirror",
             "Panasonic FV-0511VQC1, Lutron MS-VPS2H, Evelien W009505111, GE T10, Ebern B19",
             "Fan on V1 LOAD; MS-VPS2H white to N; B19 50″ AFF bot.",
             f"{mlink('Panasonic-FV-0511VQC1-Installation-Instructions.pdf', 'Fan')} · {mlink('Lutron-MS-OPS2-MS-VPS2-Vacancy-Switch-Spec-Sheet.pdf', 'Lutron')} · {mlink('AllModern-W009505111-Evelien-Sconce-Spec-Reference.pdf', 'Sconce')} · {mlink('GE-Relax-HD-T10-E26-LED-Bulb-Spec-Reference.pdf', 'Bulb')} · {mlink('Ebern-W117828521-Medicine-Cabinet-Spec-Reference.pdf', 'B19')}",
         ),
         (
-            "Laundry, boxes & HVAC",
-            "LG WKG101HVA, Southwire MSB1G & MSBFAN, Kidde P3010CU, Carrier (#9)",
-            "Two 120 V plugs on 18″ duplex; 10-yr sealed alarms",
-            f"{mlink('LG-WKG101HVA-Builder-Spec-Sheet.pdf', 'LG PDF')} · {mlink('Southwire-MSB1G-Adjustable-Box-Spec-Sheet.pdf', 'MSB1G')} · {mlink('Southwire-MSBFAN-Fan-Fixture-Box-Spec-Sheet.pdf', 'MSBFAN')} · {mlink('Kidde-P3010CU-10Yr-Sealed-Smoke-CO-User-Guide.pdf', 'Kidde')} · {mlink('Carrier-II810SA-05-Installation-Manual.pdf', 'Furnace')}",
+            "Laundry (#12) & wall boxes",
+            "LG WKG101HVA, Southwire MSB1G & MSBFAN, Kidde P3010CU",
+            "Two 120 V plugs on 18″ duplex; sealed Kidde units (0 spaces)",
+            f"{mlink('LG-WKG101HVA-Builder-Spec-Sheet.pdf', 'LG PDF')} · {mlink('Southwire-MSB1G-Adjustable-Box-Spec-Sheet.pdf', 'MSB1G')} · {mlink('Southwire-MSBFAN-Fan-Fixture-Box-Spec-Sheet.pdf', 'MSBFAN')} · {mlink('Kidde-P3010CU-10Yr-Sealed-Smoke-CO-User-Guide.pdf', 'Kidde')}",
         ),
     ]
     tr_man = "".join(
@@ -2196,7 +2198,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
       <thead><tr><th>Role / circuit</th><th>Exact make &amp; model</th><th>Key electrical requirement</th><th>Project library PDFs</th></tr></thead>
       <tbody>{tr_man}</tbody>
     </table>
-    <p><strong>Old-panel retirement direction:</strong> Retire and blank all old-panel circuits except the existing <strong>laundry-closet light circuit</strong> (physical trace &amp; breaker label unverified; do not disconnect until traced; room outlets now wire on circuits 11 and 12, bathroom on 13, laundry on 14, and non-kitchen room lights join circuit 8 in the Kitchen Light Box in one pass). Two 10-year Kidde P3010CU alarms and the bedroom-closet low-voltage cable take 0 subpanel spaces.</p>
+    <p><strong>Old-panel retirement direction:</strong> Retire and blank all old-panel circuits except the existing <strong>laundry-closet light circuit</strong> (physical trace &amp; breaker label unverified; do not disconnect until traced; room outlets now wire on circuits 9 and 10, bathroom on 11, laundry on 12, and non-kitchen room lights join circuit 8 in the Kitchen Light Box in one pass). Two 10-year Kidde P3010CU alarms and the bedroom-closet low-voltage cable take 0 subpanel spaces.</p>
     """
     sheets.append(sheet_wrap(
         "E-11", 11, total,
@@ -2207,13 +2209,13 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
 
     # ---------------- E-12: Whole-Unit One-Pass Takeoff & Pre-Close Checklist ----------------
     takeoff = [
-        ("Yellow 12/2 Cu NM-B", "Kitchen (1, 2A, 2B, 3, 4: ~107 ft; 124 ft w/ 15% waste) + Room legs (11: ~173 ft, 12: ~93 ft, 13: ~112 ft) + 4 home runs 11–14 to panel", "~502 ft + measure 11–14 runs"),
+        ("Yellow 12/2 Cu NM-B", "Kitchen (1, 2A, 2B, 3, 4: ~107 ft; 124 ft w/ 15% waste) + Room legs (9: ~173 ft, 10: ~93 ft, 11: ~112 ft) + 4 home runs 9–12 to panel", "~502 ft + measure 9–12 runs"),
         ("White 14/2 & 14/3 NM-B", "Kitchen (5, 6, 7 + SW-ENTRY: ~100 ft; 115 ft w/ waste; cans/P1 after cabs) + Room lights (~190 ft 14/2) + Hall Opt. A (36 ft 14/3)", "~305 ft+ 14/2 · 36 ft 14/3"),
         ("80 A feeder (electrician)", "3× #4 AWG Cu + 1× #8 AWG Cu ground in 1″ EMT into south-side KO via centered 1 3/8″ south-stud bore, plastic insulating bushing", "Electrician south-side run"),
         ("Spare EMT & fittings", "1 or 2× 10 ft of 1 1/4″ EMT (Conduit B, and C if run) + 1× 10 ft of 1″ EMT (future range wall drop), insulated connectors, steel plate strap, pull strings (A, D & #12 THHN retired)", "2 or 3 EMT sticks + fittings"),
         ("Bonded metal boxes", "1 or 2× 6×6×4″ screw-cover (B, and C if run); 4× 4-11/16″×2-1/8″ + covers (Light, Common, Bath + future range wall box); 1× 4″×2-1/8″ (stock, Laundry); ground screws; backer", "5 or 6 attic + 1 wall metal"),
         ("Plastic wall/ceiling boxes", "20–22+ cu in 1-gang boxes (MSB1G 18 1/2 cu in on 1-cable ends only), 3× deep 2-gang (32–34 cu in), 2× 4″ round sconce (1 1/2″+ deep), 5× 4″ IC JA8 cans + metal P1 box", "Verify onsite stock first"),
-        ("Eaton BR pigtail breakers", "BRP20L125G on site; 5× BRN120AFCS (1, 2, 4, 11, 12), 4× BRN115AFCS (5, 6, 7, 8), 2× BRN120A1CS (3, 14), 1× BR120 (13), 1× BRLWCS (#7), filler plates", "12 owner breakers + lock"),
+        ("Eaton BR pigtail breakers", "BRP20L125G on site; 5× BRN120AFCS (1, 2, 4, 9, 10), 4× BRN115AFCS (5, 6, 7, 8), 2× BRN120A1CS (3, 12), 1× BR120 (11), 1× BRLWCS (#7), filler plates on 13–20", "12 owner breakers + lock"),
         ("Devices, Wagos & framing", "8× 20 A GFTR2, 2× 15 A GFTR1 (5, 6), 12× 20 A TR, MS-VPS2H, plain switches/dimmers, 2× Kidde P3010CU; Wago 221-412/413/415; 1/16″ nail plates, fire caulk, West ledge blocking (OPEN) & 2×4 crown blocking, 1×2 wood guard strips", "Measure runs / verify stock"),
     ]
     tr_to = "".join(
@@ -2236,9 +2238,9 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         </ul>
       </div>
       <div class="callout">
-        <strong>Pre-close check — Rooms 11–14, attic &amp; panel landing:</strong>
+        <strong>Pre-close check — Rooms 9–12, attic &amp; panel landing:</strong>
         <ul>
-          <li>All 11–14 home runs spliced live in JB-COMMON, JB-BATH, JB-LAUNDRY and dropped via two north-half fire-caulked holes (2/hole); 4 room lights spliced live in Kitchen Light Box.</li>
+          <li>All 9–12 home runs spliced live in JB-COMMON, JB-BATH, JB-LAUNDRY and dropped via two north-half fire-caulked holes (2/hole); 4 room lights spliced live in Kitchen Light Box.</li>
           <li>BRN coiled white pigtails on isolated neutral bar (1 white wire/hole, green bond screw out); separate ground bar bonded; under-sink 4 &amp; 5 neutrals separate.</li>
           <li>1×2 wood guard strips screwed to joists only within 6 ft of hatch/walkway; Bath V1 in 6″–13″ N safe zone; 18″ panel tails, 8″ box tails, open-wall tape photos captured.</li>
         </ul>

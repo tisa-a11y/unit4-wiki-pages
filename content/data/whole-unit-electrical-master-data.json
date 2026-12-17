@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "bead_id": "unit4-3d4",
   "revision": "Rev R15",
-  "revision_label": "Dining Subpanel 1-to-20 one-pass schedule & whole-unit electrical data: spaces 1 to 8 kitchen & unit lights, 9 and 10 HVAC contractor, 11 to 14 rooms & laundry wired and connected in one pass, and 15 to 20 six open spares (zero smoke-alarm or low-voltage breakers)",
+  "revision_label": "Dining Subpanel 1-to-20 one-pass schedule & whole-unit electrical data: spaces 1 to 8 kitchen & unit lights, 9 and 10 HVAC contractor, 9 to 12 rooms & laundry wired and connected in one pass, and 13 to 20 eight open spares (zero smoke-alarm or low-voltage breakers)",
   "status": "ONE_PASS_ROUGH_IN_GREENLIT_DINING_COLLAR_OPEN",
   "updated_at": "2026-12-17",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
@@ -114,9 +114,9 @@
   },
   "ui_chrome_i18n": {
     "title": {
-      "en": "Dining Subpanel · 20 spaces (1–8 kitchen & lights, 9–10 HVAC, 11–14 rooms, 15–20 spares)",
-      "es": "Subtablero del Comedor · 20 espacios (1–8 cocina y luces, 9–10 clima, 11–14 cuartos, 15–20 reservas)",
-      "ru": "Щиток столовой: 20 мест (1–8 кухня и свет, 9–10 отопление, 11–14 комнаты, 15–20 резерв)"
+      "en": "Dining Subpanel · 20 spaces (1–8 kitchen & lights, 9–12 rooms, bath & laundry, 13–20 spares)",
+      "es": "Subtablero del Comedor · 20 espacios (1–8 cocina y luces, 9–12 cuartos, baño y lavandería, 13–20 reservas)",
+      "ru": "Щиток столовой: 20 мест (1–8 кухня и свет, 9–12 комнаты, ванная и прачечная, 13–20 резерв)"
     },
     "subtitle": {
       "en": "One lighting circuit for everything except the bathroom and the laundry closet light. The laundry closet light stays on its own existing circuit.",
@@ -195,9 +195,9 @@
           -1
         ],
         "label": {
-          "en": "Room outlets (#11 Living/Bedroom, #12 Dining/Hallway) & low-voltage coil",
-          "es": "Contactos de cuartos (#11 Sala/Recámara, #12 Comedor/Pasillo) y bobina de baja tensión",
-          "ru": "Розетки комнат (#11 гостиная/спальня, #12 столовая/коридор) и слаботочный запас"
+          "en": "Room outlets (#9 Living/Bedroom, #10 Dining/Hallway) & low-voltage coil",
+          "es": "Contactos de cuartos (#9 Sala/Recámara, #10 Comedor/Pasillo) y bobina de baja tensión",
+          "ru": "Розетки комнат (#9 гостиная/спальня, #10 столовая/коридор) и слаботочный запас"
         }
       },
       {
@@ -208,9 +208,9 @@
           14
         ],
         "label": {
-          "en": "Bathroom (#13) & Laundry (#14)",
-          "es": "Baño (#13) y Lavandería (#14)",
-          "ru": "Ванная (#13) и Прачечная (#14)"
+          "en": "Bathroom (#11) & Laundry (#12)",
+          "es": "Baño (#11) y Lavandería (#12)",
+          "ru": "Ванная (#11) и Прачечная (#12)"
         }
       },
       {
@@ -952,28 +952,9 @@
         },
         "entries": [
           {
-            "id": "TOP-SOUTH-HVAC",
-            "face": "top",
-            "order": 1,
-            "status": "HVAC CONTRACTOR",
-            "spaces": [
-              9,
-              10
-            ],
-            "by": "HVAC contractor",
-            "toward": {
-              "en": "top south edge (1 in from S): attic furnace and service outlet",
-              "es": "borde superior sur (1 pulg del S): calefactor y contacto de servicio del ático"
-            },
-            "crew_name": {
-              "en": "Top 1 (1\" S)",
-              "es": "Arriba 1 (1\" S)"
-            }
-          },
-          {
             "id": "TOP-CONDUIT-C",
             "face": "top",
-            "order": 2,
+            "order": 1,
             "status": "OPEN",
             "kind": "spare_raceway",
             "spaces": [],
@@ -982,14 +963,14 @@
               "es": "segundo tubo EMT 1-1/4 pulg opcional a JB-CONDUIT-C (6x6x4 metal, guía; sellar orificio si va 1 tubo)"
             },
             "crew_name": {
-              "en": "Top 2 (2-5/8\" S)",
-              "es": "Arriba 2 (2-5/8\" S)"
+              "en": "Top 1 (2-5/8\" S)",
+              "es": "Arriba 1 (2-5/8\" S)"
             }
           },
           {
             "id": "TOP-CONDUIT-B",
             "face": "top",
-            "order": 3,
+            "order": 2,
             "status": "SETTLED",
             "kind": "spare_raceway",
             "spaces": [],
@@ -998,12 +979,30 @@
               "es": "tubo EMT 1-1/4 pulg principal al centro (7-1/8 pulg) a JB-CONDUIT-B (6x6x4 metal, guía) para futura estufa 240 V"
             },
             "crew_name": {
-              "en": "Top 3 (center)",
-              "es": "Arriba 3 (centro)"
+              "en": "Top 2 (center)",
+              "es": "Arriba 2 (centro)"
             }
           },
           {
             "id": "TOP-NORTH-ROOMS-1",
+            "face": "top",
+            "order": 3,
+            "status": "SETTLED",
+            "spaces": [
+              9,
+              10
+            ],
+            "toward": {
+              "en": "north half top plate (hole 1 of 2, 2-cable clamp): direct Yellow 12/2 home runs from JB-COMMON",
+              "es": "mitad norte de solera (barreno 1 de 2, conector doble): bajadas directas Amarillo 12/2 desde JB-COMMON"
+            },
+            "crew_name": {
+              "en": "Top 3 (N half)",
+              "es": "Arriba 3 (mitad N)"
+            }
+          },
+          {
+            "id": "TOP-NORTH-ROOMS-2",
             "face": "top",
             "order": 4,
             "status": "SETTLED",
@@ -1012,8 +1011,8 @@
               12
             ],
             "toward": {
-              "en": "north half top plate (hole 1 of 2, 2-cable clamp): direct Yellow 12/2 home runs from JB-COMMON",
-              "es": "mitad norte de solera (barreno 1 de 2, conector doble): bajadas directas Amarillo 12/2 desde JB-COMMON"
+              "en": "north half top plate (hole 2 of 2, 2-cable clamp): direct Yellow 12/2 home runs from JB-BATH and JB-LAUNDRY",
+              "es": "mitad norte de solera (barreno 2 de 2, conector doble): bajadas directas Amarillo 12/2 desde JB-BATH y JB-LAUNDRY"
             },
             "crew_name": {
               "en": "Top 4 (N half)",
@@ -1021,27 +1020,9 @@
             }
           },
           {
-            "id": "TOP-NORTH-ROOMS-2",
-            "face": "top",
-            "order": 5,
-            "status": "SETTLED",
-            "spaces": [
-              13,
-              14
-            ],
-            "toward": {
-              "en": "north half top plate (hole 2 of 2, 2-cable clamp): direct Yellow 12/2 home runs from JB-BATH and JB-LAUNDRY",
-              "es": "mitad norte de solera (barreno 2 de 2, conector doble): bajadas directas Amarillo 12/2 desde JB-BATH y JB-LAUNDRY"
-            },
-            "crew_name": {
-              "en": "Top 5 (N half)",
-              "es": "Arriba 5 (mitad N)"
-            }
-          },
-          {
             "id": "TOP-NORTH-LIGHT",
             "face": "top",
-            "order": 6,
+            "order": 5,
             "status": "SETTLED",
             "spaces": [
               8
@@ -1051,14 +1032,14 @@
               "es": "arriba ~2-1/2 pulg del N: Blanco 14/2 directo a Caja de Luz Cocina (4-11/16 metal, cocina + 4 cuartos conectados)"
             },
             "crew_name": {
-              "en": "Top 6 (2-1/2\" N)",
-              "es": "Arriba 6 (2-1/2\" N)"
+              "en": "Top 5 (2-1/2\" N)",
+              "es": "Arriba 5 (2-1/2\" N)"
             }
           },
           {
             "id": "TOP-NORTH-EDGE",
             "face": "top",
-            "order": 7,
+            "order": 6,
             "status": "SETTLED",
             "spaces": [
               6,
@@ -1069,8 +1050,8 @@
               "es": "borde superior norte (1 pulg del N, conector triple con 2B): continuo por el ático al muro oeste (W1, W2, estufa, campana)"
             },
             "crew_name": {
-              "en": "Top 7 (1\" N)",
-              "es": "Arriba 7 (1\" N)"
+              "en": "Top 6 (1\" N)",
+              "es": "Arriba 6 (1\" N)"
             }
           },
           {
@@ -1102,12 +1083,12 @@
               5
             ],
             "toward": {
-              "en": "lower south side toward sink wall (30 in drilled row): 2A (S1, S2), 4 (DW) and 5 (disposal outlet); 2B leaves Top 7 with 6 and 7",
-              "es": "lado sur inferior hacia muro del fregadero (hilera a 30 pulg): 2A (S1, S2), 4 (DW) y 5 (contacto triturador); 2B sale Arriba 7 con 6 y 7"
+              "en": "lower south side toward sink wall (30 in drilled row): 2A (S1, S2), 4 (DW) and 5 (disposal outlet); 2B leaves Top 6 with 6 and 7",
+              "es": "lado sur inferior hacia muro del fregadero (hilera a 30 pulg): 2A (S1, S2), 4 (DW) y 5 (contacto triturador); 2B sale Arriba 6 con 6 y 7"
             },
             "crew_name": {
-              "en": "Lower South / Top 7",
-              "es": "Sur inf. / Arriba 7"
+              "en": "Lower South / Top 6",
+              "es": "Sur inf. / Arriba 6"
             }
           },
           {
@@ -1166,7 +1147,7 @@
           ],
           "row": "electrical/SPEC.md Dining Subpanel Schedule (spaces 11 & 12, one pass)",
           "label": {
-            "en": "Two shared daisy-chained 20 A circuits wired and connected in one pass: Space 11 (Living 3 + Bedroom 3) and Space 12 (Dining 3 + Hallway H1 opposite Bathroom); Space 13 serves Bathroom devices only",
+            "en": "Two shared daisy-chained 20 A circuits wired and connected in one pass: Space 9 (Living 3 + Bedroom 3) and Space 10 (Dining 3 + Hallway H1 opposite Bathroom); Space 13 serves Bathroom devices only",
             "es": "Dos circuitos compartidos de 20 A en cadena conectados en una sola etapa: Espacio 11 (Sala 3 + Recámara 3) y Espacio 12 (Comedor 3 + Pasillo H1 frente al Baño); Espacio 13 alimenta solo al Baño"
           },
           "receptacles": {
@@ -1201,15 +1182,15 @@
           },
           "basis": {
             "en": [
-              "Space 11 (ROOMS-A, 20 A Yellow 12/2, BRN120AFCS): Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3) splice in JB-COMMON straight into Space 11 in one pass.",
-              "Space 12 (ROOMS-B, 20 A Yellow 12/2, BRN120AFCS): Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway H1 (wall opposite Bathroom) splice in JB-COMMON straight into Space 12 in one pass.",
-              "Space 13 (BATH, 20 A Yellow 12/2, BR120 + wall GFCIs): Bathroom devices only (V1, T1, BSW, sconces, BLT, BFAN) splice in JB-BATH straight into Space 13 in one pass.",
+              "Space 9 (ROOMS-A, 20 A Yellow 12/2, BRN120AFCS): Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3) splice in JB-COMMON straight into Space 9 in one pass.",
+              "Space 10 (ROOMS-B, 20 A Yellow 12/2, BRN120AFCS): Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway H1 (wall opposite Bathroom) splice in JB-COMMON straight into Space 10 in one pass.",
+              "Space 11 (BATH, 20 A Yellow 12/2, BR120 + wall GFCIs): Bathroom devices only (V1, T1, BSW, sconces, BLT, BFAN) splice in JB-BATH straight into Space 11 in one pass.",
               "Zero old-panel circuits are reused except the traced laundry-closet light circuit and existing smoke-alarm wiring (10-year sealed battery)."
             ],
             "es": [
-              "Espacio 11 (ROOMS-A, 20 A Amarillo 12/2, BRN120AFCS): Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3) empalman en JB-COMMON directo al Espacio 11 en una etapa.",
-              "Espacio 12 (ROOMS-B, 20 A Amarillo 12/2, BRN120AFCS): Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + Pasillo H1 (muro frente al Baño) empalman en JB-COMMON directo al Espacio 12.",
-              "Espacio 13 (BATH, 20 A Amarillo 12/2, BR120 + GFCIs en muro): solo equipos del Baño (V1, T1, BSW, arbotantes, BLT, BFAN) desde JB-BATH directo al Espacio 13.",
+              "Espacio 11 (ROOMS-A, 20 A Amarillo 12/2, BRN120AFCS): Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3) empalman en JB-COMMON directo al Espacio 9 en una etapa.",
+              "Espacio 12 (ROOMS-B, 20 A Amarillo 12/2, BRN120AFCS): Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + Pasillo H1 (muro frente al Baño) empalman en JB-COMMON directo al Espacio 10.",
+              "Espacio 13 (BATH, 20 A Amarillo 12/2, BR120 + GFCIs en muro): solo equipos del Baño (V1, T1, BSW, arbotantes, BLT, BFAN) desde JB-BATH directo al Espacio 11.",
               "Cero circuitos viejos reutilizados salvo la luz del clóset de lavandería y el cableado existente de humo (batería sellada de 10 años)."
             ]
           },
@@ -1234,8 +1215,8 @@
             "full_sentence": "ugh fine 1. 2 breakers 2. one spare pipe, for the new circuits we will just fish the wire"
           },
           "serves": {
-            "en": "Ten horizontal room outlets wired and connected in one pass: Living (3 on #11: LS-W, LS-E, LN-1), Bedroom (3 on #11: B1, B2 + B3 reused south opening), Dining (3 on #12: O-1, O-2, O-3; 0 on Subpanel wall), Hallway (1 on #12: H1 on wall opposite Bathroom).",
-            "es": "Diez contactos horizontales conectados en una etapa: Sala (3 en #11: LS-W, LS-E, LN-1), Recámara (3 en #11: B1, B2 + B3 hueco sur), Comedor (3 en #12: O-1, O-2, O-3; 0 en muro Subtablero), Pasillo (1 en #12: H1 en muro frente al Baño)."
+            "en": "Ten horizontal room outlets wired and connected in one pass: Living (3 on #9: LS-W, LS-E, LN-1), Bedroom (3 on #9: B1, B2 + B3 reused south opening), Dining (3 on #10: O-1, O-2, O-3; 0 on Subpanel wall), Hallway (1 on #12: H1 on wall opposite Bathroom).",
+            "es": "Diez contactos horizontales conectados en una etapa: Sala (3 en #9: LS-W, LS-E, LN-1), Recámara (3 en #9: B1, B2 + B3 hueco sur), Comedor (3 en #10: O-1, O-2, O-3; 0 en muro Subtablero), Pasillo (1 en #12: H1 en muro frente al Baño)."
           },
           "history_note": "Before 2026-12-06 16:29 PT this block printed a specialist recommendation of two circuits inside the owner range of one or two (RUL-20261204-25). The owner then accepted two (RUL-20261206-21). The one-circuit alternative and the rejected three-circuit proposal are no longer printed."
         },
@@ -1511,11 +1492,11 @@
             "B3",
             "H1"
           ],
-          "en": "All ten horizontal room outlets wire and connect in one pass in Yellow 12/2 NM-B: Space 11 feeds Living (LS-W, LS-E, LN-1) and Bedroom (B1, B2, B3) via JB-COMMON; Space 12 feeds Dining (O-1, O-2, O-3; zero on Subpanel wall) and Hallway H1 (wall opposite Bathroom) via JB-COMMON.",
+          "en": "All ten horizontal room outlets wire and connect in one pass in Yellow 12/2 NM-B: Space 9 feeds Living (LS-W, LS-E, LN-1) and Bedroom (B1, B2, B3) via JB-COMMON; Space 10 feeds Dining (O-1, O-2, O-3; zero on Subpanel wall) and Hallway H1 (wall opposite Bathroom) via JB-COMMON.",
           "es": "Los diez contactos horizontales se cablean y conectan en una sola etapa en Amarillo 12/2 NM-B: Espacio 11 alimenta Sala y Recámara vía JB-COMMON; Espacio 12 alimenta Comedor y Pasillo H1 (frente al Baño) vía JB-COMMON.",
           "short": {
-            "en": "10 horizontal room outlets in one pass: #11 Living (3) + Bedroom (3) and #12 Dining (3, 0 on panel wall) + Hallway H1 (opposite Bath) splice in JB-COMMON straight into spaces 11 and 12.",
-            "es": "10 contactos horizontales en una etapa: #11 Sala (3) + Recámara (3) y #12 Comedor (3, 0 en muro tablero) + Pasillo H1 (frente al Baño) empalman en JB-COMMON directo a espacios 11 y 12.",
+            "en": "10 horizontal room outlets in one pass: #9 Living (3) + Bedroom (3) and #10 Dining (3, 0 on panel wall) + Hallway H1 (opposite Bath) splice in JB-COMMON straight into spaces 11 and 12.",
+            "es": "10 contactos horizontales en una etapa: #9 Sala (3) + Recámara (3) y #10 Comedor (3, 0 en muro tablero) + Pasillo H1 (frente al Baño) empalman en JB-COMMON directo a espacios 11 y 12.",
             "ru": "10 горизонтальных розеток в один этап: №11 Гостиная (3) + Спальня (3) и №12 Столовая (3, 0 на стене щита) + Коридор H1 (напротив ванной) через JB-COMMON прямо на места 11 и 12."
           }
         },
@@ -1523,8 +1504,8 @@
           {
             "id": "top_spare_conduit_count",
             "where": {
-              "en": "E-02; E-03 spaces 15–20; E-11",
-              "es": "E-02; E-03 espacios 15–20; E-11"
+              "en": "E-02; E-03 spaces 13–20; E-11",
+              "es": "E-02; E-03 espacios 13–20; E-11"
             },
             "en": "OPEN: recommended running two empty 1-1/4 in. EMT top spare conduits (Conduit B center and Conduit C south-center, each to a bonded 6x6x4 metal box with pull string, sealing C knockout if one is run); not yet accepted.",
             "es": "ABIERTO: se recomienda instalar dos tubos EMT vacíos de 1-1/4 pulg. arriba (Tubo B al centro y Tubo C sur-centro, cada uno a caja metálica 6x6x4 con guía, sellando C si va uno); aún no aceptado."
@@ -1546,15 +1527,6 @@
             },
             "en": "OPEN: recommended keeping West range wall counter boxes W1 and W2 near their current West-wall spots turned horizontal, taping them on site, and holding West board closure until the owner picks the ledge form and blocking height; not yet accepted.",
             "es": "ABIERTO: se recomienda mantener las cajas W1 y W2 cerca de su sitio actual en el muro oeste en posición horizontal, medirlas en sitio y pausar el cierre del muro hasta elegir la repisa; aún no aceptado."
-          },
-          {
-            "id": "circuit_10_attic_service_outlet_owner",
-            "where": {
-              "en": "E-03 space 10; E-10; E-11",
-              "es": "E-03 espacio 10; E-10; E-11"
-            },
-            "en": "OPEN: recommended HVAC contractor installing the Space 10 attic service outlet alongside Space 9 furnace hookup (vs our crew running 12/2 GFCI); not yet accepted.",
-            "es": "ABIERTO: se recomienda que el contratista de clima instale el contacto de servicio del ático en Espacio 10 junto con el calefactor de Espacio 9; aún no aceptado."
           }
         ],
         "kitchen_entry_controls": {
@@ -1628,43 +1600,6 @@
         "(2) Permanent 24\"×36\" Door-4 landing hatch completed",
         "(3) Furnace 33.25\"×14.19\"×29\" passage coordinated with HVAC contractor + roof leak dry-check verified"
       ]
-    },
-    "attic_furnace_f1": {
-      "id": "F1",
-      "label_on_plan": "F1 FURNACE",
-      "x_in": 174.0,
-      "y_in": 258.0,
-      "envelope_in": {
-        "height": 33.25,
-        "width": 14.19,
-        "depth": 29.0
-      },
-      "platform_in": {
-        "width": 30.0,
-        "depth": 30.0,
-        "center_x_in": 174.0,
-        "center_y_in": 228.5,
-        "side": "North of F1"
-      },
-      "walkway_width_in": 24.0,
-      "walkway_clear_head_width_in": 30.0,
-      "walkway_length_ft": 15.8,
-      "max_code_walkway_ft": 20.0,
-      "walkway_centerline_points_in": [
-        [
-          112.0,
-          74.0
-        ],
-        [
-          174.0,
-          74.0
-        ],
-        [
-          174.0,
-          228.5
-        ]
-      ],
-      "provenance": "reconciled_r3_2026_11_22"
     }
   },
   "exclusion_and_hold_zones": [
@@ -2148,100 +2083,6 @@
     },
     {
       "space": 9,
-      "circuit_id": "HVAC",
-      "status": "HVAC CONTRACTOR",
-      "owner_scope": "HVAC_CONTRACTOR",
-      "room_group": "attic_hvac",
-      "color_hex": "#be123c",
-      "amps": 20,
-      "poles": 1,
-      "cable": "Per nameplate (HVAC)",
-      "cable_type": "HVAC",
-      "cable_short": "HVAC",
-      "breaker_type": "Per nameplate",
-      "eaton_breaker_sku": "HVAC contractor",
-      "double_gfci_free": true,
-      "devices": [
-        "F1-DISC"
-      ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 9 (HVAC contractor)",
-      "knockout": "TOP-SOUTH-HVAC",
-      "short_label": {
-        "en": "Attic furnace",
-        "es": "Calefactor ático",
-        "ru": "Печь чердака"
-      },
-      "panel_label": {
-        "en": "Attic furnace",
-        "es": "Calefactor ático"
-      },
-      "name": {
-        "en": "Attic furnace and service disconnect: HVAC contractor runs and connects per nameplate (filler plate until hookup)",
-        "es": "Calefactor del ático y desconectador: contratista de clima instala y conecta según placa (tapón ciego hasta conexión)",
-        "ru": "Чердачная печь и выключатель: подрядчик отопления прокладывает и подключает по паспорту (заглушка до монтажа)"
-      },
-      "breaker_plain": {
-        "en": "Per nameplate (HVAC contractor)",
-        "es": "Según placa (contratista de clima)"
-      },
-      "breaker_short": {
-        "en": "per nameplate (hvac contractor)",
-        "es": "según placa (contratista de clima)"
-      },
-      "goes_next": {
-        "en": "Top south edge (1 in from S) reserved for HVAC contractor route to furnace platform.",
-        "es": "Borde superior sur (1 pulg del S) reservado para ruta del contratista de clima hacia plataforma del calefactor."
-      }
-    },
-    {
-      "space": 10,
-      "circuit_id": "ATTIC-SVC",
-      "status": "OPEN",
-      "owner_scope": "HVAC_OR_CREW_OPEN",
-      "room_group": "attic_hvac",
-      "color_hex": "#e11d48",
-      "amps": 15,
-      "poles": 1,
-      "cable": "OPEN (HVAC or crew)",
-      "cable_type": "OPEN",
-      "cable_short": "OPEN",
-      "breaker_type": "OPEN (HVAC or crew)",
-      "eaton_breaker_sku": "OPEN (HVAC or crew)",
-      "double_gfci_free": true,
-      "devices": [
-        "AREC"
-      ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 10 (owner open: HVAC contractor or crew)",
-      "knockout": "TOP-SOUTH-HVAC",
-      "short_label": {
-        "en": "Attic service outlet",
-        "es": "Contacto servicio ático",
-        "ru": "Сервисная розетка чердака"
-      },
-      "panel_label": {
-        "en": "Attic service outlet",
-        "es": "Contacto servicio ático"
-      },
-      "name": {
-        "en": "Attic 120 V GFCI service outlet within 25 ft of furnace: HVAC contractor (OPEN: or our crew); attic utility light by contractors",
-        "es": "Contacto GFCI 120 V de servicio en ático a <=25 pies del calefactor: contratista de clima (ABIERTO: o nuestra cuadrilla)",
-        "ru": "Сервисная розетка GFCI 120 В на чердаке у печи: подрядчик отопления (ОТКРЫТО: или наша бригада)"
-      },
-      "breaker_plain": {
-        "en": "OPEN: HVAC contractor or crew",
-        "es": "ABIERTO: contratista de clima o cuadrilla"
-      },
-      "breaker_short": {
-        "en": "open: hvac contractor or crew",
-        "es": "abierto: contratista de clima o cuadrilla"
-      },
-      "goes_next": {
-        "en": "Top south edge (1 in from S) toward attic furnace service zone.",
-        "es": "Borde superior sur (1 pulg del S) hacia zona de servicio del calefactor."
-      }
-    },
-    {
-      "space": 11,
       "circuit_id": "ROOMS-A",
       "status": "SETTLED",
       "owner_scope": "OWNER_CREW",
@@ -2263,7 +2104,7 @@
         "B2",
         "B3"
       ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 11 (wired and connected in one pass)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 9 (wired and connected in one pass)",
       "knockout": "TOP-NORTH-ROOMS-1",
       "short_label": {
         "en": "Living & bedroom outlets",
@@ -2275,9 +2116,9 @@
         "es": "Contactos sala y recámara"
       },
       "name": {
-        "en": "Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3 reused south opening) horizontal outlets, daisy-chained, spliced in JB-COMMON straight into Space 11 now",
-        "es": "Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3 hueco sur) contactos horizontales en cadena, empalmados en JB-COMMON directo al Espacio 11 ahora",
-        "ru": "Гостиная 3 (LS-W, LS-E, LN-1) + Спальня 3 (B1, B2, B3 юг) горизонтальные розетки шлейфом через JB-COMMON прямо на место 11 в один этап"
+        "en": "Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3 reused south opening) horizontal outlets, daisy-chained, spliced in JB-COMMON straight into Space 9 now",
+        "es": "Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3 hueco sur) contactos horizontales en cadena, empalmados en JB-COMMON directo al Espacio 9 ahora",
+        "ru": "Гостиная 3 (LS-W, LS-E, LN-1) + Спальня 3 (B1, B2, B3 юг) горизонтальные розетки шлейфом через JB-COMMON прямо на место 9 в один этап"
       },
       "breaker_plain": {
         "en": "20 A AFCI (BRN120AFCS)",
@@ -2293,7 +2134,7 @@
       }
     },
     {
-      "space": 12,
+      "space": 10,
       "circuit_id": "ROOMS-B",
       "status": "SETTLED",
       "owner_scope": "OWNER_CREW",
@@ -2313,7 +2154,7 @@
         "O-3",
         "H1"
       ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 12 (H1 on 12 opposite bathroom; one pass)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 10 (H1 on 10 opposite bathroom; one pass)",
       "knockout": "TOP-NORTH-ROOMS-1",
       "short_label": {
         "en": "Dining & hallway outlets",
@@ -2325,9 +2166,9 @@
         "es": "Contactos comedor y pasillo"
       },
       "name": {
-        "en": "Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway outlet H1 (wall opposite bathroom), daisy-chained, spliced in JB-COMMON straight into Space 12 now",
-        "es": "Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + contacto Pasillo H1 (muro frente al baño), en cadena, empalmados en JB-COMMON directo al Espacio 12 ahora",
-        "ru": "Столовая 3 (O-1, O-2, O-3; 0 на стене щита) + розетка коридора H1 (стена напротив ванной) шлейфом через JB-COMMON прямо на место 12 в один этап"
+        "en": "Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway outlet H1 (wall opposite bathroom), daisy-chained, spliced in JB-COMMON straight into Space 10 now",
+        "es": "Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + contacto Pasillo H1 (muro frente al baño), en cadena, empalmados en JB-COMMON directo al Espacio 10 ahora",
+        "ru": "Столовая 3 (O-1, O-2, O-3; 0 на стене щита) + розетка коридора H1 (стена напротив ванной) шлейфом через JB-COMMON прямо на место 10 в один этап"
       },
       "breaker_plain": {
         "en": "20 A AFCI (BRN120AFCS)",
@@ -2343,7 +2184,7 @@
       }
     },
     {
-      "space": 13,
+      "space": 11,
       "circuit_id": "BATH",
       "status": "SETTLED",
       "owner_scope": "OWNER_CREW",
@@ -2366,7 +2207,7 @@
         "B20-R",
         "BFAN"
       ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 13 (bathroom devices only; one pass)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 11 (bathroom devices only; one pass)",
       "knockout": "TOP-NORTH-ROOMS-2",
       "short_label": {
         "en": "Bathroom",
@@ -2378,9 +2219,9 @@
         "es": "Baño"
       },
       "name": {
-        "en": "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces B20-L/B20-R, BLT, BFAN; H1 is on Circuit 12), spliced in JB-BATH straight into Space 13 now",
-        "es": "Solo equipos del baño (GFCIs V1 y T1 en muro, BSW, arbotantes B20-L/B20-R, BLT, BFAN; H1 va en Circuito 12), desde JB-BATH directo al Espacio 13 ahora",
-        "ru": "Только устройства ванной (розетки GFCI V1 и T1, BSW, бра, BLT, BFAN; H1 на линии 12) через JB-BATH прямо на место 13 в один этап"
+        "en": "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces B20-L/B20-R, BLT, BFAN; H1 is on Circuit 10), spliced in JB-BATH straight into Space 9 now",
+        "es": "Solo equipos del baño (GFCIs V1 y T1 en muro, BSW, arbotantes B20-L/B20-R, BLT, BFAN; H1 va en Circuito 10), desde JB-BATH directo al Espacio 9 ahora",
+        "ru": "Только устройства ванной (розетки GFCI V1 и T1, BSW, бра, BLT, BFAN; H1 на линии 10) через JB-BATH прямо на место 11 в один этап"
       },
       "breaker_plain": {
         "en": "20 A thermal-magnetic (BR120) + wall GFCIs",
@@ -2396,7 +2237,7 @@
       }
     },
     {
-      "space": 14,
+      "space": 12,
       "circuit_id": "LAUN",
       "status": "SETTLED",
       "owner_scope": "OWNER_CREW",
@@ -2413,7 +2254,7 @@
       "devices": [
         "LAUN-1"
       ],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 14 ([RUL-20261207-08], one pass)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule row 12 ([RUL-20261207-08], one pass)",
       "knockout": "TOP-NORTH-ROOMS-2",
       "short_label": {
         "en": "Laundry",
@@ -2425,9 +2266,9 @@
         "es": "Lavandería"
       },
       "name": {
-        "en": "Laundry closet LG WKG101HVA WashTower 20 A duplex at 18 in AFF all the way in the back, spliced in JB-LAUNDRY (or run unbroken) straight into Space 14 now",
-        "es": "Contacto doble 20 A para LG WKG101HVA WashTower a 18 pulg AFF al fondo del clóset de lavandería, desde JB-LAUNDRY (o continuo) directo al Espacio 14 ahora",
-        "ru": "Прачечная LG WKG101HVA WashTower: двойная розетка 20 А на 18\" AFF у дальней стены через JB-LAUNDRY (или цельным кабелем) на место 14"
+        "en": "Laundry closet LG WKG101HVA WashTower 20 A duplex at 18 in AFF all the way in the back, spliced in JB-LAUNDRY (or run unbroken) straight into Space 10 now",
+        "es": "Contacto doble 20 A para LG WKG101HVA WashTower a 18 pulg AFF al fondo del clóset de lavandería, desde JB-LAUNDRY (o continuo) directo al Espacio 10 ahora",
+        "ru": "Прачечная LG WKG101HVA WashTower: двойная розетка 20 А на 18\" AFF у дальней стены через JB-LAUNDRY (или цельным кабелем) на место 12"
       },
       "breaker_plain": {
         "en": "20 A Dual-Function (BRN120A1CS)",
@@ -2440,6 +2281,96 @@
       "goes_next": {
         "en": "Top north half (2-cable clamp, fire-caulked hole 2 of 2) <- direct Yellow 12/2 home run from JB-LAUNDRY (or unbroken).",
         "es": "Mitad norte superior (conector doble, barreno sellado 2 de 2) <- bajada directa Amarillo 12/2 desde JB-LAUNDRY (o continua)."
+      }
+    },
+    {
+      "space": 13,
+      "circuit_id": "SPARE-13",
+      "status": "SPARE",
+      "owner_scope": "FUTURE",
+      "room_group": "spare",
+      "color_hex": "#94a3b8",
+      "amps": null,
+      "poles": 1,
+      "cable": null,
+      "cable_type": null,
+      "cable_short": "",
+      "breaker_type": null,
+      "eaton_breaker_sku": null,
+      "double_gfci_free": true,
+      "devices": [],
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
+      "knockout": null,
+      "short_label": {
+        "en": "Spare",
+        "es": "Reserva",
+        "ru": "Резерв"
+      },
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      },
+      "name": {
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+      },
+      "breaker_plain": {
+        "en": "Filler plate (spare)",
+        "es": "Tapón ciego (reserva)"
+      },
+      "breaker_short": {
+        "en": "filler plate (spare)",
+        "es": "tapón ciego (reserva)"
+      },
+      "goes_next": {
+        "en": "No cable now. Future pulls use 1-1/4 in EMT Conduit B (future 240 V range) or optional Conduit C.",
+        "es": "Sin cable ahora. Futuras líneas usan EMT 1-1/4 pulg Tubo B (futura estufa 240 V) o Tubo C opcional."
+      }
+    },
+    {
+      "space": 14,
+      "circuit_id": "SPARE-14",
+      "status": "SPARE",
+      "owner_scope": "FUTURE",
+      "room_group": "spare",
+      "color_hex": "#94a3b8",
+      "amps": null,
+      "poles": 1,
+      "cable": null,
+      "cable_type": null,
+      "cable_short": "",
+      "breaker_type": null,
+      "eaton_breaker_sku": null,
+      "double_gfci_free": true,
+      "devices": [],
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
+      "knockout": null,
+      "short_label": {
+        "en": "Spare",
+        "es": "Reserva",
+        "ru": "Резерв"
+      },
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      },
+      "name": {
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+      },
+      "breaker_plain": {
+        "en": "Filler plate (spare)",
+        "es": "Tapón ciego (reserva)"
+      },
+      "breaker_short": {
+        "en": "filler plate (spare)",
+        "es": "tapón ciego (reserva)"
+      },
+      "goes_next": {
+        "en": "No cable now. Future pulls use 1-1/4 in EMT Conduit B (future 240 V range) or optional Conduit C.",
+        "es": "Sin cable ahora. Futuras líneas usan EMT 1-1/4 pulg Tubo B (futura estufa 240 V) o Tubo C opcional."
       }
     },
     {
@@ -2458,7 +2389,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2470,9 +2401,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2503,7 +2434,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2515,9 +2446,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2548,7 +2479,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2560,9 +2491,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2593,7 +2524,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2605,9 +2536,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2638,7 +2569,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2650,9 +2581,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2683,7 +2614,7 @@
       "eaton_breaker_sku": null,
       "double_gfci_free": true,
       "devices": [],
-      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 15–20 (six grouped spares; Conduits A & D retired)",
+      "status_basis": "electrical/SPEC.md Dining Subpanel Schedule rows 13–20 (eight open spares; RUL-20261217-85)",
       "knockout": null,
       "short_label": {
         "en": "Spare",
@@ -2695,9 +2626,9 @@
         "es": "Reserva"
       },
       "name": {
-        "en": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
-        "es": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
-        "ru": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
+        "en": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)",
+        "es": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)",
+        "ru": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)"
       },
       "breaker_plain": {
         "en": "Filler plate (spare)",
@@ -2717,8 +2648,8 @@
     "subpanel_spaces_used": 0,
     "marker_style": "dashed_circle",
     "summary": {
-      "en": "No old-panel circuit is reused except the existing laundry-closet light circuit (physical trace & label unverified) and existing smoke-alarm wiring (10-year sealed battery). All 10 non-kitchen room outlets wire and connect in one pass on new 12/2 circuits (#11 Living/Bedroom, #12 Dining/Hallway H1); room-light 14/2 feeds splice live on Circuit #8 in Kitchen Light Box.",
-      "es": "Ningún circuito del tablero viejo se reutiliza salvo la luz del clóset de lavandería (por rastrear) y el cableado de humo (batería sellada de 10 años). Los 10 contactos de cuartos van en circuitos nuevos 12/2 (#11 Sala/Recámara, #12 Comedor/Pasillo H1) en una etapa; luces de cuartos se conectan en Circuito #8 en Caja de Luz Cocina.",
+      "en": "No old-panel circuit is reused except the existing laundry-closet light circuit (physical trace & label unverified) and existing smoke-alarm wiring (10-year sealed battery). All 10 non-kitchen room outlets wire and connect in one pass on new 12/2 circuits (#9 Living/Bedroom, #10 Dining/Hallway H1); room-light 14/2 feeds splice live on Circuit #8 in Kitchen Light Box.",
+      "es": "Ningún circuito del tablero viejo se reutiliza salvo la luz del clóset de lavandería (por rastrear) y el cableado de humo (batería sellada de 10 años). Los 10 contactos de cuartos van en circuitos nuevos 12/2 (#9 Sala/Recámara, #10 Comedor/Pasillo H1) en una etapa; luces de cuartos se conectan en Circuito #8 en Caja de Luz Cocina.",
       "ru": "Ни одна линия старого щита не используется повторно, кроме существующего света кладовой прачечной и проводки датчика дыма (батарея 10 лет). Все 10 розеток комнат подключаются в один этап к новым линиям 12/2 (№11 и №12); свет комнат — к линии №8 в коробке света кухни."
     },
     "reused_outlets": [],
@@ -2768,7 +2699,7 @@
     "attic_junction_box": null,
     "hardwired_14_3_pulls": 0,
     "active_14_3_stock_sku": "Lowe's 6240743 (250-ft 14/3 Cu NM-B roll on site — unassigned spare stock)",
-    "code_basis": "Zero smoke-alarm or low-voltage planned breakers in the Dining Subpanel (spaces 15 to 20 are six open spares); reuse existing smoke-alarm wiring with a 10-year sealed-battery unit plus a second sealed-battery alarm; zero contact with 24 V building fire-alarm horn.",
+    "code_basis": "Zero smoke-alarm or low-voltage planned breakers in the Dining Subpanel (spaces 13 to 20 are eight open spares); reuse existing smoke-alarm wiring with a 10-year sealed-battery unit plus a second sealed-battery alarm; zero contact with 24 V building fire-alarm horn.",
     "locations": [
       {
         "id": "SM-HALL",
@@ -2828,7 +2759,7 @@
     },
     {
       "sheet": "E-07..E-09",
-      "title": "Room outlets (#11 Living/Bed, #12 Dining/Hall H1), Bathroom (#13) & Laundry (#14)",
+      "title": "Room outlets (#9 Living/Bed, #10 Dining/Hall H1), Bathroom (#11) & Laundry (#12)",
       "circuits": "11, 12, 13, 14"
     },
     {
@@ -3579,8 +3510,8 @@
           "hold": "HOLD 1 (#12 pulled daisy-chained to attic J-box unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -34, -37]",
           "label": {
-            "en": "O-1 — Horizontal White TR Duplex (#12 Dining North · station OPEN ____\")",
-            "es": "O-1 — Contacto Horiz. Blanco TR (#12 Comedor Norte · estación ABIERTA ____\")",
+            "en": "O-1 — Horizontal White TR Duplex (#10 Dining North · station OPEN ____\")",
+            "es": "O-1 — Contacto Horiz. Blanco TR (#10 Comedor Norte · estación ABIERTA ____\")",
             "ru": "O-1 — Гориз. белая розетка TR (№12 Столовая Север · привязка ОТКРЫТА ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard (center in actual finished gap). Unused old holes patched over.",
@@ -3603,8 +3534,8 @@
           "hold": "HOLD 1 (#12 pulled daisy-chained to attic J-box unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -22, -34, -37]",
           "label": {
-            "en": "O-2 — Horizontal White TR Duplex (#12 Dining South West-of-Hutch · station OPEN ____\")",
-            "es": "O-2 — Contacto Horiz. Blanco TR (#12 Comedor Sur Oeste-Vitrina · estación ABIERTA ____\")",
+            "en": "O-2 — Horizontal White TR Duplex (#10 Dining South West-of-Hutch · station OPEN ____\")",
+            "es": "O-2 — Contacto Horiz. Blanco TR (#10 Comedor Sur Oeste-Vitrina · estación ABIERTA ____\")",
             "ru": "O-2 — Гориз. белая розетка TR (№12 Столовая Юг слева от буфета · ОТКРЫТО ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard.",
@@ -3627,8 +3558,8 @@
           "hold": "HOLD 1 (#12 pulled daisy-chained to attic J-box unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -22, -34, -37]",
           "label": {
-            "en": "O-3 — Horizontal White TR Duplex (#12 Dining South East-of-Hutch · station OPEN ____\")",
-            "es": "O-3 — Contacto Horiz. Blanco TR (#12 Comedor Sur Este-Vitrina · estación ABIERTA ____\")",
+            "en": "O-3 — Horizontal White TR Duplex (#10 Dining South East-of-Hutch · station OPEN ____\")",
+            "es": "O-3 — Contacto Horiz. Blanco TR (#10 Comedor Sur Este-Vitrina · estación ABIERTA ____\")",
             "ru": "O-3 — Гориз. белая розетка TR (№12 Столовая Юг справа от буфета · ОТКРЫТО ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard.",
@@ -3651,8 +3582,8 @@
           "hold": "HOLD 1 (#11 pulled daisy-chained to JB-COMMON unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -29, -33, -37]",
           "label": {
-            "en": "LS-W — Horizontal White TR Duplex (#11 Living South West-of-Fireplace · station OPEN ____\")",
-            "es": "LS-W — Contacto Horiz. Blanco TR (#11 Sala Sur Oeste-Chimenea · estación ABIERTA ____\")",
+            "en": "LS-W — Horizontal White TR Duplex (#9 Living South West-of-Fireplace · station OPEN ____\")",
+            "es": "LS-W — Contacto Horiz. Blanco TR (#9 Sala Sur Oeste-Chimenea · estación ABIERTA ____\")",
             "ru": "LS-W — Гориз. белая розетка TR (№11 Гостиная Юг слева от камина · ОТКРЫТО ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard.",
@@ -3675,8 +3606,8 @@
           "hold": "HOLD 1 (#11 pulled daisy-chained to JB-COMMON unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -29, -33, -37]",
           "label": {
-            "en": "LS-E — Horizontal White TR Duplex (#11 Living South East-of-Fireplace · station OPEN ____\")",
-            "es": "LS-E — Contacto Horiz. Blanco TR (#11 Sala Sur Este-Chimenea · estación ABIERTA ____\")",
+            "en": "LS-E — Horizontal White TR Duplex (#9 Living South East-of-Fireplace · station OPEN ____\")",
+            "es": "LS-E — Contacto Horiz. Blanco TR (#9 Sala Sur Este-Chimenea · estación ABIERTA ____\")",
             "ru": "LS-E — Гориз. белая розетка TR (№11 Гостиная Юг справа от камина · ОТКРЫТО ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard.",
@@ -3699,8 +3630,8 @@
           "hold": "HOLD 1 (#11 pulled daisy-chained to JB-COMMON unconnected [RUL-20261206-22])",
           "provenance": "owner-ruled [RUL-20261207-03, -33, -37]",
           "label": {
-            "en": "LN-1 — Horizontal White TR Duplex (#11 Living North · station OPEN ____\")",
-            "es": "LN-1 — Contacto Horiz. Blanco TR (#11 Sala Norte · estación ABIERTA ____\")",
+            "en": "LN-1 — Horizontal White TR Duplex (#9 Living North · station OPEN ____\")",
+            "es": "LN-1 — Contacto Horiz. Blanco TR (#9 Sala Norte · estación ABIERTA ____\")",
             "ru": "LN-1 — Гориз. белая розетка TR (№11 Гостиная Север · привязка ОТКРЫТА ____\")"
           },
           "height_status": "Horizontal in 4 in band above 9-1/2 in baseboard. Unused old openings patched over.",
@@ -4451,36 +4382,7 @@
           }
         }
       ],
-      "next_hvac_devices": [
-        {
-          "id": "F1-DISC",
-          "circuit": 9,
-          "panel": "DINING_SUBPANEL",
-          "x_in": 174.0,
-          "y_in": 258.0,
-          "aff_in": 131.5,
-          "label": {
-            "en": "F1-DISC — Attic Furnace F1 Local Disconnect @ SW Dining 30\"×30\" Platform (HVAC contractor HVAC)",
-            "es": "F1-DISC — Desconectador Local Calefactor F1 en Plataforma 30\"×30\" (HVAC contractor HVAC)",
-            "ru": "F1-DISC — Местный рубильник печи F1 на платформе 30\"×30\" (HVAC contractor HVAC)"
-          }
-        },
-        {
-          "id": "AREC",
-          "circuit": 10,
-          "panel": "DINING_SUBPANEL",
-          "x_in": 174.0,
-          "y_in": 210.0,
-          "aff_in": 131.5,
-          "independent_of_f1_disconnect": true,
-          "label": {
-            "en": "AREC — LINE-Only 15A TR GFCI (4.0 ft <= 25 ft from F1; live independent of F1-DISC; LOAD taped — HVAC contractor HVAC)",
-            "es": "AREC — GFCI 15A solo LINE (4.0 pies <= 25 pies de F1; independiente de F1-DISC; LOAD encintado — HVAC contractor HVAC)",
-            "ru": "AREC — УЗО 15А только LINE (4.0 фута <= 25 футов от F1; независимо от F1-DISC; LOAD изолирован — HVAC contractor HVAC)"
-          },
-          "proposed_circuit": 10
-        }
-      ],
+      "next_hvac_devices": [],
       "owner_crew_attic_lighting_devices": [
         {
           "id": "ASW",
@@ -4594,7 +4496,7 @@
           "counts_toward_breaker_total": false
         }
       ],
-      "reconciliation_note": "12 owner branch breakers (spaces 1–8 and 11–14) + #7 BRLWCS lock-off, spaces 9–10 HVAC contractor (space 10 owner open), and spaces 15–20 six open spares (Conduits A & D and #12 THHN retired)."
+      "reconciliation_note": "12 owner branch breakers (spaces 1–12) + #7 BRLWCS lock-off, spaces 9–10 HVAC contractor (space 10 owner open), and spaces 13–20 eight open spares (Conduits A & D and #12 THHN retired)."
     },
     "owner_supplied_tr_outlets": {
       "total_outlets": 23,
@@ -4937,11 +4839,11 @@
       "y_in": 142.0,
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in; 32.63 cu in fill) + blank cover + #10-32 ground screw + NM clamps",
       "circuits_served": [
-        "ROOMS-A (#11 Living 3 + Bedroom 3)",
-        "ROOMS-B (#12 Dining 3 + Hallway H1)"
+        "ROOMS-A (#9 Living 3 + Bedroom 3)",
+        "ROOMS-B (#10 Dining 3 + Hallway H1)"
       ],
-      "en": "JB-COMMON (32-5/8 / 42.0 cu in): splices 11A Bedroom + 11B Living on Wago 221-413 to the Space #11 Yellow 12/2 home run, and 12A Dining + 12B Hallway H1 on Wago 221-413 to the Space #12 Yellow 12/2 home run (one pass).",
-      "es": "JB-COMMON (32-5/8 / 42.0 pulg³): empalma 11A Recámara + 11B Sala con Wago 221-413 a la bajada Amarillo 12/2 de Espacio #11, y 12A Comedor + 12B Pasillo H1 a la bajada de Espacio #12 (una etapa).",
+      "en": "JB-COMMON (32-5/8 / 42.0 cu in): splices 11A Bedroom + 11B Living on Wago 221-413 to the Space #9 Yellow 12/2 home run, and 12A Dining + 12B Hallway H1 on Wago 221-413 to the Space #10 Yellow 12/2 home run (one pass).",
+      "es": "JB-COMMON (32-5/8 / 42.0 pulg³): empalma 11A Recámara + 11B Sala con Wago 221-413 a la bajada Amarillo 12/2 de Espacio #9, y 12A Comedor + 12B Pasillo H1 a la bajada de Espacio #10 (una etapa).",
       "ru": "JB-COMMON (32-5/8 / 42.0 дюйм³): соединяет 11A Спальня + 11B Гостиная на прямой кабель 12/2 места №11 и 12A Столовая + 12B Коридор H1 на прямой кабель 12/2 места №12.",
       "plain_name": {
         "en": "Room outlets junction box",
@@ -4956,8 +4858,8 @@
       "circuits_served": [
         "BATH (#13 Bathroom devices only: V1, T1, BSW, sconces, BLT, BFAN)"
       ],
-      "en": "JB-BATH (22-1/2 / 42.0 cu in): splices V1, T1 and BSW Yellow 12/2 legs on Wago 221-415 to the Space #13 Yellow 12/2 home run straight into Space 13 (BR120). Hallway H1 is on Circuit #12, not here.",
-      "es": "JB-BATH (22-1/2 / 42.0 pulg³): empalma ramas Amarillo 12/2 de V1, T1 y BSW con Wago 221-415 a la bajada Amarillo 12/2 directa al Espacio #13 (BR120). Pasillo H1 va en Circuito #12.",
+      "en": "JB-BATH (22-1/2 / 42.0 cu in): splices V1, T1 and BSW Yellow 12/2 legs on Wago 221-415 to the Space #11 Yellow 12/2 home run straight into Space 11 (BR120). Hallway H1 is on Circuit #12, not here.",
+      "es": "JB-BATH (22-1/2 / 42.0 pulg³): empalma ramas Amarillo 12/2 de V1, T1 y BSW con Wago 221-415 a la bajada Amarillo 12/2 directa al Espacio #11 (BR120). Pasillo H1 va en Circuito #12.",
       "ru": "JB-BATH (22-1/2 / 42.0 дюйм³): соединяет линии 12/2 V1, T1 и BSW клеммами Wago 221-415 с прямым кабелем 12/2 на место №13 (BR120). Коридор H1 на линии №12.",
       "plain_name": {
         "en": "Bathroom junction box",
@@ -4972,8 +4874,8 @@
       "circuits_served": [
         "LAUN (#14 WashTower 18 in AFF back-wall duplex)"
       ],
-      "en": "JB-LAUNDRY (13-1/2 / 30-1/4 cu in): splices the 18 in AFF WashTower Yellow 12/2 leg on Wago 221-412 (or runs unbroken if reel length allows) straight into Space #14 (BRN120A1CS).",
-      "es": "JB-LAUNDRY (13-1/2 / 30-1/4 pulg³): empalma el cable Amarillo 12/2 de 18 pulg AFF de WashTower con Wago 221-412 (o pasa continuo) directo al Espacio #14 (BRN120A1CS).",
+      "en": "JB-LAUNDRY (13-1/2 / 30-1/4 cu in): splices the 18 in AFF WashTower Yellow 12/2 leg on Wago 221-412 (or runs unbroken if reel length allows) straight into Space #12 (BRN120A1CS).",
+      "es": "JB-LAUNDRY (13-1/2 / 30-1/4 pulg³): empalma el cable Amarillo 12/2 de 18 pulg AFF de WashTower con Wago 221-412 (o pasa continuo) directo al Espacio #12 (BRN120A1CS).",
       "ru": "JB-LAUNDRY (13-1/2 / 30-1/4 дюйм³): соединяет кабель 12/2 розетки WashTower (18\" AFF) клеммами Wago 221-412 (или цельным куском) прямо на место №14 (BRN120A1CS).",
       "plain_name": {
         "en": "Laundry junction box",
@@ -5098,7 +5000,7 @@
         }
       }
     },
-    "ruling_update_2026_12_16": "Reconciled to electrical/SPEC.md Rev R15 one-pass schedule: all 10 horizontal room outlets wire and connect in one pass (#11 Living 3 + Bedroom 3 and #12 Dining 3 + Hallway H1 opposite Bathroom via JB-COMMON straight into spaces 11 and 12; #13 Bathroom only via JB-BATH)."
+    "ruling_update_2026_12_16": "Reconciled to electrical/SPEC.md Rev R15 one-pass schedule: all 10 horizontal room outlets wire and connect in one pass (#9 Living 3 + Bedroom 3 and #10 Dining 3 + Hallway H1 opposite Bathroom via JB-COMMON straight into spaces 11 and 12; #13 Bathroom only via JB-BATH)."
   },
   "owner_direction_2026_12_04_outlet_band_and_wall_access": {
     "status": "owner_direction_reported_not_field_measured",
@@ -5863,80 +5765,6 @@
       "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
     },
     {
-      "sp": 9,
-      "id": "HVAC",
-      "wire_spec": "HVAC",
-      "medium": "next_hvac_attic",
-      "color": "#1E293B",
-      "bore_band_aff": "Orthogonal Attic joist-side run to SW Dining F1 Disconnect",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          258.0
-        ],
-        [
-          174.0,
-          258.0
-        ]
-      ],
-      "hold_active": false,
-      "en": "Space #9 Attic furnace: HVAC contractor runs and connects per nameplate (top south edge 1 in from S).",
-      "es": "Espacio #9 Calefactor ático: contratista de clima instala y conecta según placa (arriba sur 1 pulg).",
-      "ru": "Место №9 Чердачная печь: подрядчик отопления прокладывает и подключает по паспорту.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          258.0
-        ],
-        [
-          174.0,
-          258.0
-        ]
-      ],
-      "wire_gauge_awg": "HVAC",
-      "jacket_color": "HVAC",
-      "breaker_amps": 20,
-      "cut_length_ft": 0,
-      "box_type": "HVAC contractor box",
-      "mud_ring_in": "Attic",
-      "from_node": "Dining Subpanel (#9, top south)",
-      "to_node": "Attic Furnace & Disconnect (HVAC contractor)",
-      "wall_id": "west"
-    },
-    {
-      "sp": 10,
-      "id": "ATTIC-SVC",
-      "wire_spec": "OPEN",
-      "medium": "next_hvac_attic",
-      "color": "#0F766E",
-      "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
-      "waypoints_in": [],
-      "hold_active": false,
-      "en": "Space #10 Attic service outlet: OPEN owner (HVAC contractor or our crew; top south edge 1 in from S).",
-      "es": "Espacio #10 Contacto servicio ático: ABIERTO (contratista de clima o cuadrilla; arriba sur 1 pulg).",
-      "ru": "Место №10 Сервисная розетка чердака: ОТКРЫТО (подрядчик отопления или бригада).",
-      "waypoints": [],
-      "wire_gauge_awg": "OPEN",
-      "jacket_color": "OPEN",
-      "breaker_amps": 15,
-      "cut_length_ft": 0,
-      "box_type": "1-gang box",
-      "mud_ring_in": "Attic",
-      "from_node": "Dining Subpanel (#10, top south)",
-      "to_node": "Attic 120 V GFCI Service Outlet (OPEN: HVAC contractor or crew)",
-      "wall_id": "west",
-      "route_status": "design_proposal_field_path_pending",
-      "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
-    },
-    {
       "sp": 11,
       "id": "ROOMS-A",
       "wire_spec": "Yellow 12/2 NM-B",
@@ -5962,8 +5790,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Space #11 Living (3) & Bedroom (3) horizontal outlets (20 A Yellow 12/2, BRN120AFCS): daisy-chained legs splice in JB-COMMON to direct Yellow 12/2 home run into Space 11 now.",
-      "es": "Espacio #11 Contactos horizontales Sala (3) y Recámara (3) (20 A Amarillo 12/2, BRN120AFCS): en cadena hacia JB-COMMON con bajada directa Amarillo 12/2 al Espacio 11 ahora.",
+      "en": "Space #9 Living (3) & Bedroom (3) horizontal outlets (20 A Yellow 12/2, BRN120AFCS): daisy-chained legs splice in JB-COMMON to direct Yellow 12/2 home run into Space 11 now.",
+      "es": "Espacio #9 Contactos horizontales Sala (3) y Recámara (3) (20 A Amarillo 12/2, BRN120AFCS): en cadena hacia JB-COMMON con bajada directa Amarillo 12/2 al Espacio 11 ahora.",
       "ru": "Место №11 Розетки гостиной (3) и спальни (3) (20 А жёлтый 12/2, BRN120AFCS): шлейфом в JB-COMMON и прямым кабелем 12/2 на место 11.",
       "waypoints": [
         [
@@ -5989,7 +5817,7 @@
       "cut_length_ft": 173,
       "box_type": "4-11/16 metal attic box + 20+ cu in old-work plastic",
       "mud_ring_in": "4 in horizontal trim band",
-      "from_node": "Dining Subpanel (#11, top north half)",
+      "from_node": "Dining Subpanel (#9, top north half)",
       "to_node": "JB-COMMON -> 11A Bedroom (B3, B1, B2) & 11B Living (LN-1, LS-W, LS-E)",
       "wall_id": "east"
     },
@@ -6019,8 +5847,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Space #12 Dining (3, zero on panel wall) & Hallway H1 (wall opposite Bathroom) horizontal outlets (20 A Yellow 12/2, BRN120AFCS): splice in JB-COMMON to direct Yellow 12/2 home run into Space 12 now.",
-      "es": "Espacio #12 Contactos Comedor (3, cero en muro tablero) y Pasillo H1 (frente al Baño) (20 A Amarillo 12/2, BRN120AFCS): en JB-COMMON con bajada directa al Espacio 12 ahora.",
+      "en": "Space #10 Dining (3, zero on panel wall) & Hallway H1 (wall opposite Bathroom) horizontal outlets (20 A Yellow 12/2, BRN120AFCS): splice in JB-COMMON to direct Yellow 12/2 home run into Space 12 now.",
+      "es": "Espacio #10 Contactos Comedor (3, cero en muro tablero) y Pasillo H1 (frente al Baño) (20 A Amarillo 12/2, BRN120AFCS): en JB-COMMON con bajada directa al Espacio 12 ahora.",
       "ru": "Место №12 Розетки столовой (3) и коридора H1 (напротив ванной) (20 А жёлтый 12/2, BRN120AFCS): через JB-COMMON прямо на место 12.",
       "waypoints": [
         [
@@ -6046,7 +5874,7 @@
       "cut_length_ft": 93,
       "box_type": "4-11/16 metal attic box + 20+ cu in old-work plastic",
       "mud_ring_in": "4 in horizontal trim band",
-      "from_node": "Dining Subpanel (#12, top north half)",
+      "from_node": "Dining Subpanel (#10, top north half)",
       "to_node": "JB-COMMON -> 12A Dining (O-1, O-2, O-3) & 12B Hallway H1 (opposite Bath)",
       "wall_id": "east"
     },
@@ -6184,8 +6012,8 @@
         }
       ],
       "hold_active": false,
-      "en": "Space #13 Bathroom devices only (20 A Yellow 12/2, BR120 + wall GFCIs V1 & T1): splice in JB-BATH to direct Yellow 12/2 home run into Space 13 now.",
-      "es": "Espacio #13 Solo equipos del Baño (20 A Amarillo 12/2, BR120 + GFCIs V1 y T1): en JB-BATH con bajada directa Amarillo 12/2 al Espacio 13 ahora.",
+      "en": "Space #11 Bathroom devices only (20 A Yellow 12/2, BR120 + wall GFCIs V1 & T1): splice in JB-BATH to direct Yellow 12/2 home run into Space 13 now.",
+      "es": "Espacio #11 Solo equipos del Baño (20 A Amarillo 12/2, BR120 + GFCIs V1 y T1): en JB-BATH con bajada directa Amarillo 12/2 al Espacio 13 ahora.",
       "ru": "Место №13 Только ванная (20 А жёлтый 12/2, BR120 + УЗО V1 и T1): через JB-BATH прямо на место 13.",
       "waypoints": [
         [
@@ -6219,7 +6047,7 @@
       "cut_length_ft": 112,
       "box_type": "4-11/16 metal attic box + plastic wall/ceiling boxes",
       "mud_ring_in": "Tile / wainscot / plaster",
-      "from_node": "Dining Subpanel (#13, top north half)",
+      "from_node": "Dining Subpanel (#11, top north half)",
       "to_node": "JB-BATH -> Bathroom Devices Only (V1, T1, BSW, sconces, BLT, BFAN)",
       "wall_id": "south"
     },
@@ -6232,8 +6060,8 @@
       "bore_band_aff": "Attic spine -> East Laundry wall @ 18 in AFF all the way in the back [RUL-20261207-08]",
       "waypoints_in": [],
       "hold_active": false,
-      "en": "Space #14 Laundry WashTower duplex at 18 in AFF back wall (20 A Yellow 12/2, BRN120A1CS): JB-LAUNDRY (or unbroken) direct Yellow 12/2 home run into Space 14 now.",
-      "es": "Espacio #14 Lavandería WashTower a 18 pulg AFF pared trasera (20 A Amarillo 12/2, BRN120A1CS): JB-LAUNDRY (o continuo) directo al Espacio 14 ahora.",
+      "en": "Space #12 Laundry WashTower duplex at 18 in AFF back wall (20 A Yellow 12/2, BRN120A1CS): JB-LAUNDRY (or unbroken) direct Yellow 12/2 home run into Space 14 now.",
+      "es": "Espacio #12 Lavandería WashTower a 18 pulg AFF pared trasera (20 A Amarillo 12/2, BRN120A1CS): JB-LAUNDRY (o continuo) directo al Espacio 12 ahora.",
       "ru": "Место №14 Прачечная WashTower 18\" AFF (20 А жёлтый 12/2, BRN120A1CS): через JB-LAUNDRY (или цельным кабелем) прямо на место 14.",
       "waypoints": [],
       "wire_gauge_awg": "12/2",
@@ -6242,7 +6070,7 @@
       "cut_length_ft": 32,
       "box_type": "4x2-1/8 metal attic box + 1-gang box",
       "mud_ring_in": "1/2 in drywall",
-      "from_node": "Dining Subpanel (#14, top north half)",
+      "from_node": "Dining Subpanel (#12, top north half)",
       "to_node": "JB-LAUNDRY -> LG WashTower 20 A Duplex LAUN-1 (18 in AFF back wall)",
       "wall_id": "east",
       "route_status": "design_proposal_field_path_pending",
@@ -6339,28 +6167,6 @@
       "sharpie_tag_es": "ESPACIO #8 LT — SUBTABLERO COMEDOR"
     },
     {
-      "sp": 9,
-      "id": "HVAC",
-      "breaker_sku": "HVAC contractor",
-      "wire_gauge_color": "HVAC",
-      "est_cut_length_ft": "Measure runs / HVAC scope",
-      "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
-      "yoke_termination": "Per nameplate (HVAC contractor)",
-      "sharpie_tag_en": "SPACE #9 HVAC — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #9 HVAC — SUBTABLERO COMEDOR"
-    },
-    {
-      "sp": 10,
-      "id": "ATTIC-SVC",
-      "breaker_sku": "OPEN (HVAC or crew)",
-      "wire_gauge_color": "OPEN",
-      "est_cut_length_ft": "Measure runs / HVAC scope",
-      "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
-      "yoke_termination": "OPEN: HVAC contractor or crew",
-      "sharpie_tag_en": "SPACE #10 ATTIC-SVC — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #10 ATTIC-SVC — SUBTABLERO COMEDOR"
-    },
-    {
       "sp": 11,
       "id": "ROOMS-A",
       "breaker_sku": "BRN120AFCS",
@@ -6368,8 +6174,8 @@
       "est_cut_length_ft": 173,
       "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
       "yoke_termination": "20 A AFCI (BRN120AFCS)",
-      "sharpie_tag_en": "SPACE #11 ROOMS-A — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #11 ROOMS-A — SUBTABLERO COMEDOR"
+      "sharpie_tag_en": "SPACE #9 ROOMS-A — DINING SUBPANEL",
+      "sharpie_tag_es": "ESPACIO #9 ROOMS-A — SUBTABLERO COMEDOR"
     },
     {
       "sp": 12,
@@ -6379,8 +6185,8 @@
       "est_cut_length_ft": 93,
       "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
       "yoke_termination": "20 A AFCI (BRN120AFCS)",
-      "sharpie_tag_en": "SPACE #12 ROOMS-B — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #12 ROOMS-B — SUBTABLERO COMEDOR"
+      "sharpie_tag_en": "SPACE #10 ROOMS-B — DINING SUBPANEL",
+      "sharpie_tag_es": "ESPACIO #10 ROOMS-B — SUBTABLERO COMEDOR"
     },
     {
       "sp": 13,
@@ -6390,8 +6196,8 @@
       "est_cut_length_ft": 112,
       "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
       "yoke_termination": "20 A thermal-magnetic (BR120) + wall GFCIs",
-      "sharpie_tag_en": "SPACE #13 BATH — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #13 BATH — SUBTABLERO COMEDOR"
+      "sharpie_tag_en": "SPACE #11 BATH — DINING SUBPANEL",
+      "sharpie_tag_es": "ESPACIO #11 BATH — SUBTABLERO COMEDOR"
     },
     {
       "sp": 14,
@@ -6401,8 +6207,8 @@
       "est_cut_length_ft": 32,
       "mud_ring_or_box": "Plastic new-work device boxes; bonded metal attic J-boxes",
       "yoke_termination": "20 A Dual-Function (BRN120A1CS)",
-      "sharpie_tag_en": "SPACE #14 LAUN — DINING SUBPANEL",
-      "sharpie_tag_es": "ESPACIO #14 LAUN — SUBTABLERO COMEDOR"
+      "sharpie_tag_en": "SPACE #12 LAUN — DINING SUBPANEL",
+      "sharpie_tag_es": "ESPACIO #12 LAUN — SUBTABLERO COMEDOR"
     }
   ],
   "collision_cutaways": [
@@ -6447,9 +6253,9 @@
         "ru": "Щит столовой Eaton BRP20L125G (20 мест) на объекте; стены кухни открыты при черновом поле. Старые линии выводятся, кроме света кладовой прачечной и проводки датчиков дыма."
       },
       "mission": {
-        "en": "Wire and connect the whole unit in one pass (spaces 1 to 8 and 11 to 14, with all room lights spliced live on Circuit 8 in the Kitchen Light Box). Spaces 9 and 10 are HVAC contractor scope (10 owner open); spaces 15 to 20 are six open spares with 1 or 2 top 1-1/4 in EMT conduits (B, and C if run).",
-        "es": "Cablear y conectar toda la unidad en una sola etapa (espacios 1 a 8 y 11 a 14, con luces de cuartos en Circuito 8). Espacios 9 y 10 para contratista de clima; espacios 15 a 20 quedan como seis reservas con 1 o 2 tubos EMT de 1-1/4 pulg.",
-        "ru": "Развести и подключить всю квартиру в один этап (места 1–8 и 11–14, свет комнат на линии 8 в коробке света кухни). Места 9–10 — отопление, места 15–20 — шесть резервов с 1 или 2 трубами EMT 1-1/4\"."
+        "en": "Wire and connect the whole unit in one pass (spaces 1 to 12, with all room lights spliced live on Circuit 8 in the Kitchen Light Box). Spaces 9 and 10 are HVAC contractor scope (10 owner open); spaces 13 to 20 are eight open spares with 1 or 2 top 1-1/4 in EMT conduits (B, and C if run).",
+        "es": "Cablear y conectar toda la unidad en una sola etapa (espacios 1 a 8 y 11 a 14, con luces de cuartos en Circuito 8). Espacios 9 y 10 para contratista de clima; espacios 15 a 20 quedan como ocho reservas con 1 o 2 tubos EMT de 1-1/4 pulg.",
+        "ru": "Развести и подключить всю квартиру в один этап (места 1–12, свет комнат на линии 8 в коробке света кухни). Места 9–10 — отопление, места 13–20 — восемь резервов с 1 или 2 трубами EMT 1-1/4\"."
       },
       "hard_stops": {
         "en": "HOLD: (1) Keep Dining-side subpanel stud-bay collar open for the south-side 80 A feeder (1 in EMT) and 1 or 2 top 1-1/4 in EMT spares; zero screws or boxes in Kitchen East 13–27.5 in N x 53–77 in AFF; (2) On West range wall, keep W1 and W2 near current West-wall spots horizontal (no height set) and hold board closure until ledge form & blocking set; (3) Mark out Door 4 hatch only (do not cut joists) and drill no kitchen ceiling light holes until cabinets are installed.",
@@ -6497,40 +6303,40 @@
       {
         "step_no": 3,
         "title": {
-          "en": "3. One-pass room circuits 11 to 14 & room lights on 8",
+          "en": "3. One-pass room circuits 9 to 12 & room lights on 8",
           "es": "3. Circuitos 11 a 14 y luces de cuartos en 8 en una etapa",
-          "ru": "3. Линии комнат 11–14 и свет комнат на 8 в один этап"
+          "ru": "3. Линии комнат 9–12 и свет комнат на 8 в один этап"
         },
         "instruction": {
-          "en": "Splice #11 (Living 3 + Bedroom 3) and #12 (Dining 3 + Hallway H1 opposite Bathroom) in JB-COMMON, #13 (Bathroom only) in JB-BATH, and #14 (Laundry 18 in duplex) in JB-LAUNDRY, dropping four Yellow 12/2 home runs through two north-half fire-caulked top-plate holes (2/hole). Splice all 4 room-light 14/2 feeds live on #8 in Kitchen Light Box.",
-          "es": "Empalmar #11 y #12 en JB-COMMON, #13 (solo Baño) en JB-BATH y #14 en JB-LAUNDRY, bajando cuatro cables Amarillo 12/2 por dos barrenos superiores sellados (2/barreno), y empalmar las 4 luces de cuartos en Circuito #8.",
-          "ru": "Соединить #11 и #12 в JB-COMMON, #13 (только ванная) в JB-BATH и #14 в JB-LAUNDRY с прямыми спусками 12/2 в щит (по 2 кабеля в 2 отверстиях) и подключить свет 4 комнат к линии #8."
+          "en": "Splice #9 (Living 3 + Bedroom 3) and #10 (Dining 3 + Hallway H1 opposite Bathroom) in JB-COMMON, #11 (Bathroom only) in JB-BATH, and #12 (Laundry 18 in duplex) in JB-LAUNDRY, dropping four Yellow 12/2 home runs through two north-half fire-caulked top-plate holes (2/hole). Splice all 4 room-light 14/2 feeds live on #8 in Kitchen Light Box.",
+          "es": "Empalmar #9 y #10 en JB-COMMON, #11 (solo Baño) en JB-BATH y #12 en JB-LAUNDRY, bajando cuatro cables Amarillo 12/2 por dos barrenos superiores sellados (2/barreno), y empalmar las 4 luces de cuartos en Circuito #8.",
+          "ru": "Соединить #9 и #10 в JB-COMMON, #11 (только ванная) в JB-BATH и #12 в JB-LAUNDRY с прямыми спусками 12/2 в щит (по 2 кабеля в 2 отверстиях) и подключить свет 4 комнат к линии #8."
         }
       }
     ],
-    "where_to_start_en": "Start at the Dining Subpanel bay (13 to 27-1/2 in N on the shared Dining/Kitchen wall): mark the Kitchen East 53–77 in AFF screw-free zone, confirm the south-side 1-3/8 in feeder bore and top knockout layout, then pull circuits 1–8 and 11–14 with 18 in panel tails.",
-    "where_to_start_es": "Iniciar en la bahía del Subtablero del Comedor (13 a 27-1/2 pulg N): marcar la zona sin tornillos en Cocina Este 53–77 pulg AFF, confirmar barreno sur para alimentador y salidas superiores, y tender circuitos 1–8 y 11–14."
+    "where_to_start_en": "Start at the Dining Subpanel bay (13 to 27-1/2 in N on the shared Dining/Kitchen wall): mark the Kitchen East 53–77 in AFF screw-free zone, confirm the south-side 1-3/8 in feeder bore and top knockout layout, then pull circuits 1–12 with 18 in panel tails.",
+    "where_to_start_es": "Iniciar en la bahía del Subtablero del Comedor (13 a 27-1/2 pulg N): marcar la zona sin tornillos en Cocina Este 53–77 pulg AFF, confirmar barreno sur para alimentador y salidas superiores, y tender circuitos 1–12."
   },
   "site_state": {
     "status_now_watermark": "2026-12-17 PT",
     "status_now_sha256": "c5557be6d566",
     "status_now_sha256_12": "c5557be6d566",
-    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–8 & 11–14 + room lights on 8; south-side 80 A feeder; Dining collar open)",
+    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–12 + room lights on 8; south-side 80 A feeder; Dining collar open)",
     "installed_on_site": [
       "Eaton BRP20L125G 20-space main-lug Dining Subpanel & BRPX2A20L1F flush cover on site",
-      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 11–14 rooms & laundry, 15–20 six open spares",
+      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 9–12 rooms & laundry, 13–20 eight open spares",
       "South-side 80 A feeder (3x #4 + 1x #8 Cu in 1 in EMT) & 1 or 2 top 1-1/4 in EMT spares (Conduit B, optional C; Conduits A & D retired)"
     ],
     "reported_installed": [
       "Eaton BRP20L125G 20-space main-lug Dining Subpanel on site",
-      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 14)"
+      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 12)"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
         "id": "hold:electrical:r15-dining-collar",
-        "text": "All branch circuits (1–8 and 11–14, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
+        "text": "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
         "source": "spec",
         "provenance": [
           "electrical/SPEC.md",
@@ -6542,7 +6348,7 @@
       }
     ],
     "active_holds": [
-      "All branch circuits (1–8 and 11–14, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
+      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
     ],
     "active_holds_count": 1,
     "pending_triage_count": 0,
@@ -6556,22 +6362,22 @@
     "status_now_watermark": "2026-12-17 PT",
     "status_now_sha256": "c5557be6d566",
     "status_now_sha256_12": "c5557be6d566",
-    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–8 & 11–14 + room lights on 8; south-side 80 A feeder; Dining collar open)",
+    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–12 + room lights on 8; south-side 80 A feeder; Dining collar open)",
     "installed_on_site": [
       "Eaton BRP20L125G 20-space main-lug Dining Subpanel & BRPX2A20L1F flush cover on site",
-      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 11–14 rooms & laundry, 15–20 six open spares",
+      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 9–12 rooms & laundry, 13–20 eight open spares",
       "South-side 80 A feeder (3x #4 + 1x #8 Cu in 1 in EMT) & 1 or 2 top 1-1/4 in EMT spares (Conduit B, optional C; Conduits A & D retired)"
     ],
     "reported_installed": [
       "Eaton BRP20L125G 20-space main-lug Dining Subpanel on site",
-      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 14)"
+      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 12)"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
         "id": "hold:electrical:r15-dining-collar",
-        "text": "All branch circuits (1–8 and 11–14, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
+        "text": "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
         "source": "spec",
         "provenance": [
           "electrical/SPEC.md",
@@ -6583,7 +6389,7 @@
       }
     ],
     "active_holds": [
-      "All branch circuits (1–8 and 11–14, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
+      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
     ],
     "active_holds_count": 1,
     "pending_triage_count": 0,
@@ -6594,6 +6400,6 @@
     "source_generation": "r15-20261217"
   },
   "active_holds": [
-    "All branch circuits (1–8 and 11–14, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
+    "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
   ]
 }

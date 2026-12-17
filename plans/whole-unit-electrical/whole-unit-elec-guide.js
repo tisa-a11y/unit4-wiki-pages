@@ -21,18 +21,18 @@
     {"sp": 6, "code": "Gas range", "codeEs": "Estufa de gas", "codeRu": "Газовая плита", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "Viking VGCC5304BSS gas range: 15 A GFCI outlet in right base cabinet beside range (50 to 64 in N, 12 to 20 in AFF, 4 ft cord; AFCI breaker BRN115AFCS; no box behind range)", "servesEs": "Estufa de gas Viking VGCC5304BSS: contacto GFCI 15 A en gabinete base derecho (50 a 64 pulg N, 12 a 20 pulg AFF, cordón 4 pies; interruptor AFCI BRN115AFCS; cero caja detrás)", "servesRu": "Газовая плита Viking VGCC5304BSS: розетка GFCI 15 А в правом нижнем шкафу (50–64\" С, 12–20\" AFF, шнур 4 фута; автомат AFCI BRN115AFCS; за плитой розетки нет)", "spare": false, "df": false},
     {"sp": 7, "code": "Range hood", "codeEs": "Campana", "codeRu": "Вытяжка", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS + BRLWCS", "servesEn": "Zephyr Savona ZSA-E30AS range hood: hardwired in existing hood box (33 +/- 2-1/4 in N, 83 to 86 in AFF) with BRLWCS breaker handle lock-off", "servesEs": "Campana Zephyr Savona ZSA-E30AS: conexión directa en caja existente (33 +/- 2-1/4 pulg N, 83 a 86 pulg AFF) con seguro BRLWCS en interruptor", "servesRu": "Вытяжка Zephyr Savona ZSA-E30AS: прямое подключение в коробке вытяжки (83–86\" AFF) с блокиратором автомата BRLWCS", "spare": false, "df": false},
     {"sp": 8, "code": "Unit lights", "codeEs": "Alumbrado unidad", "codeRu": "Освещение квартиры", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "Lights (all except bathroom and laundry closet): Kitchen Light Box -> entry 2-gang (2 dimmers -> draft 5x 4 in cans R1–R5 + sink pendant P1 at 91-1/2 in W) + Dining, Living, Bedroom, Hallway room-light feeds spliced live now", "servesEs": "Alumbrado (todo excepto baño y clóset de lavandería): Caja de Luz Cocina -> caja doble entrada (2 atenuadores -> 5 botes 4 pulg + colgante P1 a 91-1/2 pulg O) + luces de Comedor, Sala, Recámara y Pasillo conectadas ahora", "servesRu": "Освещение (всё, кроме ванной и кладовой прачечной): коробка света кухни -> 2 диммера у входа (5 светильников 4\" + подвес P1) + свет столовой, гостиной, спальни и коридора в один этап", "spare": false, "df": false},
-    {"sp": 9, "code": "Attic furnace", "codeEs": "Calefactor ático", "codeRu": "Печь чердака", "status": "HVAC CONTRACTOR", "amps": "20A", "wire": "Per nameplate (HVAC)", "wshort": "HVAC", "sku": "HVAC contractor", "servesEn": "Attic furnace and service disconnect: HVAC contractor runs and connects per nameplate (filler plate until hookup)", "servesEs": "Calefactor del ático y desconectador: contratista de clima instala y conecta según placa (tapón ciego hasta conexión)", "servesRu": "Чердачная печь и выключатель: подрядчик отопления прокладывает и подключает по паспорту (заглушка до монтажа)", "spare": false, "df": false},
-    {"sp": 10, "code": "Attic service outlet", "codeEs": "Contacto servicio ático", "codeRu": "Сервисная розетка чердака", "status": "OPEN", "amps": "15A", "wire": "OPEN (HVAC or crew)", "wshort": "OPEN", "sku": "OPEN (HVAC or crew)", "servesEn": "Attic 120 V GFCI service outlet within 25 ft of furnace: HVAC contractor (OPEN: or our crew); attic utility light by contractors", "servesEs": "Contacto GFCI 120 V de servicio en ático a <=25 pies del calefactor: contratista de clima (ABIERTO: o nuestra cuadrilla)", "servesRu": "Сервисная розетка GFCI 120 В на чердаке у печи: подрядчик отопления (ОТКРЫТО: или наша бригада)", "spare": false, "df": false},
-    {"sp": 11, "code": "Living & bedroom outlets", "codeEs": "Contactos sala y recámara", "codeRu": "Розетки гостиной и спальни", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3 reused south opening) horizontal outlets, daisy-chained, spliced in JB-COMMON straight into Space 11 now", "servesEs": "Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3 hueco sur) contactos horizontales en cadena, empalmados en JB-COMMON directo al Espacio 11 ahora", "servesRu": "Гостиная 3 (LS-W, LS-E, LN-1) + Спальня 3 (B1, B2, B3 юг) горизонтальные розетки шлейфом через JB-COMMON прямо на место 11 в один этап", "spare": false, "df": false},
-    {"sp": 12, "code": "Dining & hallway outlets", "codeEs": "Contactos comedor y pasillo", "codeRu": "Розетки столовой и коридора", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway outlet H1 (wall opposite bathroom), daisy-chained, spliced in JB-COMMON straight into Space 12 now", "servesEs": "Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + contacto Pasillo H1 (muro frente al baño), en cadena, empalmados en JB-COMMON directo al Espacio 12 ahora", "servesRu": "Столовая 3 (O-1, O-2, O-3; 0 на стене щита) + розетка коридора H1 (стена напротив ванной) шлейфом через JB-COMMON прямо на место 12 в один этап", "spare": false, "df": false},
-    {"sp": 13, "code": "Bathroom", "codeEs": "Baño", "codeRu": "Ванная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BR120", "servesEn": "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces B20-L/B20-R, BLT, BFAN; H1 is on Circuit 12), spliced in JB-BATH straight into Space 13 now", "servesEs": "Solo equipos del baño (GFCIs V1 y T1 en muro, BSW, arbotantes B20-L/B20-R, BLT, BFAN; H1 va en Circuito 12), desde JB-BATH directo al Espacio 13 ahora", "servesRu": "Только устройства ванной (розетки GFCI V1 и T1, BSW, бра, BLT, BFAN; H1 на линии 12) через JB-BATH прямо на место 13 в один этап", "spare": false, "df": false},
-    {"sp": 14, "code": "Laundry", "codeEs": "Lavandería", "codeRu": "Прачечная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Laundry closet LG WKG101HVA WashTower 20 A duplex at 18 in AFF all the way in the back, spliced in JB-LAUNDRY (or run unbroken) straight into Space 14 now", "servesEs": "Contacto doble 20 A para LG WKG101HVA WashTower a 18 pulg AFF al fondo del clóset de lavandería, desde JB-LAUNDRY (o continuo) directo al Espacio 14 ahora", "servesRu": "Прачечная LG WKG101HVA WashTower: двойная розетка 20 А на 18\" AFF у дальней стены через JB-LAUNDRY (или цельным кабелем) на место 14", "spare": false, "df": true},
-    {"sp": 15, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
-    {"sp": 16, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
-    {"sp": 17, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
-    {"sp": 18, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
-    {"sp": 19, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
-    {"sp": 20, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (six spares 15–20 grouped at bottom for up to three 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (seis reservas 15–20 juntas abajo para hasta tres interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (шесть резервов 15–20 внизу под три двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false}
+    {"sp": 9, "code": "Living & bedroom outlets", "codeEs": "Contactos sala y recámara", "codeRu": "Розетки гостиной и спальни", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Living Room 3 (LS-W, LS-E, LN-1) + Bedroom 3 (B1, B2, B3 reused south opening) horizontal outlets, daisy-chained, spliced in JB-COMMON straight into Space 9 now", "servesEs": "Sala 3 (LS-W, LS-E, LN-1) + Recámara 3 (B1, B2, B3 hueco sur) contactos horizontales en cadena, empalmados en JB-COMMON directo al Espacio 9 ahora", "servesRu": "Гостиная 3 (LS-W, LS-E, LN-1) + Спальня 3 (B1, B2, B3 юг) горизонтальные розетки шлейфом через JB-COMMON прямо на место 9 в один этап", "spare": false, "df": false},
+    {"sp": 10, "code": "Dining & hallway outlets", "codeEs": "Contactos comedor y pasillo", "codeRu": "Розетки столовой и коридора", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Dining Room 3 (O-1, O-2, O-3; zero outlets on Dining Subpanel wall) + Hallway outlet H1 (wall opposite bathroom), daisy-chained, spliced in JB-COMMON straight into Space 10 now", "servesEs": "Comedor 3 (O-1, O-2, O-3; cero en muro del Subtablero) + contacto Pasillo H1 (muro frente al baño), en cadena, empalmados en JB-COMMON directo al Espacio 10 ahora", "servesRu": "Столовая 3 (O-1, O-2, O-3; 0 на стене щита) + розетка коридора H1 (стена напротив ванной) шлейфом через JB-COMMON прямо на место 10 в один этап", "spare": false, "df": false},
+    {"sp": 11, "code": "Bathroom", "codeEs": "Baño", "codeRu": "Ванная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BR120", "servesEn": "Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces B20-L/B20-R, BLT, BFAN; H1 is on Circuit 10), spliced in JB-BATH straight into Space 9 now", "servesEs": "Solo equipos del baño (GFCIs V1 y T1 en muro, BSW, arbotantes B20-L/B20-R, BLT, BFAN; H1 va en Circuito 10), desde JB-BATH directo al Espacio 9 ahora", "servesRu": "Только устройства ванной (розетки GFCI V1 и T1, BSW, бра, BLT, BFAN; H1 на линии 10) через JB-BATH прямо на место 11 в один этап", "spare": false, "df": false},
+    {"sp": 12, "code": "Laundry", "codeEs": "Lavandería", "codeRu": "Прачечная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Laundry closet LG WKG101HVA WashTower 20 A duplex at 18 in AFF all the way in the back, spliced in JB-LAUNDRY (or run unbroken) straight into Space 10 now", "servesEs": "Contacto doble 20 A para LG WKG101HVA WashTower a 18 pulg AFF al fondo del clóset de lavandería, desde JB-LAUNDRY (o continuo) directo al Espacio 10 ahora", "servesRu": "Прачечная LG WKG101HVA WashTower: двойная розетка 20 А на 18\" AFF у дальней стены через JB-LAUNDRY (или цельным кабелем) на место 12", "spare": false, "df": true},
+    {"sp": 13, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 14, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 15, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 16, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 17, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 18, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 19, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false},
+    {"sp": 20, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Open spare space (eight spares 13–20 grouped at bottom for up to four 2-pole breakers; 1 or 2 empty 1-1/4 in EMT top conduits B and optional C to 6x6x4 attic boxes)", "servesEs": "Espacio libre de reserva (ocho reservas 13–20 juntas abajo para hasta cuatro interruptores bipolares; 1 o 2 tubos EMT vacíos de 1-1/4 pulg B y C opcional al ático)", "servesRu": "Свободное резервное место (восемь резервов 13–20 внизу под четыре двухполюсных автомата; 1 или 2 пустые трубы EMT 1-1/4\" B и опц. C на чердак)", "spare": true, "df": false}
   ] /* PANEL-VIEW:END slots */;
   function slotName(sl) {
     return state.lang === "es" ? (sl.codeEs || sl.code) : (state.lang === "ru" ? (sl.codeRu || sl.code) : sl.code);
@@ -120,6 +120,15 @@
     var sched = data.subpanel_schedule_20_spaces
       || (data.subpanel_dining && (data.subpanel_dining.slots_1_to_20 || data.subpanel_dining.schedule_20_spaces || data.subpanel_dining));
     if (Array.isArray(sched)) {
+      var r3 = sched[2] || {}, r9 = sched[8] || {}, r15 = sched[14] || {};
+      var r9Lbl = String((r9.short_label && r9.short_label.en) || r9.circuit_id || "");
+      var r15Lbl = String((r15.short_label && r15.short_label.en) || r15.circuit_id || "");
+      if (r3.status === "SPARE" || /furnace|hvac|lighting/i.test(r9Lbl) || /furnace|hvac/i.test(r15Lbl)) {
+        if (window.U4PlanNav && typeof window.U4PlanNav.rejectPlanData === "function") {
+          window.U4PlanNav.rejectPlanData("stale-pre-9to12-subpanel-schedule");
+        }
+        return false;
+      }
       window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: "whole-unit-electrical-master-data.json", base_rev: String(data.revision || data.base_rev || ""), component: "printed-guide" }]); /* P4 S2: this guide renders #u4hBody and applied this input */
       sched.forEach(function (row) {
         var spNum = Number(row.space || row.slot);
@@ -225,7 +234,7 @@
     }
     var jbs = [
       ["CONDUIT-B", "1-1/4\" EMT"], ["CONDUIT-C", "OPEN 2nd"], ["KIT-LIGHT", "#8 + 4 rms"],
-      ["COMMON", "#11, #12"], ["BATH", "#13 only"], ["LAUNDRY", "#14"]
+      ["COMMON", "#9, #10"], ["BATH", "#11 only"], ["LAUNDRY", "#12"]
     ];
     var jbSvg = '<rect x="24" y="362" width="532" height="80" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>' +
       '<text x="290" y="378" text-anchor="middle" font-size="8.2" font-weight="800" fill="#312e81">5 (OR 6) BONDED METAL ATTIC BOXES + JOIST-MOUNTED 1×2 WOOD CABLE GUARDS (0 ROOF SCREWS)</text>';
@@ -370,32 +379,32 @@
         grabRows: [
           {
             key: t("2 Dual-Function", "2 Doble Función", "2 дифавтомата"),
-            val: t("Refrigerator (3 · 20A) & Laundry (14 · 20A) — BRN120A1CS", "Refrigerador (3 · 20A) y Lavandería (14 · 20A) — BRN120A1CS", "Холодильник (3 · 20А) и Прачечная (14 · 20А) — BRN120A1CS"),
-            tag: "3 · 14"
+            val: t("Refrigerator (3 · 20A) & Laundry (12 · 20A) — BRN120A1CS", "Refrigerador (3 · 20A) y Lavandería (12 · 20A) — BRN120A1CS", "Холодильник (3 · 20А) и Прачечная (12 · 20А) — BRN120A1CS"),
+            tag: "3 · 12"
           },
           {
             key: t("9 AFCI Breakers", "9 Breakers AFCI", "9 автоматов AFCI"),
-            val: t("5× 20A (1–2 Counters, 4 DW, 11–12 Rooms) + 4× 15A (5 Disp., 6 Range, 7 Hood+lock, 8 Lights)", "5× 20A (1–2 Cubiertas, 4 DW, 11–12 Cuartos) + 4× 15A (5 Trit., 6 Estufa, 7 Campana, 8 Luces)", "5× 20А (1–2 стол., 4 ПММ, 11–12 комн.) + 4× 15А (5 измельч., 6 плита, 7 вытяжка, 8 свет)"),
+            val: t("5× 20A (1–2 Counters, 4 DW, 9–10 Rooms) + 4× 15A (5 Disp., 6 Range, 7 Hood+lock, 8 Lights)", "5× 20A (1–2 Cubiertas, 4 DW, 9–10 Cuartos) + 4× 15A (5 Trit., 6 Estufa, 7 Campana, 8 Luces)", "5× 20А (1–2 стол., 4 ПММ, 9–10 комн.) + 4× 15А (5 измельч., 6 плита, 7 вытяжка, 8 свет)"),
             tag: "9 spaces"
           },
           {
-            key: t("Bath, HVAC & Spares", "Baño, Clima y Reservas", "Ванная, климат и резерв"),
-            val: t("20A Bath (13) · HVAC contractor (9–10) · Spares: " + spareList(), "20A Baño (13) · Contratista clima (9–10) · Reservas: " + spareList(), "20А Ванная (13) · Отопление (9–10) · Резерв: " + spareList()),
-            tag: "9–10 · 13 · 15–20"
+            key: t("Bath & 8 Spares", "Baño y 8 Reservas", "Ванная и 8 резервов"),
+            val: t("20A Bath (11 · BR120) · Open spares: " + spareList(), "20A Baño (11 · BR120) · Reservas: " + spareList(), "20А Ванная (11 · BR120) · Резерв: " + spareList()),
+            tag: "11 · 13–20"
           }
         ],
         actions: [
           {
             id: "p2a",
-            en: "Install Dual-Function AFCI/GFCI breakers ONLY in spaces 3 (Refrigerator) and 14 (Laundry).",
-            es: "Instalar breakers Doble Función AFCI/GFCI SOLO en espacios 3 (Refrigerador) y 14 (Lavandería).",
-            ru: "Установите дифавтоматы АВДТ ТОЛЬКО на места 3 (Холодильник) и 14 (Прачечная)."
+            en: "Install Dual-Function AFCI/GFCI breakers ONLY in spaces 3 (Refrigerator) and 12 (Laundry).",
+            es: "Instalar breakers Doble Función AFCI/GFCI SOLO en espacios 3 (Refrigerador) y 12 (Lavandería).",
+            ru: "Установите дифавтоматы АВДТ ТОЛЬКО на места 3 (Холодильник) и 12 (Прачечная)."
           },
           {
             id: "p2b",
-            en: "Install 20A AFCI breakers in spaces 1–2 (counters), 4 (dishwasher), and 11–12 (room & hallway outlets).",
-            es: "Instalar breakers AFCI 20A en espacios 1–2 (cubiertas), 4 (lavavajillas) y 11–12 (contactos cuartos/pasillo).",
-            ru: "Установите автоматы AFCI 20А на места 1–2 (столешницы), 4 (посудомойка) и 11–12 (розетки комнат)."
+            en: "Install 20A AFCI breakers in spaces 1–2 (counters), 4 (dishwasher), and 9–10 (room & hallway outlets).",
+            es: "Instalar breakers AFCI 20A en espacios 1–2 (cubiertas), 4 (lavavajillas) y 9–10 (contactos cuartos/pasillo).",
+            ru: "Установите автоматы AFCI 20А на места 1–2 (столешницы), 4 (посудомойка) и 9–10 (розетки комнат)."
           },
           {
             id: "p2c",
@@ -405,9 +414,9 @@
           },
           {
             id: "p2d",
-            en: "Install standard 20A breaker in space 13 (Bathroom only); leave 9–10 for HVAC and 15–20 as spares.",
-            es: "Instalar breaker estándar 20A en espacio 13 (solo Baño); dejar 9–10 para clima y 15–20 como reservas.",
-            ru: "Установите обычный автомат 20А на место 13 (ванная); оставьте 9–10 под климат и 15–20 в резерве."
+            en: "Install standard 20A breaker in space 11 (Bathroom only); leave spaces 13–20 as eight open spares.",
+            es: "Instalar breaker estándar 20A en espacio 11 (solo Baño); dejar espacios 13–20 como ocho reservas.",
+            ru: "Установите обычный автомат 20А на место 11 (ванная); оставьте места 13–20 как восемь резервов."
           },
           {
             id: "p2e",
@@ -419,9 +428,9 @@
         guardEn: "Never put a Dual-Function breaker ahead of a wall GFCI — stacked GFCIs cause nuisance trips.",
         guardEs: "Nunca pongas breaker Doble Función donde ya hay contacto GFCI — dos GFCIs en serie causan disparos.",
         guardRu: "Не ставьте дифавтомат перед розетками со встроенным УЗО во избежание ложных срабатываний.",
-        checkEn: "Active spaces 1–8 and 11–14 match the 1–20 directory, with filler plates on 9–10 and 15–20.",
-        checkEs: "Los espacios activos 1–8 y 11–14 coinciden con el directorio 1–20, con tapones ciegos en 9–10 y 15–20.",
-        checkRu: "Все рабочие места 1–8 и 11–14 соответствуют схеме 1–20, на местах 9–10 и 15–20 стоят заглушки."
+        checkEn: "Active spaces 1–12 match the 1–20 directory, with filler plates on open spares 13–20.",
+        checkEs: "Los espacios activos 1–12 coinciden con el directorio 1–20, con tapones ciegos en reservas 13–20.",
+        checkRu: "Все рабочие места 1–12 соответствуют схеме 1–20, на резервных местах 13–20 стоят заглушки."
       },
       {
         num: 3,
@@ -485,9 +494,9 @@
         guardEn: "Keep subpanel neutral isolated and equipment grounds bonded to the steel tub. Torque every lug to label.",
         guardEs: "Mantén aislado el neutro y une la tierra al gabinete metálico. Aprieta cada borne según etiqueta.",
         guardRu: "Нейтраль щита изолирована, шина земли соединена с корпусом. Затягивайте клеммы по таблице.",
-        checkEn: "Circuits 1–8 and 11–14 landed and torqued, directory affixed, and optional open-panel photo captured.",
-        checkEs: "Circuitos 1–8 y 11–14 conectados con torque, directorio pegado y foto opcional del tablero abierto tomada.",
-        checkRu: "Линии 1–8 и 11–14 подключены по моменту, таблица наклеена, при желании сделано фото открытого щита."
+        checkEn: "Circuits 1–12 landed and torqued, directory affixed, and optional open-panel photo captured.",
+        checkEs: "Circuitos 1–12 conectados con torque, directorio pegado y foto opcional del tablero abierto tomada.",
+        checkRu: "Линии 1–12 подключены по моменту, таблица наклеена, при желании сделано фото открытого щита."
       }
     ];
   }
@@ -575,18 +584,18 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("One-Pass Wiring:", "Una Etapa:", "Один этап:")) + '</strong> ' +
-        esc(t("Wire spaces 1–8 & 11–14 now · Keep Dining collar open for south 80A feeder · Isolate neutral.",
-              "Cablear espacios 1–8 y 11–14 ahora · Dejar collarín Comedor abierto para alimentador sur 80A · Aislar neutro.",
-              "Развести места 1–8 и 11–14 сейчас · Оставить проём столовой под южный ввод 80А · Изолировать ноль."));
+        esc(t("Wire spaces 1–12 now · Keep Dining collar open for south 80A feeder · Isolate neutral.",
+              "Cablear espacios 1–12 ahora · Dejar collarín Comedor abierto para alimentador sur 80A · Aislar neutro.",
+              "Развести места 1–12 сейчас · Оставить проём столовой под южный ввод 80А · Изолировать ноль."));
       var factPanel = document.getElementById("u4PlanFacts");
       if (factPanel) {
         var wasOpen = factPanel.open;
         factPanel.innerHTML = '<summary>' + esc(t("Plan measurements and active holds (3)", "Medidas del plano y candados activos (3)", "Размеры плана и активные паузы (3)")) + '</summary>' +
           '<div class="u4-plan-facts-body"><div class="u4h-fact-strip"><div class="u4h-fact-hold" data-u4-hold="subpanel"><strong>' +
           esc(t("One-Pass Rules:", "Reglas de Una Etapa:", "Правила одного этапа:")) + '</strong> ' +
-          esc(t("Spaces 1–8 and 11–14 (with room lights on 8) wire and connect in NM-B now · South-side 80 A feeder in 1\" EMT (keep Dining collar open) · 1 or 2 top 1-1/4\" EMT spares (Conduit B, optional C) · Keep neutral bar unbonded.",
-              "Los espacios 1–8 y 11–14 (con luces de cuartos en 8) se conectan en NM-B ahora · Alimentador sur de 80 A en EMT 1\" (collarín Comedor abierto) · 1 o 2 tubos EMT 1-1/4\" arriba (B y C opcional) · Barra de neutros aislada.",
-              "Места 1–8 и 11–14 (свет комнат на 8) подключаются кабелем NM-B в один этап · Южный ввод 80 А в трубе EMT 1\" · 1 или 2 верхние резервные трубы EMT 1-1/4\" · Шина нуля изолирована.")) + '</div></div></div>';
+          esc(t("Spaces 1–12 (with room lights on 8) wire and connect in NM-B now · Spaces 13–20 are eight open spares · South-side 80 A feeder in 1\" EMT (keep Dining collar open) · 1 or 2 top 1-1/4\" EMT spares (Conduit B, optional C) · Keep neutral bar unbonded.",
+              "Los espacios 1–12 (con luces de cuartos en 8) se conectan en NM-B ahora · Espacios 13–20 son ocho reservas · Alimentador sur de 80 A en EMT 1\" (collarín Comedor abierto) · 1 o 2 tubos EMT 1-1/4\" arriba (B y C opcional) · Barra de neutros aislada.",
+              "Места 1–12 (свет комнат на 8) подключаются кабелем NM-B в один этап · Места 13–20 — восемь резервов · Южный ввод 80 А в трубе EMT 1\" · 1 или 2 верхние резервные трубы EMT 1-1/4\" · Шина нуля изолирована.")) + '</div></div></div>';
         factPanel.open = wasOpen;
       }
     }
@@ -606,7 +615,7 @@
           '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 3 Steps", "Ver los 3 Pasos", "Все 3 шага")) + '</button>' +
           '<a class="u4h-btn" href="../kitchen-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Kitchen 1–8 Plan →", "Cocina 1–8 →", "Кухня 1–8 →")) + '</a>' +
-          '<a class="u4h-btn" href="../bathroom-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Bathroom 13 Plan →", "Baño 13 →", "Ванная 13 →")) + '</a>' +
+          '<a class="u4h-btn" href="../bathroom-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Bathroom 11 Plan →", "Baño 11 →", "Ванная 11 →")) + '</a>' +
           '<a class="u4h-btn is-primary" href="' + esc(pdfHref) + '" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ Builder Plan PDF", "⬇ PDF del Plano", "⬇ PDF плана")) + '</a>' +
         '</div>' +
       '</details>' +

@@ -157,21 +157,19 @@ def validate(rows, pv):
         (6, 'range'),
         (7, 'hood'),
         (8, 'lights'),
-        (9, 'furnace'),
-        (10, 'attic'),
-        (11, 'living'),
-        (12, 'dining'),
-        (13, 'bathroom'),
-        (14, 'laundry'),
+        (9, 'living'),
+        (10, 'dining'),
+        (11, 'bathroom'),
+        (12, 'laundry'),
     ]
     for n, word in facts:
         if word not in rows[n - 1]['name']['en'].lower():
             errs.append(f'space {n}: name must say {word!r} (electrical/SPEC.md schedule)')
     spares = [r['space'] for r in rows if r['status'] == 'SPARE']
-    if spares != [15, 16, 17, 18, 19, 20]:
-        errs.append(f'spaces 15 to 20 must be the six grouped spares (got {spares})')
-    if rows[10]['status'] != 'SETTLED' or rows[11]['status'] != 'SETTLED':
-        errs.append('spaces 11 and 12 are the two room-outlet circuits (Living+Bedroom on 11, Dining+Hallway H1 on 12): both SETTLED')
+    if spares != [13, 14, 15, 16, 17, 18, 19, 20]:
+        errs.append(f'spaces 13 to 20 must be the eight grouped spares (got {spares})')
+    if rows[8]['status'] != 'SETTLED' or rows[9]['status'] != 'SETTLED':
+        errs.append('spaces 9 and 10 are the two room-outlet circuits (Living+Bedroom on 9, Dining+Hallway H1 on 10): both SETTLED')
     return errs
 
 
@@ -844,7 +842,7 @@ COUNT_CLAIMS = [
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`?[ -](?:new |active |Active |[Ss]ubpanel )?(?:circuits|Circuits|CIRCUITS|circuitos|Circuitos|CIRCUITOS|линий)\b')),
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`? (?:vertical |verticales )?(?:home runs|bajadas|corridas|subidas)')),
     ('spares', re.compile(r'(?<![#\w/.+-])`?([3-9])`? (?:[Oo]pen |[Pp]roposed )?(?:spare\b|spares\b|Spares?\b|SPARES?\b|reservas\b|Reservas\b|RESERVAS\b|[Ll]ibres\b|LIBRES\b|Espacios Libres\b|резерв\w*)')),
-    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]our|[Ff]ive|[Tt]res|[Cc]uatro|[Cc]inco|[Тт]ри|[Чч]етыре|[Пп]ять) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
+    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Tt]res|[Cc]uatro|[Cc]inco|[Ss]eis|[Ss]iete|[Тт]ри|[Чч]етыре|[Пп]ять|[Шш]есть|[Сс]емь) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
 ]
 # STALE_IN_PLANS: facts the schedule now settles; checked in the two plans and the pages that present them.
 STALE_IN_PLANS = [
@@ -867,9 +865,10 @@ STALE_IN_PLANS = [
     (r'unless the building department|salvo que el departamento|type to be confirmed|tipo por confirmar|written building department|permiso escrito|без письменного разрешения', 'withdrawn spare raceway wording (root, 2026-12-06)'),
     (r'[Ll]aundry[- ](?:closet )?light[^.\n<]{0,60}(?:transition|unresolved|pending)|[Pp]ending transition|Transición pendiente', 'laundry closet light is settled: own existing circuit'),
     (r'(?:#4|Space 4|space 4|Espacio 4)\b[^.\n<]{0,35}(?:[Rr]efrig|[Ff]ridge|Haier)', 'refrigerator is on space 3 (electrical/SPEC.md)'),
-    (r'(?:#9|Space 9|space 9|Espacio 9)\b[^.\n<]{0,35}(?:[Ll]ight|[Aa]lumbrado|SW-ENTRY)', 'unit lights are on space 8; space 9 is attic furnace'),
-    (r'(?:#17|Space 17|space 17|Espacio 17)\b[^.\n<]{0,35}(?:[Dd]ining|[Cc]omedor|O-1)', 'dining outlets are on space 12; spaces 15 to 20 are spares'),
-    (r'(?:#15|Space 15|space 15)\b[^.\n<]{0,35}(?:[Ff]urnace|[Cc]alefactor|HVAC)', 'attic furnace is on space 9; spaces 15 to 20 are spares'),
+    (r'(?:#9|Space 9|space 9|Espacio 9)\b[^.\n<]{0,35}(?:[Ll]ight|[Aa]lumbrado|SW-ENTRY|[Ff]urnace|[Cc]alefactor|HVAC)', 'unit lights are on space 8; space 9 is Living + Bedroom outlets (attic furnace removed RUL-20261217-85)'),
+    (r'(?:#10|Space 10|space 10|Espacio 10)\b[^.\n<]{0,35}(?:[Aa]ttic|[Áá]tico|ATTIC-SVC)', 'space 10 is Dining + Hallway H1 outlets (attic service outlet removed RUL-20261217-85)'),
+    (r'(?:#17|Space 17|space 17|Espacio 17)\b[^.\n<]{0,35}(?:[Dd]ining|[Cc]omedor|O-1)', 'dining outlets are on space 10; spaces 13 to 20 are spares'),
+    (r'(?:#15|Space 15|space 15)\b[^.\n<]{0,35}(?:[Ff]urnace|[Cc]alefactor|HVAC)', 'attic furnace removed from plan; spaces 13 to 20 are spares'),
 ]
 PLAN_FILES = [
     'documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html',
