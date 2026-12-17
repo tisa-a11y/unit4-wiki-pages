@@ -24,7 +24,7 @@
   {
     "id": "interactive-bathroom-electrical",
     "title": "bathroom-electrical.html",
-    "titleEn": "Interactive Bathroom Electrical Plan (Circuit #13 · 100% Yellow 12/2 & Wago 221)",
+    "titleEn": "Interactive Bathroom Electrical Plan (Circuit 11 · 100% Yellow 12/2 & Wago 221; plan prints old #13)",
     "titleEs": "Plan Eléctrico Interactivo del Baño (Circuito #13 · 100% Amarillo 12/2 y Wago 221)",
     "titleRu": "Интерактивный электроплан ванной (Линия #13 · 100% жёлтый 12/2 и Wago 221)",
     "path": "./plans/bathroom-electrical/index.html",
@@ -38,7 +38,7 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "",
+    "menuNoteEn": "Circuit 11 & JB-BATH (plan prints old #13)",
     "menuNoteEs": "",
     "menuNoteRu": ""
   },
@@ -1292,7 +1292,7 @@
   },
   {
     "title": "e-4-en.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for breaker numbers 11 and 12) · English",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for breaker numbers 9 and 10) · English",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · inglés",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · английский",
     "id": "u4-packet-e-4-en",
@@ -1308,13 +1308,13 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 11 & 12; wiring is one pass",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 9 & 10; wiring is one pass",
     "menuNoteEs": "Use Parte 1 para pastillas; cableado en una pasada",
     "menuNoteRu": "Номера автоматов в ч. 1; проводка за один проход"
   },
   {
     "title": "e-4-es.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for breaker numbers 11 and 12) · Spanish",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for breaker numbers 9 and 10) · Spanish",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · español",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · испанский",
     "id": "u4-packet-e-4-es",
@@ -1330,7 +1330,7 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 11 & 12; wiring is one pass",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 9 & 10; wiring is one pass",
     "menuNoteEs": "Use Parte 1 para pastillas; cableado en una pasada",
     "menuNoteRu": "Номера автоматов в ч. 1; проводка за один проход"
   },
@@ -1384,7 +1384,7 @@
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
-    "titleEn": "Bathroom Electrical Plan — Circuit #13 & JB-BATH Sheet (Rev R4 PDF) · English",
+    "titleEn": "Bathroom Electrical Plan — Circuit 11 & JB-BATH Sheet (Rev R4 PDF; sheet prints old #13) · English",
     "titleEs": "Plan Eléctrico del Baño — Circuito #13 y Caja JB-BATH (PDF Rev R4) · inglés",
     "titleRu": "Электроплан ванной — Линия #13 и коробка JB-BATH (PDF Rev R4) · английский",
     "id": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN",
@@ -1401,13 +1401,13 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEn": "Circuit 11 & JB-BATH (sheet prints old #13)",
     "menuNoteEs": "Circuito 13 y JB-BATH",
     "menuNoteRu": "Цепь 13 и JB-BATH"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf",
-    "titleEn": "Bathroom Electrical Plan — Circuit #13 & JB-BATH Sheet (Rev R4 PDF) · Spanish",
+    "titleEn": "Bathroom Electrical Plan — Circuit 11 & JB-BATH Sheet (Rev R4 PDF; sheet prints old #13) · Spanish",
     "titleEs": "Plan Eléctrico del Baño — Circuito #13 y Caja JB-BATH (PDF Rev R4) · español",
     "titleRu": "Электроплан ванной — Линия #13 и коробка JB-BATH (PDF Rev R4) · испанский",
     "id": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES",
@@ -1424,7 +1424,7 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEn": "Circuit 11 & JB-BATH (sheet prints old #13)",
     "menuNoteEs": "Circuito 13 y JB-BATH",
     "menuNoteRu": "Цепь 13 и JB-BATH"
   }

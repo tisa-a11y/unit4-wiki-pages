@@ -148,9 +148,9 @@
     "b_vent_clearance_min_in": 1.0
   },
   "electrical_rules": {
-    "light": "Entrance-switched enclosed LED utility light (retain landing light; 2025 CMC 304.4.4)",
-    "gfci_outlet": "120V GFCI within 25 ft of furnace (at 30\"x30\" North platform, 1.6 ft from F1), wired live on line side independent of furnace disconnect (CEC 210.63)",
-    "furnace_disconnect": "Dedicated furnace circuit + disconnect in sight",
+    "light": "Removed from the Unit 4 electrical plan (retain existing common stair-landing light untouched)",
+    "gfci_outlet": "Removed from the Unit 4 electrical plan (no attic service outlet circuit on the Dining Subpanel)",
+    "furnace_disconnect": "Removed from the Unit 4 electrical plan (no attic furnace circuit on the Dining Subpanel)",
     "cable_guard_strips": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual) screwed into ceiling joists ONLY (ZERO roof screws) along BOTH sides of exposed NM-B cables within 72 in (6 ft) of Door-4 24x36 hatch & temporary bedroom-closet opening and across joist-top catwalk/J-box approaches (2025 CEC 334.23 -> 320.23(A)). Installed guards MUST stand at least as high as the cables (3/4 in flat for single flat NM-B; 1-1/2 in on-edge or stacked where cables cross/bundle); their job is physical protection from feet and tools while the cable's own NM-B jacket provides electrical insulation."
   },
   "flagged_clashes": [
@@ -242,9 +242,9 @@
       "local_bath_y_in": 44.0,
       "mount": "4-11/16 in x 2-1/8 in deep metal box on Bathroom ceiling joist above insulation with green flag",
       "circuits_served": [
-        "BATH (#13)"
+        "BATH (#11)"
       ],
-      "en": "Bathroom Attic J-Box (4-11/16 x 2-1/8 in bonded metal box) splices circuit 13 (12/2 Yellow) home run into bathroom devices only (V1, T1, BSW, sconces B20-L/B20-R, BLT, BFAN; T1 stays on circuit 13 and hallway H1 is on circuit 12) in one pass + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "en": "Bathroom Attic J-Box (4-11/16 x 2-1/8 in bonded metal box) splices circuit 11 (12/2 Yellow) home run into bathroom devices only (V1, T1, BSW, sconces B20-L/B20-R, BLT, BFAN; T1 stays on circuit 11 and hallway H1 is on circuit 10) in one pass + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Baño divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19.",
       "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19."
     },
@@ -254,10 +254,10 @@
       "y_in": 108.0,
       "mount": "4-11/16 in x 2-1/8 in deep metal box on Hallway/Closet attic spine above insulation with blue flag",
       "circuits_served": [
-        "ROOMS-A (#11)",
-        "ROOMS-B (#12)"
+        "ROOMS-A (#9)",
+        "ROOMS-B (#10)"
       ],
-      "en": "Common Attic J-Box (4-11/16 x 2-1/8 in bonded metal box) splices circuit 11 (12/2 Yellow Living 3 + Bedroom 3) and circuit 12 (12/2 Yellow Dining 3 + Hallway H1 opposite the bathroom) onto their two 12/2 Yellow home runs straight into spaces 11 and 12 of the Dining Subpanel in one pass + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "en": "Common Attic J-Box (4-11/16 x 2-1/8 in bonded metal box) splices circuit 9 (12/2 Yellow Living 3 + Bedroom 3) and circuit 10 (12/2 Yellow Dining 3 + Hallway H1 opposite the bathroom) onto their two 12/2 Yellow home runs straight into spaces 9 and 10 of the Dining Subpanel in one pass + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Comunes separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11).",
       "ru": "Общая чердачная коробка разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11)."
     }
@@ -412,7 +412,7 @@
       "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку."
     },
     {
-      "sp": 11,
+      "sp": 9,
       "id": "ROOMS-A",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_and_closed_wall_nm",
@@ -441,12 +441,12 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 11 (ROOMS-A, 12/2 Yellow, 20A AFCI) and Circuit 12 (ROOMS-B, 12/2 Yellow, 20A AFCI) rise from Dining Subpanel top north half to 4-11/16 in metal attic box JB-COMMON in one pass: Circuit 11 splices Living Room 3 (LS-W, LS-E, LN-1) and Bedroom 3 (B1, B2, B3 reused south opening); Circuit 12 splices Dining Room 3 (O-1, O-2, O-3; zero on Dining Subpanel wall) and Hallway H1 (wall opposite the bathroom), all horizontal (zero empty ENT).",
+      "en": "Circuit 9 (ROOMS-A, 12/2 Yellow, 20A AFCI) and Circuit 10 (ROOMS-B, 12/2 Yellow, 20A AFCI) rise from Dining Subpanel top north half to 4-11/16 in metal attic box JB-COMMON in one pass: Circuit 9 splices Living Room 3 (LS-W, LS-E, LN-1) and Bedroom 3 (B1, B2, B3 reused south opening); Circuit 10 splices Dining Room 3 (O-1, O-2, O-3; zero on Dining Subpanel wall) and Hallway H1 (wall opposite the bathroom), all horizontal (zero empty ENT).",
       "es": "Troncal ortogonal en ático hacia Caja Comunes con 2 ramales listos para dividir: 10A (Comedor D2, D3 para Reserva #17) y 10B (Sala L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg. para Reserva #11). PAUSA: solo cajas + manguera ENT 3/4 pulg. vacía con guía antes de inspección.",
       "ru": "Ортогональная магистраль чердака к Common JB с 2 ветками: 10A (столовая D2, D3 под резерв #17) и 10B (гостиная L2/L5, коридор H1 @ 18\", спальня B1–B5 @ 11-1/2\" под резерв #11). ПАУЗА: только коробки и пустая гофра ENT 3/4\" с протяжкой до инспекции!"
     },
     {
-      "sp": 13,
+      "sp": 11,
       "id": "BATH",
       "wire_spec": "100% 12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
@@ -497,7 +497,7 @@
           ]
         },
         {
-          "leg": "T1-BIDET-13",
+          "leg": "T1-BIDET-11",
           "waypoints_in": [
             [
               243.0,
@@ -562,12 +562,12 @@
         }
       ],
       "hold_active": false,
-      "en": "Run 100% 12/2 Yellow from Dining Subpanel space 13 (BR120) via Attic joists to metal JB-BATH in one pass, splitting into bathroom devices only: V1 West 48 in LINE GFCI, pre-tile T1 East 13 in LINE GFCI (stays on circuit 13), BSW South 48 in, and BLT/B20/BFAN (hallway H1 is on circuit 12).",
+      "en": "Run 100% 12/2 Yellow from Dining Subpanel space 11 (BR120) via Attic joists to metal JB-BATH in one pass, splitting into bathroom devices only: V1 West 48 in LINE GFCI, pre-tile T1 East 13 in LINE GFCI (stays on circuit 11), BSW South 48 in, and BLT/B20/BFAN (hallway H1 is on circuit 10).",
       "es": "Tender 100% 12/2 Amarillo desde BR120 por ático a Caja Baño con 4 bajadas ortogonales: V1 Oeste 48 pulg. GFCI LINE, T1 Este 13 pulg. pre-azulejo (etiquetado Reserva #19), BSW Sur 48 pulg. y BLT/B20/BFAN.",
       "ru": "Трасса 100% 12/2 жёлтый от BR120 через чердак в Bath JB с делением на 4 ортогональных спуска: (1) V1 Запад 48\" УЗО только LINE, (2) T1 Восток 13\" УЗО только LINE (отдельный спуск до плитки под биде #19!), (3) BSW Юг 48\", (4) BLT, 2 бра B20 (65\") и BFAN."
     },
     {
-      "sp": 14,
+      "sp": 12,
       "id": "LAUN",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
@@ -592,77 +592,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Dining Subpanel space 14 (BRN120A1CS dual-function AFCI/GFCI) rises into Attic -> 4 x 2-1/8 in metal JB-LAUNDRY (or unbroken) -> drops in one pass to 1x 20A TR Duplex @ 18 in AFF all the way in the back of the Laundry closet serving LG WKG101HVA WashTower while clearing the 8-1/4 in Murphy frame.",
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel space 12 (BRN120A1CS dual-function AFCI/GFCI) rises into Attic -> 4 x 2-1/8 in metal JB-LAUNDRY (or unbroken) -> drops in one pass to 1x 20A TR Duplex @ 18 in AFF all the way in the back of the Laundry closet serving LG WKG101HVA WashTower while clearing the 8-1/4 in Murphy frame.",
       "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
       "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
-    },
-    {
-      "sp": 9,
-      "id": "HVAC",
-      "wire_spec": "Per furnace nameplate (HVAC contractor scope)",
-      "medium": "next_hvac_attic",
-      "color": "#1E293B",
-      "bore_band_aff": "Orthogonal Attic joist-side run to SW Dining F1 Disconnect",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          258.0
-        ],
-        [
-          174.0,
-          258.0
-        ]
-      ],
-      "hold_active": true,
-      "en": "HVAC contractor scope (Dining Subpanel space 9, top south edge): dedicated circuit along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
-      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
-      "ru": "Зона ответственности NEXT HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю)."
-    },
-    {
-      "sp": 10,
-      "id": "ATTIC-SVC",
-      "wire_spec": "Attic service outlet circuit (HVAC contractor, or crew: open)",
-      "medium": "next_hvac_attic",
-      "color": "#0F766E",
-      "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          174.0,
-          213.75
-        ],
-        [
-          174.0,
-          200.0
-        ],
-        [
-          142.0,
-          200.0
-        ],
-        [
-          142.0,
-          118.0
-        ],
-        [
-          138.0,
-          118.0
-        ],
-        [
-          138.0,
-          74.0
-        ]
-      ],
-      "hold_active": true,
-      "en": "Dining Subpanel space 10 (top south edge; HVAC contractor, or crew — open): feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), with 1x2 guard strips within 72 in of hatch (attic utility light circuit to be decided by the contractors; zero screws into flat roof deck).",
-      "es": "Alcance NEXT HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
-      "ru": "Зона NEXT HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4."
     }
   ],
   "cold_start_playbook": {
@@ -1119,10 +1051,10 @@
         "y_in": 44.0,
         "aff_in": 131.5,
         "circuits": [
-          13
+          11
         ],
         "label": {
-          "en": "JB-BATH — 4-11/16×2-1/8\" Bonded Metal Attic J-Box (Bathroom Circuit 13 Devices Only, incl. T1)",
+          "en": "JB-BATH — 4-11/16×2-1/8\" Bonded Metal Attic J-Box (Bathroom Circuit 11 Devices Only, incl. T1)",
           "es": "JB-BATH — Caja de Paso Accesible en Ático (Baño #13 · ramal T1 listo para Reserva #19)",
           "ru": "JB-BATH — Доступная коробка на чердаке (Ванная #13 · ветка T1 готова под Резерв #19)"
         }
@@ -1133,86 +1065,17 @@
         "y_in": 128.0,
         "aff_in": 131.5,
         "circuits": [
-          11,
-          12
+          9,
+          10
         ],
         "label": {
-          "en": "JB-COMMON — 4-11/16×2-1/8\" Bonded Metal Attic J-Box (Circuit 11 Living 3 + Bedroom 3 & Circuit 12 Dining 3 + Hallway H1, One Pass)",
+          "en": "JB-COMMON — 4-11/16×2-1/8\" Bonded Metal Attic J-Box (Circuit 9 Living 3 + Bedroom 3 & Circuit 10 Dining 3 + Hallway H1, One Pass)",
           "es": "JB-COMMON — Caja de Paso Accesible en Ático (#10 · ramales separados D2/D3 -> #17 y B1–B5 -> #11)",
           "ru": "JB-COMMON — Доступная коробка на чердаке (#10 · отдельные ветки D2/D3 -> #17 и B1–B5 -> #11)"
         }
       }
     ],
-    "next_hvac_devices": [
-      {
-        "id": "F1-DISC",
-        "circuit": 9,
-        "panel": "DINING_SUBPANEL",
-        "x_in": 174.0,
-        "y_in": 258.0,
-        "aff_in": 131.5,
-        "label": {
-          "en": "F1-DISC — Attic Furnace F1 Local Disconnect @ SW Dining 30\"×30\" Platform (Circuit 9, HVAC Contractor)",
-          "es": "F1-DISC — Desconectador Local Calefactor F1 en Plataforma 30\"×30\" (NEXT HVAC)",
-          "ru": "F1-DISC — Местный рубильник печи F1 на платформе 30\"×30\" (NEXT HVAC)"
-        }
-      },
-      {
-        "id": "AREC",
-        "circuit": 10,
-        "panel": "DINING_SUBPANEL",
-        "x_in": 174.0,
-        "y_in": 210.0,
-        "aff_in": 131.5,
-        "independent_of_f1_disconnect": true,
-        "label": {
-          "en": "AREC — LINE-Only 15A TR GFCI (4.0 ft <= 25 ft from F1; live independent of F1-DISC; LOAD taped — Circuit 10, HVAC Contractor or Crew: Open)",
-          "es": "AREC — GFCI 15A solo LINE (4.0 pies <= 25 pies de F1; independiente de F1-DISC; LOAD encintado — NEXT HVAC)",
-          "ru": "AREC — УЗО 15А только LINE (4.0 фута <= 25 футов от F1; независимо от F1-DISC; LOAD изолирован — NEXT HVAC)"
-        }
-      },
-      {
-        "id": "ASW",
-        "circuit": 10,
-        "panel": "DINING_SUBPANEL",
-        "room": "stair_landing",
-        "x_in": 138.0,
-        "y_in": 74.0,
-        "aff_in": 48.0,
-        "todoist_coord_note": "Attic utility light circuit and tie-in to be decided by the contractors; retain common landing light untouched.",
-        "label": {
-          "en": "ASW — Attic Light Switch outside Front Door 4 beside HATCH (retain landing light; attic utility light circuit to be decided by the contractors)",
-          "es": "ASW — Apagador Luz Ático fuera de Puerta 4 junto a ESCOTILLA (conservar luz descanso; acordar conexión con NEXT)",
-          "ru": "ASW — Выключатель света чердака у Двери 4 рядом с ЛЮКОМ (свет площадки не трогать; согласовать с NEXT)"
-        }
-      },
-      {
-        "id": "ALED-1",
-        "circuit": 10,
-        "panel": "DINING_SUBPANEL",
-        "x_in": 142.0,
-        "y_in": 118.0,
-        "aff_in": 180.0,
-        "label": {
-          "en": "ALED-1 — Enclosed Rafter LED #1 (>=1-1/2\" below flat roof deck; zero roof-deck screws)",
-          "es": "ALED-1 — LED Cerrado en Viga #1 (>=1-1/2\" bajo cubierta; cero tornillos al techo)",
-          "ru": "ALED-1 — Закрытый LED #1 на стропиле (>=1-1/2\" ниже кровли; ноль саморезов в крышу)"
-        }
-      },
-      {
-        "id": "ALED-2",
-        "circuit": 10,
-        "panel": "DINING_SUBPANEL",
-        "x_in": 174.0,
-        "y_in": 200.0,
-        "aff_in": 180.0,
-        "label": {
-          "en": "ALED-2 — Enclosed Rafter LED #2 at F1 Platform (>=1-1/2\" below flat roof deck)",
-          "es": "ALED-2 — LED Cerrado en Viga #2 en Plataforma F1 (>=1-1/2\" bajo cubierta)",
-          "ru": "ALED-2 — Закрытый LED #2 у платформы F1 (>=1-1/2\" ниже кровли)"
-        }
-      }
-    ]
+    "next_hvac_devices": []
   },
   "status_sync": {
     "status_now_watermark": "2026-12-07 18:17 PT",

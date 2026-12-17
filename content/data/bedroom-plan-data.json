@@ -513,7 +513,7 @@
     "materials": {
       "drywall_patch_stock": {
         "thickness_in": 0.5,
-        "note": "Unit 4 purchased 1/2 in drywall only; Bedroom horizontal outlets B1–B3 on circuit 11 wire in 12/2 Yellow NM-B through metal attic box JB-COMMON in one pass"
+        "note": "Unit 4 purchased 1/2 in drywall only; Bedroom horizontal outlets B1–B3 on circuit 9 wire in 12/2 Yellow NM-B through metal attic box JB-COMMON in one pass"
       },
       "original_trim": {
         "preserve_edwardian_casings_and_baseboards": true
@@ -599,7 +599,7 @@
     {
       "id": "clash-bedroom-ent-no-wire-pull",
       "severity": "HIGH",
-      "en": "Bedroom horizontal outlets B1, B2 (North Wall A), and B3 (South Wall C reused opening) run in 12/2 Yellow NM-B on circuit 11 (shared with Living Room) and splice in bonded metal attic box JB-COMMON to the Dining Subpanel in one pass (zero empty ENT).",
+      "en": "Bedroom horizontal outlets B1, B2 (North Wall A), and B3 (South Wall C reused opening) run in 12/2 Yellow NM-B on circuit 9 (shared with Living Room) and splice in bonded metal attic box JB-COMMON to the Dining Subpanel in one pass (zero empty ENT).",
       "es": "Pausa eléctrica fuera de cocina (6hvRcQ7Gmh3fG5m7): solo cajas y tubo ENT vacío; cero cables jalados antes de inspección."
     }
   ],
@@ -609,7 +609,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Circuit 11 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
+    "this_week_crew_owner": "Circuit 9 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
@@ -685,12 +685,12 @@
         "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
       },
       "mission": {
-        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and fishing 12/2 Yellow NM-B on circuit 11 (via metal attic box JB-COMMON in one pass) for 3 horizontal Bedroom outlets (B1, B2 on North Wall A at 11-1/2 in AFF; B3 reusing the South Wall C opening opposite the bed); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
+        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and fishing 12/2 Yellow NM-B on circuit 9 (via metal attic box JB-COMMON in one pass) for 3 horizontal Bedroom outlets (B1, B2 on North Wall A at 11-1/2 in AFF; B3 reusing the South Wall C opening opposite the bed); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
         "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura Opción B (con riel de 2 pulg.) hasta definir perfil y medir extremos A/C.",
         "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги Варианта B (с молдингом 2\") до выбора профиля и проверки стен A/C."
       },
       "hard_stops": {
-        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND attic furnace passage all finish; (2) Reuse ZERO old-panel circuits — wire B1–B3 horizontal in one pass on circuit 11 via JB-COMMON and patch unused old outlet holes; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
+        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND attic furnace passage all finish; (2) Reuse ZERO old-panel circuits — wire B1–B3 horizontal in one pass on circuit 9 via JB-COMMON and patch unused old outlet holes; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
         "es": "ALTO: (1) ¡JAMÁS cerrar techo del clóset NO antes de subir BED-CL-LV, terminar escotilla 24x36 en Puerta 4 y pasar el calefactor NEXT! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
         "ru": "СТОП: (1) НЕ ЗАШИВАТЬ потолок шкафа СЗ до вывода BED-CL-LV, люка 24x36\" у Двери 4 и заноса печи NEXT; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги до утверждения."
       }
@@ -815,7 +815,7 @@
         "jump_step": "outlets",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Rough In Horizontal B1–B3 Outlets on Circuit 11 via Attic JB-COMMON (One Pass)",
+          "en": "Step 2 — Rough In Horizontal B1–B3 Outlets on Circuit 9 via Attic JB-COMMON (One Pass)",
           "es": "Paso 2 — Instalar Cajas Horizontales B1–B5 (11-1/2 pulg.) y ENT Vacío (PAUSA Cable)",
           "ru": "Шаг 2 — Горизонтальные коробки B1–B5 (11-1/2\" AFF) и пустая гофра ENT (ПАУЗА кабеля)"
         },
@@ -859,7 +859,7 @@
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Splice Bedroom 11A with Living Room 11B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 11 12/2 Yellow home run into space 11 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
+            "en": "Splice Bedroom 9A with Living Room 9B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 9 12/2 Yellow home run into space 9 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -870,7 +870,7 @@
           "ru": "Пересечение с молдингом: Вертикальные коробки или высота выше 12-1/2\" попадут в нижнюю планку рамки на 13-1/2\"!"
         },
         "check": {
-          "en": "All 3 horizontal Bedroom boxes (B1, B2 on North Wall A; B3 on South Wall C) sit cleanly below 13-1/2 in and splice in metal attic box JB-COMMON to circuit 11 at the Dining Subpanel in one pass.",
+          "en": "All 3 horizontal Bedroom boxes (B1, B2 on North Wall A; B3 on South Wall C) sit cleanly below 13-1/2 in and splice in metal attic box JB-COMMON to circuit 9 at the Dining Subpanel in one pass.",
           "es": "Las 5 cajas horizontales quedan bajo 13-1/2 pulg. con manguera ENT vacía y guía en Caja Ático Comunes.",
           "ru": "Все 5 горизонтальных коробок стоят ниже 13-1/2\" с пустой гофрой ENT и протяжкой в Common JB."
         },
@@ -902,7 +902,7 @@
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Splice Bedroom 11A with Living Room 11B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 11 12/2 Yellow home run into space 11 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
+            "en": "Splice Bedroom 9A with Living Room 9B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 9 12/2 Yellow home run into space 9 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -914,7 +914,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Circuit 11 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
+    "this_week_crew_owner": "Circuit 9 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"

@@ -1813,7 +1813,7 @@
       },
       {
         "id": "hold:kitchen:2806378d",
-        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–8 and 11–14 wire in NM-B in one pass (zero empty ENT).",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
         "source": "plan_top_level",
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
@@ -1871,7 +1871,7 @@
       "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
       "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
       "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–8 and 11–14 wire in NM-B in one pass (zero empty ENT).",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
@@ -2085,7 +2085,7 @@
       },
       {
         "id": "hold:kitchen:2806378d",
-        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–8 and 11–14 wire in NM-B in one pass (zero empty ENT).",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
         "source": "plan_top_level",
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
@@ -2143,7 +2143,7 @@
       "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
       "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
       "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–8 and 11–14 wire in NM-B in one pass (zero empty ENT).",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
@@ -2256,7 +2256,7 @@
   },
   "active_holds": [
     "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-    "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–8 and 11–14 wire in NM-B in one pass (zero empty ENT).",
+    "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
     "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
   ]
 }

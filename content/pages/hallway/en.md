@@ -6,4 +6,4 @@ A color-drenched white gallery spine linking every room beneath a completely unb
 ## What belongs here
 - **Attic hatch:** moved outside Front Door 4 on the stair landing; cut no ceilings yet. See [Attic Access](#attic-access).
 - **Bathroom & laundry doors:** verify the 28" outward bathroom door swing before projecting trim; the bookcase door lives on [Laundry Closet](#laundry).
-- **Before patching and paint:** rough in the horizontal outlet on circuit 12 on the wall opposite the bathroom (spliced in metal attic box JB-COMMON to the Dining Subpanel in one pass) and measure clear casing-to-casing spans.
+- **Before patching and paint:** rough in the horizontal outlet on circuit 10 on the wall opposite the bathroom (spliced in metal attic box JB-COMMON to the Dining Subpanel in one pass) and measure clear casing-to-casing spans.

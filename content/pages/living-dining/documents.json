@@ -205,7 +205,7 @@
   },
   {
     "title": "e-4-en.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuits 11 and 12) · English",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuits 9 and 10) · English",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · inglés",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · английский",
     "id": "u4-packet-e-4-en",
@@ -221,13 +221,13 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 11 & 12; wiring is one pass",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 9 & 10; wiring is one pass",
     "menuNoteEs": "Use Parte 1 para pastillas; Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.",
     "menuNoteRu": "Номера автоматов в ч. 1; Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики."
   },
   {
     "title": "e-4-es.pdf",
-    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuits 11 and 12) · Spanish",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (6 pages; use Kitchen Electrical Plan Part 1 for circuits 9 and 10) · Spanish",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · español",
     "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · испанский",
     "id": "u4-packet-e-4-es",
@@ -243,7 +243,7 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 11 & 12; wiring is one pass",
+    "menuNoteEn": "Use Kitchen Electrical Plan Part 1 for circuits 9 & 10; wiring is one pass",
     "menuNoteEs": "Use Parte 1 para pastillas; Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.",
     "menuNoteRu": "Номера автоматов в ч. 1; Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики."
   }
