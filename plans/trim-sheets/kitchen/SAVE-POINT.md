@@ -37,9 +37,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `0d4bd6a70d42bc1d48b60e83b8ecaad376df532abf11dc5e7779338cdce8db20` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `67bc458d7ca52aea52731e2a51a3f7bb0093231a0e790ed9fbbcffd916e4e2d3` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `fadf978bcb62e0a96205cee3ed2c561ab675528758c50a48ec21753aa995c675` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `c7b10903c8edf23bf0a7a4df1fa06d71658d1807c1141cdf6f8d3c7997958369` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `06662e5ddcd9f73f98c01b611573145f895ccc94a6f51224d923edb22a946e5a` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `cf7b3528bcc17a93905aa324764bb060eaab64e5b4abaa2c7dddc7bfb17bc160` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -74,7 +74,7 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
 - HOLD: ceiling crown blocking goes in, and open-wall tape checks are recorded, before the ceiling drywall. Over East 13" to 27-1/2" N (Dining Subpanel strip), crown nails go up into ceiling blocking only.
 - OPEN: floor buildup t (about 3/4") and finished ceiling height after the new drywall.
 - OPEN: NW corner stud edge for W2-N; low wall outlets N-LOW and W-NOOK with the electrician.
-- OPEN: West nook 1 bay or 2 bays; SW door casing deduction.
+- West nook: settled as 2 equal bays (`[RUL-20261216-13]`; see Owner decisions). Still a field check: the SW door casing deduction.
 
 ## Known gaps not fixed in the port (for the review fix pass)
 
@@ -291,3 +291,25 @@ Inputs came from the PM seat (Claude Code, Fable 5.2): root's W2-N clause, Tisa'
 - **Picture rail:** the sheets show none in the Kitchen. The 103-1/2" / 104" rails on KW-01 belong to Groups 1 and 3.
 - **Checks:** generator audit 0; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
 - Review round 8 (Build, Reader, Records) runs on this candidate.
+
+## Review (16 Dec 2026, round 8): Blocking None on all three roles
+
+- Candidate `a6884c4`. 0 candidate bytes changed during the review.
+- Results:
+  - Build: Blocking: None, PASS (chat `2f79de60e8afab68`).
+  - Reader: Blocking: None, PASS (chat `dd2a6d4a7eec957b`).
+  - Records: Blocking: None, PASS (chat `3aab6e92c7533be1`).
+- Records judged that the sheets should keep 25-3/4". CURRENT-DECISIONS row 136 should be updated from "about 26-1/8"". That edit is the PM seat's, and the PM has been told.
+- Non-blocking fixes taken at `90d2706`:
+  - KW-09: "10"+ off stiles". At 44" N, W-NOOK now clears the corner stile by 10-1/4", so the old "10-1/2"+" was no longer true.
+  - KW-10 Step 2: wainscot bays Level 5.
+  - KW-05: self-return the cap at the SW casing.
+  - KD-1: "center".
+  - SAVE-POINT: the old "West nook 1 or 2 bays" line now says the nook is settled.
+- Kept for the next revision:
+  - W-NOOK could move to the bay centre, 43-5/8" N; that is the electrician's call;
+  - the corner-post stop rule could be repeated on KD-1 and KW-11;
+  - table column wrapping;
+  - the KW-05 step subtitle wording;
+  - the KD-1 note on backer sequence.
+- Records round 9 confirms `90d2706`.
