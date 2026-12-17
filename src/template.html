@@ -414,6 +414,45 @@ html[data-theme="dark"] .u4-rail-plan-tag {
   background: rgba(124, 192, 220, 0.18);
   color: #8fd0ec;
 }
+.u4-r15-notice {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 3px solid #991b1b;
+  border-radius: 8px;
+  background: #fff7f6;
+  color: #1a1110;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.u4-r15-notice .u4-r15-notice-h {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #7f1d1d;
+}
+.u4-r15-notice ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.u4-r15-notice li {
+  margin: 0 0 6px;
+}
+.u4-r15-notice li:last-child { margin-bottom: 0; }
+.u4-r15-notice li p {
+  margin: 0 0 4px;
+}
+.u4-r15-notice li p:last-child { margin-bottom: 0; }
+.u4-r15-notice > p {
+  margin: 8px 0 0;
+}
+html[data-theme="dark"] .u4-r15-notice {
+  border-color: #d94136;
+  background: #2d1210;
+  color: #ffecea;
+}
+html[data-theme="dark"] .u4-r15-notice .u4-r15-notice-h {
+  color: #ffb4ac;
+}
 </style>
 </head><body>
 <meta name="description" content="Agent brief: shared home of the 1231 11th Ave Unit 4 remodel so Tisa (owner, locks decisions) and John (lead carpenter) work from one current picture; the spine of the Todoist board — every card traces to a wiki spec or decision; agents file every note into specs, Todoist and decisions. Read #agent-brief (= unit-4-renovation/START-HERE.md).">
@@ -5329,8 +5368,9 @@ function docsBlock(key){
 
 function crewRoom(p, srcMd){
   const es = LANG==="es", ru = LANG==="ru"; const {secs} = crewSplit(srcMd);
+  const noticeSec = secs.find(s=>/^(?:(?:READ FIRST|LEA PRIMERO)\b|ПРОЧТИТЕ СНАЧАЛА(?=$|[\s:—–-]))/i.test(s.h));
   const concept = secs.find(s=>/^(?:(?:Concept|Concepto)\b|Концепция(?=$|[\s:—–-]))/i.test(s.h));
-  const rest = secs.filter(s=>s!==concept && s.h);
+  const rest = secs.filter(s=>s!==concept && s!==noticeSec && s.h);
   const label = pageLabel(p);
   let h = "";
   if (p.parent) {
@@ -5346,6 +5386,10 @@ function crewRoom(p, srcMd){
     h += '<h1>'+label+'</h1>';
   }
   h += roomSubnavBar(p);
+  if (noticeSec) {
+    const escN = s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    h += '<section id="u4-r15-notice" class="u4-r15-notice" role="alert"><h2 class="u4-r15-notice-h">'+escN(noticeSec.h)+'</h2>'+render(noticeSec.body.join("\n").trim())+'</section>';
+  }
 
   // Crew navigation comes before the room's imagery and background facts.
   const plansFirst = p.plansFirst === true;

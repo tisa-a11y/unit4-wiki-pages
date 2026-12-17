@@ -221,9 +221,9 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
-    "menuNoteEs": "Use la parte 1 para los números de interruptor",
-    "menuNoteRu": "Номера автоматов см. en la parte 1"
+    "menuNoteEn": "Use Part 1 for breaker numbers; Out of date, being replaced: wiring is one pass. See the notice on the electrical page.",
+    "menuNoteEs": "Use Parte 1 para pastillas; Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.",
+    "menuNoteRu": "Номера автоматов в ч. 1; Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики."
   },
   {
     "title": "e-4-es.pdf",
@@ -243,8 +243,8 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
-    "menuNoteEs": "Use la parte 1 para los números de interruptor",
-    "menuNoteRu": "Номера автоматов см. en la parte 1"
+    "menuNoteEn": "Use Part 1 for breaker numbers; Out of date, being replaced: wiring is one pass. See the notice on the electrical page.",
+    "menuNoteEs": "Use Parte 1 para pastillas; Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.",
+    "menuNoteRu": "Номера автоматов в ч. 1; Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики."
   }
 ]
