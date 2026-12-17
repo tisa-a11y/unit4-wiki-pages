@@ -8,9 +8,9 @@
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `982bfbd8fd5f41e041109279a5efbbd2af456b270b98b0ac95128fe38be07aaa` |
-| `builder-en.pdf` (7 Letter landscape pages) | `205b4f51ea911b9011a9aa2238ae4fe3f9241ac269bfcb61194482c57e860a91` |
-| `src/build_shelf_blocking_plan.py` | `dd39aa91ad4189c765df0ca644d4ec5a39720cf64b57ebc73a5ce326b46dc821` |
+| `builder-en.html` | `778d5ad4b7ff5bbdca385515f9ba3f4c9e8170dc0349fc975b94b98303bed264` |
+| `builder-en.pdf` (7 Letter landscape pages) | `f81ddb5ee166a17003bd80110ed92b92e51ea238a65b6b821577ea7287e119b0` |
+| `src/build_shelf_blocking_plan.py` | `eea693d9574e24130967bae9cadcb54082dcf5781ed5c4081dfff95e3f012f3d` |
 | `assets/pie-safe-top-slit.jpg` (crop of `wiki-images/kitchen-south-sink-open-studs.jpg`, top of the pie safe; embedded in KSH-04) | `6c765a11c1e61791643eb964af972f8bcdc2cec8d97ae86fed0b396ac7e1ebc8` |
 | `assets/south-wall-2026-11-21.jpg` (resized IMG_6104; no longer used on a sheet, kept) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
@@ -26,7 +26,8 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 - Rulings (Tisa 2026-12-16): pie safe top sealed before walled off; method `[RUL-20261216-12]` (18:51 PT) and the PM's follow-up from Tisa's zoomed photo (kitchen/SPEC.md pie-safe line): the gap is the thin full-width slit where the sloped top board meets the back boards, daylight at its left end; from inside, mist and hand-scrape (lead-safe, HEPA), foam backer rod, full-width polyurethane bead, wood strip first if over about 1/2 in.; no canned foam alone, no lid, no flashing tape, no outside work; the three round side vents stay open; the cover wall is built tight. KSH-00, KSH-04, KSH-06 carry it. The kitchen record now reads the 22 Nov "no open shelves" as about the recess itself, so that item left the open list.
 - Mounting M1/M2/M3: OPEN, owner later. Blocking drawn for all three.
 - PM suggestions on the sheets (labelled): solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
-- Open list: KSH-06 (16 items).
+- Open list: KSH-06 (17 items).
+- PM review fixes (2026-12-16 evening): picture rail removed from KSH-01 per Tisa's ruling of no existing moulding (`[RUL-20261216-10]`, `-11`), noted as open-list row 17; KSH-01 legend moved below the drawing so no text crosses a drawn object.
 
 ## Checks
 - Sheet audit (copied DOM checker): PASS, 0 findings, min SVG label 11.5 px, min HTML 12 px, no banned words, no decimals, no `$`.

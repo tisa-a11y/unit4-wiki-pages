@@ -528,7 +528,7 @@ th.num, td.num {
 T_BUILDUP = 0.75   # finished floor build-up t, estimated, verify
 
 D = dict(
-    wall=147.0, ceiling=121.5, rail=103.0,
+    wall=147.0, ceiling=121.5,
     counter=36.0, upstand=40.0,
     bases=[(0.0, 36.0, 'Lazy susan corner base'), (36.0, 51.0, '15" base'),
            (51.0, 75.0, 'Dishwasher bay'), (75.0, 108.0, 'Sink base')],
@@ -562,8 +562,6 @@ def svg_south_wall() -> str:
     Y = lambda z: top + (D['ceiling'] - z) * s
     # wall
     g.rect(X(0), Y(D['ceiling']), D['wall'] * s, D['ceiling'] * s, fill=C['wall'], stroke=C['fg'], sw=2.0)
-    g.line(X(0), Y(D['rail']), X(D['door_casing']), Y(D['rail']), stroke=C['ctx'], sw=1.0, dash='5 3')
-    g.text(X(2), Y(D['rail']) - 4, 'Picture rail 103" (W)', size=11.5, fill=C['muted'])
     # pie safe outline (estimated)
     px0, px1 = D['pie']
     g.poly([(X(px0), Y(D['counter'])), (X(px0), Y(110)), ], stroke=C['open'], sw=1.6, dash='7 4', close=False)
@@ -646,19 +644,18 @@ def svg_south_wall() -> str:
     g.line(lx, Y(0), lx, Y(D['ceiling']), stroke=C['fg'], sw=0.8)
     # callouts right side over door zone
     cxp = X(D['door_casing']) + 8
-    notes = [
-        (100, 'Brown: 3 walnut shelves, later', '#5b3a23'),
-        (96.5, '26-1/2" to about 66" W (W)', '#5b3a23'),
-        (92, 'Grey hatch: 2x6 blocking rows', C['ret']),
-        (88.5, '24" to 70" W, now (W)', C['ret']),
-        (84, 'Orange dash: extra blocking', C['open']),
-        (80.5, 'for brass brackets (suggestion)', C['open']),
-        (72, 'Orange box at window:', C['open']),
-        (68.5, 'casing outer edge 68-1/2"', C['open']),
-        (65, 'to 69-1/2" (W, V)', C['open']),
+    # legend in clear space below the drawing (moved off the door and window)
+    ly = by + 62
+    leg = [
+        (0, 'Brown: 3 walnut shelves, later, 26-1/2" to about 66" W (W)', '#5b3a23'),
+        (0, 'Grey hatch: 2x6 blocking rows, now, 24" to 70" W (W)', C['ret']),
+        (1, 'Orange dash: extra blocking for brass brackets (suggestion)', C['open']),
+        (1, 'Orange box at window: casing outer edge 68-1/2" to 69-1/2" (W, V)', C['open']),
     ]
-    for z, t, col in notes:
-        g.text(cxp, Y(z), t, size=11.5, weight=700, fill=col, halo=True)
+    rows = {0: 0, 1: 0}
+    for col, t, c in leg:
+        g.text(X(0) + col * 420, ly + rows[col] * 17, t, size=11.5, weight=700, fill=c)
+        rows[col] += 1
     g.text(X(D['wall']) - 2, Y(D['ceiling']) + 16, 'Equal horizontal and vertical scale', size=11.5, anchor='end', fill=C['muted'])
     return g.render()
 
@@ -1028,6 +1025,7 @@ def build_sheets() -> str:
         ('Shelf depth 11": the write-up lists depth with the mounting decision', 'Owner to confirm', 'Step 5'),
         ('Left end: 2-1/2" gap drawn; write-up also shows a butt joint to the corner upper', 'Owner to confirm', 'Step 5'),
         ('Base run below: write-up 15" base; kitchen record lists a 12" trash pull-out', 'Cabinet plan', 'Context only'),
+        ('Write-up mentions a picture rail at 103"; the owner has since ruled out any existing moulding (walls and ceiling fully demoed). Not drawn', 'Settled by owner', 'Records only'),
     ]
     B.append(
         '<div class="body"><h2>Open items and checks on site</h2>'
