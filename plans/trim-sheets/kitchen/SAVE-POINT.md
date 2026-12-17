@@ -18,6 +18,10 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
   - Her words: "the kitchen has no molding at all whatsoever and no picture frame molding. what's being built out is a board and batten moulding plan" and "the kitchen walls and ceiling were complete demoed".
   - Recorded in `continuity/CURRENT-DECISIONS.md` and `kitchen/SPEC.md` §4 by the PM seat.
   - Carried at `ec9dc1f` and `edc3c4e`: every piece of Kitchen trim is new, including a new 1×12 base ripped to 9-1/2" (3 sticks), and the wainscot is called board and batten.
+- **Old South-wall (pie-safe) recess: SETTLED (Tisa, 16 Dec 2026, 18:51 PT, `[RUL-20261216-12]`).** Seal only the gaps at the top against rain; the side vents stay open for airflow.
+  - Recorded in `continuity/CURRENT-DECISIONS.md` and `kitchen/SPEC.md` (Concept, §7) by the PM seat.
+  - Carried at `d4aae04` (KW-09 S1/S2, KW-10 Step 1).
+- **Sink pendant: SETTLED (Tisa, 16 Dec 2026, 18:44 PT, `[RUL-20261216-09]`).** It sits at the centre of the new sink base, 91-1/2" W, which KW-02 already draws.
 - **Still open, all Tisa's.** The PM seat is bringing these three to her; do not ask in this session.
   - The West nook: 1 bay or 2 bays.
   - The Group 1 (Living + Dining) frame profile.
@@ -242,3 +246,16 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
   - the KW-04 base graphic;
   - label nudges on KW-05 and KW-06;
   - the KD-3 station wording.
+
+## Review (16 Dec 2026, round 7, Records only): Blocking None; review complete
+
+- Candidate `d4aae04` (the sheets) with SAVE-POINT at `7957c7b`. 0 candidate bytes changed during the review.
+- Records (chat `2557e812fb140ce5`): Blocking: None, PASS.
+  - The three wording changes match the pie-safe ruling and the SPEC.
+  - The generator diff changes nothing else.
+  - The earlier rulings are still carried; the airlock is clean; the hashes match.
+- Non-blocking:
+  - The pie-safe ruling is now listed with the others under Owner decisions (this edit).
+  - The KW-11 North-base note could move onto its own line (next revision).
+- **Review status: Blocking: None on the final sheets.** All three roles passed in round 6, and Records confirmed the post-review wording change in round 7.
+- Staged for Tisa. Not merged, not published, no Spanish.
