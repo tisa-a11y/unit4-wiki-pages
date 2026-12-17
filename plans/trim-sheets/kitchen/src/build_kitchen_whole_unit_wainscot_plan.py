@@ -268,7 +268,7 @@ def title_block(sid: str, title: str, sub: str, hold: str, scale_note: str,
         '</div>'
         '<div class="tb-cell tb-status">'
         '<div class="tb-st small">Staged Builder Plan · EN</div>'
-        '<div class="small">Add +t (3/4 in. est.) off subfloor.</div>'
+        '<div class="small">Off bare subfloor: add t (3/4" est.)</div>'
         f'<div class="tb-hold small">{esc(hold)}</div>'
         '</div>'
         '<div class="tb-cell tb-rev">'
@@ -321,10 +321,10 @@ def svg_whole_unit_5groups() -> str:
     g.text(PX(-3.55), PY(2.32), '+ 4" MDF crown', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
 
     g.text(PX(0.05), PY(2.90), 'G1B: DINING (R3)', size=13.0, weight=700, fill=C['lock'], anchor='middle', halo=True)
-    g.text(PX(0.05), PY(3.28), '1-3/4" #123318 · 0 rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+    g.text(PX(0.05), PY(3.28), 'Frames · no chair rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
 
     g.text(PX(4.30), PY(3.10), 'G1A: LIVING (R3)', size=13.0, weight=700, fill=C['lock'], anchor='middle', halo=True)
-    g.text(PX(4.30), PY(3.48), '1-3/4" #123318 · 0 rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+    g.text(PX(4.30), PY(3.48), 'Frames · no chair rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
 
     g.text(PX(1.45), PY(0.55), 'G3: HALLWAY (R5)', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
     g.text(PX(1.45), PY(0.92), '41" rail + 5 frames', size=12.5, fill=C['fg'], anchor='middle', halo=True)
@@ -332,8 +332,8 @@ def svg_whole_unit_5groups() -> str:
     g.text(PX(5.00), PY(-0.55), 'G2: BEDROOM (R4)', size=12.5, weight=700, fill='#52437a', anchor='middle', halo=True)
     g.text(PX(5.00), PY(-0.18), '36" rail + 2 tiers', size=12.5, fill=C['fg'], anchor='middle', halo=True)
 
-    g.line(PX(1.15), PY(-1.35), PX(2.15), PY(-2.12), stroke=C['open'], sw=1.2)
-    g.text(PX(2.20), PY(-2.14), 'G4: BATH (R7) · 43" pine wainscot', size=12.5, weight=700, fill=C['open'], anchor='start', halo=True)
+    g.line(PX(1.15), PY(-1.35), PX(2.15), PY(-2.40), stroke=C['open'], sw=1.2)
+    g.text(PX(2.20), PY(-2.44), 'G4: BATH (R7) · 43" pine wainscot', size=12.5, weight=700, fill=C['open'], anchor='start', halo=True)
 
     tx, ty = PX(-1.98), PY(0.64)
     g.circle(tx, ty, 8.0, fill='none', stroke=C['crimson'], sw=2.0)
@@ -558,14 +558,14 @@ def svg_north_wall() -> str:
     g.circle(X(wx + 0.9), Y(39.5), 1.6, fill=C['lock'])
     g.line(X(wx + pw / 2), Y(39.5), X(14), Y(56), stroke=C['lock'], sw=1.2)
     g.text(X(15), Y(58), 'W2-N (in drywall)', size=12.5, weight=700, fill=C['lock'], halo=True)
-    g.text(X(15), Y(58) + 16, '6" E (5-1/2" to 6", never more), 39-1/2" AFF', size=12.5, fill=C['fg'], halo=True)
+    g.text(X(15), Y(58) + 16, '5-3/4" E of bare west studs (5-1/2" to 6-1/2"), 39-1/2" AFF', size=12.5, fill=C['fg'], halo=True)
 
     g.rect(X(25.5), Y(9.5), 90.0 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
-    g.rect(X(25.5), Y(35.25), 90.0 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
-    g.rect(X(25.5), Y(36.0), 90.0 * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+    g.rect(X(25.625), Y(35.25), 89.875 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X(25.625), Y(36.0), 89.875 * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
 
-    bays = [26.6875, 26.625, 26.6875]
-    cur = 25.5
+    bays = [26.625, 26.625, 26.625]
+    cur = 25.625
     for idx in range(4):
         g.rect(X(cur), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
         if idx < 3:
@@ -573,12 +573,13 @@ def svg_north_wall() -> str:
             cx = cur + 2.5 + bw_in / 2
             g.text(X(cx), Y(26.5), f'KN-B{idx + 1}', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
             g.text(X(cx), Y(21.5), f'{inch(bw_in)} W', size=12.5, fill=C['fg'], anchor='middle', halo=True)
-            g.text(X(cx), Y(16.8), '× 22-1/4" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
+            if idx != 1:
+                g.text(X(cx), Y(16.8), '× 22-1/4" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
             cur += 2.5 + bw_in
 
     nlx = 70.5
     g.rect(X(nlx - pw / 2), Y(13.5 + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
-    g.text(X(nlx), Y(4.5), 'N-LOW (70-1/2" E, 13-1/2" AFF)', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.text(X(nlx), Y(16.8), 'N-LOW 13-1/2" (open)', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
 
     swx = 109.5
     g.rect(X(swx - 2.25), Y(48.0 + 2.25), 4.5 * s, 4.5 * s, fill=C['opensoft'], stroke=C['fg'], sw=1.5, rx=2)
@@ -589,7 +590,7 @@ def svg_north_wall() -> str:
     y_d1 = Y(0) + 24
     y_d2 = Y(0) + 52
     g.hdim(X(0), X(25.5), y_d1, '25-1/2" counter', size=12.5)
-    g.hdim(X(25.5), X(115.5), y_d1, '90" Shaker wainscot (4 × 1×3 stiles + 3 bays)', size=12.5, color=C['primary'])
+    g.hdim(X(25.625), X(115.5), y_d1, '89-7/8" wainscot (1/8" caulk joint at counter)', size=12.5, color=C['primary'])
     g.hdim(X(0), X(115.5), y_d2, '115-1/2" total North wall (wall-to-wall; field tape ____)', size=12.5)
 
     xr = X(L) + 8
@@ -623,15 +624,16 @@ def svg_step_and_nook() -> str:
     g.rect(X1(0), Y(9.5), L1 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
     g.rect(X1(0), Y(35.25), L1 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
     g.rect(X1(0), Y(36.0), (L1 + 0.75) * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
-    g.rect(X1(0), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X1(0), Y(31.75), 0.75 * s, 22.25 * s, fill=C['ctx'], stroke=C['fg'], sw=1.0)
+    g.rect(X1(0.75), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X1(L1 - 2.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.text(X1(L1 / 2), Y(26.0), 'KS-B1', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
-    g.text(X1(L1 / 2), Y(21.0), '26-1/2" W', size=12.5, anchor='middle', halo=True)
+    g.text(X1(L1 / 2), Y(21.0), '25-3/4" W', size=12.5, anchor='middle', halo=True)
     g.text(X1(L1 / 2), Y(16.2), '× 22-1/4" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
 
     g.hdim(X1(0), X1(L1), Y(0) + 26, '31-1/2" Step', size=12.5, color=C['primary'])
-    g.text(X1(L1 / 2), Y(0) + 50, '45° cap return at', size=12.5, fill=C['muted'], anchor='middle')
-    g.text(X1(L1 / 2), Y(0) + 65, 'right range corner', size=12.5, fill=C['muted'], anchor='middle')
+    g.text(X1(L1 / 2), Y(0) + 50, 'Right end: 45°', size=12.5, fill=C['muted'], anchor='middle')
+    g.text(X1(L1 / 2), Y(0) + 65, 'mitered return', size=12.5, fill=C['muted'], anchor='middle')
 
     ox2 = 252
     L2 = 59.75
@@ -643,10 +645,11 @@ def svg_step_and_nook() -> str:
     g.rect(X2(0), Y(121.5), L2 * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.7)
     g.text(X2(L2 / 2), Y(119.5) + 4, 'C-4: 4" MDF Crown (59-3/4")', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
 
-    g.rect(X2(12), Y(96), 36 * s, 38 * s, fill='none', stroke=C['ctx'], sw=1.2, dash='3 3')
-    g.text(X2(30), Y(76), 'Gallery wall above 36" cap', size=12.5, fill=C['muted'], italic=True, anchor='middle')
-    g.line(X2(0), Y(78.625), X2(25.875), Y(78.625), stroke=C['open'], sw=1.1, dash='5 3')
-    g.text(X2(2), Y(82), 'Rear door top 78-5/8"', size=12.5, fill=C['open'], halo=True)
+    g.rect(X2(0), Y(78.625), 25.875 * s, 78.625 * s, fill='none', stroke=C['open'], sw=1.3, dash='5 3')
+    g.text(X2(12.9), Y(66), 'Rear door', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(12.9), Y(66) + 16, 'open against', size=12.5, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(12.9), Y(66) + 32, 'this wall', size=12.5, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(43), Y(76), 'Painted wall', size=12.5, fill=C['muted'], italic=True, anchor='middle')
 
     g.rect(X2(0), Y(9.5), L2 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
     g.rect(X2(0), Y(35.25), L2 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
@@ -655,11 +658,11 @@ def svg_step_and_nook() -> str:
     g.rect(X2(L2 - 2.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
     g.rect(X2(28.625), Y(31.75), 2.5 * s, 22.25 * s, fill='none', stroke=C['open'], sw=1.2, dash='4 3')
 
-    g.text(X2(L2 / 2), Y(26.5), 'KW-B1: 54-3/4" × 22-1/4"', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
-    g.text(X2(L2 / 2), Y(21.0), '(Dashed: 2-bay 26-1/8" option)', size=12.5, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(L2 / 2), Y(26.5), 'Nook bay: 54-3/4" × 22-1/4"', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+    g.text(X2(L2 / 2), Y(21.0), 'Owner choice: or 2 × 26-1/8" (dashed)', size=12.5, fill=C['open'], anchor='middle', halo=True)
 
     g.rect(X2(44.0 - 2.25), Y(13.5 + 1.375), 4.5 * s, 2.75 * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
-    g.text(X2(32.0), Y(4.5), 'W-NOOK (44" N, 13-1/2" AFF)', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(59.0), Y(16.8), 'W-NOOK 13-1/2" (open)', size=12.5, weight=700, fill=C['open'], anchor='end', halo=True)
 
     g.hdim(X2(0), X2(L2), Y(0) + 26, '59-3/4" Nook (tape SW casing)', size=12.5, color=C['primary'])
 
@@ -708,8 +711,6 @@ def svg_west_range_wall() -> str:
 
     g.text(X(13), Y(56), 'Cloe Creme', size=12.5, weight=700, fill=C['stone'], anchor='middle', halo=True)
     g.text(X(13), Y(51), '2-1/2" × 8"', size=12.5, fill=C['stone'], anchor='middle', halo=True)
-    g.text(X(53), Y(56), 'UNBROKEN', size=12.5, weight=700, fill=C['lock'], anchor='middle', halo=True)
-    g.text(X(53), Y(51), '(W2 moved N)', size=12.5, fill=C['lock'], anchor='middle', halo=True)
 
     g.rect(X(0), Y(43.75), L * s, 7.75 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.5)
     g.rect(X(0), Y(45.0), L * s, 1.25 * s, fill='#d6cfc2', stroke=C['fg'], sw=1.7)
@@ -800,7 +801,7 @@ def svg_east_wall() -> str:
     g.text(X(106.0), Y(65), 'Subpanel Red Zone', size=12.5, weight=700, fill=C['crimson'], anchor='middle', halo=True)
     g.text(X(106.0), Y(108), '20-1/2" drywall', size=12.5, weight=700, fill=C['crimson'], anchor='middle', halo=True)
 
-    g.hdim(X(0), X(29.75), Y(0) + 24, '29-3/4"', size=12.5)
+    g.hdim(X(0), X(29.75), Y(0) + 24, '29-1/2" + 1/4"', size=12.5)
     g.hdim(X(29.75), X(44.25), Y(0) + 24, '14-1/2"', size=12.5)
     g.hdim(X(44.25), X(72.25), Y(0) + 24, '28" Fridge', size=12.5)
     g.hdim(X(72.25), X(126.25), Y(0) + 24, '54" East Cabinets', size=12.5)
@@ -828,26 +829,32 @@ def svg_joinery_details() -> str:
     g.text(ox, oy - 28, 'North 1/2" drywall (cut W2-N box here)', size=12.5, weight=700, fill=C['lock'])
     g.rect(ox - 16, oy - 20, 194, 14, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
     g.rect(ox, oy - 6, 178, 6, fill='#eceee9', stroke=C['fg'], sw=1.2)
-    g.rect(ox - 22, oy - 20, 16, 162, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
-    g.rect(ox - 6, oy, 6, 142, fill='#d5d8d6', stroke=C['fg'], sw=1.1)
+    g.rect(ox - 0.5 * s - 16, oy - 20, 16, 162, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(ox - 0.5 * s, oy, 0.5 * s, 142, fill='#d5d8d6', stroke=C['fg'], sw=1.1)
     g.rect(ox, oy, 0.875 * s, 142, fill=C['stonefill'], stroke=C['stone'], sw=1.4)
     g.line(ox + 3.5 * s, oy, ox + 3.5 * s, oy + 142, stroke=C['stone'], sw=1.2, dash='5 3')
-    g.rect(ox + 0.875 * s, oy, 24.625 * s, 18.25 * s, fill='#faf9f5', stroke=C['cab'], sw=1.3)
+    g.rect(ox + 0.875 * s, oy, 24.125 * s, 18.25 * s, fill='#faf9f5', stroke=C['cab'], sw=1.3)
     g.rect(ox + 0.875 * s, oy + 18.25 * s, 25.0 * s, 26, fill='#dfe4e6', stroke=C['fg'], sw=1.3)
-    g.text(ox + 84, oy + 18.25 * s + 17, 'Viking Range (18-1/4" S)', size=12.5, weight=700, anchor='middle')
+    g.text(ox + 84, oy + 18.25 * s + 17, 'Range edge (18-1/4" S)', size=12.5, weight=700, anchor='middle')
 
-    bx = ox + 0.875 * s + 6.0 * s
+    bx = ox - 0.5 * s + 5.75 * s
     g.rect(bx - 2.25 * s, oy - 18, 4.5 * s, 12, fill='#ffffff', stroke=C['lock'], sw=1.6)
     g.rect(bx - 2.25 * s, oy, 4.5 * s, 3.5, fill='#f7f3e8', stroke=C['lock'], sw=2.0)
-    g.hdim(ox + 0.875 * s, bx, oy + 32, '6" E', size=12.5, color=C['lock'])
-    g.hdim(bx, ox + 25.5 * s, oy + 32, '18-5/8"', size=12.5, color=C['primary'])
-    g.text(ox + 86, oy + 76, 'Right B18 Counter', size=12.5, fill=C['muted'], anchor='middle')
+    g.hdim(ox - 0.5 * s, bx, oy + 32, '5-3/4"', size=12.5, color=C['lock'])
+    g.hdim(bx, ox - 0.5 * s + 25.5 * s, oy + 32, '19-3/4" to nose', size=12.5, color=C['primary'])
+    g.hdim(ox + 0.875 * s, bx, oy + 58, '', size=12.5, color=C['stone'])
+    g.text(bx + 8, oy + 62, '4-3/8" from stone', size=12.5, weight=700, fill=C['stone'], halo=True)
+    g.text(ox + 86, oy + 100, 'Right B18 Counter', size=12.5, fill=C['muted'], anchor='middle')
     rx_txt = ox + 190
-    g.text(rx_txt, oy + 18, '24" wall-line check:', size=12.5, weight=700)
-    g.text(rx_txt, oy + 38, '• Range: 23-3/8" (PASS)', size=12.5, fill=C['lock'])
-    g.text(rx_txt, oy + 58, '• Nose: 18-5/8" (PASS)', size=12.5, fill=C['lock'])
-    g.text(rx_txt, oy + 78, '• 2-7/8" below 3-1/2"', size=12.5)
-    g.text(rx_txt, oy + 95, '  stone cap ledge', size=12.5)
+    g.text(rx_txt, oy + 2, 'W2-N centre (from the', size=12.5, weight=700)
+    g.text(rx_txt, oy + 18, 'bare west studs):', size=12.5, weight=700)
+    g.text(rx_txt, oy + 36, '5-3/4" (5-1/2" to 6-1/2")', size=12.5, fill=C['lock'])
+    g.text(rx_txt, oy + 54, 'From the stone face:', size=12.5)
+    g.text(rx_txt, oy + 70, '4-1/8" to 5-1/8"', size=12.5)
+    g.text(rx_txt, oy + 88, 'Reach to the range edge', size=12.5)
+    g.text(rx_txt, oy + 104, 'about 22-5/8" (24" max)', size=12.5)
+    g.text(rx_txt, oy + 122, 'Box on new 2x blocking,', size=12.5)
+    g.text(rx_txt, oy + 138, 'not on the corner post', size=12.5)
 
     # KD-2 (Top Right, x from 506 to <= 964)
     g.text(506, 25, 'KD-2  4" MDF Crown 45° Returns at 8-5/8" Shroud', size=13.0, weight=700, fill=C['crown'])
@@ -875,8 +882,8 @@ def svg_joinery_details() -> str:
     g.text(hx + 66, hy + 45, 'C-6L (28-5/16")', size=12.5, weight=700, fill=C['crown'], anchor='middle')
     g.text(hx + 346, hy + 45, 'C-6R (28-5/16")', size=12.5, weight=700, fill=C['crown'], anchor='middle')
     g.text(508, 226, '• Leave 1/2" gap each side so shroud slides off.', size=12.5)
-    g.text(508, 246, '• Seal MDF 45° returns w/ 2 coats shellac primer', size=12.5, weight=700, fill=C['open'])
-    g.text(508, 264, '  before 23-ga stainless pins + 15-ga nails.', size=12.5)
+    g.text(508, 246, '• Seal MDF returns and back bevels: 2 coats shellac.', size=12.5, weight=700, fill=C['open'])
+    g.text(508, 264, '  Pre-drill within 1-1/2" of the return tips.', size=12.5)
     g.text(508, 284, '• Cloe tile runs to 121-1/2" inside 9-5/8" gap.', size=12.5)
 
     # KD-3 (Bottom Left, max x <= 474)
@@ -901,23 +908,23 @@ def svg_joinery_details() -> str:
 
     # KD-4 (Bottom Right, x from 506 to <= 964)
     g.text(506, 328, 'KD-4  Kitchen 36" vs. Hallway 41" Casing Break', size=13.0, weight=700, fill=C['primary'])
-    g.text(506, 345, '29-1/2" × 79" East Hallway opening separates heights', size=12.5, fill=C['muted'])
-    tx, ty = 524, 382
-    g.rect(tx, ty + 48, 122, 104, fill=C['newfill'], stroke=C['primary'], sw=1.5)
-    g.rect(tx, ty + 42, 122, 6, fill=C['crownfill'], stroke=C['crown'], sw=1.5)
-    g.text(tx + 61, ty + 94, 'Kitchen Side', size=12.5, weight=700, fill=C['primary'], anchor='middle')
-    g.text(tx + 61, ty + 112, '36" Shaker Cap', size=12.5, anchor='middle')
-
-    g.rect(tx + 122, ty, 36, 152, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.4)
-    g.text(tx + 140, ty + 76, 'Door Casing', size=12.5, weight=700, anchor='middle', rot=-90, halo=True)
-
-    g.rect(tx + 158, ty + 24, 150, 10, fill=C['railfill'], stroke=C['lock'], sw=1.5)
-    g.rect(tx + 174, ty + 50, 118, 66, fill='none', stroke=C['lock'], sw=1.6)
-    g.rect(tx + 158, ty + 124, 150, 28, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.1)
-    g.text(tx + 233, ty + 18, 'Hallway 41" Rail', size=12.5, weight=700, fill=C['lock'], anchor='middle')
-    g.text(tx + 233, ty + 88, 'Hall 21" Frame', size=12.5, fill=C['lock'], anchor='middle')
-
-    g.text(508, 550, '• Kitchen 36" wainscot stops at NE corner.', size=12.5)
+    g.text(506, 345, 'Plan at the NE corner (schematic, not to scale)', size=12.5, fill=C['muted'])
+    # Plan view (looking down) at the NE corner: North wall runs left to right; the East wall turns down;
+    # the hall opening is in the East wall. Schematic, not to scale.
+    tx, ty = 540, 388
+    g.rect(tx, ty, 300, 14, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(tx + 286, ty, 14, 150, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(tx, ty + 14, 282, 6, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.text(tx + 140, ty + 38, 'Kitchen North wall: wainscot (cap at countertop)', size=12.5, fill=C['primary'], anchor='middle')
+    g.text(tx + 230, ty + 58, 'stops at NE inside corner', size=12.5, fill=C['primary'], anchor='middle')
+    g.rect(tx + 280, ty + 70, 26, 62, fill='#ffffff', stroke=C['fg'], sw=1.4)
+    g.rect(tx + 280, ty + 64, 26, 6, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.0)
+    g.rect(tx + 280, ty + 132, 26, 6, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.0)
+    g.text(tx + 270, ty + 104, 'Hall opening', size=12.5, weight=700, anchor='end')
+    g.text(tx + 270, ty + 120, '(East wall; casing)', size=12.5, fill=C['muted'], anchor='end')
+    g.text(tx + 316, ty + 104, 'Hallway:', size=12.5, weight=700, fill=C['lock'])
+    g.text(tx + 316, ty + 120, '41" rail', size=12.5, fill=C['lock'])
+    g.text(508, 550, '• Kitchen wainscot stops at the NE inside corner.', size=12.5)
     g.text(508, 570, '• Hallway 41" rail returns 1/4" off Hall casing.', size=12.5)
     g.text(508, 590, '• Kitchen 4" MDF crown stays inside Kitchen.', size=12.5)
     return g.render()
@@ -967,14 +974,14 @@ def svg_stick_packing() -> str:
     w, h = 980, 344
     g = Svg(w, h, 'svg-kw10-sticks', 'Kerf-aware stick packing maps for Kitchen 4 in. MDF crown and 36 in. pine wainscot')
 
-    g.text(14, 22, 'A. 4" Primed MDF Ceiling Crown — 4 × 16-ft Sticks (100% Zero-Scarf Single-Piece Walls)', size=13.0, weight=700, fill=C['crown'])
+    g.text(14, 22, 'A. 4" Primed MDF Ceiling Crown — 4 × 16-ft sticks, each wall in one piece', size=13.0, weight=700, fill=C['crown'])
     s16 = 2.0
     ox1 = 76
     crown_sticks = [
         ('Stick 1', [(148.0, 'C-3 South 148"'), (37.0, 'C-5 37"')], '6-1/4" rem.'),
         ('Stick 2', [(128.0, 'C-2 East 128"'), (62.0, 'C-4 Nook 62"')], '1-1/4" rem.'),
-        ('Stick 3', [(118.0, 'C-1 North 118"'), (37.0, 'C-6L'), (34.0, 'C-6R')], '2-1/4" rem.'),
-        ('Stick 4', [], '191-1/2" full spare stick (or 6 × 12-ft sticks w/ 1 South scarf)'),
+        ('Stick 3', [(118.0, 'C-1 North 118"'), (37.0, 'C-6L 37"'), (34.0, 'C-6R 34"')], '2-1/4" rem.; cut the 2 hood return tips from Stick 1'),
+        ('Stick 4', [], '191-1/2" spare stick (or order 6 × 12-ft sticks with 1 South scarf)'),
     ]
     for i, (sname, cuts, rem_txt) in enumerate(crown_sticks):
         yy = 38 + i * 33
@@ -991,30 +998,31 @@ def svg_stick_packing() -> str:
             g.text(ox1 + 192 * s16 + 10, yy + 15, rem_txt, size=12.5, fill=C['muted'])
 
     g.text(14, 192, 'B. 36" Solid-Pine Shaker Wainscot — order 9 × 8-ft sticks (crosscuts only)', size=13.0, weight=700, fill=C['primary'])
-    s8 = 3.05
+    s8 = 1.95
+    st4 = [(22.25, ''), (22.25, ''), (22.25, ''), (22.25, '')]
     pine_rows = [
-        ('1×3 Stiles (3 sticks)', [(22.25, '22-1/4"'), (22.25, '22-1/4"'), (22.25, '22-1/4"'), (22.25, '22-1/4"')],
-         '2 packed / 3 order (8 stiles + 4 spare; covers 2-bay Nook)'),
-        ('1×4 Top Rail (3 sticks)', [(90.0, 'North Rail 90"')],
-         'Stick 1: 90" N | Stick 2: 60-1/2" Nook + 33" Step | Stick 3: spare'),
-        ('1×2 Flat Cap (3 sticks)', [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')],
-         'Stick 1: 90" N | Stick 2: 60-1/2" Nook + 33" Step | Stick 3: spare'),
-        ('1×12 Base Infill (opt.)', [(90.0, '9-1/2" ripped infill (if missing)')],
-         '0 if retained base intact; up to 3 × 8-ft (#333370) if bare'),
+        ('1×3 Stiles', [st4, st4], '', 'Each: 4 × 22-1/4". Stick 3: spare (2-bay nook: 9)'),
+        ('1×4 Top Rail', [[(89.875, 'North 89-7/8"')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Stick 3: spare'),
+        ('1×2 Flat Cap', [[(89.875, 'North 89-7/8"')], [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')]], '', 'Stick 3: spare'),
+        ('1×12 Base (if missing)', [[(90.0, 'Rip to 9-1/2"')]], '', 'Only if the base is missing; up to 3 sticks'),
     ]
-    for i, (rname, sample_cuts, note_txt) in enumerate(pine_rows):
+    for i, (rname, sticks, inner, note_txt) in enumerate(pine_rows):
         yy = 208 + i * 33
         g.text(14, yy + 15, rname, size=12.5, weight=700)
-        bx = 198
-        g.rect(bx, yy, 96 * s8, 21, fill='#f1f3f2', stroke=C['border'], sw=1.1)
-        cur = 0.0
-        for clen, clbl in sample_cuts:
-            fillc = C['retfill'] if 'Base' in rname else C['newfill']
-            strkc = C['ret'] if 'Base' in rname else C['primary']
-            g.rect(bx + cur * s8, yy, clen * s8 - 1.5, 21, fill=fillc, stroke=strkc, sw=1.3)
-            g.text(bx + (cur + clen / 2) * s8, yy + 15, clbl, size=12.5, weight=700, fill=strkc, anchor='middle')
-            cur += clen + 0.125
-        g.text(bx + 96 * s8 + 10, yy + 15, note_txt, size=12.5, fill=C['fg'])
+        for k, cuts in enumerate(sticks):
+            bx = 198 + k * (96 * s8 + 16)
+            g.rect(bx, yy, 96 * s8, 21, fill='#f1f3f2', stroke=C['border'], sw=1.1)
+            cur = 0.0
+            for clen, clbl in cuts:
+                fillc = C['retfill'] if 'Base' in rname else C['newfill']
+                strkc = C['ret'] if 'Base' in rname else C['primary']
+                g.rect(bx + cur * s8, yy, clen * s8 - 1.5, 21, fill=fillc, stroke=strkc, sw=1.3)
+                if clbl:
+                    g.text(bx + (cur + clen / 2) * s8, yy + 15, clbl, size=12.5, weight=700, fill=strkc, anchor='middle')
+                cur += clen + 0.125
+            if inner:
+                g.text(bx + 48 * s8, yy + 15, inner, size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+        g.text(198 + 2 * (96 * s8 + 16) + 4, yy + 15, note_txt, size=12.5, fill=C['fg'])
     return g.render()
 
 
@@ -1259,11 +1267,11 @@ def build_sheets() -> str:
          'SE (0 in., 0 in.) origin · 3 wainscot runs · 6 crown runs',
          'New 1/2 in. ceiling drywall', 'Equal X and Y scale', None, ['kitchen']),
         ('KW-03', 'Vertical stacks: 36 in. wainscot & 4 in. crown',
-         'Zero-rip pine wainscot + MDF crown on new ceiling drywall',
-         'Confirm buildup t before cutting', 'Equal-scale bay + sections', None, ['kitchen']),
+         'Crosscut-only pine wainscot + MDF crown on new ceiling drywall',
+         'Confirm buildup t before cutting', 'Bay at equal scale; sections 2 and 3 enlarged', None, ['kitchen']),
         ('KW-04', 'North wall (KN): wainscot & drywall W2-N',
          'Facing North · Left: West (NW), Right: East (NE Hall)',
-         'Verify NW stud for W2-N @ 6 in. E', '1/2 in. per 1 ft at 100% print', 'KN', ['kitchen']),
+         'W2-N 5-3/4 in. E of bare studs', '1/2 in. per 1 ft at 100% print', 'KN', ['kitchen']),
         ('KW-05', 'Step return (31-1/2") & West nook (59-3/4")',
          'Facing North on Step · Facing West on Nook · Equal scale',
          'Tape SW rear-door casing edge', '1/2 in. per 1 ft at 100% print', 'KW_NOOK', ['kitchen']),
@@ -1278,7 +1286,7 @@ def build_sheets() -> str:
          'Shellac-seal cut MDF over range', 'Shop details: sizes as written', None, ['kitchen']),
         ('KW-09', 'Electrical device clearances & trim schedule',
          'Horizontal plates vs. stone ledge, 4 in. upstand & stiles',
-         'C-10 confirms box fill & feeds', 'Schedule: sizes as written', None, ['kitchen']),
+         'Electrician sets boxes; trim avoids them', 'Schedule: sizes as written', None, ['kitchen']),
         ('KW-10', 'Kitchen stick maps, fasteners & work order',
          '16-ft MDF crown + 8-ft pine wainscot + pre-drywall step',
          'Mechanical fasteners only', 'Cut bars by stick', None, ['kitchen']),
@@ -1303,16 +1311,16 @@ def build_sheets() -> str:
         '<h1>Kitchen Wainscot, 4" MDF Crown &amp; Whole-Unit Trim Plan</h1>'
         f'<p>Staged English Builder Plan (Rev R1, {ISSUE_DATE}) integrating <strong>Group 5 (Kitchen 36" Shaker wainscot &amp; 4" MDF ceiling crown)</strong> with Unit 4’s five-group whole-unit wainscoting plan.</p>'
         '<div class="box lock"><div class="box-t">Locked Owner Decisions — Kitchen Trim, Crown &amp; Drywall</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>36" Counter-Aligned Shaker Wainscot:</strong> 9-1/2" base + 22-1/4" vertical 1×3 pine stiles + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap = 36" AFF across North (90"), Step (31-1/2"), and West Nook (59-3/4"). East 14-1/2" fridge pier gets 9-1/2" base only.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Wainscot Top at Finished Countertop Height:</strong> the 1×2 cap top meets the installed countertop flush (36" AFF target; set it from the installed counter on site). Stack: 9-1/2" base + 22-1/4" 1×3 pine stiles + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap, across North (90"), Step (31-1/2") and West Nook (59-3/4"). East 14-1/2" fridge pier: 9-1/2" base only.</div>'
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Demoed Ceiling Gets New 1/2" Drywall + 4" MDF Crown:</strong> Kitchen ceiling was demoed to open joists and gets new 1/2" drywall. Add 2×4 crown blocking between parallel joists before hanging drywall. Wrap 4" primed MDF crown (117-1/2"–121-1/2" AFF) around perimeter with 45° self-returns 1/2" off the 8-5/8" hood shroud.</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>West Range 9" Stone Ledge + Cloe Tile:</strong> 36"–45" AFF stone riser + 3-1/2" cap ledge across 66-1/4", with Cloe Creme 2-1/2" × 8" tile from 45" to 117-1/2" AFF (0 metal edge trim).</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>Right Counter GFCI Moved to North Drywall (W2-N):</strong> Moves off West tile backer onto North 1/2" drywall (6" E of NW corner, 5-1/2" to 6", never more; 39-1/2" AFF horizontal Biscuit GFCI), so the stone has <strong>only 1 cutout (W1 at 9" N)</strong>. East/South GFCIs @ 42" AFF.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>West Range 9" Stone Ledge + Cloe Tile:</strong> 36"–45" AFF heatproof stone riser + 3-1/2" cap ledge across 66-1/4" (natural or sintered stone only, never resin-bound quartz; slab still to be chosen), with Cloe Creme 2-1/2" × 8" tile from 45" to 117-1/2" AFF.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Counter Outlets:</strong> W2-N sits in the North 1/2" drywall above the right counter (39-1/2" AFF, horizontal Biscuit GFCI); W1 is the only cutout in the West stone (9" N, 39-1/2" AFF). East and South counter GFCIs at 42" AFF.</div>'
         '</div>'
         '</div>'
         '<div class="col">'
         '<div class="box open"><div class="box-t">Open Field Checks &amp; Active Holds</div>'
-        f'<div class="note">{badge("hold", "HOLD")} <strong>Pre-Close-In &amp; Subpanel Strip:</strong> Add ceiling crown blocking &amp; record open-wall tape checks before hanging 1/2" ceiling/wall drywall. Over East 13"–27-1/2" N Subpanel strip, nail C-2 crown into ceiling blocking ONLY.</div>'
-        f'<div class="note">{badge("prop", "OPEN")} <strong>Floor Buildup (+t) &amp; Ceiling Height:</strong> Confirm floor sample t (est. 3/4") and re-tape finished ceiling AFF (121-1/2" baseline) once new 1/2" ceiling drywall is hung.</div>'
+        f'<div class="note">{badge("hold", "HOLD")} <strong>Pre-Close-In &amp; Subpanel Strip:</strong> Add ceiling crown blocking &amp; record open-wall tape checks before hanging 1/2" ceiling/wall drywall. Over East 13"–27-1/2" N Subpanel strip, nail the East crown (C-2) up into ceiling blocking only.</div>'
+        f'<div class="note">{badge("prop", "OPEN")} <strong>Floor Buildup t &amp; Ceiling Height:</strong> Confirm the finished floor thickness t (about 3/4") and re-tape the finished ceiling (121-1/2" AFF) once the new ceiling drywall is hung.</div>' + f'<div class="note">{badge("prop", "OPEN")} <strong>Owner Choice, West Nook:</strong> 1 wide bay (drawn) or 2 equal bays (dashed). Do not cut nook stiles until the owner chooses.</div>' + '<div class="note"><strong>Key.</strong> AFF: above the finished floor. t: finished floor thickness. Crown runs: C-1 North, C-2 East, C-3 South, C-4 West nook, C-5 Step, C-6L and C-6R on the range wall left and right of the hood. KD-1 to KD-4: details on KW-08. B18: 18" base cabinet. KN, KE, KS: North, East and South wall. W1 and W2-N: West and North counter outlets. N-LOW and W-NOOK: low wall outlets. SW-ENTRY: 2-gang dimmer box by the hall opening. HD-1: hood hardwire box. RG: range outlet inside the right base cabinet. REF-1: fridge outlet.</div>'
         '</div>'
         '<h2>Sheets in This Builder Plan Set</h2>'
         f'<table><thead><tr><th style="width:14%">Sheet</th><th>Title</th><th class="num" style="width:10%">Pg</th></tr></thead><tbody>{idx_rows}</tbody></table>'
@@ -1332,15 +1340,15 @@ def build_sheets() -> str:
         '<h2>Whole-Unit Five-Group Architecture</h2>'
         '<table><thead><tr><th style="width:28%">Group</th><th>Governing Trim &amp; Crown Spec</th></tr></thead><tbody>'
         '<tr><td><strong>G1: Living &amp; Dining</strong> (R3)</td>'
-        '<td>Locked 3/4" × 1-3/4" hardwood (#123318); 2 tiers, <strong>0 LF chair rail</strong>; 9-1/2" base to 103-1/2" / 104" upper rail; white color-drench; 6 horizontal outlets (Circuits 11 &amp; 12).</td></tr>'
+        '<td>Frame profile <strong>OPEN</strong> (owner choice); 2 tiers, no chair rail; 9-1/2" base to 103-1/2" / 104" upper rail; white color-drench; 6 horizontal outlets (Circuits 11 &amp; 12).</td></tr>'
         '<tr><td><strong>G2: Bedroom</strong> (R4)</td>'
-        '<td>Independent 1-1/4" 2-tier frames on N &amp; S walls + <strong>36" AFF</strong> chair rail; dark color-drench; 0 crown; 3 horizontal outlets (Circuit 11).</td></tr>'
+        '<td>Independent 1-1/4" 2-tier frames on N &amp; S walls + <strong>36" AFF</strong> chair rail; dark color-drench; no crown; 3 horizontal outlets (Circuit 11).</td></tr>'
         '<tr><td><strong>G3: Hallway</strong> (R5)</td>'
         '<td>Retained 9-1/2" base + <strong>5 locked 21" lower frames</strong> (middle-only North L-P2) + 2-1/2" gallery rail at <strong>38-1/2"–41" AFF</strong>; 104" rail stays; white color-drench; H1 on Circuit 12.</td></tr>'
         '<tr><td><strong>G4: Bathroom</strong> (R7)</td>'
-        '<td>Purchased <strong>43" AFF solid-pine</strong> stack (0 MDF, 0 crown): 1×8 base + 29-3/8" 1×3 stiles + 1×6 rail + 1×2 cap under 43" sill + #8167 beads + 4 open under-cap options + Bay 2 3/4" sink spacer.</td></tr>'
+        '<td>Purchased <strong>43" AFF solid-pine</strong> stack: 1×8 base + 29-3/8" 1×3 stiles + 1×6 rail + 1×2 cap under 43" sill + #8167 beads + 4 open under-cap options + Bay 2 3/4" sink spacer.</td></tr>'
         '<tr><td><strong>G5: Kitchen</strong> (R1, <em>Here</em>)</td>'
-        '<td><strong>36" AFF pine Shaker wainscot</strong> (9-1/2" base + 22-1/4" 1×3 stiles + 1×4 rail + 1×2 cap) on 3 walls + <strong>4" primed MDF crown</strong> on new 1/2" ceiling drywall; W2-N on North drywall.</td></tr>'
+        '<td><strong>Pine Shaker wainscot, top at finished countertop height</strong> (36" target; 9-1/2" base + 22-1/4" 1×3 stiles + 1×4 rail + 1×2 cap) on 3 walls + <strong>4" primed MDF crown</strong> on new 1/2" ceiling drywall; W2-N on North drywall.</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'
@@ -1355,15 +1363,15 @@ def build_sheets() -> str:
         '<table><thead><tr><th>ID</th><th>Span</th><th>Wainscot &amp; Crown Scope</th></tr></thead><tbody>'
         '<tr><td><strong>KN</strong><br>North</td><td>90" wainscot<br>115-1/2" C-1</td><td>3 Shaker bays from 25-1/2" counter to NE corner; W2-N @ 6" E drywall; C-1 coped.</td></tr>'
         '<tr><td><strong>STEP</strong></td><td>31-1/2" wain.<br>31-1/2" C-5</td><td>1 Shaker bay; 45° outside miter return at 115-1/2" W range corner on cap &amp; C-5.</td></tr>'
-        '<tr><td><strong>NOOK</strong><br>West</td><td>59-3/4" wain.<br>59-3/4" C-4</td><td>1 wide gallery bay (or 2-bay option); deduct proud SW door casing; C-4 coped.</td></tr>'
-        '<tr><td><strong>RNG</strong><br>West</td><td>0" wainscot<br>2×28-5/16"</td><td>9" stone ledge + Cloe tile + single W1 cutout; C-6L/C-6R 45° return 1/2" off shroud.</td></tr>'
-        '<tr><td><strong>KE</strong><br>East</td><td>14-1/2" base<br>126-1/4" C-2</td><td>Base only on fridge pier; C-2 nails into ceiling blocking ONLY across 13"–27-1/2" N.</td></tr>'
-        '<tr><td><strong>KS</strong><br>South</td><td>0" wainscot<br>147" C-3</td><td>Cabinets + rear door; C-3 clears 104-1/16" window head by 13-7/16".</td></tr>'
+        '<tr><td><strong>NOOK</strong><br>West</td><td>59-3/4" wain.<br>59-3/4" C-4</td><td>1 or 2 bays (owner choice, OPEN); deduct proud SW door casing; C-4 coped.</td></tr>'
+        '<tr><td><strong>RNG</strong><br>West</td><td>No wainscot<br>2×28-5/16"</td><td>9" stone ledge + Cloe tile + single W1 cutout; C-6L/C-6R 45° return 1/2" off shroud.</td></tr>'
+        '<tr><td><strong>KE</strong><br>East</td><td>14-1/2" base<br>126-1/4" C-2</td><td>Base only on fridge pier; C-2 nails into ceiling blocking only across 13"–27-1/2" N.</td></tr>'
+        '<tr><td><strong>KS</strong><br>South</td><td>No wainscot<br>147" C-3</td><td>Cabinets + rear door; C-3 clears 104-1/16" window head by 13-7/16".</td></tr>'
         '</tbody></table>'
         '<div class="box lock"><div class="box-t">Pre-Drywall Open-Ceiling Crown Prep</div>'
         '<p>Because the Kitchen ceiling was demoed to open joists and gets new 1/2" drywall:<br>'
         '• Add <strong>2×4 flat blocking</strong> flush with joist bottoms along walls parallel to joists (and over East 13"–27-1/2" N) before hanging ceiling drywall.<br>'
-        '• Sink pendant (91-1/2" W × 13" N) clears the 3-1/8" crown projection by about 9-7/8".</p></div>'
+        '• Add blocking at both hood return points on the range wall (24" to 42" N) whatever the joist direction.<br>• Sink pendant (91-1/2" W, 13" N, 5" canopy) clears the crown projection by about 7".</p></div>'
         '</div>'
         '</div>'
     )
@@ -1373,10 +1381,10 @@ def build_sheets() -> str:
         '<div class="body">'
         f'<div class="svg-wrap">{svg_vertical_stacks()}</div>'
         '<div class="grid-2" style="height:auto;margin-top:6px">'
-        '<div class="box lock" style="margin:0"><div class="box-t">Zero-Rip Closure: 9-1/2" + 22-1/4" + 3-1/2" + 3/4" = 36" AFF</div>'
-        '<p>Standard S4S 1×3 (2-1/2"), 1×4 (3-1/2"), and 1×2 (3/4" × 1-1/2") pine boards stack directly to <strong>36" AFF</strong> with no lengthwise ripping (miters and crosscuts only). If the baseboard is missing, rip 1×12 to 9-1/2".)</p></div>'
+        '<div class="box lock" style="margin:0"><div class="box-t">Stack: 9-1/2" + 22-1/4" + 3-1/2" + 3/4" = 36" AFF (countertop height)</div>'
+        '<p>Standard S4S 1×3 (2-1/2"), 1×4 (3-1/2"), and 1×2 (3/4" × 1-1/2") pine boards stack directly to <strong>36" AFF</strong> with no lengthwise ripping. If the installed counter or the baseboard differs, cut stiles = (counter height − 3/4" cap − 3-1/2" rail) − baseboard height, so the cap still meets the counter flush. If the baseboard is missing, rip 1×12 to 9-1/2".</p></div>'
         '<div class="box open" style="margin:0"><div class="box-t">New Ceiling Drywall + Primed MDF Crown Rules</div>'
-        '<p>Hang and tape new 1/2" ceiling drywall first, then verify ceiling AFF before snapping the 4" crown baseline. Shellac-seal all cut MDF miter/return ends (2 coats over West range) and fasten with 15-ga 2-1/2" nails + 23-ga return pins.</p></div>'
+        '<p>Hang and tape new 1/2" ceiling drywall first, then verify ceiling AFF before snapping the 4" crown baseline. Shellac-seal all cut MDF ends and back bevels (2 coats over the West range). Pre-drill within 1-1/2" of the short return tips.</p></div>'
         '</div>'
         '</div>'
     )
@@ -1387,15 +1395,15 @@ def build_sheets() -> str:
         f'<div class="col"><div class="svg-wrap">{svg_north_wall()}</div></div>'
         '<div class="col">'
         '<h2>North Wall (KN): Wainscot &amp; Drywall W2-N</h2>'
-        '<div class="box lock"><div class="box-t">Right Counter GFCI (W2-N) Moved to Drywall</div>'
-        '<p>Moving W2-N off the West range tile backer onto North 1/2" drywall above the 25-1/2" right B18 counter needs <strong>only a drywall box cut</strong>; no stone or backer cut on the right side.</p>'
+        '<div class="box lock"><div class="box-t">Wainscot Meets the Countertop</div>'
+        '<p>The cap top meets the installed right B18 countertop flush; leave a 1/8" flexible caulk joint at the counter edge. W2-N is a drywall box above the counter; keep trim nails clear of it.</p>'
         '</div>'
         '<table><thead><tr><th>Item</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
-        '<tr><td><strong>W2-N</strong></td><td class="num"><strong>6" E</strong> (5-1/2" to 6",<br>never more)<br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI in 1/2" drywall; about 23-3/8" wall-line reach to the range (24" max; electrician confirms on site).</td></tr>'
-        '<tr><td><strong>Stiles 1..4</strong></td><td class="num">25-1/2", 54-11/16",<br>83-7/8", 113" E</td><td>Four 1×3 (2-1/2" × 22-1/4") pine stiles (1×4 alt. gives 25-5/16" bays).</td></tr>'
-        '<tr><td><strong>Bays 1..3</strong></td><td class="num">26-11/16" clear<br>(26-5/8" Bay 2)</td><td>9-1/2" to 31-3/4" AFF; absorb ±1/16" tape delta in center bay KN-B2.</td></tr>'
-        '<tr><td><strong>N-LOW</strong></td><td class="num"><strong>70-1/2" E</strong><br><strong>13-1/2" AFF</strong></td><td>OPEN, electrician to confirm: centered in bay KN-B2, 10-3/4" off the stiles.</td></tr>'
-        '<tr><td><strong>SW-ENTRY</strong></td><td class="num">109-1/2" E (6" W)<br>48" AFF</td><td>2-gang plastic box (24 cu in), 2 plain dimmers (circuit 8); 9-3/4" above the cap.</td></tr>'
+        '<tr><td><strong>W2-N</strong></td><td class="num"><strong>5-3/4" E</strong> of bare<br>west studs (5-1/2"<br>to 6-1/2", never more)<br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI in 1/2" drywall, on new 2x blocking (not the corner post). Finished check: 4-1/8" to 5-1/8" E of the stone face. Reach to the range edge about 22-5/8" (24" max).</td></tr>'
+        '<tr><td><strong>Stiles 1 to 4</strong></td><td class="num">West edges at<br>25-5/8", 54-3/4",<br>83-7/8", 113" E</td><td>Four 1×3 (2-1/2" × 22-1/4") pine stiles. Rail and cap cut 89-7/8" (wainscot starts 1/8" off the counter).</td></tr>'
+        '<tr><td><strong>Bays KN-B1 to KN-B3</strong></td><td class="num">26-5/8" clear each</td><td>9-1/2" to 31-3/4" AFF; take any measurement difference in the middle bay.</td></tr>'
+        '<tr><td><strong>N-LOW</strong></td><td class="num"><strong>70-1/2" E</strong><br><strong>13-1/2" AFF</strong></td><td>OPEN: 20A GFCI on a kitchen small-appliance circuit, electrician to confirm. Centered in bay KN-B2, above the base.</td></tr>'
+        '<tr><td><strong>SW-ENTRY</strong></td><td class="num">109-1/2" E (6" W)<br>48" AFF</td><td>2-gang box for 2 plain dimmers (circuit 8); 9-3/4" above the cap.</td></tr>'
         '<tr><td><strong>Crown C-1</strong></td><td class="num">0" to 115-1/2" E<br>117-1/2"–121-1/2"</td><td>Unbroken 4" MDF stick over new ceiling drywall; coped ends.</td></tr>'
         '</tbody></table>'
         '<div class="box open"><div class="box-t">North Wall Field Tape Checks</div>'
@@ -1411,15 +1419,15 @@ def build_sheets() -> str:
         '<div class="col">'
         '<h2>Step Return (31-1/2") &amp; West Nook (59-3/4")</h2>'
         '<table><thead><tr><th>Element</th><th class="num">Size / Pos</th><th>Layout &amp; Fit Rule</th></tr></thead><tbody>'
-        '<tr><td><strong>KS-STEP Bay</strong></td><td class="num">26-1/2" × 22-1/4"</td><td>Two 2-1/2" 1×3 stiles across 31-1/2" (24-1/2" clear if 1×4 stiles).</td></tr>'
-        '<tr><td><strong>Step Corner</strong><br>(115-1/2" W)</td><td class="num">45° miter return</td><td>Return 1×4 rail and 1×2 cap around 90° corner to left B18 cabinet side.</td></tr>'
+        '<tr><td><strong>Step Bay KS-B1</strong></td><td class="num">25-3/4" × 22-1/4"</td><td>The nook wainscot runs through the inside corner; the step wainscot butts its 3/4" face. 31-1/2" − 3/4" − two 2-1/2" stiles = 25-3/4".</td></tr>'
+        '<tr><td><strong>Step Outside End</strong></td><td class="num">45° mitered return</td><td>Rail and cap end in a 45° mitered return at the outside corner, flush to the left B18 cabinet side.</td></tr>'
         '<tr><td><strong>Crown C-5</strong></td><td class="num">31-1/2" + miter</td><td>Cope at NW nook corner; 45° outside miter onto West range C-6L.</td></tr>'
-        '<tr><td><strong>KW-NOOK 1-Bay</strong></td><td class="num">54-3/4" × 22-1/4"</td><td>Primary calm gallery bay; deduct SW rear-door outer casing if proud.</td></tr>'
-        '<tr><td><strong>2-Bay Option</strong></td><td class="num">2 × 26-1/8"</td><td>Open field option: add 1 center stile at 28-5/8"–31-1/8" N if preferred.</td></tr>'
-        '<tr><td><strong>W-NOOK</strong></td><td class="num">44" N · 13-1/2"</td><td>OPEN, electrician to confirm: clears the stiles for 1 bay or 2 bays (44" wall reach or less).</td></tr>'
+        '<tr><td><strong>Nook, 1 Bay (drawn)</strong></td><td class="num">54-3/4" × 22-1/4"</td><td>OPEN owner choice. Deduct the SW rear-door outer casing if proud.</td></tr>'
+        '<tr><td><strong>Nook, 2 Bays (dashed)</strong></td><td class="num">2 × 26-1/8"</td><td>OPEN owner choice: 1 center stile at 28-5/8" to 31-1/8" N. Do not cut nook stiles until chosen.</td></tr>'
+        '<tr><td><strong>W-NOOK</strong></td><td class="num">44" N · 13-1/2"</td><td>OPEN low outlet (20A GFCI, small-appliance circuit; electrician confirms). Clear of the stiles for 1 or 2 bays.</td></tr>'
         '</tbody></table>'
         '<div class="box"><div class="box-t">Rear-Door Swing &amp; Former Chase Check</div>'
-        '<p>Check 25-7/8" × 78-5/8" inward door leaf + knob clearance against 1-1/2" wainscot cap (add hinge-pin stop if needed), and tape former duct chase patch on Step wall (____ in.).</p></div>'
+        '<p>Check the 25-7/8" × 78-5/8" inward door leaf and knob against the 1-1/2" cap (add a hinge-pin stop if needed). Tape the SW corner to the hinge (____ in.) and the former duct chase patch on the Step wall (____ in.).</p></div>'
         '</div>'
         '</div>'
     )
@@ -1430,14 +1438,14 @@ def build_sheets() -> str:
         f'<div class="col"><div class="svg-wrap">{svg_west_range_wall()}</div></div>'
         '<div class="col">'
         '<h2>West Range Chimney Breast (66-1/4")</h2>'
-        '<div class="box lock"><div class="box-t">Single-Cutout Stone Ledge + Crown Framing</div>'
-        '<p>Because W2-N moved onto North 1/2" drywall, the 66-1/4" × 9" stone plinth riser needs <strong>only 1 cutout (W1 @ 9" N)</strong>. Cloe Creme 2-1/2" × 8" tile runs 45" to 117-1/2" AFF under C-6L/C-6R MDF crown (0 metal trim).</p></div>'
+        '<div class="box hold"><div class="box-t">Before the Backer Goes On (Rough-In Hold)</div>'
+        '<p>2×6 ledge blocking between studs at 40-1/4" to 45-3/4" AFF (in the W1 bay it starts at 41"). Three 1/4" steel L-cleats at 43-3/4" AFF. Cables stay behind the blocking at least 1-1/4" from the stud faces, with nail plates. Hood height and the upper shroud: VERIFY IN FIELD before cutting C-6L / C-6R.</p></div>'
         '<table><thead><tr><th>Element</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
-        '<tr><td><strong>Stone Ledge</strong></td><td class="num">0"–66-1/4" N<br>36"–45" AFF</td><td>3/4" heatproof stone riser + continuous 1-1/4" × 3-1/2" deep cap ledge.</td></tr>'
+        '<tr><td><strong>Stone Ledge</strong></td><td class="num">0"–66-1/4" N<br>36"–45" AFF</td><td>3/4" heatproof stone riser (36" to 43-3/4") + continuous 1-1/4" × 3-1/2" deep cap ledge (43-3/4" to 45"). Natural or sintered stone only.</td></tr>'
         '<tr><td><strong>W1 Left GFCI</strong></td><td class="num"><strong>9" N</strong><br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI (CW-1-BI) in ~1-1/4" stone/backer mud ring.</td></tr>'
-        '<tr><td><strong>Right Stone</strong></td><td class="num">48"–66-1/4" N<br>36"–45" AFF</td><td><strong>0 cutouts in stone or HardieBacker</strong> (served by North drywall W2-N).</td></tr>'
-        '<tr><td><strong>RG Outlet</strong></td><td class="num">50"–64" N<br>12"–20" AFF</td><td>Plastic box inside right B18 back wall (Circuit 6; 0 box behind range).</td></tr>'
-        '<tr><td><strong>Cloe Tile</strong></td><td class="num">0"–66-1/4" N<br>45"–117-1/2"</td><td>Cloe Creme 2-1/2" × 8" (33-3/8 sq ft; runs to 121-1/2" in 9-5/8" hood gap).</td></tr>'
+        '<tr><td><strong>Right Stone</strong></td><td class="num">48"–66-1/4" N<br>36"–45" AFF</td><td>No cutouts; the right counter outlet is W2-N on the North wall.</td></tr>'
+        '<tr><td><strong>RG Outlet</strong></td><td class="num">50"–64" N<br>12"–20" AFF</td><td>Box inside the right B18 back wall (circuit 6); no box behind the range.</td></tr>'
+        '<tr><td><strong>Cloe Tile</strong></td><td class="num">0"–66-1/4" N<br>45"–117-1/2"</td><td>Cloe Creme 2-1/2" × 8"; runs to 121-1/2" in the hood gap. Left outside edge: Cloe Jolly edge or painted wood corner trim (OPEN).</td></tr>'
         '<tr><td><strong>HD-1 Box</strong></td><td class="num">33-1/8"±2-1/4"<br>83"–86" AFF</td><td>Flush 1-gang hardwire box (~1" proud) inside 8-5/8" shroud (Circuit 7).</td></tr>'
         '<tr><td><strong>C-6L / C-6R</strong></td><td class="num">2 × 28-5/16"<br>117-1/2"–121-1/2"</td><td>Symmetric 4" MDF crown; 45° self-returns 1/2" clear of 8-5/8" shroud.</td></tr>'
         '</tbody></table>'
@@ -1454,11 +1462,11 @@ def build_sheets() -> str:
         '<div class="box hold"><div class="box-t">Red No-Screw Zone (East 13" to 27-1/2" N)</div>'
         '<p>Dining Subpanel tub sits 1/8"–5/8" behind drywall (53"–77" AFF) with steel-plated risers to 121-1/2" AFF. Across <strong>13"–27-1/2" N</strong>, nail C-2 crown <strong>upward into ceiling blocking only</strong> (no lower wall nails).</p></div>'
         '<table><thead><tr><th>Zone</th><th class="num">Position</th><th>Trim &amp; Crown Rule</th></tr></thead><tbody>'
-        '<tr><td><strong>Fridge Pier</strong></td><td class="num">82"–96-1/2" N<br>(14-1/2" W)</td><td><strong>9-1/2" baseboard only</strong> (0 wainscot) so 28" Haier fridge doors open past 90°.</td></tr>'
-        '<tr><td><strong>E1 &amp; E2</strong></td><td class="num">10" &amp; 45" N<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (#1) 2" above 40" AFF (4" H) stone upstand.</td></tr>'
-        '<tr><td><strong>East Frieze</strong></td><td class="num">0"–54" N<br>~97"–117-1/2"</td><td>~20-1/2" clear painted drywall above dusty slate blue-green (G1) upper crown.</td></tr>'
+        '<tr><td><strong>Fridge Pier</strong></td><td class="num">82"–96-1/2" N<br>(14-1/2" W)</td><td><strong>9-1/2" baseboard only</strong> so the 28" Haier fridge doors open past 90°.</td></tr>'
+        '<tr><td><strong>E1 &amp; E2</strong></td><td class="num">10" &amp; 45" N<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (circuit 1), 2" above the 40" AFF stone upstand.</td></tr>'
+        '<tr><td><strong>East Frieze</strong></td><td class="num">0"–54" N<br>~97"–117-1/2"</td><td>About 20-1/2" of painted drywall above the upper cabinet crown (about 97" AFF; verify the cabinet height).</td></tr>'
         '<tr><td><strong>South Window</strong></td><td class="num">72-7/8"–106-11/16"<br>Head 104-1/16"</td><td>Leaves <strong>13-7/16" clear drywall</strong> below 117-1/2" C-3 ceiling crown.</td></tr>'
-        '<tr><td><strong>S1 &amp; S2</strong></td><td class="num">~30" &amp; ~55" W<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (#2A) above 40" upstand, below 54" walnut shelf.</td></tr>'
+        '<tr><td><strong>S1 &amp; S2</strong></td><td class="num">~30" &amp; ~55" W<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (circuit 2A) above the 40" upstand, below the 54" walnut shelf.</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'
@@ -1478,18 +1486,18 @@ def build_sheets() -> str:
         f'<div class="col"><div class="svg-wrap">{svg_electrical_clearances()}</div></div>'
         '<div class="col">'
         '<h2>Kitchen Trim-Adjacent Electrical Schedule</h2>'
-        '<p>See <strong>Whole-Unit Electrical Plan (Rev R14)</strong> for circuit pulls &amp; attic metal boxes. Every counter outlet is a horizontal 20A GFCI on LINE only.</p>'
+        '<p>Boxes, cables and circuits are set by the electrician from the <strong>kitchen electrical plan</strong> (16 Dec update). This sheet shows where the trim meets them.</p>'
         '<table><thead><tr><th>ID</th><th>Location</th><th class="num">AFF</th><th>Substrate &amp; Trim Clearance</th></tr></thead><tbody>'
-        '<tr><td><strong>W1</strong> (#2B)</td><td>West 9" N</td><td class="num">39-1/2"</td><td>~1-1/4" stone/backer ring (ONLY West stone cutout); Biscuit CW-1-BI.</td></tr>'
-        '<tr><td><strong>W2-N</strong> (#2B)</td><td><strong>North 6" E</strong></td><td class="num"><strong>39-1/2"</strong></td><td><strong>In 1/2" drywall.</strong> Flush drywall box above right B18; Biscuit CW-1-BI.</td></tr>'
-        '<tr><td><strong>E1, E2</strong> (#1)</td><td>East 10", 45" N</td><td class="num">42"</td><td>1/2" drywall above 40" stone upstand (stay below 53" Subpanel zone).</td></tr>'
-        '<tr><td><strong>S1, S2</strong> (#2A)</td><td>South 30", 55" W</td><td class="num">42"</td><td>Pie-safe infill blocking above 40" upstand; Biscuit CW-1-BI.</td></tr>'
-        '<tr><td><strong>SW-ENTRY</strong></td><td>North 6" W NE</td><td class="num">48"</td><td>2-gang box (at least 24 cu in), 2 plain dimmers (circuit 8); 9-3/4" above 36" cap.</td></tr>'
-        '<tr><td><strong>N-LOW</strong></td><td>North 70-1/2" E</td><td class="num">13-1/2"</td><td>OPEN, electrician to confirm: bay 2 center, 10-3/4" clear of stiles 2 and 3.</td></tr>'
-        '<tr><td><strong>W-NOOK</strong></td><td>Nook 44" N</td><td class="num">13-1/2"</td><td>OPEN, electrician to confirm: clears the stiles for 1 bay or 2 bays (44" reach or less).</td></tr>'
+        '<tr><td><strong>W1</strong> (circuit 2B)</td><td>West 9" N</td><td class="num">39-1/2"</td><td>Box ring flush with the stone face; the only West stone cutout. Biscuit screwless plate.</td></tr>'
+        '<tr><td><strong>W2-N</strong> (circuit 2B)</td><td><strong>North 5-3/4" E of bare studs</strong></td><td class="num"><strong>39-1/2"</strong></td><td><strong>In 1/2" drywall</strong> above the right B18 counter. Biscuit screwless plate.</td></tr>'
+        '<tr><td><strong>E1, E2</strong> (circuit 1)</td><td>East 10", 45" N</td><td class="num">42"</td><td>1/2" drywall above 40" stone upstand (stay below 53" Subpanel zone).</td></tr>'
+        '<tr><td><strong>S1, S2</strong> (circuit 2A)</td><td>South 30", 55" W</td><td class="num">42"</td><td>Pie-safe infill blocking above the 40" upstand (pie-safe hold before close-in). Biscuit screwless plate.</td></tr>'
+        '<tr><td><strong>SW-ENTRY</strong></td><td>North 6" W NE</td><td class="num">48"</td><td>2-gang box, 2 plain dimmers (circuit 8); 9-3/4" above the cap.</td></tr>'
+        '<tr><td><strong>N-LOW</strong></td><td>North 70-1/2" E</td><td class="num">13-1/2"</td><td>OPEN: 20A GFCI on a kitchen small-appliance circuit. Bay KN-B2 center, clear of the stiles.</td></tr>'
+        '<tr><td><strong>W-NOOK</strong></td><td>Nook 44" N</td><td class="num">13-1/2"</td><td>OPEN: 20A GFCI on a kitchen small-appliance circuit. Clear of the stiles for 1 or 2 bays.</td></tr>'
         '</tbody></table>'
-        '<div class="box lock"><div class="box-t">NW Corner-Stud Boring from W1 to W2-N</div>'
-        '<p>Drill NW corner studs level with an auger bit (impact driver permitted) + 1/16" steel nail plates where hole edge &lt; 1-1/4" from stud face.</p></div>'
+        '<div class="box hold"><div class="box-t">Cable Zones: No Trim Nails</div>'
+        '<p>Cable B runs level at 39-1/2" AFF from W1 round the NW corner to W2-N; steel nail plates mark the bores within 1-1/4" of a stud face. Keep trim nails out of that band. Cable work itself is on the kitchen electrical plan.</p></div>'
         '</div>'
         '</div>'
     )
@@ -1502,21 +1510,21 @@ def build_sheets() -> str:
         '<div class="col">'
         '<h2>Fastening &amp; Priming (Mechanical Only)</h2>'
         '<table><thead><tr><th style="width:32%">Part</th><th>Fasteners &amp; Sealing</th></tr></thead><tbody>'
-        '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush w/ open ceiling joists along parallel walls &amp; East 13"–27-1/2" N before 1/2" ceiling drywall.</td></tr>'
-        '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" finish nails into ceiling joists/blocking &amp; top plate @ 16" O.C. (ceiling-only over Subpanel); 2 coats shellac on cut MDF.</td></tr>'
-        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Two 15-ga 2-1/2" nails/stud on 1×4 rail; 18-ga 2" brads on 1×2 cap &amp; 1×3 stiles + 23-ga opposing angled pins @ 6"–8".</td></tr>'
+        '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush with the joist bottoms along parallel walls, at East 13"–27-1/2" N and at both hood return points; two 3" wood screws per end.</td></tr>'
+        '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" finish nails into ceiling joists, blocking and top plate at 16" on center (ceiling only over the Subpanel). Pre-drill return tips. 2 coats shellac on cut MDF.</td></tr>'
+        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Rail: two 15-ga 2-1/2" nails per stud. Cap: 18-ga 2" brads down into the rail at 8" to 12", plus 15-ga angled at studs. Stiles: 18-ga 2" brads + 23-ga pins (1-3/8" max) in opposing angles. Baseboard: two 15-ga 2-1/2" nails per stud.</td></tr>'
         '</tbody></table>'
         '</div>'
         '<div class="col">'
         '<h2>Site Order of Work (8 Steps)</h2>'
         '<ol>'
-        '<li>Rough in W2-N on North drywall (6" E), install 2×4 ceiling crown blocking in open joists, and record open-wall tape measurements.</li>'
+        '<li>While walls and ceiling are open: electrician roughs in W1, W2-N and the entry box; install 2×4 ceiling crown blocking, the West 2×6 ledge blocking and steel cleats; record open-wall tape measurements; clear the kitchen close-in hold (inspection, pie-safe, Subpanel and SE layout checks).</li>'
         '<li>Hang, tape, and prime new 1/2" ceiling &amp; wall drywall (+ West 1/2" HardieBacker); re-tape finished ceiling AFF.</li>'
-        '<li>Set base cabinets, level 36" counters, 9" West stone plinth ledge (1 cutout W1), and Cloe tile to 117-1/2" AFF.</li>'
+        '<li>Set base cabinets, counters and the 9" West stone ledge; tile the range wall up to the last course below the crown.</li>'
         '<li>Pre-prime pine wainscot backs/ends; shellac-seal cut MDF crown ends.</li>'
-        '<li>Snap 4" crown baseline on new ceiling/wall drywall; hang MDF crown (coped inside corners, 1/2"-clear hood returns).</li>'
-        '<li>Verify or fit 9-1/2" baseboards on KN, Step, Nook &amp; 14-1/2" fridge pier.</li>'
-        '<li>Laser 36" counter top; nail 1×4 rail, 1×2 cap, and plumb 22-1/4" stiles.</li>'
+        '<li>Snap the 4" crown baseline; hang the MDF crown (coped inside corners, 1/2"-clear hood returns), then set the top tile course tight under C-6L / C-6R.</li>'
+        '<li>Verify or fit the 9-1/2" baseboard on the North, Step and Nook walls and the 14-1/2" fridge pier.</li>'
+        '<li>Laser the installed counter top; set the cap top to it; nail the 1×4 rail and 1×2 cap; plumb the stiles.</li>'
         '<li>Fill, caulk (1/8" flexible joint at counter), HEPA-sand, and enamel paint.</li>'
         '</ol>'
         '</div>'
@@ -1529,36 +1537,36 @@ def build_sheets() -> str:
         '<div class="grid-2">'
         '<div class="col">'
         '<h2>Whole-Unit 5-Group Takeoff Rollup</h2>'
-        '<p>Kerf-aware stick counts (95-1/2" usable/8-ft, 1/8" kerf; SF Lowe’s #3095 items).</p>'
+        '<p>Stick counts allow for saw kerf (95-1/2" usable per 8-ft stick, 1/8" kerf). Item numbers are SF Lowe’s #3095.</p>'
         '<table><thead><tr><th>Group &amp; Part</th><th>Profile / Item #</th><th class="num">Net LF</th><th class="num">Order</th></tr></thead><tbody>'
-        '<tr><td><strong>G1: Living+Dining</strong></td><td>1-3/4" hardwood <strong>#123318</strong></td><td class="num">416-1/2 LF</td><td class="num"><strong>64 × 8-ft</strong>*</td></tr>'
+        '<tr><td><strong>G1: Living+Dining</strong></td><td>Frame profile <strong>OPEN</strong> (owner choice)</td><td class="num">416-1/2 LF</td><td class="num"><strong>64 to 66 × 8-ft</strong>*</td></tr>'
         '<tr><td><strong>G1: DW Base</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">4 LF</td><td class="num"><strong>1 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G2: Bedroom</strong></td><td>1-1/4" frames + 36" rail</td><td class="num">144 / 20-3/8</td><td class="num"><strong>22 + 4 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G3: Hallway</strong></td><td>5 frames + 41" rail #27215</td><td class="num">43-7/8 / 19-2/3</td><td class="num"><strong>8 + 4 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G4: Bathroom R7</strong></td><td>43" pine on site + opt.</td><td class="num">10-1/3 opt.</td><td class="num"><strong>0 or +2 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G2: Bedroom</strong></td><td>1-1/4" frames + 36" rail</td><td class="num">144 LF / 20-3/8 LF</td><td class="num"><strong>22 + 4 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G3: Hallway</strong></td><td>5 frames + 41" rail #27215</td><td class="num">43-7/8 LF / 19-5/8 LF</td><td class="num"><strong>8 + 4 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G4: Bathroom R7</strong></td><td>43" pine on site + under-cap option</td><td class="num">10-1/4 LF (option)</td><td class="num"><strong>0 or +2 × 8-ft</strong></td></tr>'
         '<tr><td><strong>G5: Kit. Crown</strong></td><td>4" primed MDF #115505</td><td class="num">45-1/2 LF</td><td class="num"><strong>4 × 16-ft</strong>**</td></tr>'
-        '<tr><td><strong>G5: Kit. Stiles</strong></td><td>1×3 pine <strong>#1320683</strong></td><td class="num">14-7/8 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G5: Kit. Rail</strong></td><td>1×4 pine <strong>#333365</strong></td><td class="num">15-1/3 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G5: Kit. Cap</strong></td><td>1×2 pine <strong>#1320682</strong></td><td class="num">15-1/3 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
-        '<tr><td><strong>G5: Base (opt.)</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">0–16-1/2 LF</td><td class="num"><strong>0–3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Stiles</strong></td><td>1×3 pine <strong>#1320683</strong></td><td class="num">14-7/8 LF (2 bays: 16-3/4 LF)</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Rail</strong></td><td>1×4 pine <strong>#333365</strong></td><td class="num">15-1/4 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Cap</strong></td><td>1×2 pine <strong>#1320682</strong></td><td class="num">15-1/4 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Base (if missing)</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">0–16-1/2 LF</td><td class="num"><strong>0–3 × 8-ft</strong></td></tr>'
         '</tbody></table>'
-        '<p class="small">*66 sticks if 3-bay Dining North. **Or 6 × 12-ft sticks (1 South scarf).</p>'
+        '<p class="small">*66 if the Dining North wall is 3 bays. Groups 1 to 3 frames total 96 sticks, or 92 with a 2-bay Dining North and no frame behind the bed. **Or 6 × 12-ft sticks (1 South scarf).</p>'
         '</div>'
         '<div class="col">'
         '<h2>Pre-Cut Field Tape Checklist (Fill ____ First)</h2>'
         '<table><thead><tr><th>#</th><th>Field Check</th><th class="num">Plan</th><th class="num">Taped</th></tr></thead><tbody>'
-        '<tr><td><strong>1</strong></td><td>Open-ceiling 2×4 crown blocking installed?</td><td class="num">Req’d</td><td class="num">____</td></tr>'
+        '<tr><td><strong>1</strong></td><td>Ceiling crown blocking, West ledge blocking and cleats installed</td><td class="num">Yes</td><td class="num">____</td></tr>'
         '<tr><td><strong>2</strong></td><td>Finished ceiling AFF after new 1/2" drywall</td><td class="num">121-1/2"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>3</strong></td><td>Confirmed finished floor buildup thickness t</td><td class="num">3/4" est.</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>4</strong></td><td>Installed B18 countertop top off bare subfloor</td><td class="num">36-3/4"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>5</strong></td><td>North wall total width &amp; B18 counter depth</td><td class="num">115-1/2" / 25-1/2"</td><td class="num">____ "</td></tr>'
-        '<tr><td><strong>6</strong></td><td>NW corner stud edge for W2-N (5-1/2" to 6", never more)</td><td class="num">6" E</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>6</strong></td><td>W2-N from bare west studs (5-1/2" to 6-1/2"); after stone, range edge to W2-N 23" or less</td><td class="num">5-3/4" E</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>7</strong></td><td>Step return width &amp; former duct chase patch</td><td class="num">31-1/2"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>8</strong></td><td>West nook width &amp; SW door casing projection</td><td class="num">59-3/4"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>9</strong></td><td>West range width &amp; Zephyr shroud centerline</td><td class="num">66-1/4" / 33-1/8"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>10</strong></td><td>East wall width, 14-1/2" pier &amp; Subpanel mark</td><td class="num">126-1/4"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>11</strong></td><td>South wall width &amp; window head-to-ceiling gap</td><td class="num">147" / 13-7/16"</td><td class="num">____ "</td></tr>'
-        '<tr><td><strong>12</strong></td><td>Retained 9-1/2" base intact on KN/Step/Nook/Pier?</td><td class="num">Verify</td><td class="num">____</td></tr>'
+        '<tr><td><strong>12</strong></td><td>Retained 9-1/2" base intact on North, Step, Nook and pier</td><td class="num">Verify</td><td class="num">____</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'

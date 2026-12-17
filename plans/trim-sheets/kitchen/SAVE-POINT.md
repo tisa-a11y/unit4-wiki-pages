@@ -8,24 +8,24 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 - Authored 16 Dec by a Gemini seat with no shell (Cloud + MacBook Pro), staged in Unit 4 `to-triage/`. Ported to git the same day by Claude Code (Anthropic, Claude Opus 5.5) on the MacBook Pro.
 - Spanish waits for Tisa's publish go (plan-producer §1 rule 6).
 
-## Open question for Tisa (blocks the publish go, not the review)
+## Owner decisions
 
-After seeing R1 drawn at **36" (counter height)**, Tisa asked: "is that what's recommended for ktichens? that height?" The owner record still says 36" LOCKED, so R1 stays at 36" until she answers. Candidates the review compares:
-1. **36"**, level with the counter (R1 as drawn).
-2. **45"**, level with the West range stone ledge.
-3. **41" to 42"**, about one third of the 121-1/2" ceiling (the Hallway rail sits at 41").
-
-Second, smaller choice: West rear-door nook as **1 wide bay** (drawn) or **2 bays**.
-
-A change to 45" or 41" moves every wainscot sheet, the stick counts and the W2-N / entry-switch clearances. It does not change the crown, ceiling blocking or the stone ledge.
+- **Wainscot height: SETTLED (Tisa, 16 Dec 2026, about 17:52 PT).** Her words: "wainscot height should match the final height of the countertop."
+  - Recorded in `continuity/CURRENT-DECISIONS.md` section B and `kitchen/SPEC.md` (Cabinetry) through `safe_unit4_write.py`, by the Unit 4 PM seat.
+  - The sheets draw the 36" target and set the cap top from the installed countertop on site, so the two meet flush.
+  - The 45" and 41" to 42" options are dropped.
+- **Still open, all Tisa's.** The PM seat is bringing these three to her; do not ask in this session.
+  - The West nook: 1 bay or 2 bays.
+  - The Group 1 (Living + Dining) frame profile.
+  - Whether the whole-unit rollup (KW-01, KW-11) stays on this kitchen plan.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `f565d2a063ef298f0c8b7222f8299910a863ab43030300c1ef2582df91defd88` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `d8417e0f1c7971abc39bd0b11cc8f2a2f1a2e333986eaf149bb8a7ca80efd737` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `4bdeda6ebd44083c733b20d70f64c8c20ea342bdc21add255b192c0f9ca155e9` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `561b6bac1b74617fd4b8a2532b3a6a8e742cb9416c505d405b74d10b86a038c4` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `1d2f14889b133d9cd6d078b55762a7b1e1444fb65f1cadb9dff22ff60d7f471d` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `6933b076f104301729ddeb39f66478bdd05665a95c598d20a0ee3fb12acafb24` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -67,6 +67,45 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
 - KW-11 lists the Living + Dining frame moulding as 1-3/4" #123318, but that profile is still Tisa's open choice (16 Dec Lowe's take-off note), and the published R3 sheets name #105671.
 - KW-10 stick bars for the 1×4 rail and 1×2 cap draw only one stick each, while the text lists three.
 - The kitchen wainscot and crown are not yet in `kitchen/SPEC.md` or `continuity/CURRENT-DECISIONS.md`; they live only in the 16 Dec owner record. Write them in once Tisa settles the height.
+
+## Fix pass after review round 1 (16 Dec 2026, Claude Code)
+
+- **Height.** Wording now says "wainscot top at finished countertop height": a 36" target, set from the installed counter. The stile formula is printed for a counter or baseboard that differs.
+- **Open owner choices.** Marked OPEN on the sheets, not silently decided:
+  - West nook: 1 bay drawn, 2 bays dashed, "do not cut nook stiles until chosen".
+  - Group 1 frame profile.
+  - Range-wall left tile edge finish.
+- **W2-N.** An electrical specialist check (Claude Opus 5.5 subagent; trade-electrical, unit4-electrical-specialist, sf-code-check) found that "5-1/2" to 6" from the finished west face" fails the 24" reach at 6" (24-1/4").
+  - Sheets now say: 5-3/4" E of the bare west studs (5-1/2" to 6-1/2", never more); 4-1/8" to 5-1/8" from the stone face; about 22-5/8" of reach; box on new 2x blocking, not on the corner post.
+  - KD-1 chain: 1/2" + 7/8" + 4-3/8" + 19-3/4" = 25-1/2".
+  - **`electrical/SPEC.md` and CURRENT-DECISIONS still carry the old window.** So does the published kitchen electrical STOP box. The correction was sent to the Unit 4 PM seat to write through `safe_unit4_write.py` and route.
+- **Range-wall rough-in hold added (KW-06, KW-10).**
+  - 2x6 ledge blocking (41" start in the W1 bay).
+  - Steel cleats at 43-3/4".
+  - Cable setback with nail plates.
+  - Hood height and shroud VERIFY IN FIELD.
+  - Natural or sintered stone only.
+  - Close-in hold before step 2.
+- **North wall.** The wainscot starts 1/8" off the counter (caulk joint), 89-7/8" net, three equal 26-5/8" bays, stile west edges at 25-5/8", 54-3/4", 83-7/8" and 113" E.
+- **Step.** The nook runs through the inside corner; the step bay is 25-3/4"; the outside end is a 45° mitered return.
+- **Drawings.**
+  - KW-05: true open-door envelope.
+  - KD-4: redrawn as a plan.
+  - KW-07: 29-1/2" + 1/4" chain.
+  - KW-10: every packed stick drawn; C-6L 37" and C-6R 34".
+  - Low outlet labels moved out of the baseboard.
+  - KW-01: label clear of the wall line.
+- **Words.**
+  - A key on KW-00 defines AFF, t and every tag.
+  - Circuit tags written as words.
+  - History text and "0 …" fields removed.
+  - The cable-boring how-to now points to the electrical plan.
+  - Fasteners completed: cap into rail, blocking screws, base nails, 23-ga 1-3/8" max, pre-drill MDF return tips.
+  - P1 clearance taken to the canopy edge (about 7").
+- **Not done (needs Tisa or another plan):**
+  - Whether the whole-unit rollup moves off this plan.
+  - A South wall elevation.
+- **Checks:** generator audit 0 findings; `tools/check_print_sheets.py` 0; all 12 pages rasterized and looked at.
 
 ## Review (16 Dec 2026, round 1): FAIL, a fix pass is needed
 
