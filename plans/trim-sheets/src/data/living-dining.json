@@ -2,7 +2,7 @@
   "room": "living-dining",
   "title": "Living and Dining",
   "revision": "R3",
-  "issue_date": "2026-12-14",
+  "issue_date": "2026-12-15",
   "geometry_basis": "living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html (R1, 2026-12-02) and its schedule CSV — every frame size and position reused unchanged",
   "datums": {
     "base_top": 9.5,
@@ -10,7 +10,7 @@
     "high_face_symbol": 2.0,
     "ceiling": 121.5,
     "reveal": 4.0,
-    "frame_face_nominal": 1.25,
+    "frame_face_nominal": 1.75,
     "note": "Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums. Faces and projections are not recorded."
   },
   "implied_casing_in": 4.5,
@@ -18,45 +18,46 @@
   "walls": [
     {
       "id": "LN",
-      "sheet": "LN",
-      "title": "Living north — 27/54/27 (1:2:1) vs 3 equal frames OPEN",
+      "plain_name": "North wall",
+      "sheet": "North wall",
+      "title": "North wall — bay proportion open",
       "facing": "N",
       "left_dir": "WEST",
       "right_dir": "EAST",
       "length": 124,
       "length_class": "unverified",
       "frame_status": "schematic",
-      "length_label": "124\" working run (floor scan 127-13/16\" jamb to corner) · tape before cutting",
-      "station0": "Station 0: outer edge of Hall-opening casing",
+      "length_label": "Working clear run: 124\" from hallway casing to bay corner (verify in field)",
+      "station0": "0\" start: outer edge of hallway-opening casing",
       "badge": [
         "unk",
-        "Width untaped (124\" working run) — tape first"
+        "VERIFY IN FIELD — tape full width first"
       ],
       "cl": 62,
-      "cl_label": "Centreline 62\"",
+      "cl_label": "Wall centreline: 62\"",
       "ctx_left": {
         "w": 14,
         "kind": "opening",
         "lines": [
-          "Hall opening",
-          "cased · measure width"
+          "Hallway opening",
+          "cased · tape width"
         ],
         "base_continues": false
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · bay return · East bay: paint only"
+        "label": "inside corner at east bay (east bay: paint only)"
       },
       "frames": [
         {
-          "id": "LN-U1",
+          "id": "Upper 1",
           "x0": 4,
           "x1": 31,
           "y0": 41,
           "y1": 99.5
         },
         {
-          "id": "LN-U2",
+          "id": "Upper 2",
           "x0": 35,
           "x1": 89,
           "y0": 41,
@@ -64,21 +65,21 @@
           "label_dx": 13.0
         },
         {
-          "id": "LN-U3",
+          "id": "Upper 3",
           "x0": 93,
           "x1": 120,
           "y0": 41,
           "y1": 99.5
         },
         {
-          "id": "LN-L1",
+          "id": "Lower 1",
           "x0": 4,
           "x1": 31,
           "y0": 13.5,
           "y1": 37
         },
         {
-          "id": "LN-L2",
+          "id": "Lower 2",
           "x0": 35,
           "x1": 89,
           "y0": 13.5,
@@ -86,7 +87,7 @@
           "label_dx": 13.0
         },
         {
-          "id": "LN-L3",
+          "id": "Lower 3",
           "x0": 93,
           "x1": 120,
           "y0": 13.5,
@@ -100,28 +101,25 @@
           "aff": 48.0,
           "hold": true,
           "label_lines": [
-            "Switch",
-            "clash",
-            "OPEN"
+            "Wall switch",
+            "clash — OPEN"
           ]
         },
         {
-          "id": "L-N1",
+          "id": "North outlet",
           "x": 106.5,
           "aff": 11.5,
           "orient": "h",
           "status": "unknown",
-          "note": "Circuit 11 · tape ____",
-          "note_kind": "open",
-          "note_side": "left",
-          "record": "one north horizontal outlet L-N1 on shared Room Circuit 11",
+          "note": "",
+          "record": "one north horizontal outlet on shared Room Circuit 9",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
             "method": "attic drill-down or local opening (patch)",
             "opening_or_patch": "unused north hole: patch over"
           },
-          "label_side": "right"
+          "label_side": "left"
         }
       ],
       "ladder": [
@@ -169,45 +167,63 @@
           "h": 111.5,
           "word": "OPEN",
           "kind": "prop",
-          "text": "27/54/27 vs. 3 equal frames"
+          "text": "1:2:1 centre bay (drawn) vs 3 equal bays"
         }
       ],
-      "runs_to": "the inside corner at the bay return (east)",
-      "source_line": "Untaped horizontal width: drawn at 124 in. clear cased run (floor scan 127-13/16 in. jamb to corner). Frames drawn dashed until taped. Living Room datums: 9-1/2 in. baseboard top, 103-1/2 in. upper-rail underside (94 in. clear).",
+      "runs_to": "the inside corner at the east bay return",
+      "source_line": "Horizontal span awaits field tape; frames are drawn dashed on the 124 in. working run until taped on site.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Living Room vertical datum: 9-1/2 in. baseboard top to 103-1/2 in. upper-rail underside (94 in. clear wall space). Lower frames run 13-1/2 to 37 in. (23-1/2 in. H); upper frames run 41 to 99-1/2 in. (58-1/2 in. H), with no chair rail.",
-        "{{prop|OPEN}} Bay proportion on Living north: 27 / 54 / 27 in. (1 : 2 : 1, drawn) versus three equal 36 in. frames per row (both use 108 in. horizontal frame span per row).",
-        "{{obs|Photo}} Field photo shows a wall switch about 6 to 8 in. east of the Hall casing at about 48 in. AFF, inside LN-U1 (4 to 31 in.). Tape switch edge first and narrow or shift LN-U1 to hold 4 in. clear (never notch moulding).",
-        "{{lock|LOCKED}} One north-wall receptacle L-N1 (sofa, console and vacuum), horizontal 4-1/2 by 2-3/4 in. plate on shared Room Circuit 11; patch any unused old hole flush before priming.",
-        "{{unk|Field}} Write in from tape: Hall casing edge to bay corner: ____ · switch edge: ____ · L-N1 station: ____ · local floor to rail: ____."
+        "{{lock|LOCKED}} Vertical heights follow Sheet LR-01, parallel to the retained baseboard and upper rail (no chair rail).",
+        "{{prop|OPEN}} Bay proportion: 1 : 2 : 1 centre-wide layout (drawn) versus three equal bays per tier (table below).",
+        "{{prop|OPEN}} Wall switch sits inside the Upper 1 zone: tape switch edge first and narrow or shift Upper 1 to hold 4 in. clear.",
+        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap (or verified existing spot) on Room Circuit 9; patch unused holes."
       ],
-      "ceiling_note": "120\" taped on LS",
+      "field_blanks": [
+        [
+          "Hallway casing edge (0 in.) to east bay corner",
+          "____ in."
+        ],
+        [
+          "Hallway casing edge (0 in.) to wall switch edge",
+          "____ in."
+        ],
+        [
+          "Hallway casing edge (0 in.) to North outlet centre",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to upper-rail underside",
+          "____ in."
+        ]
+      ],
+      "ceiling_note": "Verify local rail height",
       "high_under": 103.5,
       "high_label": "Retained upper rail · 103-1/2\""
     },
     {
       "id": "LW",
-      "sheet": "LW",
-      "title": "Living west — pocket-door wall",
+      "plain_name": "West pocket-door wall",
+      "sheet": "West wall",
+      "title": "West pocket-door wall — to Dining Room",
       "facing": "W",
       "left_dir": "SOUTH",
       "right_dir": "NORTH",
       "length": 140,
       "length_class": "schematic",
       "frame_status": "schematic",
-      "length_label": "140\" schematic (floor scan 142-9/16\" corner to corner) · tape piers first",
-      "station0": "Station 0: south-west corner",
+      "length_label": "Working wall width: 140\" corner to corner (verify pier widths in field)",
+      "station0": "0\" start: south-west inside corner",
       "badge": [
         "unk",
-        "Pier widths untaped — tape head-casing ears first"
+        "VERIFY IN FIELD — tape head-casing ears first"
       ],
       "end_left": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall LS"
+        "label": "south-west corner at fireplace wall"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall LN side"
+        "label": "north-west corner at north wall"
       },
       "openings": [
         {
@@ -219,15 +235,15 @@
           "provisional": true,
           "opaque_label_bg": true,
           "lines": [
-            "Pocket opening to Dining",
-            "66-5/8\" × 80-1/16\" scan",
-            "flared head-casing ears",
-            "tape clear piers: ____"
+            "Pocket doors to Dining Room",
+            "Opening width: 66-5/8\"",
+            "Opening height: 80-1/16\"",
+            "Tape flared head-casing ears"
           ],
           "head_ear": 1.5
         }
       ],
-      "outside_zone_callout": "Pocket cavities (hatched): 23-ga short angled pins only · no screws or boxes",
+      "outside_zone_callout": "Pocket cavities (hatched): 23-ga angled pins only · no nails, screws or boxes",
       "zones": [
         {
           "x0": 0,
@@ -246,28 +262,28 @@
       ],
       "frames": [
         {
-          "id": "LW-U1",
+          "id": "Upper 1",
           "x0": 4.0,
           "x1": 26.6875,
           "y0": 41.0,
           "y1": 99.5
         },
         {
-          "id": "LW-U2",
+          "id": "Upper 2",
           "x0": 113.3125,
           "x1": 136.0,
           "y0": 41.0,
           "y1": 99.5
         },
         {
-          "id": "LW-L1",
+          "id": "Lower 1",
           "x0": 4.0,
           "x1": 26.6875,
           "y0": 13.5,
           "y1": 37.0
         },
         {
-          "id": "LW-L2",
+          "id": "Lower 2",
           "x0": 113.3125,
           "x1": 136.0,
           "y0": 13.5,
@@ -309,114 +325,139 @@
         140.0
       ],
       "patches": [],
-      "runs_to": "the north-west corner",
-      "source_line": "Untaped pier widths: drawn at 22-11/16 in. frames (floor scan 142-9/16 in. total). Hold 4 in. plumb off widest flared head-casing ear tip. Living Room upper rail 103-1/2 in. AFF (58-1/2 in. uppers).",
+      "runs_to": "the north-west inside corner",
+      "source_line": "Pier widths await field tape; frames are drawn dashed holding a 4 in. clear margin plumb off the widest flared head-casing ear tip.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Hold the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip (about 1-1/2 in. wider than vertical side casings) so upper and lower pier stiles align in one straight vertical line.",
-        "{{hold|HOLD}} Pocket-door cavities (hatched): no screws, no brads, no nails and 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs every 6 to 8 in., length at most trim plus plaster and lath minus 1/8 in. Roll doors open and shut before and after pinning.",
-        "{{unk|Field}} Write in from tape: corner to widest head-casing ear tip (south ____ · north ____) · corner to side casing (south ____ · north ____) · local floor to upper rail ____."
+        "{{lock|LOCKED}} Measure the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip so upper and lower pier stiles align in one straight vertical line.",
+        "{{hold|HOLD}} Pocket-door cavities (hatched): locate the pocket-end stud before driving any finish nail within 3 in. of the hatched boundary; over the pocket cavity, drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs (6 in. to 8 in. O.C., or 4 in. to 6 in. O.C. for 3/4 in. moulding). Roll both pocket doors open and shut before and after pinning."
+      ],
+      "field_blanks": [
+        [
+          "South-west corner (0 in.) to south flared head-casing ear tip",
+          "____ in."
+        ],
+        [
+          "North-west corner to north flared head-casing ear tip",
+          "____ in."
+        ],
+        [
+          "South-west corner (0 in.) to south vertical side casing",
+          "____ in."
+        ],
+        [
+          "North-west corner to north vertical side casing",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to upper-rail underside on West wall",
+          "____ in."
+        ]
       ],
       "stack_narrow_labels": true,
-      "ceiling_note": "120\" taped on LS",
+      "ceiling_note": "Verify local rail height",
       "high_under": 103.5,
       "high_label": "Retained upper rail · 103-1/2\""
     },
     {
       "id": "LS",
-      "sheet": "LS",
-      "title": "Living south — fireplace wall (170\" taped, 3 upper / 2 lower)",
+      "plain_name": "South fireplace wall",
+      "sheet": "South wall",
+      "title": "South fireplace wall — 3 upper and 2 lower frames",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
       "length": 170.0,
       "length_class": "taped",
       "frame_status": "locked",
-      "length_label": "170\" taped full wall (65\" mantel shelf centred at 85\", 58-3/4\" body below)",
-      "station0": "Station 0: bay-return corner (east)",
+      "length_label": "Taped wall width: 170\" from east bay corner to south-west corner",
+      "station0": "0\" start: east bay-return inside corner",
       "badge": [
         "lock",
-        "170\" taped · 3 upper / 2 lower · 103-1/2\" rail"
+        "TAPED WALL — hold 4\" margin, cut to fit"
       ],
       "cl": 85.0,
-      "cl_label": "fireplace centreline 85\"",
+      "cl_label": "Fireplace centreline: 85\"",
       "end_left": {
         "kind": "inside-corner",
-        "label": "inside corner · bay return · East bay: paint only"
+        "label": "east bay-return corner (east bay: paint only)"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall LW"
+        "label": "south-west corner at pocket-door wall"
       },
       "openings": [],
       "frames": [
         {
-          "id": "LS-U1",
+          "id": "Left upper",
           "x0": 4.0,
           "x1": 48.5,
           "y0": 41.0,
           "y1": 99.5,
           "label_lines": [
-            "LS-U1",
-            "44-1/2\" × 58-1/2\"",
-            "hold 4 in., cut to fit"
+            "Left upper",
+            "Width 44-1/2\"",
+            "Height 58-1/2\"",
+            "Cut to fit"
           ]
         },
         {
-          "id": "LS-U2",
+          "id": "Overmantel",
           "x0": 52.5,
           "x1": 117.5,
           "y0": 56.25,
           "y1": 99.5,
           "label_dx": 16.0,
           "label_lines": [
-            "LS-U2",
-            "65\" × 43-1/4\"",
-            "8\" above shelf (open)",
-            "hold 4 in.,",
-            "cut to fit on site"
+            "Overmantel",
+            "Width 65\"",
+            "Height 43-1/4\"",
+            "Cut to fit on site"
           ]
         },
         {
-          "id": "LS-U3",
+          "id": "Right upper",
           "x0": 121.5,
           "x1": 166.0,
           "y0": 41.0,
           "y1": 99.5,
           "label_lines": [
-            "LS-U3",
-            "44-1/2\" × 58-1/2\"",
-            "hold 4 in., cut to fit"
+            "Right upper",
+            "Width 44-1/2\"",
+            "Height 58-1/2\"",
+            "Cut to fit"
           ]
         },
         {
-          "id": "LS-L1",
+          "id": "Left lower",
           "x0": 4.0,
           "x1": 48.5,
           "y0": 13.5,
           "y1": 37.0,
           "label_lines": [
-            "LS-L1",
-            "44-1/2\" × 23-1/2\"",
-            "hold 4 in., cut to fit"
+            "Left lower",
+            "Width 44-1/2\"",
+            "Height 23-1/2\"",
+            "Cut to fit"
           ]
         },
         {
-          "id": "LS-L3",
+          "id": "Right lower",
           "x0": 121.5,
           "x1": 166.0,
           "y0": 13.5,
           "y1": 37.0,
           "label_lines": [
-            "LS-L3",
-            "44-1/2\" × 23-1/2\"",
-            "hold 4 in., cut to fit"
+            "Right lower",
+            "Width 44-1/2\"",
+            "Height 23-1/2\"",
+            "Cut to fit"
           ]
         }
       ],
       "devices": [
         {
-          "id": "L-S1",
-          "label": "L-S1 (tape ____)",
+          "id": "East flank outlet",
+          "label": "East flank outlet",
           "x": 22.0,
           "status": "existing",
           "orient": "h",
@@ -424,11 +465,11 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new 4 in. band opening, on shared room circuit (REC: #10; east fireplace flank, for lamps, media & seating): horizontal plate; station & height not measured."
+          "record": "existing opening or new 4 in. band opening on shared Room Circuit 9: horizontal plate; position not yet taped."
         },
         {
-          "id": "L-S2",
-          "label": "L-S2 (tape ____)",
+          "id": "West flank outlet",
+          "label": "West flank outlet",
           "x": 146.0,
           "status": "existing",
           "orient": "h",
@@ -437,7 +478,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new 4 in. band opening, on shared room circuit (REC: #10; west fireplace flank, for lamps, media & seating): horizontal plate; station & height not measured."
+          "record": "existing opening or new 4 in. band opening on shared Room Circuit 9: horizontal plate; position not yet taped."
         }
       ],
       "tags": [
@@ -446,14 +487,14 @@
           "h": 111.5,
           "word": "LOCKED",
           "kind": "lock",
-          "text": "170\" wall · 103-1/2\" rail · 65\" LS-U2"
+          "text": "Taped fireplace wall · 3 upper and 2 lower frames"
         },
         {
           "x": 96,
           "h": 111.5,
           "word": "OPEN",
           "kind": "prop",
-          "text": "8\" shelf gap working height"
+          "text": "Clear gap above mantel shelf: 8\" working height"
         }
       ],
       "ladder": [
@@ -469,7 +510,7 @@
       ],
       "ladder_notes": {
         "48.25": "shelf",
-        "56.25": "LS-U2",
+        "56.25": "frame",
         "103.5": "taped rail"
       },
       "ladder_note_pad": 44,
@@ -499,15 +540,34 @@
         "mantel_centre": "centred at 85 in. (55-5/8 in. flanks each side to 58-3/4 in. calculated body)",
         "mantel_width": "65 in. taped shelf (3-1/8 in. calculated overhang each side; 48-1/4 in. shelf top)",
         "flanks": "LOCKED: 1 frame each side in each row (~44-1/2 in. wide, 4 in. off 65 in. shelf ends for plumb stiles)",
-        "overmantel": "LOCKED width: LS-U2 ≈65 × ≈43-3/4 in. at 56-1/4–100 in. AFF (matches 65 in. shelf, 4 in. to side frames; ≈8 in. object gap OPEN)",
+        "overmantel": "LOCKED width: Overmantel matches 65 in. shelf, 4 in. to side frames; 8 in. object gap OPEN",
         "status": "TAPED; hold 4 in, cut to fit on site; re-tape 104 vs 103-1/2 in. rail"
       },
-      "runs_to": "the south-west corner",
-      "source_line": "Field-taped governing dimensions: 170 in. full wall, 65 in. mantel shelf (3-1/8 in. overhangs past 58-3/4 in. body) at 48-1/4 in. AFF, 9-1/2 in. baseboard top, 103-1/2 in. upper-rail underside (94 in. clear), 120 in. ceiling.",
+      "runs_to": "the south-west inside corner",
+      "source_line": "Field-taped fireplace wall measuring 170 in. corner to corner. Hold your spacer block to the settled reveal and cut each frame piece to fit on site.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Five frames on the taped 170 in. fireplace wall (no chair rail): two 44-1/2 in. flanks per row (13-1/2 to 37 in. lowers, 41 to 99-1/2 in. uppers = 58-1/2 in. H) spaced 4 in. plumb off the 65 in. mantel shelf ends, plus overmantel LS-U2 (65 by 43-1/4 in. at 56-1/4 to 99-1/2 in. AFF). Hold 4 in. spacer and cut each piece to fit on site.",
-        "{{lock|LOCKED}} Two south-wall receptacles flanking fireplace (L-S1 east, L-S2 west — lamps, media and seating), horizontal 4-1/2 by 2-3/4 in. plates on shared Room Circuit 11.",
-        "{{unk|Field}} Write in from tape: east corner to L-S1 centre: ____ · west corner to L-S2 centre: ____."
+        "{{lock|LOCKED}} Flanking upper and lower frames align plumb in one vertical line by holding a 4 in. horizontal margin off the furthest-projecting mantel shelf ends (never notch moulding around the shelf).",
+        "{{lock|LOCKED}} Overmantel outside width matches the 65 in. mantel top shelf so its outer stiles align with the shelf ends.",
+        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 9 flanking the fireplace.",
+        "{{unk|VERIFY}} Fireplace-wall tape read 103-1/2 in. AFF to the upper-rail underside; re-tape floor-to-rail height against the 104 in. room datum before cutting vertical stiles."
+      ],
+      "field_blanks": [
+        [
+          "East bay-return corner (0 in.) to East flank outlet centre",
+          "____ in."
+        ],
+        [
+          "South-west corner to West flank outlet centre",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to upper-rail underside on South wall",
+          "____ in."
+        ],
+        [
+          "Confirm clear gap above mantel shelf top before cutting Overmantel",
+          "____ in."
+        ]
       ],
       "approx_frames": false,
       "ceiling": 120.0,
@@ -523,9 +583,9 @@
         "pill_dx": 17.5,
         "lines": [
           "Mantel (taped)",
-          "65\" top shelf",
-          "58-3/4\" body",
-          "48-1/4\" high"
+          "Top shelf: 65\"",
+          "Body width: 58-3/4\"",
+          "Shelf top: 48-1/4\""
         ],
         "pill_top_aff": 39.0
       },
@@ -535,59 +595,59 @@
     },
     {
       "id": "DN",
-      "sheet": "DN",
-      "title": "Dining north — 2 equal bays vs 3 frames OPEN",
+      "sheet": "North wall",
+      "title": "North wall — 2 bays vs 3 bays open",
       "facing": "N",
       "left_dir": "WEST",
       "right_dir": "EAST",
       "length": 97.0,
       "length_class": "model",
       "frame_status": "schematic",
-      "length_label": "about 97\" clear cased run (scan 101-9/16\" jamb to corner less casing) · tape first",
-      "station0": "Station 0: outer edge of Hall-door casing",
+      "length_label": "Working clear run: about 97\" from hallway casing to corner (verify in field)",
+      "station0": "0\" start: outer edge of hallway-door casing",
       "badge": [
-        "model",
-        "Width from floor scan — tape first"
+        "unk",
+        "VERIFY IN FIELD — tape full width first"
       ],
       "cl": 48.5,
-      "cl_label": "Centreline 48-1/2\"",
+      "cl_label": "Wall centreline: 48-1/2\"",
       "ctx_left": {
         "w": 14,
         "kind": "opening",
         "lines": [
-          "Hall door and transom",
-          "measure casing width"
+          "Hallway door & transom",
+          "tape casing width"
         ],
         "base_continues": false
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DE"
+        "label": "north-east corner at pocket-door wall"
       },
       "frames": [
         {
-          "id": "DN-U1",
+          "id": "Upper 1",
           "x0": 4.0,
           "x1": 46.5,
           "y0": 41,
           "y1": 100
         },
         {
-          "id": "DN-U2",
+          "id": "Upper 2",
           "x0": 50.5,
           "x1": 93.0,
           "y0": 41,
           "y1": 100
         },
         {
-          "id": "DN-L1",
+          "id": "Lower 1",
           "x0": 4.0,
           "x1": 46.5,
           "y0": 13.5,
           "y1": 37
         },
         {
-          "id": "DN-L2",
+          "id": "Lower 2",
           "x0": 50.5,
           "x1": 93.0,
           "y0": 13.5,
@@ -602,27 +662,27 @@
           "hold": true,
           "label_dx": 1.5,
           "label_lines": [
-            "Switch (HOLD)",
-            "tape: ____"
+            "Wall switch (HOLD)",
+            "tape edge first"
           ]
         },
         {
-          "id": "O-1",
+          "id": "North outlet",
           "x": 71.75,
           "aff": 11.5,
           "orient": "h",
           "status": "proposed",
-          "note": "Circuit 12 · tape ____",
+          "note": "",
           "note_kind": "open",
           "note_side": "left",
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; for sideboard, serving & vacuum): 1 north outlet only; recommended station 71-3/4 in. DN-L2 centre (alt ≈68-7/16 in. from casing edge); station OPEN (____); unused existing hole: patch over.",
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (for sideboard, serving & vacuum): 1 north outlet only; recommended station 71-3/4 in. Lower 2 centre (alt about 68-7/16 in. from casing edge); station OPEN (____); unused existing hole: patch over.",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
             "method": "attic drill-down or local opening (patch)",
             "opening_or_patch": "unused north hole: patch over"
           },
-          "label_side": "right"
+          "label_side": "left"
         }
       ],
       "ladder": [
@@ -669,59 +729,77 @@
       },
       "tags": [
         {
-          "x": 3,
+          "x": 2,
           "h": 111.5,
           "word": "OPEN",
           "kind": "prop",
-          "text": "DN 2 bays vs. 3 frames"
+          "text": "2 bays (drawn) vs 3 bays"
         },
         {
-          "x": 50.5,
+          "x": 50.0,
           "h": 111.5,
           "word": "LOCKED",
           "kind": "lock",
-          "text": "1 north outlet O-1"
+          "text": "1 north outlet"
         }
       ],
-      "runs_to": "the north-east corner",
-      "source_line": "Horizontal width from floor scan (about 97 in. clear cased run: 4 + 42-1/2 + 4 + 42-1/2 + 4). Confirmed Dining vertical datums: 9-1/2 in. baseboard top, 104 in. upper-rail underside (94-1/2 in. clear).",
+      "runs_to": "the north-east inside corner",
+      "source_line": "Horizontal span awaits field tape; frames are drawn dashed on the 97 in. clear working run until taped on site.",
       "sheet_notes": [
-        "{{prop|OPEN}} Dining north frame count across about 97 in. clear run: two equal 42-1/2 in. bays per row (drawn) versus three equal 27 in. frames per row (both totals included in takeoff).",
-        "{{obs|Photo}} Wall switch sits just east of the Hall door casing (drawn dashed HOLD — tape switch edge first and keep DN-U1 at least 4 in. clear; verify lower plaster and baseboard state).",
-        "{{lock|LOCKED}} One Dining north receptacle O-1 (sideboard, serving and vacuum), horizontal 4-1/2 by 2-3/4 in. plate on shared Room Circuit 12 (recommended at 71-3/4 in. under DN-L2 centre; patch any unused hole flush).",
-        "{{unk|Field}} Write in from tape: Hall-door casing edge to NE corner: ____ · casing width: ____ · switch edge: ____ · O-1 station: ____."
+        "{{prop|OPEN}} North wall bay count: two equal bays per tier (drawn) versus three equal bays per tier (table below; both options are included in the stick takeoff).",
+        "{{hold|HOLD}} Wall switch sits just east of the hallway-door casing: tape switch edge first and keep Upper 1 at least 4 in. clear (never notch moulding).",
+        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap above the retained baseboard (or verified existing spot) on shared Room Circuit 10; patch unused holes."
       ],
-      "length_label_print": "about 97\" casing edge to corner (floor scan; tape first)",
-      "ceiling_note": "120\" taped on DS"
+      "length_label_print": "Working clear run: about 97\" from hallway casing to corner (verify in field)",
+      "ceiling_note": "Verify local rail height",
+      "plain_name": "North wall",
+      "field_blanks": [
+        [
+          "Hallway-door casing edge (0 in.) to north-east corner",
+          "____ in."
+        ],
+        [
+          "Hallway-door casing width",
+          "____ in."
+        ],
+        [
+          "Hallway-door casing edge (0 in.) to wall switch edge",
+          "____ in."
+        ],
+        [
+          "Hallway-door casing edge (0 in.) to North outlet centre",
+          "____ in."
+        ]
+      ]
     },
     {
       "id": "DS",
-      "sheet": "DS",
-      "title": "Dining south — 3-bay built-in buffet (145-11/16\" taped)",
+      "sheet": "South wall",
+      "title": "South buffet wall — 3-bay built-in buffet",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
       "length": 145.6875,
       "length_class": "taped",
       "frame_status": "schematic",
-      "length_label": "145-11/16\" taped wall (34-3/4\" east + 76-1/4\" mantel + 34-11/16\" west) · verify side gaps",
-      "station0": "Station 0: south-east corner",
+      "length_label": "Taped wall width: 145-11/16\" corner to corner (verify side gaps to mantel)",
+      "station0": "0\" start: south-east inside corner",
       "badge": [
         "lock",
-        "145-11/16\" taped · DS-U2 76-1/4\" locked"
+        "TAPED WALL — verify side gaps, cut to fit"
       ],
       "end_left": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DE"
+        "label": "south-east corner at pocket-door wall"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DW"
+        "label": "south-west corner at Subpanel wall"
       },
       "base_label": "",
       "frames": [
         {
-          "id": "DS-L1",
+          "id": "Left lower",
           "x0": 4.0,
           "x1": 30.75,
           "y0": 13.5,
@@ -729,29 +807,27 @@
           "status": "schematic",
           "label_lead": 12.6,
           "label_lines": [
-            "DS-L1",
-            "26-3/4\"",
-            "× 23-1/2\"",
-            "cut to fit"
+            "Left lower",
+            "Width 26-3/4\"",
+            "Height 23-1/2\""
           ]
         },
         {
-          "id": "DS-U1",
+          "id": "Left upper",
           "x0": 4.0,
           "x1": 30.75,
           "y0": 41.0,
           "y1": 100.0,
           "status": "schematic",
           "label_lines": [
-            "DS-U1",
-            "26-3/4\"",
-            "× 59\"",
-            "hold 4 in.,",
-            "cut to fit"
+            "Left upper",
+            "Width 26-3/4\"",
+            "Height 59\"",
+            "Cut to fit"
           ]
         },
         {
-          "id": "DS-U2",
+          "id": "Over-buffet",
           "x0": 34.75,
           "x1": 111.0,
           "y0": 62.5,
@@ -759,15 +835,14 @@
           "status": "locked",
           "label_dx": 19.0,
           "label_lines": [
-            "DS-U2",
-            "76-1/4\" × 37-1/2\"",
-            "8\" above top (open)",
-            "hold 4 in.,",
-            "cut to fit on site"
+            "Over-buffet",
+            "Width 76-1/4\"",
+            "Height 37-1/2\"",
+            "Cut to fit on site"
           ]
         },
         {
-          "id": "DS-L3",
+          "id": "Right lower",
           "x0": 115.0,
           "x1": 141.6875,
           "y0": 13.5,
@@ -775,25 +850,23 @@
           "status": "schematic",
           "label_lead": 12.6,
           "label_lines": [
-            "DS-L3",
-            "26-11/16\"",
-            "× 23-1/2\"",
-            "cut to fit"
+            "Right lower",
+            "Width 26-11/16\"",
+            "Height 23-1/2\""
           ]
         },
         {
-          "id": "DS-U3",
+          "id": "Right upper",
           "x0": 115.0,
           "x1": 141.6875,
           "y0": 41.0,
           "y1": 100.0,
           "status": "schematic",
           "label_lines": [
-            "DS-U3",
-            "26-11/16\"",
-            "× 59\"",
-            "hold 4 in.,",
-            "cut to fit"
+            "Right upper",
+            "Width 26-11/16\"",
+            "Height 59\"",
+            "Cut to fit"
           ]
         }
       ],
@@ -812,19 +885,19 @@
         "label_h": 58.5,
         "pill_dx": 18.0,
         "lines": [
-          "Buffet (taped)",
-          "76-1/4\" top mantel",
-          "72\" cabinet base",
-          "54-1/2\" high"
+          "Built-in buffet",
+          "Top mantel: 76-1/4\"",
+          "Cabinet base: 72\"",
+          "Mantel top: 54-1/2\""
         ],
         "pill_top_aff": 42.0
       },
       "cl": 72.875,
-      "cl_label": "buffet centreline 72-7/8\"",
+      "cl_label": "Buffet centreline: 72-7/8\"",
       "devices": [
         {
-          "id": "O-2",
-          "label": "O-2 · tape ____",
+          "id": "East flank outlet",
+          "label": "East flank outlet",
           "x": 9.5,
           "status": "existing",
           "orient": "h",
@@ -832,11 +905,11 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; east buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (east buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
         },
         {
-          "id": "O-3",
-          "label": "O-3 · tape ____",
+          "id": "West flank outlet",
+          "label": "West flank outlet",
           "x": 136.1875,
           "status": "existing",
           "orient": "h",
@@ -845,7 +918,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; west buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (west buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
         }
       ],
       "hold_lines": [],
@@ -879,14 +952,14 @@
           "h": 111.0,
           "word": "LOCKED",
           "kind": "lock",
-          "text": "145-11/16\" wall · DS-U2 76-1/4\""
+          "text": "Over-buffet matches 76-1/4\" mantel"
         },
         {
-          "x": 82,
+          "x": 80,
           "h": 111.0,
           "word": "OPEN",
           "kind": "prop",
-          "text": "verify side gaps to mantel ends"
+          "text": "Re-tape side gaps to mantel"
         }
       ],
       "ladder": [
@@ -922,55 +995,79 @@
       "pieces": [],
       "dim_rows": [],
       "patches": [],
-      "runs_to": "the south-west corner",
-      "source_line": "Field-taped governing dimensions: 145-11/16 in. full wall, 76-1/4 in. buffet top mantel (72 in. base plus 2-1/8 in. overhangs) at 54-1/2 in. AFF, 9-1/2 in. baseboard top, 104 in. upper-rail underside, 120 in. ceiling. Verify left and right side gaps to mantel ends before cutting flanks.",
+      "runs_to": "the south-west inside corner",
+      "source_line": "Field-taped south wall with permanent 3-bay built-in buffet. Re-tape east and west side gaps to both the mantel ends and cabinet base before cutting flank frames.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Over-buffet frame DS-U2 matches the 76-1/4 in. buffet mantel width (76-1/4 by 37-1/2 in. at 62-1/2 to 100 in. AFF, 4 in. to side frames). Side frames hold 4 in. plumb off the 76-1/4 in. mantel ends (6-1/8 in. clear to 72 in. base below), closing on the 145-11/16 in. taped wall (26-3/4 in. east, 26-11/16 in. west; cut to fit on site).",
-        "{{lock|LOCKED}} Two south-wall receptacles flanking buffet (O-2 east, O-3 west — buffet appliances, serving and lamps), horizontal 4-1/2 by 2-3/4 in. plates on shared Room Circuit 12.",
-        "{{unk|Field}} Re-tape left and right gaps from corners to 76-1/4 in. mantel ends before cutting flank horizontals: east gap ____ · west gap ____ · O-2 ____ · O-3 ____."
+        "{{lock|LOCKED}} Over-buffet frame matches the 76-1/4 in. buffet top mantel width; flanking upper and lower stiles hold 4 in. plumb off the mantel ends (never notch around overhang).",
+        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 10 flanking the built-in buffet.",
+        "{{unk|VERIFY}} Earlier side-gap tape readings (35-3/16 in. east, 34-9/16 in. west) did not record whether the endpoint was the mantel end or cabinet base side: re-tape both east and west gaps from corners to mantel ends and to cabinet sides before cutting."
       ],
       "entry_list": [
         {
           "n": "1",
           "name": "Full wall width (taped)",
-          "span": "south-east corner to south-west corner",
+          "span": "South-east corner (0 in.) to south-west corner",
           "val": "145-11/16\""
         },
         {
           "n": "2",
-          "name": "Buffet top mantel & base",
-          "span": "76-1/4 in. mantel (72 in. base + 2-1/8 in. overhangs)",
-          "val": "76-1/4\" (72\" base)"
+          "name": "Buffet top mantel width",
+          "span": "Left mantel end to right mantel end",
+          "val": "76-1/4\""
         },
         {
           "n": "3",
-          "name": "Floor to buffet mantel top",
-          "span": "finished floor to top of 76-1/4 in. mantel",
-          "val": "54-1/2\""
+          "name": "Buffet cabinet base width",
+          "span": "Left cabinet side to right cabinet side below overhang",
+          "val": "72\""
         },
         {
           "n": "4",
-          "name": "Buffet top to upper rail",
-          "span": "104 in. rail underside minus 54-1/2 in. buffet top",
-          "val": "49-1/2\""
+          "name": "Buffet mantel top height",
+          "span": "Finished floor (0 in. AFF) to top of mantel",
+          "val": "54-1/2\" AFF"
         },
         {
           "n": "5",
-          "name": "Side gaps to mantel ends",
-          "span": "re-tape corner to 76-1/4 in. mantel end (east / west)",
-          "val": "____ / ____"
+          "name": "Clear height above buffet to rail",
+          "span": "Top of buffet mantel to 104 in. upper-rail underside",
+          "val": "49-1/2\""
         },
         {
           "n": "6",
-          "name": "Baseboard stops",
-          "span": "corner to baseboard stop beside 72 in. base (east / west)",
-          "val": "____ / ____"
+          "name": "East side gap to mantel end",
+          "span": "South-east corner (0 in.) to east mantel end",
+          "val": "____ in."
         },
         {
           "n": "7",
-          "name": "Outlets O-2 & O-3",
-          "span": "nearest corner to horizontal cover-plate centre",
-          "val": "____ / ____"
+          "name": "West side gap to mantel end",
+          "span": "South-west corner to west mantel end",
+          "val": "____ in."
+        },
+        {
+          "n": "8",
+          "name": "East side gap to cabinet base",
+          "span": "South-east corner (0 in.) to east cabinet side",
+          "val": "____ in."
+        },
+        {
+          "n": "9",
+          "name": "West side gap to cabinet base",
+          "span": "South-west corner to west cabinet side",
+          "val": "____ in."
+        },
+        {
+          "n": "10",
+          "name": "East flank outlet centre",
+          "span": "South-east corner (0 in.) to horizontal plate centre",
+          "val": "____ in."
+        },
+        {
+          "n": "11",
+          "name": "West flank outlet centre",
+          "span": "South-west corner to horizontal plate centre",
+          "val": "____ in."
         }
       ],
       "rule_steps": [
@@ -1001,33 +1098,34 @@
         145.6875
       ],
       "ceiling": 120.0,
-      "ceiling_label": "120\" ceiling (54-1/2 + 65-1/2)",
+      "ceiling_label": "120\" ceiling (taped)",
       "stack_narrow_labels": true,
-      "approx_frames": false
+      "approx_frames": false,
+      "plain_name": "South buffet wall"
     },
     {
       "id": "DE",
-      "sheet": "DE",
-      "title": "Dining east — pocket-door wall",
+      "sheet": "East wall",
+      "title": "East pocket-door wall — to Living Room",
       "facing": "E",
       "left_dir": "NORTH",
       "right_dir": "SOUTH",
       "length": 155.75,
       "length_class": "model",
       "frame_status": "schematic",
-      "length_label": "155-3/4\" floor scan, corner to corner · tape piers before cutting",
-      "station0": "Station 0: north-east corner",
+      "length_label": "Working wall width: 155-3/4\" corner to corner (verify pier widths in field)",
+      "station0": "0\" start: north-east inside corner",
       "badge": [
-        "model",
-        "Width from floor scan — tape piers first"
+        "unk",
+        "VERIFY IN FIELD — tape head-casing ears first"
       ],
       "end_left": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DN"
+        "label": "north-east corner at north wall"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DS"
+        "label": "south-east corner at buffet wall"
       },
       "openings": [
         {
@@ -1039,15 +1137,15 @@
           "provisional": true,
           "opaque_label_bg": true,
           "lines": [
-            "Pocket opening to Living",
-            "66-5/8\" × 80-1/16\" scan",
-            "flared head-casing ears",
-            "tape clear piers: ____"
+            "Pocket doors to Living Room",
+            "Opening width: 66-5/8\"",
+            "Opening height: 80-1/16\"",
+            "Tape flared head-casing ears"
           ],
           "head_ear": 1.5
         }
       ],
-      "outside_zone_callout": "Pocket cavities (hatched): 23-ga short angled pins only · no screws or boxes",
+      "outside_zone_callout": "Pocket cavities (hatched): 23-ga angled pins only · no nails, screws or boxes",
       "zones": [
         {
           "x0": 18.375,
@@ -1066,33 +1164,28 @@
       ],
       "frames": [
         {
-          "id": "DE-U1",
+          "id": "Upper 1",
           "x0": 4.0,
           "x1": 41.6875,
           "y0": 41.0,
           "y1": 100.0
         },
         {
-          "id": "DE-U2",
+          "id": "Upper 2",
           "x0": 128.3125,
           "x1": 151.75,
           "y0": 41.0,
-          "y1": 100.0,
-          "label_lines": [
-            "DE-U2",
-            "23-7/16\"",
-            "× 59\""
-          ]
+          "y1": 100.0
         },
         {
-          "id": "DE-L1",
+          "id": "Lower 1",
           "x0": 4.0,
           "x1": 41.6875,
           "y0": 13.5,
           "y1": 37.0
         },
         {
-          "id": "DE-L2",
+          "id": "Lower 2",
           "x0": 128.3125,
           "x1": 151.75,
           "y0": 13.5,
@@ -1142,30 +1235,52 @@
         "status": "MODELED; tape each pier before cutting"
       },
       "stack_narrow_labels": true,
-      "runs_to": "the south-east corner",
-      "source_line": "Horizontal piers from floor scan (155-3/4 in. total: north pier 51-11/16 in., opening 66-5/8 in., south pier 37-7/16 in.). Hold 4 in. plumb off widest flared head-casing ear tip.",
+      "runs_to": "the south-east inside corner",
+      "source_line": "Pier widths await field tape; frames are drawn dashed holding a 4 in. clear margin plumb off the widest flared head-casing ear tip.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Hold the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip (about 1-1/2 in. past side casings) so upper and lower pier stiles align.",
-        "{{hold|HOLD}} Pocket-door cavities (hatched): no screws, no brads, no nails and 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs every 6 to 8 in., length at most trim plus plaster and lath minus 1/8 in. Roll doors open and shut before and after pinning.",
-        "{{unk|Field}} Write in from tape: corner to widest head-casing ear tip (north ____ · south ____) · corner to side casing (north ____ · south ____) · floor to rail ____."
+        "{{lock|LOCKED}} Measure the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip so upper and lower pier stiles align in one straight vertical line.",
+        "{{hold|HOLD}} Pocket-door cavities (hatched): locate the pocket-end stud before driving any finish nail within 3 in. of the hatched boundary; over the pocket cavity, drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs (6 in. to 8 in. O.C., or 4 in. to 6 in. O.C. for 3/4 in. moulding). Roll both pocket doors open and shut before and after pinning."
       ],
-      "ceiling_note": "120\" taped on DS"
+      "ceiling_note": "Verify local rail height",
+      "plain_name": "East pocket-door wall",
+      "field_blanks": [
+        [
+          "North-east corner (0 in.) to north flared head-casing ear tip",
+          "____ in."
+        ],
+        [
+          "South-east corner to south flared head-casing ear tip",
+          "____ in."
+        ],
+        [
+          "North-east corner (0 in.) to north vertical side casing",
+          "____ in."
+        ],
+        [
+          "South-east corner to south vertical side casing",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to upper-rail underside on East wall",
+          "____ in."
+        ]
+      ]
     },
     {
       "id": "DW",
-      "sheet": "DW",
-      "title": "Dining west — window and Subpanel wall",
+      "sheet": "West wall",
+      "title": "West window and Dining Subpanel wall",
       "facing": "W",
       "left_dir": "SOUTH",
       "right_dir": "NORTH",
       "length": 91.5,
       "length_class": "derived",
       "frame_status": "schematic",
-      "length_label": "91-1/2\" casing edge to corner (scan 96\" jamb to corner less 4-1/2\" casing)",
-      "station0": "Station 0: north edge of window casing",
+      "length_label": "Working clear run: 91-1/2\" from window casing to north-west corner",
+      "station0": "0\" start: north edge of window casing",
       "badge": [
         "hold",
-        "Doorway infill & Subpanel hold — tape after closure"
+        "HOLD — tape after doorway infill closes"
       ],
       "ctx_left": {
         "w": 64.25,
@@ -1177,11 +1292,11 @@
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · Wall DN"
+        "label": "north-west corner at north wall"
       },
       "frames": [
         {
-          "id": "DW-U1",
+          "id": "Upper 1",
           "x0": 4,
           "x1": 43.75,
           "y0": 41,
@@ -1190,20 +1305,20 @@
           "label_lead": 12.6,
           "status": "proposed",
           "label_lines": [
-            "DW-U1",
-            "39-3/4\" × 59\"",
-            "HOLD: doorway"
+            "Upper 1 (HOLD)",
+            "Width 39-3/4\"",
+            "Height 59\""
           ]
         },
         {
-          "id": "DW-U2",
+          "id": "Upper 2",
           "x0": 47.75,
           "x1": 87.5,
           "y0": 41,
           "y1": 100
         },
         {
-          "id": "DW-L1",
+          "id": "Lower 1",
           "x0": 4,
           "x1": 43.75,
           "y0": 13.5,
@@ -1211,13 +1326,13 @@
           "label_lead": 13.0,
           "status": "proposed",
           "label_lines": [
-            "DW-L1",
-            "39-3/4\" ×",
-            "23-1/2\" (HOLD)"
+            "Lower 1 (HOLD)",
+            "Width 39-3/4\"",
+            "Height 23-1/2\""
           ]
         },
         {
-          "id": "DW-L2",
+          "id": "Lower 2",
           "x0": 47.75,
           "x1": 87.5,
           "y0": 13.5,
@@ -1246,7 +1361,7 @@
           "aff": 65,
           "hold": true,
           "lines": [
-            "Subpanel",
+            "Dining Subpanel",
             "HOLD · measure",
             "cover on site"
           ]
@@ -1300,8 +1415,8 @@
           "provisional": true,
           "label_h": 113.2,
           "lines": [
-            "Window pair · two double-hung sashes",
-            "scan 44-5/16\" × 75-1/2\" · sill: ____"
+            "Double-hung window pair",
+            "Verify casing & sill height"
           ],
           "basis": "Width and height of the unit from the scan model. Drawn hung from the high-rail line because the photos show the head casing top at that line. Sill height is not on record: the drawn sill is the scan height below that line, dashed."
         }
@@ -1319,34 +1434,52 @@
           "lines": [
             "Former doorway",
             "infill HOLD",
-            "width: ____"
+            "tape width: ____"
           ],
           "basis": "Open and uncased in the 14 Oct photos, north of the window; not in the scan model. Place, width, head height and present state are not on record. The dashed outline is drawn about the Dining Subpanel position, which the room spec puts in the doorway infill.",
           "new_high_label": "New rail (hold)",
           "new_base_label": "New base (hold)"
         }
       ],
-      "runs_to": "the north-west corner",
-      "source_line": "Floor-scan width (91-1/2 in. window-casing edge to NW corner). Former doorway infill and Subpanel cover held until wall closes.",
+      "runs_to": "the north-west inside corner",
+      "source_line": "Framed run starts at the north edge of the window casing; former Kitchen doorway infill and Dining Subpanel cover stay on HOLD until wall closure finishes.",
       "sheet_notes": [
-        "{{hold|HOLD}} Former Kitchen doorway infill: after wall closes flush, fit 9-1/2 in. primed pine base (check salvaged South-wall piece first; 15-ga 2-1/2 in. nails) and matched upper rail before taping DW-U1 and DW-L1.",
-        "{{hold|HOLD}} Subpanel & no-nail riser bay (53 to 121-1/2 in. AFF, CL 23-7/8 in. north of window casing at 65 in. AFF): keep DW-U1 unbroken around cover; fasten across riser bay with 23-ga short angled pins only (no brads/nails/screws).",
-        "{{lock|LOCKED}} 0 outlets on Subpanel wall. Window pair keeps stool, apron and retained baseboard beneath it to SW corner.",
-        "{{unk|Field}} After closure: window casing to NW corner: ____ · Subpanel cover W × H: ____ · sill height: ____."
+        "{{hold|HOLD}} Former Kitchen doorway infill: once wall closes flush, fit 9-1/2 in. primed pine baseboard (check salvaged south-wall piece first) and matched upper picture rail before taping Upper 1 and Lower 1.",
+        "{{hold|HOLD}} Dining Subpanel and no-nail riser bay above panel to ceiling: keep Upper 1 unbroken around the panel cover, and fasten across the riser bay with 23-ga angled headless pins only (drive no nails, brads or screws).",
+        "{{lock|LOCKED}} 0 receptacles are installed on the Dining Subpanel wall. The window pair retains its stool, apron and existing baseboard south to the corner."
       ],
       "tags": [
         {
-          "x": 45,
+          "x": 37,
           "h": 112.5,
           "word": "HOLD",
           "kind": "hold",
-          "text": "fit DW frames after doorway closes"
+          "text": "Fit after doorway closes"
         }
       ],
-      "length_label_print": "91-1/2\" casing edge to corner (floor scan; tape first)",
-      "ceiling_note": "120\" taped on DS",
+      "length_label_print": "Working clear run: 91-1/2\" from window casing to north-west corner",
+      "ceiling_note": "Verify local rail height",
       "high_label": "Retained upper rail · 104\"",
-      "base_label": "Retained"
+      "base_label": "Retained",
+      "plain_name": "West Subpanel wall",
+      "field_blanks": [
+        [
+          "Window-casing north edge (0 in.) to north-west corner",
+          "____ in."
+        ],
+        [
+          "Installed Dining Subpanel cover width",
+          "____ in."
+        ],
+        [
+          "Installed Dining Subpanel cover height",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to window sill bottom",
+          "____ in."
+        ]
+      ]
     }
   ],
   "recorded_takeoff": {
@@ -1362,22 +1495,28 @@
   },
   "shortlist": [
     {
-      "name": "EverTrue 589-8WHW (Lowe’s #105671)",
-      "size": "1-1/4\" face × 3/8\" projection",
-      "material": "Unfinished solid white hardwood, 8 ft",
-      "check": "Matched in SF Lowe’s #3095 aisle; prime and seal all faces, backs and cut ends before nailing."
+      "name": "About 1-1/4 in. wide by 3/8 in. thick, unfinished hardwood",
+      "item": "Lowe’s item 105671",
+      "width": "About 1-1/4\"",
+      "thickness": "3/8\"",
+      "material": "Unfinished solid hardwood, 8-ft stick",
+      "check": "OPEN store candidate (one shared profile for all four rooms); low wall relief, prime bare faces and cut ends."
     },
     {
-      "name": "Ornamental Mouldings 589",
-      "size": "1-1/4\" face × 3/8\" projection",
-      "material": "Solid poplar hardwood, 8 ft",
-      "check": "Shallow 3/8\" projection sits cleanly below original door casings."
+      "name": "1-3/4 in. wide by 9/16 in. thick, primed hardwood",
+      "item": "Lowe’s item 158485",
+      "width": "1-3/4\"",
+      "thickness": "9/16\"",
+      "material": "Factory-primed solid hardwood, 8-ft stick",
+      "check": "OPEN store candidate (one shared profile for all four rooms); drawn face width, factory-primed, seal cut ends."
     },
     {
-      "name": "House of Fara 719",
-      "size": "1-1/4\" face × 11/32\" projection",
-      "material": "Solid basswood hardwood, 8 ft",
-      "check": "Crisp beaded edge; prime all faces, backs and cut ends before tape-fit."
+      "name": "1-3/4 in. wide by 3/4 in. thick, unfinished hardwood",
+      "item": "Lowe’s item 123318",
+      "width": "1-3/4\"",
+      "thickness": "3/4\"",
+      "material": "Unfinished solid white hardwood, 8-ft stick",
+      "check": "OPEN store candidate (one shared profile for all four rooms); drawn face width, deep shadow, requires 2-1/2\" 16-ga stud nails."
     }
   ],
   "sources": [
