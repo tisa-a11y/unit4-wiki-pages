@@ -5,6 +5,10 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+### Unreleased (Staged Draft on Branch `feat/kitchen-wainscot-and-crown-20261216`, Draft PR #68 — Not Published) — Kitchen Wainscot, 4" MDF Ceiling Crown & Whole-Unit Trim Builder Plan (`unit4-61d.1`)
+- Staged 12-sheet English Letter-landscape Builder Plan (`plans/trim-sheets/kitchen/Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.{html,pdf}` + programmatic SVG generator `src/build_kitchen_whole_unit_wainscot_plan.py`) for Kitchen board-and-batten pine wainscot (cap flush with finished countertop, `36"` target, recommended stack makeup), `4"` primed MDF ceiling crown on new `1/2"` ceiling drywall, and the five-group whole-unit trim index/takeoff (`KW-00`..`KW-11`).
+- Applied 17 Dec Builder Plan draft fixes, human readability pass, and owner-spec alignment: plain Builder Plan title blocks (no revision code or date as plan name, plain floor-buildup note, full-word compass directions, one measurement per table line, zero `permit`/`inspection` wording); required low wall outlets `N-LOW` and `W-NOOK` (`CEC 210.52(A)`) labeled with proposed positions; equal-scale `KW-06` range-wall framing elevation and stone ledge cross-section (`1/2"` cement backer from floor up behind `30"` `Viking VGCC5304BSS` range + low `1"` island trim locked `[RUL-20261217-12..14]`; proposed stone riser/rodded cap ledge and `W1` height marked `PROPOSED`/`OPEN` pointing to draft PR `#73`); OEM models (`Viking VGCC5304BSS`, `Zephyr Savona ZSA-E30AS`, `Haier QJS15HYRFS`) and Groups 1–4 room-spec heights/open store profiles aligned. Publication, Guided Plan, and Spanish (`_ES`) remain pending Tisa's review.
+
 ## 2026-12-14 — Rescheduled Jan 2027 appliance delivery sync & 3-tier impact-scaled pre-push gate (unit4-8on, unit4-6uy, [RUL-20261214-03])
 - **Rescheduled Jan 2027 appliance deliveries synced across Crew Wiki (`unit4-8on`):**
   - Updated `#home` weekly focus (`content/pages/home/{en,es,ru}.md`) to `Dec 14 – 20` and added the onsite Kitchen hood vent ceiling/attic/roof-flashing check linking `#kitchen` and `#plan:kitchen-west-ks4`.

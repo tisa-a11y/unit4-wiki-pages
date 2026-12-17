@@ -2,11 +2,11 @@
 
 Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
-## Status (16 Dec 2026)
+## Status (17 Dec 2026 — `2026-12-17T08:57:00Z`)
 
-- **Staged for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216`. Not published.** Not linked from any wiki page, not merged, no Spanish, no crew email.
-- Authored 16 Dec by a Gemini seat with no shell (Cloud + MacBook Pro), staged in Unit 4 `to-triage/`. Ported to git the same day by Claude Code (Anthropic, Claude Opus 5.5) on the MacBook Pro.
-- Spanish waits for Tisa's publish go (plan-producer §1 rule 6).
+- **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Guided Plan and no Spanish (`_ES`) in this pass.
+- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and updated 17 Dec from `49e08f7` by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) per root's 17 Dec page-read handoff (`03 Audits/2026-12-17_Root_Kitchen-Wainscot-and-Crown_Draft-Fixes_Handoff-to-Antigravity.md`) and Tisa's 17 Dec range-wall decisions (`[RUL-20261217-03..08]`, `[RUL-20261217-12..14]`).
+- Guided Plan and Spanish (`_ES`) wait for Tisa's Builder Plan review and publish go (`plan-producer` §1 rule 6).
 
 ## Owner decisions
 
@@ -28,17 +28,24 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
   - CURRENT-DECISIONS row 136 now records 25-3/4" bays, as drawn (synced by the PM seat after round 8; file SHA-256 `408576df96bf…`).
   - Her second clause is resolved: she meant the nook's own return, the step, which keeps its one matching bay ("i mean the west wall is a nook with a return").
 - **W2-N (root's clause, 16 Dec 2026, in `electrical/SPEC.md` cable B and CURRENT-DECISIONS):** centre 5-3/4" E of the bare west studs (window 5-1/2" to 6-1/2"), about 4-1/8" to 5-1/8" from the stone face. Taped reach to the range-side counter end 23-1/2" or less (code 24"). The box sits on new 2x blocking, never on the corner post. If the post face is more than 4-1/2" from the bare studs: stop and ask. Carried at `a6884c4`.
-- **Still open, all Tisa's.** The PM seat is bringing these to her; do not ask in this session.
-  - The Group 1 (Living + Dining) frame profile (she decides at the store).
-  - Whether the whole-unit rollup (KW-01, KW-11) stays on this kitchen plan.
+- **Required low wall outlets (`N-LOW` and `W-NOOK`, sorted 16 Dec evening, `continuity/CURRENT-DECISIONS.md` row 221):** required outlets under the wall-space rule (`CEC 210.52(A)`) with proposed positions (`70-9/16"` east on North Bay 2 and `44"` north on West Nook North Bay, both at `13-1/2"` AFF); printed as `"Required outlet, proposed position"` on `KW-04`, `KW-05`, `KW-09` and `KW-10`.
+- **West range wall backer, low island trim & rear clearance: SETTLED (Tisa, 17 Dec 2026, `[RUL-20261217-12..14]`).**
+  - Behind the `30"` Viking `VGCC5304BSS` range (plus about `3"` each side), `1/2"` cement backer board runs from the floor (`0"`) up; `1/2"` drywall stays behind the `18"` base cabinets (`KW-00`, `KW-06` elevation and section, `KW-10` Step 2).
+  - The low `1"` island trim with no backguard stands (`LOCKED`), and rear clearance is closed (zero flammability/backguard doubt printed on the sheets).
+- **West range wall stone ledge & box `W1`: PROPOSED / OPEN (`[RUL-20261217-03..08, -14]`).**
+  - `KW-06` draws the single proposal of record (`W1` at `39-1/2"` AFF, `3/4"` stone riser `36"` to `43-3/4"`, `1-1/4"` × `3-1/2"` rodded cap `43-3/4"` to `45"` with `2-3/4"` usable lip, `2×6` blocking `~2"` above outlet, three `1/4"` steel L-cleats at `43-3/4"`, `100%` high-temperature silicone), stamped `PROPOSED` and `OPEN`, and points to the **west range wall plan (draft pull request 73)** for full options (ledge height, depth, continuous vs. two side pieces, and `W1` height).
+- **Still open, all Tisa's (printed as `OPEN` / `PROPOSED` on the sheets):**
+  - West range ledge height, depth, continuous vs. two side pieces, `W1` height (`39-1/2"` proposed), exact heatproof stone slab, and left-edge finish (`Cloé Jolly` trim vs. painted wood).
+  - Unassigned `1/4"` across the `66-1/4"` West range wall (`18" + 30" + 18" = 66"` in `kitchen/SPEC.md`), and whether `Cloé Crème` tile stops at `117-1/2"` AFF inside the `9-5/8"` hood-crown gap or continues `4"` higher to `121-1/2"` AFF.
+  - Group 1 (Living + Dining), Group 2 (Bedroom) and Group 3 (Hallway) store frame profiles, Group 4 (Bathroom) optional under-cap moulding, and whether `KW-01` and `KW-11` stay in this kitchen set or move to their own whole-unit trim plan.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `c7b10903c8edf23bf0a7a4df1fa06d71658d1807c1141cdf6f8d3c7997958369` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `06662e5ddcd9f73f98c01b611573145f895ccc94a6f51224d923edb22a946e5a` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `cf7b3528bcc17a93905aa324764bb060eaab64e5b4abaa2c7dddc7bfb17bc160` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `67f2945fd8dedf1abe2810c30a246c1b720004a4b675b6cab5c13c989f5ababc` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages, `792 × 612 pt`) | `d133291c1b83fec8aafe282f010f3138ddb7f162961abd27376260c985f2adb0` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `3d8526426ceaa21a3aaf963c104e0d7403cba84f9ea3011809178a7fade317e8` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -326,3 +333,26 @@ Inputs came from the PM seat (Claude Code, Fable 5.2): root's W2-N clause, Tisa'
   - `kitchen/SPEC.md` §2 still lists the West nook bays as open. That file is the PM seat's, and the PM has been told.
 - **Review status: Blocking: None on the final sheets `90d2706`.** All three roles passed in round 8, and Records confirmed the follow-up text edits in round 9.
 - Staged for Tisa. Not merged, not published, no Spanish.
+
+
+## 17 Dec 2026 Draft Fixes, Human Readability Pass & Owner-Spec Review (`ag-unit4-desktop-516c1cb5`)
+
+Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-wainscot-fixes-20261217` on branch `feat/kitchen-wainscot-and-crown-20261216` (Google, Antigravity desktop, Gemini 4 Carbon High; commits `5281946`, `9b314f1`, `eaaf446`).
+
+- **Plain-names list (`plan-producer` §3.1):**
+  - Title blocks and cover carry the plain plan name and `"Staged Builder Plan · English"` (removed `"Rev R1"` and `"16 Dec 2026"` across `KW-00`..`KW-11` and `<title>`).
+  - Subfloor note uses plain words (`"Subfloor: add ~3/4\" floor buildup"`, zero algebraic `t`).
+  - Directions and dimensions use full words (`north`, `south`, `east`, `west`, `wide`, `tall`, `deep`, `above 45"`, `at 39-1/2"`; zero letters stuck to numbers like `"9\" N"` or `"25-3/4\" W"`).
+  - Plain cabinet and room names (`Range-right 18" base`, `Left 18" base`, `Right 18" base`, `Dining Subpanel`, `covered South recess`, `Viking VGCC5304BSS`, `Zephyr Savona ZSA-E30AS`, `Haier QJS15HYRFS`).
+  - Zero occurrences of `permit`, `inspection`, `inspector`, `$`, `"D04"`, crew names, shift dates, or rear-clearance flammability doubt.
+- **Page-read & 17 Dec range-wall fixes carried (`KW-00`..`KW-11`):**
+  1. `KW-10` Step 1 (`page 11`): reworded pre-drywall electrical/framing step with zero `permit`/`inspection`/`inspector` language.
+  2. `KW-04`, `KW-05`, `KW-09`, `KW-10` (`pages 5, 6, 10, 11`): `N-LOW` and `W-NOOK` labeled `"Required outlet, proposed position"` (`CEC 210.52(A)`).
+  3. `KW-00`, `KW-03`, `KW-10` (`pages 1, 4, 11`): separated `LOCKED` wainscot-meets-countertop ruling from `RECOMMENDED` board-and-batten stack makeup (`9-1/2"` base + `22-1/4"` battens + `3-1/2"` rail + `3/4" × 1-1/2"` cap).
+  4. `KW-06` (`page 7`): added equal-scale (`13.5 px/in` X & Y) cross-section through the proposed stone riser (`3/4"`) and rodded cap ledge (`1-1/4"` × `3-1/2"` projection, `2-3/4"` usable lip, `1/4"` steel L-cleat with `2-1/2"` tongue and `#12 × 1-1/2"` max screw, `1/2"` cement backer notched at cleat and continuing to `0"` floor behind range, `2×6` blocking `~2"` above horizontal `W1` box, `1-1/4"+` cable bore with `1/16"` nail plate, `100%` high-temp silicone); drew concealed `2×6` ledge blocking, three steel cleats, hood wood blocking (`68"–86"` & `104"–121-1/2"`), and floor-up range backer directly on the `1/2"`-per-1-ft framing elevation; stamped ledge & `W1` `PROPOSED / OPEN` with pointer to draft PR `#73`; closed rear clearance (`[RUL-20261217-12..14]`).
+  5. Spec alignment (`KW-01`, `KW-02`, `KW-04`, `KW-05`, `KW-06`, `KW-07`, `KW-08`, `KW-09`, `KW-10`, `KW-11`): `18" + 30" + 18" = 66"` + explicit `1/4"` unassigned wall gap on `66-1/4"` West range wall (`KW-06`, `KW-08` `KD-1`); hood bottom `67"` (`67"–68"` target `VERIFY IN FIELD`); `5/8"` clear painted reveal above `40"` upstand (`KW-07`, `KW-09`); `104"` confirmed Living & Dining upper rail (`KW-01`); `2"` Bedroom chair rail (`35"–37"` AFF) + `OPEN` profile (`KW-01`, `KW-11`); `5` Hallway lower `21"` frames (`13-1/2"–34-1/2"` AFF) + `38-1/2"–41"` rail + `OPEN` profile (`KW-01`, `KW-11`); Bathroom `43"` pine stack + `OPEN` under-cap moulding (`KW-01`, `KW-11`); `45"` to `117-1/2"` tile behind shroud with top `4"` in `9-5/8"` crown gap flagged to confirm (`KW-06`, `KW-08` `KD-2`); OEM models cited (`Viking VGCC5304BSS`, `Zephyr Savona ZSA-E30AS`, `Haier QJS15HYRFS`) + `REF-1` (`KW-06`, `KW-07`); `KW-09` clearance diagrams marked `"schematic, not to scale"`.
+- **12-page human readability & print-size visual check (`1650 px` PNGs):**
+  - Generator sheet audit: `12` sheets, min HTML `12px`, min SVG `11px`, `356` SVG labels, `external=none`, `banned=none`, `DOM findings=0`: **PASS**.
+  - `tools/check_print_sheets.py`: `0` findings: **PASS**.
+  - Split slash-joined multi-measurement table cells onto one measurement per line across `KW-02`, `KW-04`..`KW-07`, `KW-11`; cleared label/line touches on `KW-01`, `KW-02`, `KW-04` (`North bay 2` vs. `31-3/4"` rail and `N-LOW` box), `KW-05`, `KW-06`, `KW-08` (`KD-1`..`KD-4`), `KW-10`, and `KW-11`. All `12/12` rasterized pages verified visually clean.
+- **Next action (`2026-12-17T08:57:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for root check and Tisa's review. Do not merge until Tisa gives her publish go.
