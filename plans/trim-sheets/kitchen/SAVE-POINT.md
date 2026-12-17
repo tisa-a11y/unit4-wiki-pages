@@ -14,6 +14,10 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
   - Recorded in `continuity/CURRENT-DECISIONS.md` section B and `kitchen/SPEC.md` (Cabinetry) through `safe_unit4_write.py`, by the Unit 4 PM seat.
   - The sheets draw the 36" target and set the cap top from the installed countertop on site, so the two meet flush.
   - The 45" and 41" to 42" options are dropped.
+- **No existing Kitchen moulding; board and batten: SETTLED (Tisa, 16 Dec 2026, 18:45 and 18:47 PT, `[RUL-20261216-10]`, `[RUL-20261216-11]`).**
+  - Her words: "the kitchen has no molding at all whatsoever and no picture frame molding. what's being built out is a board and batten moulding plan" and "the kitchen walls and ceiling were complete demoed".
+  - Recorded in `continuity/CURRENT-DECISIONS.md` and `kitchen/SPEC.md` §4 by the PM seat.
+  - Carried at `ec9dc1f` and `edc3c4e`: every piece of Kitchen trim is new, including a new 1×12 base ripped to 9-1/2" (3 sticks), and the wainscot is called board and batten.
 - **Still open, all Tisa's.** The PM seat is bringing these three to her; do not ask in this session.
   - The West nook: 1 bay or 2 bays.
   - The Group 1 (Living + Dining) frame profile.
@@ -23,9 +27,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `fa77988319dbcc2e1b49d9a647ab6ffeb06c535f7bde5e8883871c012b27249f` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `3466cc90686b076d6fe01e7030341a80b799b547c0f01204ca8f181e9c7c0833` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `25e499e87a2442de716180e48d75167883bb5d7d092a6f351ad6420b99c8fb79` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `b3a2e914fc38c32f47991da2726d90f47f6183093074058605622d4ff4b9d0f7` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `e789419e41f87da7b85bdb85347ebb324985966f0d7402abfa0cc04cc7ca41bb` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `2d018fdac2367d165990c573d8e63bb6b2fab17ab2776ead14c731eecd3cdb43` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -196,3 +200,24 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
 - 16 Dec 2026, about 17:35 PT, at review start: the PDF was sent to Tisa through the Claude app's file delivery, which reaches her phone. The phone link is the GitHub view of the PDF on the branch: `https://github.com/tisa-a11y/unit4-wiki-pages/blob/feat/kitchen-wainscot-and-crown-20261216/plans/trim-sheets/kitchen/Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf`. The same link was opened in the Claude Code Browser pane (tab-3). The pane could not be brought forward, because the session was not open in any app window then.
 - Draft PR: tisa-a11y/unit4-wiki-pages#68 (do not merge).
 - Work record: Bead `unit4-61d.1`.
+
+## Review (16 Dec 2026, round 5): Build PASS; Reader and Records 1 blocking (the same item), fixed
+
+- Candidate `d2d5d0b` (the ruling carried).
+- Results:
+  - Build: Blocking: None (chat `9d3bc23146300f26`).
+  - Reader: Blocking: 1 (chat `37c2526ad740c9f6`).
+  - Records: Blocking: 1 (chat `9901a45752f9e708`).
+- Blocking (Reader and Records, the same item): the KW-10 Section B header still said "order 9 × 8-ft sticks (crosscuts only)". It now says 12 sticks, and that only the 1×12 base is ripped.
+- Non-blocking fixes taken (commit `edc3c4e`):
+  - KW-01 G5 now says "new 9-1/2" base".
+  - The North base runs to the B18 cabinet side and is fitted on site (KW-04, KW-10 stick bar and Step 6, KW-11 footnote).
+  - KW-10: Step 4 primes the ripped base edge; Step 6 waits for the finished floor; the fastening row now names the base.
+  - KW-11: base net length is 16 ft 3-5/8 in plus the fit; row 12 gets its inch mark.
+- Kept for the next revision:
+  - a Group 1 OPEN line on the cover (it overflowed KW-00 before);
+  - ceiling-blocking wording on KW-02;
+  - batten toe-nailing;
+  - a KW-05 label nudge.
+- Checks: generator audit 0; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
+- Round 6 confirms the fixes on `edc3c4e`.
