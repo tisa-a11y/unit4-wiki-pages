@@ -1,12 +1,11 @@
 # Kitchen Board-and-Batten Wainscot & 4" Primed MDF Ceiling Crown Builder Plan: Save Point
 
-English Builder Plan (Kitchen-only). 9 Letter-landscape sheets, `Sheet 1` to `Sheet 9`.
+English Builder Plan (`9` Letter-landscape sheets, `Sheet 1` to `Sheet 9`) + English Guided Plan (`6` responsive mobile / Letter-portrait parts, `Part 0` + `Parts 1 to 5`).
 
-## Status (17 Dec 2026 — `2026-12-17T10:32:00Z`)
+## Status (17 Dec 2026 — `2026-12-17T11:00:00Z`)
 
-- **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Guided Plan and no Spanish (`_ES`) in this pass.
-- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/cleaned 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–02:12 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **simple Kitchen-only material & stick takeoff**, and **spacious, code-free human readability**.
-- Guided Plan and Spanish (`_ES`) wait for Tisa's Builder Plan review and publish go (`plan-producer` §1 rule 6).
+- **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Spanish (`_ES`) in this pass.
+- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/expanded 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–02:45 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **low wall outlets & entry dimmer switch marked approximate and not set**, **simple Kitchen-only material & stick takeoff**, and **6-part English Guided Plan** authorized by Tisa at `02:45:00 PT` (*"it looks good, move onto the guided plan next"*).
 
 ## Owner decisions
 
@@ -52,18 +51,22 @@ Logged verbatim in `to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `032cdb61685c6bfa5b7f11ff088bdcceaae30722788cf2f15c666f160efab5d7` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (9 pages, `792 × 612 pt`) | `4032f774b2ede8ab241d53101e6945e1bb3c296d031070480b740dfc2629d3c0` |
-| `src/build_kitchen_wainscot_plan.py` | `1da246a44bb9316c31a0230ddb9d3d60579568cb9e6baecf90ee8336d32613a9` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `ecc23a5bad0f62b1cf6df0955b5a5edd6d34451dbbf90f8f2cebe2b4646a28e8` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (9 pages, `792 × 612 pt`) | `735da6b547879ec49d89b156668617dbbe782325e2d14b96c532d623ccdf4cb0` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.html` | `c8824ac0ed82bb31b93e13061ffff1384dbb0cc5e9f3bd5411ce7d3ba6527bc4` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.pdf` (6 pages, `612 × 792 pt`) | `d6ab5f43a707a16475483ce4cea6a3b725c60753af473e9077238f10863735a0` |
+| `src/build_kitchen_wainscot_plan.py` | `bb97de9a0eeaf70423518c4f6e29c6785af83d5161bcf2bd4b94cbcb05621716` |
+| `src/build_kitchen_wainscot_guided_plan.py` | `9c0434e59ae629cd142082672effc1840eed99ea6ccd1ebef4a1e169c4c3f8c6` |
 
 As-authored (16 Dec to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
 ## How to change this plan
 
-Edit `src/build_kitchen_wainscot_plan.py`, then from the repo root:
+Edit `src/build_kitchen_wainscot_plan.py` (Builder Plan) or `src/build_kitchen_wainscot_guided_plan.py` (Guided Plan), then from the repo root:
 
 ```
 PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_wainscot_plan.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_wainscot_guided_plan.py
 python3 tools/check_print_sheets.py plans/trim-sheets/kitchen/*.html
 ```
 
@@ -376,3 +379,21 @@ Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-w
   - `python3 tools/check_print_sheets.py`: `0` findings: **PASS**.
   - Visual print-size (`1650 px` wide) PNG inspection of all `9/9` PDF pages (`page_01.png`..`page_09.png`): zero text-to-line or text-to-box collisions, zero clipped title-block strings, generous whitespace, and clear visual hierarchy.
 - **Next action (`2026-12-17T10:32:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review and publish go.
+
+
+## 17 Dec 2026 (`11:00Z`) Builder Approximate-Device Fix & 6-Part English Guided Plan (`ag-unit4-desktop-516c1cb5`)
+
+- **Builder Plan update (`02:44:35 PT`, *"the low outlet and switch places are approximate and aren't set"*):** Updated `Sheet 1`, `Sheet 3`, `Sheet 4`, `Sheet 5`, and `Sheet 9` so the North & West nook low wall outlets and the North entry dimmer switch box are drawn dashed and explicitly labeled **`approximate, not set`** (removing hyper-precise `70-9/16"` / fixed `48"` framing). Re-verified `SHEET AUDIT: PASS` (`0` DOM findings), `check_print_sheets.py` (`0` findings), and print-size (`1650 px`) PNGs.
+- **English Guided Plan authored (`02:45:00 PT`, *"but it looks good, move onto the guided plan next"*):**
+  - Built `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.{html,pdf}` (`6` Letter pages, `Part 0` + `Parts 1 to 5`, `17` custom step-by-step inline SVG diagrams, zero scripts, zero external assets, zero bare trade abbreviations `AFF`/`O.C.`/`CEC`, zero codes/SKUs/prices/crew names/dates).
+  - **`390×844` Mobile Page-Usefulness Audit (`plan-producer/references/page-usefulness-audit.md`, verified in Playwright `390×844` + `1100×844` + `1400 px` PDF PNGs):**
+    - Horizontal overflow (`scrollWidth > innerWidth`): `none` (`390 == 390`).
+    - All top-nav & footer tap targets: `>= 44.0 × 44.0 px` (all 6 jump links fit on 1 row inside `390 px`).
+    - `part-0` (*What We Are Building & Where to Start*): `1.26 / 1.50` screens (`1,061 px`), `1 / 6` controls, `250 / 250` words -> **PASS**.
+    - `part-1` (*Part 1 · Open Ceiling Blocking, Ripping & Sealing MDF*): `1.72 / 2.50` screens (`1,456 px`), `1 / 10` controls, `319 / 320` words -> **PASS**.
+    - `part-2` (*Part 2 · Hang the 4" Primed MDF Ceiling Crown*): `1.79 / 2.50` screens (`1,510 px`), `1 / 10` controls, `316 / 320` words -> **PASS**.
+    - `part-3` (*Part 3 · Fit 9-1/2" Baseboard & Meet Reused Door Casings*): `1.79 / 2.50` screens (`1,512 px`), `1 / 10` controls, `318 / 320` words -> **PASS**.
+    - `part-4` (*Part 4 · Build the North Wall 3-Bay Wainscot*): `1.74 / 2.50` screens (`1,469 px`), `1 / 10` controls, `320 / 320` words -> **PASS**.
+    - `part-5` (*Part 5 · Build the West Nook & Step, Then Caulk & Paint*): `1.66 / 2.50` screens (`1,398 px`), `1 / 10` controls, `317 / 320` words -> **PASS**.
+    - `tools/check_print_sheets.py` across both Builder (`9` sheets) and Guided (`6` sheets): `0` findings (**PASS**).
+- **Next action (`2026-12-17T11:00:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review of the Guided Plan (and Interactive Plan next if desired).

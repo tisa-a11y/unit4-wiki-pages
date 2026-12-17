@@ -437,7 +437,7 @@ def svg_vertical_sections() -> str:
     marks = [
         (121.5, '121-1/2" AFF new ceiling drywall'),
         (117.5, '117-1/2" AFF crown bottom'),
-        (48.0, '48" AFF entry dimmer center'),
+        (48.0, '~48" AFF entry switch (approx., not set)'),
         (36.0, '36" AFF cap & counter top (LOCKED)'),
         (31.75, '31-3/4" AFF top rail bottom'),
         (9.5, '9-1/2" AFF baseboard top'),
@@ -551,19 +551,19 @@ def svg_north_wall() -> str:
             g.text(X(cx), Y(y3), '22-1/4" tall', size=11.5, fill=C['muted'], anchor='middle', halo=True)
             cur += 2.5 + bw_in
 
-    # Required low wall outlet (proposed center of middle bay at 70-9/16" east, 13-1/2" AFF)
+    # Low wall outlet (approximate spot, not set)
     pw, ph = 4.5, 2.75
-    nlx = 70.5625
+    nlx = 70.5
     g.rect(X(nlx - pw / 2), Y(13.5 + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
-    g.text(X(nlx), Y(18.6), 'Required outlet', size=11.2, weight=700, fill=C['open'], anchor='middle', halo=True)
-    g.text(X(nlx), Y(15.7), '(13-1/2" proposed)', size=11.0, fill=C['open'], anchor='middle', halo=True)
+    g.text(X(nlx), Y(18.6), 'Low wall outlet', size=11.2, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.text(X(nlx), Y(15.7), '(approx., not set)', size=11.0, fill=C['open'], anchor='middle', halo=True)
 
-    # Entry 2-gang dimmer box (6" west of northeast corner, 48" AFF)
+    # Entry 2-gang dimmer switch box (approximate spot, not set — dashed outline)
     swx = 109.5
-    g.rect(X(swx - 2.25), Y(48.0 + 2.25), 4.5 * s, 4.5 * s, fill=C['opensoft'], stroke=C['fg'], sw=1.5, rx=2)
-    g.line(X(swx - 2.25), Y(48.0), X(93), Y(66), stroke=C['fg'], sw=1.0)
-    g.text(X(92), Y(68), 'Entry 2-gang dimmer box', size=12.5, weight=700, anchor='end', halo=True)
-    g.text(X(92), Y(68) + 16, '6" west of northeast corner · 48" AFF', size=12.0, fill=C['muted'], anchor='end', halo=True)
+    g.rect(X(swx - 2.25), Y(48.0 + 2.25), 4.5 * s, 4.5 * s, fill=C['opensoft'], stroke=C['open'], sw=1.6, dash='3 2', rx=2)
+    g.line(X(swx - 2.25), Y(48.0), X(93), Y(66), stroke=C['open'], sw=1.0)
+    g.text(X(92), Y(68), 'Entry dimmer switch (approx., not set)', size=12.2, weight=700, fill=C['open'], anchor='end', halo=True)
+    g.text(X(92), Y(68) + 16, 'near northeast corner · above 36" cap', size=11.8, fill=C['muted'], anchor='end', halo=True)
 
     # Clean upper-wall callout showing open painted drywall
     g.text(X(58), Y(86), 'Open painted 1/2" drywall above 36" cap', size=12.5, fill=C['muted'], italic=True, anchor='middle')
@@ -575,7 +575,7 @@ def svg_north_wall() -> str:
     g.hdim(X(0), X(115.5), y_d2, '115-1/2" total North wall (wall-to-wall; field tape ____)', size=12.2)
 
     xr = X(L) + 8
-    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (48.0, '48"'), (36.0, '36"'), (9.5, '9-1/2"'), (0.0, '0"')):
+    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (48.0, '~48"'), (36.0, '36"'), (9.5, '9-1/2"'), (0.0, '0"')):
         g.line(X(L), Y(aff), xr, Y(aff), stroke=C['fg'], sw=1.0)
         yy = Y(aff) + (10 if aff == 117.5 else 4)
         g.text(xr + 4, yy, lbl, size=12.2, weight=700 if aff in (121.5, 36.0) else None)
@@ -657,10 +657,10 @@ def svg_step_and_nook() -> str:
     g.text(X2(44.0), Y(68) + 15, '3-1/4" corner batten', size=11.8, fill=C['primary'], anchor='middle', halo=True)
     g.text(X2(44.0), Y(68) + 30, 'at step inside corner', size=11.8, fill=C['primary'], anchor='middle', halo=True)
 
-    # Required low wall outlet (proposed at 44" north, 13-1/2" AFF)
+    # Low wall outlet (approximate spot, not set)
     g.rect(X2(44.0 - 2.25), Y(13.5 + 1.375), 4.5 * s, 2.75 * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
-    g.text(X2(43.75), Y(19.2), 'Required outlet', size=11.0, weight=700, fill=C['open'], anchor='middle', halo=True)
-    g.text(X2(43.75), Y(16.2), '(13-1/2" prop.)', size=11.0, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(43.75), Y(19.2), 'Low wall outlet', size=11.0, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.text(X2(43.75), Y(16.2), '(approx., not set)', size=10.9, fill=C['open'], anchor='middle', halo=True)
 
     g.hdim(X2(0), X2(L2), Y(0) + 24, '59-3/4" Nook wall (deduct reused door casing)', size=12.2, color=C['primary'])
 
@@ -1215,7 +1215,7 @@ def build_sheets() -> str:
         '<div class="col">'
         '<div class="box hold"><div class="box-t">Pre-Drywall Holds &amp; Measurement Rules</div>'
         f'<div class="note">{badge("hold", "HOLD")} <strong>Open-Ceiling Crown Blocking &amp; Dining Subpanel Zone:</strong> install flat 2×4 crown blocking between parallel ceiling joists before hanging new 1/2" ceiling drywall. Over East <strong>13" to 27-1/2" north of the southeast corner</strong> (Dining Subpanel), nail crown upward into ceiling blocking only.</div>'
-        f'<div class="note">{badge("prop", "OPEN")} <strong>Heights Off Bare Subfloor:</strong> heights marked <strong>AFF</strong> are above the finished floor. While on bare subfloor, add the confirmed floor buildup (about 3/4"; for example, 36" AFF is about 36-3/4" off bare subfloor).</div>'
+        f'<div class="note">{badge("prop", "OPEN")} <strong>Heights &amp; Approximate Device Spots:</strong> heights marked <strong>AFF</strong> are above the finished floor (add ~3/4" floor buildup off bare subfloor). Low wall outlets and the entry dimmer switch are shown at <strong>approximate spots only (not set)</strong> — check actual boxes on site so battens stay clear.</div>'
         '<div class="note"><strong>Separate Range Wall Scope:</strong> West range-wall tile and stone ledge are covered in their own separate West range wall plan (currently on hold); this plan covers only the two 28-5/16" ceiling crown runs flanking the 8-5/8" hood shroud.</div>'
         '</div>'
         '<h2>Sheets in This Kitchen Set</h2>'
@@ -1270,8 +1270,8 @@ def build_sheets() -> str:
         '<tr><td><strong>Baseboard</strong></td><td class="num">91-1/2" long<br>0"–9-1/2" AFF</td><td>Runs under counter overhang to butt the 24" cabinet side.</td></tr>'
         '<tr><td><strong>Four Battens</strong></td><td class="num">25-5/8", 54-3/4",<br>83-7/8", 113" east</td><td>1×3 (2-1/2" × 22-1/4") primed MDF; west edges from NW corner.</td></tr>'
         '<tr><td><strong>Three Bays</strong></td><td class="num">26-5/8" wide<br>22-1/4" tall</td><td>Smooth painted bays; absorb small tape variance in Bay 2.</td></tr>'
-        '<tr><td><strong>Low Outlet</strong></td><td class="num">70-9/16" east<br>13-1/2" AFF</td><td><strong>Required outlet, proposed spot</strong> in Bay 2 center.</td></tr>'
-        '<tr><td><strong>Entry Dimmers</strong></td><td class="num">6" west of NE<br>48" AFF</td><td>2-gang dimmer box; 9-3/4" clear above 36" cap.</td></tr>'
+        '<tr><td><strong>Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet inside a bay (~13-1/2" AFF); check actual box so battens clear plate.</td></tr>'
+        '<tr><td><strong>Entry Switch</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> 2-gang dimmers near NE corner (~48" AFF), well above 36" cap.</td></tr>'
         '<tr><td><strong>Ceiling Crown</strong></td><td class="num">115-1/2" span<br>117-1/2"–121-1/2"</td><td>Unbroken 4" MDF stick across new ceiling drywall (coped).</td></tr>'
         '</tbody></table>'
         '<div class="box open"><div class="box-t">Field Tape Check Before Cutting</div>'
@@ -1292,7 +1292,7 @@ def build_sheets() -> str:
         '<tr><td><strong>West Nook Bays</strong></td><td class="num">2 equal bays<br>22-1/4" tall</td><td>Two equal bays (~25-1/4" to 25-3/4" clear after deducting reused South door casing thickness) separated by one center batten.</td></tr>'
         '<tr><td><strong>Inside Corner Batten</strong></td><td class="num">3-1/4" wide<br>22-1/4" tall</td><td>Rip from Stick 3 of 1×4; install tight in nook corner so Step batten butts it and both walls show 2-1/2" faces.</td></tr>'
         '<tr><td><strong>Reused SW Casing</strong></td><td class="num">0" south end<br>(Detail 2, Sheet 7)</td><td>Scribe south batten &amp; base to face of reused Edwardian rear-door casing; end 1-1/2" cap in a 45° self-return 1/8" shy.</td></tr>'
-        '<tr><td><strong>Nook Low Outlet</strong></td><td class="num">44" north<br>13-1/2" AFF</td><td><strong>Required outlet, proposed position</strong> centered in north nook bay (10-1/4"+ clear of battens).</td></tr>'
+        '<tr><td><strong>Nook Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet (~13-1/2" AFF); check actual box so battens clear plate.</td></tr>'
         '</tbody></table>'
         '<div class="box"><div class="box-t">Rear-Door Swing &amp; Casing Check</div>'
         '<p>Confirm reused Southwest Edwardian door casing is installed before cutting Nook rails. Test the inward 25-7/8" × 78-5/8" rear door swing and knob clearance against the 1-1/2" cap (add a hinge-pin stop if needed).</p></div>'
@@ -1391,7 +1391,7 @@ def build_sheets() -> str:
         '<tr><td><strong>6</strong></td><td>Reused Southwest rear-door Edwardian casing projection into Nook</td><td class="num">~3/4"–1"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>7</strong></td><td>North wall total width &amp; installed range-right counter depth</td><td class="num">115-1/2"<br>25-1/2"</td><td class="num">____ "<br>____ "</td></tr>'
         '<tr><td><strong>8</strong></td><td>Step return width &amp; clear West nook width to reused door casing</td><td class="num">31-1/2"<br>~58-3/4"</td><td class="num">____ "<br>____ "</td></tr>'
-        '<tr><td><strong>9</strong></td><td>East fridge+pier base span (cabinet to hall casing) &amp; 12" outlet AFF</td><td class="num">~38-1/2"<br>12" AFF</td><td class="num">____ "<br>____ "</td></tr>'
+        '<tr><td><strong>9</strong></td><td>Actual low-outlet &amp; entry-switch box spots (plan spots are approx., not set)</td><td class="num">Check clear<br>of battens</td><td class="num">____<br>____ "</td></tr>'
         '<tr><td><strong>10</strong></td><td>East Subpanel ceiling-only zone marked (13"–27-1/2" north) &amp; hood shroud width</td><td class="num">Marked<br>8-5/8"</td><td class="num">____<br>____ "</td></tr>'
         '</tbody></table>'
         '</div>'
