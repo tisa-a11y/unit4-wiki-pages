@@ -48,7 +48,7 @@
       panelTap:'Tap a space for its cable and exit.',bottom:'Sides',top:'Top',allSpaces:'All spaces',
       space:'Space',breaker:'Breaker',exit:'Leaves by',serves:'Serves',inPart:'Part',
       clampQ:'Does your top snap-on plastic connector hold three Romex cables?',clampYes:'One top knockout holds CTR 2, RNG and HOOD together.',clampNo:'Use two top knockouts side by side with snap-on plastic connectors.',
-      holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','Stage 2 (11 to 14)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
+      holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','11 to 14 (two per hole)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
       split:'Circuit 2 splits in the panel',
       studQ:'Hole check for one stud',studDepth:'Stud depth',studHole:'Hole size',studEdge:'Hole edge to the stud face',studHint:['3 1/2','1','1 1/4'],
       atticQ:'Attic path for the bundle',diagonal:'The diagonal',alongJ:'Along the joists',
@@ -98,7 +98,7 @@
       panelTap:'Toca un espacio para ver su cable y su salida.',bottom:'Costados',top:'Arriba',allSpaces:'Todos los espacios',
       space:'Espacio',breaker:'Pastilla',exit:'Sale por',serves:'Alimenta',inPart:'Parte',
       clampQ:'¿Tu conector plástico a presión superior acepta tres cables Romex?',clampYes:'Una salida superior sujeta CTR 2, RNG y HOOD juntos.',clampNo:'Usa dos salidas superiores lado a lado con conectores plásticos a presión.',
-      holesQ:'Cables en cada barreno de la solera superior',holeNames:['El paquete (cable B, 6, 7)','Etapa 2 (11 a 14)','Luces (8)'],add:'Agregar uno',remove:'Quitar uno',cables:'cables de 2 conductores',
+      holesQ:'Cables en cada barreno de la solera superior',holeNames:['El paquete (cable B, 6, 7)','11 a 14 (dos por barreno)','Luces (8)'],add:'Agregar uno',remove:'Quitar uno',cables:'cables de 2 conductores',
       split:'El circuito 2 se divide en el subtablero',
       studQ:'Revisión del barreno en un montante',studDepth:'Ancho del montante',studHole:'Tamaño del barreno',studEdge:'Del borde del barreno a la cara del montante',studHint:['3 1/2','1','1 1/4'],
       atticQ:'Ruta del paquete en el ático',diagonal:'En diagonal',alongJ:'A lo largo de las viguetas',
@@ -510,12 +510,22 @@
   }
   /* ---------- Subpanel front & back (electrician only) (part 1) ---------- */
   const PANEL={x0:130,y0:96,w:145,hh:240};
-  const BOTTOM=['1','2','3','4','5','11','12','13','14'],TOP=['2','6','7','8','15','16','17','18','19','20'];
+  const BOTTOM=['1','2','3','4','5'],TOP=['2','6','7','8','11','12','13','14','15','16','17','18','19','20'];
   function esPanelSvg(raw){
     const map=[
-      ['Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top future conduits C, B and D plus HVAC, 8 Lights and 2B/6/7, existing bottom cables stay, and Conduit A (Phase 2) out its own bottom-north knockout.','Frente del subtablero desde el comedor: SUR izq. (alimentador 80 A arriba, 2A/4/5 abajo), NORTE der. (3 y 1 abajo), tubos futuros arriba C, B y D más HVAC, 8 Luces y 2B/6/7, cables de abajo se quedan y Tubo A (Fase 2) en su propia salida abajo-norte.'],
-      ['Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower, Conduit A out its own bottom-left knockout), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top future conduits D, B and C plus 2B/6/7, 8 Lights and HVAC, flanking doorframe studs and recessed blocking, existing bottom cables stay.','Espalda del subtablero vista desde la cocina: NORTE a la izq. (3 y 1 abajo, Tubo A en su propia salida abajo-izq.), SUR a la der. (alimentador 80 A arriba, 2A/4/5 abajo), tubos futuros arriba D, B y C más 2B/6/7, 8 Luces y HVAC, postes del marco, bloque hundido y cables de abajo se quedan.'],
-      ['Subpanel conduits from dining room: 80 A feeder enters high on the SOUTH (left) side; Conduits C (spare), B (future range) and D (spare) leave the top; Conduit A (Phase 2, rest of building) leaves its own bottom knockout at the NORTH (right) end and is routed by the electrician to Box A.','Tubos del subtablero desde el comedor: el alimentador 80 A entra arriba por el costado SUR (izq.); los tubos C (reserva), B (estufa futura) y D (reserva) salen por arriba; el Tubo A (Fase 2, resto del edificio) sale por su propia salida abajo en el extremo NORTE (der.) y el electricista lo lleva a Caja A.'],
+      ['Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top spare conduits C (optional) and B plus HVAC, 8 Lights, 11 to 14 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed.','Frente del subtablero desde el comedor: SUR izq. (alimentador 80 A arriba, 2A/4/5 abajo), NORTE der. (3 y 1 abajo), arriba tubos de reserva C (opcional) y B más HVAC, 8 Luces, 11 a 14 y 2B/6/7; los cables de abajo se quedan; los tubos A y D no se instalan.'],
+      ['Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 11 to 14, 8 Lights, spare conduits B and C (optional) and HVAC; Conduits A and D not installed; flanking doorframe studs and recessed blocking, existing bottom cables stay.','Espalda del subtablero vista desde la cocina: NORTE a la izq. (3 y 1 abajo), SUR a la der. (alimentador 80 A arriba, 2A/4/5 abajo), arriba en espejo: 2B/6/7, 11 a 14, 8 Luces, tubos de reserva B y C (opcional) y HVAC; los tubos A y D no se instalan; postes del marco, bloque hundido y cables de abajo se quedan.'],
+      ['Subpanel from the dining room: 80 A feeder enters the SOUTH (left) side; spare conduits B (future range) and C (optional) and the light cable 8 leave the top; circuits 11 to 14 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed.','Subtablero desde el comedor: el alimentador 80 A entra por el costado SUR (izq.); los tubos de reserva B (estufa futura) y C (opcional) y el cable de luz 8 salen por arriba; los circuitos 11 a 14 salen arriba en la mitad norte como cuatro cables, dos por barreno; los tubos A y D no se instalan.'],
+      ['South KO, 1-3/8″ bore','Salida sur, barreno 1-3/8″'],
+      ['C · 1-1/4″ EMT · optional','C · EMT 1-1/4″ · opcional'],
+      ['11–14 · 4 cables, 2 holes','11–14 · 4 cables, 2 barrenos'],
+      ['11–14 · 4 × 12/2','11–14 · 4 × 12/2'],
+      ['2 per hole, to','2 por barreno, a'],
+      ['their attic boxes','sus cajas del ático'],
+      ['LT: room lights','LT: luces de cuartos'],
+      ['spliced now','empalmadas ya'],
+      ['Conduits A and D: not installed','Tubos A y D: no se instalan'],
+      ['One or two spare conduits (B, C): not yet decided','Uno o dos tubos de reserva (B, C): aún sin decidir'],
       ['FRONT · from dining room','FRENTE · desde el comedor'],
       ['BACK · seen from kitchen','ESPALDA · visto desde la cocina'],
       ['(from the kitchen: north = left)','(desde la cocina: norte = izq.)'],
@@ -927,7 +937,7 @@
   }
   function holesCard(){
     const l=L(),r=G.FIELD.find(x=>x.ctl&&x.ctl.id==='holes'),w=fieldWords(r),max=r.ctl.max;
-    const start=[3,4,1];
+    const start=[3,2,1];
     return '<div class="ke-card ke-field" data-card="holes"><h3>'+esc(w.what)+'</h3><div class="ke-q">'+esc(l.holesQ)+'</div>'+
       l.holeNames.map((nm,i)=>{const k='hole'+i,v=S.v[k],res=C.hole(v,max);
         return '<div class="ke-stepper" data-hole="'+i+'"><span class="ke-label">'+esc(nm)+'</span><button type="button" class="ke-btn ke-step" data-hole-step="'+i+'" data-d="-1" aria-label="'+esc(l.remove+': '+nm)+'">−</button><output class="ke-out" data-out="'+k+'">'+(fin(v)?v:'—')+'</output><button type="button" class="ke-btn ke-step" data-hole-step="'+i+'" data-d="1" aria-label="'+esc(l.add+': '+nm)+'">+</button>'+
@@ -1151,6 +1161,11 @@
   }
 
   /* ---------- Render and live refresh ---------- */
+  /* Crew-facing change box, 16 Dec 2026 (electrical/SPEC.md Rev R15). */
+  function changeBox(){
+    const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Cambio del 16 dic 2026: toda la unidad se cablea y se conecta en una sola pasada. No hay espera de Etapa 2. El alimentador entra por el costado sur del Dining Subpanel. Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','Changed 16 Dec 2026: the whole unit is wired and connected in one pass. There is no Stage 2 hold. The feeder enters the south side of the Dining Subpanel. Conduit A and Conduit D are not installed.'];
+    return '<div role="alert" class="ke-change" style="border:4px solid #b00020;background:#fff0f0;color:#000;padding:10px 14px;margin:0 0 12px;font:600 15px/1.4 system-ui,sans-serif"><div style="font-size:18px;color:#b00020">'+esc(t[0])+'</div><p style="margin:.3em 0 0">'+esc(t[1])+'</p></div>';
+  }
   function render(host,ctx){
     HOST=host;DATA=ctx.data;S.lang=ctx.lang==='es'?'es':'en';SL=fromPlan(sliders());
     LAZY=[];
@@ -1160,7 +1175,7 @@
       host.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest&&ev.target.closest('svg [role="button"]')){ev.preventDefault();svgClick(ev);}});
       host.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.tagName==='DETAILS'&&d.open)fillLazy(d);},true);
     }
-    host.innerHTML='<article class="job ke-job" data-step="'+PARTS[S.step].id+'" lang="'+S.lang+'">'+tabs()+'<div class="ke-part">'+RENDER[S.step]()+'</div>'+editions()+'</article>';
+    host.innerHTML='<article class="job ke-job" data-step="'+PARTS[S.step].id+'" lang="'+S.lang+'">'+changeBox()+tabs()+'<div class="ke-part">'+RENDER[S.step]()+'</div>'+editions()+'</article>';
     wire(host);refresh();
   }
   function rerender(){if(HOST)render(HOST,{data:DATA,lang:S.lang});if(onStep)onStep();}

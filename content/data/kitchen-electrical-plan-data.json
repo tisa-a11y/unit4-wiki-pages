@@ -717,7 +717,7 @@
         15,
         16
       ],
-      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen) and #11 to #14 (stage 2): 12 owner-scope circuits. Spaces #9 and #10 are the heating contractor's (attic furnace and attic service outlet). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
+      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen) and #11 to #14 (other rooms; wired and connected in the same pass, changed 2026-12-16): 12 owner-scope circuits. Spaces #9 and #10 are the heating contractor's (attic furnace and attic service outlet). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
     }
   },
   "kitchen_devices": [
@@ -821,13 +821,13 @@
       ],
       "wall": "south",
       "datum_ref": "west_from_se_corner",
-      "station_in": 80.0,
+      "station_in": 79.0,
       "aff_in": 15.0,
       "box_type": "Deep 2-gang plastic new-work box inside the sink base, nailed to a stud or blocking; two GFCI outlets on LINE, separate neutrals. Grounds: the two circuit grounds join in one lever connector with a pigtail to each GFCI ground screw.",
       "measure_boundary": "aff",
-      "provenance": "plan-derived placement; 78-80 in per electrical/SPEC.md circuits 4 and 5 note 2026-12-16",
-      "crew_note_en": "Inside the 75-108 in sink base, about 11 in east of the sink centre (91-1/2 in, follows the cabinet order); 78-80 in, NEVER behind the 51-75 in dishwasher. No disposal is installed; circuit 5 and the right outlet stay for a tenant's use. Keep separate labeled neutrals.",
-      "crew_note_es": "Dentro del gabinete de la tarja (75-108 pulg.), unas 11 pulg. al este del centro de la tarja (91-1/2 pulg., según el pedido de gabinetes); 78-80 pulg., NUNCA detrás del lavavajillas (51-75 pulg.). No se instala triturador; el circuito 5 y el contacto derecho quedan para uso del inquilino."
+      "provenance": "plan-derived placement; 78-1/2 to 80 in per electrical/SPEC.md circuits 4 and 5 note 2026-12-16",
+      "crew_note_en": "Inside the 75-108 in sink base, about 12 in east of the sink centre (91-1/2 in, follows the cabinet order); 78-1/2 to 80 in, NEVER behind the 51-75 in dishwasher. No disposal is installed; circuit 5 and the right outlet stay for a tenant's use. Keep separate labeled neutrals. Set from the delivered cabinet or the vendor's final drawing.",
+      "crew_note_es": "Dentro del gabinete de la tarja (75-108 pulg.), unas 11 pulg. al este del centro de la tarja (91-1/2 pulg., según el pedido de gabinetes); 78-1/2 to 80 pulg., NUNCA detrás del lavavajillas (51-75 pulg.). No se instala triturador; el circuito 5 y el contacto derecho quedan para uso del inquilino."
     },
     {
       "id": "GD-AIR-OR-SW",
@@ -873,8 +873,8 @@
       "box_type": "1-gang deep new-work box mounted horizontal, flush in the 1/2 in drywall of the North partition wall, on new 2x horizontal blocking between the north-wall corner post and the next north-wall stud (blocking faces flush with the studs, blocking top at the box bottom, about 38-3/8 in AFF +t); never fastened to the corner post; cable B enters the box's west end level from the centred corner-post hole; 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "owner-locked move (2026-12-16); window corrected to the bare west studs by the root seat (reach arithmetic), electrical/SPEC.md",
-      "crew_note_en": "Moved off the west wall (2026-12-16): north wall, centre 5-3/4 in east of the BARE west wall stud face (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in east of the finished stone face), centre 39-1/2 in up. Reach check: 18-1/4 in (range-side counter end to the finished north wall, as drawn) plus the finished stone face to the West 2 centre is about 22-5/8 in at the aim and must be 23-1/2 in or less (code maximum 24 in). Before close-in the electrician tapes both legs from the framing, allows for the finishes (north wall 1/2 in drywall; west wall about 1-3/8 in of backer, bed and stone) and records the finished sum.",
-      "crew_note_es": "Sale del muro oeste (16 dic 2026): muro norte, centro a 5-3/4 pulg. al este de la cara de los postes SIN FORRAR del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. al este de la cara terminada de la piedra), centro a 39-1/2 pulg. Revisión de alcance: 18-1/4 pulg. (fin de la cubierta del lado de la estufa al muro norte terminado) más la cara terminada de la piedra al centro de Oeste 2 da unas 22-5/8 pulg. y debe ser 23-1/2 pulg. o menos (máximo del código 24 pulg.). Antes de cerrar, el electricista mide ambos tramos desde la estructura, suma los acabados y anota la suma terminada.",
+      "crew_note_en": "Moved off the west wall (2026-12-16): north wall, centre 5-3/4 in east of the BARE west wall stud face (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in east of the finished stone face), centre 39-1/2 in up. Reach check: 18-1/4 in (range-side counter end to the finished north wall, as drawn) plus the finished stone face to the West 2 centre is about 22-5/8 in at the aim and must be 23-1/2 in or less (code maximum 24 in). Before close-in the electrician tapes both legs from the framing, allows for the finishes (north wall 1/2 in drywall; west wall about 1-3/8 in of backer, bed and stone) and records the finished sum. The corner post's east face must be no more than about 4-1/2 in from the bare west studs (a 1-1/2 or 3 in post is fine; a 4 in post fits with the centre at 6 in or more). Corner post more than 4-1/2 in: stop and ask before cutting.",
+      "crew_note_es": "Sale del muro oeste (16 dic 2026): muro norte, centro a 5-3/4 pulg. al este de la cara de los postes SIN FORRAR del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. al este de la cara terminada de la piedra), centro a 39-1/2 pulg. Revisión de alcance: 18-1/4 pulg. (fin de la cubierta del lado de la estufa al muro norte terminado) más la cara terminada de la piedra al centro de Oeste 2 da unas 22-5/8 pulg. y debe ser 23-1/2 pulg. o menos (máximo del código 24 pulg.). Antes de cerrar, el electricista mide ambos tramos desde la estructura, suma los acabados y anota la suma terminada. La cara este del poste de la esquina debe quedar a no más de unas 4-1/2 pulg. de los postes sin forrar. Poste de esquina a más de 4-1/2 pulg.: detente y pregunta antes de cortar.",
       "orientation": "horizontal",
       "station_range_in": [
         5.5,
@@ -1182,7 +1182,7 @@
       "rough_box_shortfalls_unit_wide": {
         "1051008_1gang_adj": "6 on hand vs ~22 needed (16 short)",
         "836204_fixture_fan_box": "3 on hand vs 6 needed (3 short)",
-        "attic_deep_plastic_jboxes_blank_cover": "Every attic junction box is metal, bonded (ground pigtail to its green screw), with a cover (owner rulings 2026-12-09, sizes by box-fill math, NEC 2020 ground allowance). Conduit boxes in a row on a backer board directly above the panel, each conduit to its own box: JB-CONDUIT-A 4-11/16 in x 2-1/8 in with a 1-1/2 in ring (71.5 cu in; 11 to 14 later need 41 1/8); JB-CONDUIT-B and C 6x6x4 screw cover (144 cu in, empty); JB-CONDUIT-D 4-11/16 in x 2-1/8 in (42, empty). JB-KIT-LIGHT at the north end of the row, 4-11/16 in x 2-1/8 in (29 of 42). JB-COMMON 4-11/16 in (32 5/8 of 42), JB-BATH 4-11/16 in (27 5/8 of 42), JB-LAUNDRY 4 in x 2-1/8 in owner stock (13.5 of 30.3). Room cable counts are planned; a box that gets more cables steps up to a 6x6x4."
+        "attic_deep_plastic_jboxes_blank_cover": "Every attic junction box is metal, bonded (ground pigtail to its green screw), with a cover (owner rulings 2026-12-09, sizes by box-fill math, NEC 2020 ground allowance). Spare conduit boxes on a backer board directly above the panel, each conduit to its own box: JB-CONDUIT-B and, if run, JB-CONDUIT-C, 6x6x4 screw cover (144 cu in, empty, blank cover, pull string); one or two spare conduits not yet decided. JB-CONDUIT-A and JB-CONDUIT-D retired 2026-12-16 (one pass). JB-KIT-LIGHT (Kitchen Light Box) at the north end of the row, 4-11/16 in x 2-1/8 in (29 of 42), the four room-light feeds spliced live now. JB-COMMON 4-11/16 in (32 5/8 of 42), JB-BATH 4-11/16 in (27 5/8 of 42), JB-LAUNDRY 4 in x 2-1/8 in owner stock (13.5 of 30.3). Room cable counts are planned; a box that gets more cables steps up to a 6x6x4."
       },
       "kitchen_attic_deep_plastic_jboxes_30cuin_min_blank_cover": 1,
       "unit_wide_owner_attic_deep_plastic_jboxes_blank_cover": 4,
@@ -1193,7 +1193,7 @@
       "box_policy": "Every wall box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device. Every attic junction box is a metal 4 in square box, bonded with the ground pigtail to its green screw (owner ruling 2026-12-09). Also metal: the future 240 V range box (for the conduit ground). The hood box is already installed and stays as it is.",
       "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row and the 44 in W1 to W2 cut-over on the range wall; count on site.",
       "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) one plain 15A TR outlet. The range plugs in here.",
-      "plastic_snap_in_cable_connectors_panel": "7, one per knockout: bottom 1, 2 cable A, 3, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. Nothing for 11 to 14 now (later THHN in the EMT). Plus insulated-throat EMT connectors: 4 at the panel (C and B 1-1/4 in, D and A 1 in) and 4 at the boxes.",
+      "plastic_snap_in_cable_connectors_panel": "7, one per knockout: bottom 1, 2 cable A, 3, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. 11 to 14: four 12/2 cables in two listed 2-cable NM clamps at the top, north half, two per top-plate hole. Plus insulated-throat EMT connectors: 1 or 2 at the panel (B, and C if run, 1-1/4 in) and the same at the boxes.",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
     }
   },
@@ -1224,7 +1224,7 @@
   },
   "pins": [],
   "updated_at": "2026-12-07",
-  "revision_label": "2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 Counter #1, east counter; 2 Counter #2, south and west counters; 3 refrigerator; 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Stage 1 = kitchen 1 to 7 plus the kitchen lights on 8; Stage 2 = the rest, connect later.",
+  "revision_label": "2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 Counter #1, east counter; 2 Counter #2, south and west counters; 3 refrigerator; 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Changed 2026-12-16 (Rev R15): the whole unit is wired and connected in one pass; no Stage 2 hold.",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-LIGHT",
@@ -2387,8 +2387,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom, Hall and Living outlets only (L2/L5, Hall H1 @ 18 in, Bed B1–B5 @ 11-1/2 in black horizontal). Dining outlets D1–D4 are on their own breaker #12 (DINING-R), also fished to JB-COMMON. HOLD: 12/2 Romex fished from each old-work box to JB-COMMON and left unconnected there (no splices made up, nothing landed at the breaker, ends capped and tagged); no empty tube in any wall; connect only on release.",
-      "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara, Pasillo y Sala (L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg.). Los contactos del comedor D1–D4 van en su propio interruptor #12 (DINING-R), también pasados a JB-COMMON. PAUSA: Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON y sin conectar ahí (sin empalmes, nada en el interruptor, puntas tapadas y rotuladas); sin tubo vacío en ningún muro; conectar solo al liberarse.",
+      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom, Hall and Living outlets only (L2/L5, Hall H1 @ 18 in, Bed B1–B5 @ 11-1/2 in black horizontal). Dining outlets D1–D4 are on their own breaker #12 (DINING-R), also fished to JB-COMMON. One pass (changed 2026-12-16): 12/2 Romex fished from each old-work box to JB-COMMON, spliced there to the circuit home run and landed on its breaker now; no empty tube in any wall.",
+      "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara, Pasillo y Sala (L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg.). Los contactos del comedor D1–D4 van en su propio interruptor #12 (DINING-R), también pasados a JB-COMMON. Una sola pasada (cambio del 2026-12-16): Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON, empalmado ahí a la línea del circuito y conectado ahora a su interruptor; sin tubo vacío en ningún muro.",
       "ru": "Ортогональная магистраль чердака к JB-COMMON. #11 питает только розетки спальни, коридора и гостиной (L2/L5, коридор H1 @ 18\", спальня B1–B5 @ 11-1/2\"). Розетки столовой D1–D4 — на отдельном автомате #12 (DINING-R), тоже протянуты к JB-COMMON. ПАУЗА: Romex 12/2 протянут от каждой коробки до JB-COMMON и там не подключён (без соединений, к автомату не подключён, концы изолированы и помечены); без пустых труб в стенах; подключать только после разрешения.",
       "waypoints": [
         [
@@ -2728,7 +2728,7 @@
       "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
       "est_cut_length_ft": 85,
       "mud_ring_or_box": "Old-work boxes, 20 cu in or more (H1 18 in, B1–B5 11.5 in)",
-      "yoke_termination": "LEAVE UNCONNECTED AT JB-COMMON UNTIL RELEASE (ends capped and tagged)",
+      "yoke_termination": "SPLICE AT JB-COMMON AND LAND NOW (one pass, changed 2026-12-16)",
       "sharpie_tag_en": "#11 COMMON-R BED / HALL / LIVING",
       "sharpie_tag_es": "#11 COMUNES RECÁMARA / PASILLO / SALA",
       "est_post_inspection_full_cut_ft": 338
