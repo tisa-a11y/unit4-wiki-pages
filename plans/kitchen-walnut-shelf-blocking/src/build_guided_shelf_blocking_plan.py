@@ -254,13 +254,13 @@ def photo_backer_rod_html() -> str:
 
 def photo_mounting_options_html() -> str:
     opts = [
-        ('1. Concealed steel rods (OPEN)', 'mount-opt1-steel-rods.jpg',
+        ('Option 1: Concealed steel rods', 'mount-opt1-steel-rods.jpg',
          'Real-life example photo of concealed steel wall bar with round rods sliding into solid wood shelf',
          f'Steel wall bar with 3 round rods hidden inside a {HIN(1.75)} to {HIN(2)} walnut plank (clean floating look).'),
-        ('2. Aluminum rail (OPEN)', 'mount-opt2-aluminum-rail.jpg',
+        ('Option 2: Aluminum rail', 'mount-opt2-aluminum-rail.jpg',
          'Real-life example photo of extruded aluminum rail inside routed back slot with bottom set screw',
          f'Interlocking aluminum rail recessed into a routed back slot ({HIN(1.25)} or {HIN(1.5)} walnut) with bottom set screws.'),
-        ('3. Cast brass brackets (OPEN)', 'mount-opt3-brass-brackets.jpg',
+        ('Option 3: Cast brass brackets', 'mount-opt3-brass-brackets.jpg',
          'Real-life example photo of solid cast brass under-shelf L-bracket mounted on wall',
          f'Two exposed solid cast brass L-brackets per shelf ({HIN(7.375)} leg down wall; {HIN(1.25)} to {HIN(1.5)} walnut).'),
     ]
@@ -271,7 +271,7 @@ def photo_mounting_options_html() -> str:
             '<figure class="photo-fig mount-card">'
             f'<div class="mount-hdr">{title}</div>'
             f'<img alt="{esc(alt)}" src="data:image/jpeg;base64,{b64}">'
-            f'<figcaption><strong>Real-life example:</strong> {cap}</figcaption>'
+            f'<figcaption>{cap}</figcaption>'
             '</figure>'
         )
     return '<div class="mount-grid">' + ''.join(cards) + '</div>'
@@ -421,45 +421,87 @@ def svg_open_wall_check() -> str:
     return g.render()
 
 
-def svg_pre_drywall_ready() -> str:
-    """Part 4 concise pre-close check diagram (zero invented 'new cover wall' box)."""
-    w, h = 440, 142
-    g = bp.Svg(w, h, 'svg-g-part4', 'Three quick checks on the south wall before hanging drywall')
-    g.text(10, 16, 'Three quick checks before drywall goes up', size=13.8, weight=700, fill=C['primary'])
+def svg_cut_and_level() -> str:
+    """Part 4 elevation for measuring installed window trim, 2-1/2 in. end gaps, and laser-leveling the 3 shelf bottoms."""
+    w, h = 440, 252
+    g = bp.Svg(w, h, 'svg-g-part4', 'Finished window wall showing 0 in. left corner, 24 in. corner cabinet, 2-1/2 in. gaps, installed window trim, and 3 shelf laser lines')
+    s = 4.25
+    x_lo, x_hi, z_lo, z_hi = 0.0, 76.0, 44.0, 88.0
+    ox, top = 14, 34
+    X = lambda x: ox + (x - x_lo) * s
+    Y = lambda z: top + (z_hi - z) * s
 
-    cards = [
-        (10, '1. Pie safe top', 'Foam rod + sealant', 'Side vents OPEN', C['open']),
-        (152, '2. Hardware zones', 'Left, Mid & Right', 'Blocked & recorded', C['lock']),
-        (294, '3. Wires & boxes', f'Outlets at {TIN(42)}', 'Nail plates in place', C['primary']),
-    ]
-    for x, t1, t2, t3, col in cards:
-        g.rect(x, 26, 136, 104, fill='#f8faf9', stroke=col, sw=1.4, rx=6)
-        g.text(x + 68, 52, t1, size=13.6, anchor='middle', weight=800, fill=col)
-        g.text(x + 68, 78, t2, size=13.4, anchor='middle', weight=700, fill=C['fg'])
-        g.text(x + 68, 102, t3, size=13.3, anchor='middle', fill=C['muted'], weight=700)
+    g.line(ox + 18, 12, ox + 4, 12, stroke=C['primary'], sw=1.6)
+    arrow_poly(g, ox + 2, 12, -1, 0, C['primary'], 4.5)
+    g.text(ox + 23, 16, f'Left corner (0{NB}in.)', size=13.4, weight=700, fill=C['primary'])
+    g.text(X(x_hi) - 24, 16, 'Toward window', size=13.4, weight=700, fill=C['primary'], anchor='end')
+    g.line(X(x_hi) - 20, 12, X(x_hi) - 6, 12, stroke=C['primary'], sw=1.6)
+    arrow_poly(g, X(x_hi) - 4, 12, 1, 0, C['primary'], 4.5)
+
+    g.rect(X(x_lo), Y(z_hi), (x_hi - x_lo) * s, (z_hi - z_lo) * s, fill=C['wall'], stroke=C['border'], sw=1.0)
+    g.line(X(0), Y(z_hi), X(0), Y(z_lo), stroke=C['open'], sw=2.4)
+    g.circle(X(0), Y(z_lo), 3.8, fill=C['open'])
+
+    # Installed corner upper cabinet (0 to 24 in.)
+    g.rect(X(0), Y(z_hi), 24 * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.text(X(12), Y(73), 'Corner', size=13.4, anchor='middle', weight=700, halo=True)
+    g.text(X(12), Y(66.5), 'cabinet', size=13.4, anchor='middle', weight=700, halo=True)
+    g.text(X(12), Y(60), f'0–{TIN(24)}', size=13.2, anchor='middle', fill=C['muted'], weight=700, halo=True)
+
+    # Installed window trim (68-1/2 to 72-7/8 in.) + Window (72-7/8 to 76 in.)
+    ce0 = D['casing_edge'][0]
+    wx0 = D['win'][0]
+    g.rect(X(ce0), Y(z_hi), (wx0 - ce0) * s, (z_hi - D['sill'] + 1) * s, fill='#f7f4ee', stroke=C['open'], sw=1.2)
+    g.text(X((ce0 + wx0) / 2) + 4, Y(70), 'Trim', size=13.2, anchor='middle', fill=C['open'], weight=800, rot=-90)
+    g.rect(X(wx0), Y(z_hi), (x_hi - wx0) * s, (z_hi - D['sill']) * s, fill='#eef5f8', stroke=C['fg'], sw=1.0)
+
+    # Three laser-level lines + walnut planks
+    sx0, sx1 = D['shelf_x']
+    for idx, b in enumerate(D['shelf_bottoms'], start=1):
+        g.line(X(24), Y(b), X(ce0), Y(b), stroke=C['lock'], sw=1.4, dash='4 3')
+        g.rect(X(sx0), Y(b + D['shelf_t']), (sx1 - sx0) * s, D['shelf_t'] * s, fill='#8a5a36', stroke='#3a2414', sw=1.1)
+        g.text(X(46.25), Y(b + D['shelf_t'] + 1.8), f'Shelf {idx} bottom: {TIN(b)}', size=13.2, anchor='middle', fill='#3a2414', weight=800, halo=True)
+        g.line(X(x_hi), Y(b), X(x_hi) + 6, Y(b), stroke=C['lock'], sw=1.0)
+        g.text(X(x_hi) + 9, Y(b) + 4.5, TIN(b), size=13.2, fill=C['lock'], weight=800)
+
+    # Clear 2-1/2 in. gap ticks on both ends
+    for gx0, gx1 in ((24.0, sx0), (sx1, ce0)):
+        g.line(X(gx0), Y(54.0), X(gx0), Y(z_lo + 1.0), stroke='#5b3a23', sw=1.0, dash='2 2')
+        g.line(X(gx1), Y(54.0), X(gx1), Y(z_lo + 1.0), stroke='#5b3a23', sw=1.0, dash='2 2')
+    g.text(X(24.0) - 3, Y(47.5), f'{TIN(2.5)} gap', size=13.2, anchor='end', fill='#5b3a23', weight=800, halo=True)
+    g.text(X(66.0) - 3, Y(47.5), f'{TIN(2.5)} gap', size=13.2, anchor='end', fill='#5b3a23', weight=800, halo=True)
+
+    g.text(X(0) + 4, Y(z_lo) + 18, f'0{NB}in. left corner', size=13.2, fill=C['open'], weight=800)
+    g.hdim(X(sx0), X(sx1), Y(z_lo) + 9, f'Cut length: {fr(39.5)} to {TIN(40)}', size=13.2, below=True)
     return g.render()
 
 
-def svg_three_mountings() -> str:
-    """Part 5 compact top-down / face-on gap bar showing left corner -> 24 in. cabinet -> 2-1/2 in. gap -> shelf -> 2-1/2 in. gap -> window trim."""
-    w, h = 440, 88
-    g = bp.Svg(w, h, 'svg-g-part5', 'Shelf cut span from 0 in. left corner showing 2-1/2 in. clear gaps at both corner cabinet and window trim')
-    g.text(8, 15, f'Measure after window trim is in: {TIN(2.5)} gap on both sides', size=13.5, weight=800, fill=C['primary'])
-    s = 5.35
-    ox = 12
-    X = lambda x: ox + x * s
-    g.rect(X(0), 25, 24 * s, 27, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
-    g.text(X(12), 43, f'Cabinet (0–{TIN(24)})', size=13.4, anchor='middle', weight=700)
-    g.rect(X(26.5), 30, (66.0 - 26.5) * s, 17, fill='#8a5a36', stroke='#3a2414', sw=1.1)
-    g.text(X(46.25), 43, f'Shelf: {fr(39.5)} to {TIN(40)}', size=13.4, anchor='middle', fill='#ffffff', weight=800)
-    g.rect(X(68.5), 25, 7.5 * s, 27, fill='#f7f4ee', stroke=C['open'], sw=1.2, dash='4 2')
-    g.text(X(72.25), 43, 'Trim', size=13.4, anchor='middle', fill=C['open'], weight=800)
-    g.circle(X(0), 68, 3.6, fill=C['open'])
-    g.text(X(0) + 6, 72, f'0{NB}in. left corner', size=13.4, fill=C['open'], weight=800)
-    g.line(X(25.25), 48, X(25.25), 62, stroke='#5b3a23', sw=1.1, dash='2 2')
-    g.text(X(25.25) + 4, 78, f'{TIN(2.5)} gap', size=13.4, anchor='start', fill='#5b3a23', weight=800)
-    g.line(X(67.25), 48, X(67.25), 62, stroke='#5b3a23', sw=1.1, dash='2 2')
-    g.text(X(67.25), 78, f'{TIN(2.5)} gap', size=13.4, anchor='middle', fill='#5b3a23', weight=800)
+def svg_three_mountings_side() -> str:
+    """Part 5 (Step 14) compact side-section comparison of the 3 mounting options."""
+    w, h = 440, 86
+    g = bp.Svg(w, h, 'svg-g-part5', 'Side-view comparison of Option 1 hidden steel rods, Option 2 aluminum rail in back slot, and Option 3 cast brass bracket')
+    panels = [
+        (4, 'Option 1: hidden rod', 1.75, 'rods'),
+        (150, 'Option 2: back slot', 1.5, 'rail'),
+        (296, 'Option 3: brass leg', 1.375, 'brass'),
+    ]
+    s = 4.6
+    for px, title, th, kind in panels:
+        g.rect(px, 4, 140, 78, fill='#fbfcfb', stroke=C['border'], sw=1.0, rx=5)
+        g.text(px + 8, 19, title, size=13.2, weight=800, fill=C['primary'])
+        ox = px + 34
+        Y = lambda z: 26 + (9.5 - z) * s
+        X = lambda d: ox + d * s
+        g.rect(X(-2.0), Y(9.2), 1.5 * s, 5.2 * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=0.9)
+        g.rect(X(-0.5), Y(9.5), 0.5 * s, 10.5 * s, fill='#f4f5f3', stroke=C['fg'], sw=0.9)
+        zb = 6.6
+        g.rect(X(0), Y(zb + th), 11.0 * s, th * s, fill='#8a5a36', stroke='#3a2414', sw=0.9)
+        if kind == 'rods':
+            g.line(X(0), Y(zb + th / 2), X(6.0), Y(zb + th / 2), stroke='#1d2326', sw=2.1)
+        elif kind == 'rail':
+            g.rect(X(0), Y(zb + th / 2 + 0.35), 2.8 * s, 0.7 * s, fill='#b9c1c4', stroke='#555555', sw=0.9)
+        else:
+            g.poly([(X(0), Y(zb)), (X(9.875), Y(zb)), (X(0), Y(zb - D['m3_leg']))], fill='#d8b25a', stroke='#8c6a1e', sw=0.9)
     return g.render()
 
 
@@ -625,7 +667,7 @@ html, body {{
   margin-bottom: 6px;
 }}
 .mount-card img {{
-  height: 112px;
+  height: 102px;
   width: 100%;
   object-fit: cover;
 }}
@@ -636,6 +678,21 @@ html, body {{
   background: var(--surface);
   padding: 3px 6px;
   border-bottom: 1px solid var(--border);
+}}
+.step-card.one-line {{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+}}
+.sum-list {{
+  margin: 2px 0 0;
+  padding-left: 17px;
+}}
+.sum-list li {{
+  font-size: 9.0pt;
+  line-height: 1.23;
+  margin-bottom: 1.5px;
 }}
 .ht-split {{
   display: grid;
@@ -867,16 +924,17 @@ table.shop th {{
 """
 
 
-def step_card(num: str, title: str, do_html: str, meas: list[str], with_what: str,
+def step_card(num: str, title: str, do_html: str, meas: list[str], with_what: str | None,
               watch_out: str | None, check_html: str, fig_svg: str | None = None,
               extra_html: str = '', photo_html_box: str | None = None) -> str:
     m_html = ('<ul class="m">' + ''.join(f'<li>{m}</li>' for m in meas) + '</ul>') if meas else ''
+    w_html = f'<p class="step-line"><strong>With what:</strong> {with_what}</p>' if with_what else ''
     tip_html = f'<div class="tip-line"><strong>Watch out:</strong> {watch_out}</div>' if watch_out else ''
     body = (
         f'<div class="step-top"><span class="step-num">{esc(num)}</span><h2>{title}</h2></div>'
         f'<p class="step-line"><strong>Do:</strong> {do_html}</p>'
         f'{m_html}{extra_html}'
-        f'<p class="step-line"><strong>With what:</strong> {with_what}</p>'
+        f'{w_html}'
         f'{tip_html}'
         f'<div class="chk-line"><strong>Check:</strong> {check_html}</div>'
     )
@@ -885,6 +943,25 @@ def step_card(num: str, title: str, do_html: str, meas: list[str], with_what: st
     if photo_html_box:
         return f'<article class="step-card with-photo">{photo_html_box}<div>{body}</div></article>'
     return f'<article class="step-card">{body}</article>'
+
+
+def step_summary_card(num: str, title: str, bullets: list[str]) -> str:
+    b_html = '<ul class="sum-list">' + ''.join(f'<li>{b}</li>' for b in bullets) + '</ul>'
+    return (
+        '<article class="step-card">'
+        f'<div class="step-top"><span class="step-num">{esc(num)}</span><h2>{title}</h2></div>'
+        f'{b_html}'
+        '</article>'
+    )
+
+
+def step_oneline_card(num: str, text_html: str) -> str:
+    return (
+        '<article class="step-card one-line">'
+        f'<span class="step-num">{esc(num)}</span>'
+        f'<span class="step-line" style="margin:0">{text_html}</span>'
+        '</article>'
+    )
 
 
 def sheet_wrap(sid: str, kicker: str, title: str, sub: str, body: str, pg: int, total_pg: int) -> str:
@@ -900,7 +977,7 @@ def sheet_wrap(sid: str, kicker: str, title: str, sub: str, body: str, pg: int, 
         f'{body}'
         '</div>'
         '<div class="ftr">'
-        f'<span><strong>{esc(ADDRESS)}</strong> · Kitchen South Wall · Staged Guided Plan R1 ({esc(ISSUE_DATE)})</span>'
+        f'<span><strong>{esc(ADDRESS)}</strong> · Kitchen South Wall · Guided Plan R1 ({esc(ISSUE_DATE)})</span>'
         f'<span><strong>Page {pg} of {total_pg}</strong></span>'
         '</div>'
         '</section>'
@@ -917,7 +994,7 @@ def build_guided_html() -> str:
         '<h2>Highlights</h2>'
         '<ul>'
         f'<li><strong>3 walnut shelves:</strong> bottoms at {HIN(54)}, {HIN(68.25)}, and {HIN(82.5)} above the finished floor; drawn {HIN(11)} deep and {HIN(1.75)} thick (depth and thickness open with mounting).</li>'
-        '<li><strong>3 open mounting options (owner chooses later):</strong> concealed steel rods, aluminum interlocking rail, or exposed cast brass brackets.</li>'
+        '<li><strong>3 mounting options (open owner decision):</strong> concealed steel rods, aluminum interlocking rail, or exposed cast brass brackets.</li>'
         f'<li><strong>{HIN(2.5)} gap on either side:</strong> {HIN(2.5)} clear from the {HIN(24)} corner upper cabinet and {HIN(2.5)} clear from the window trim.</li>'
         '<li><strong>Seal the pie safe top gap first:</strong> push flexible foam backer rod into the small top gap and seal against rain before blocking and drywall go in (leave side vents open so moisture can escape).</li>'
         '</ul>'
@@ -1047,7 +1124,7 @@ def build_guided_html() -> str:
         + '</div>'
     )
 
-    # ---- PART 3 (Page 4): Open-wall check (Steps 7 to 9) ----
+    # ---- PART 3 (Page 4): Open-wall check and close-in (Steps 7 to 11) ----
     p3_body = (
         f'<div class="svg-box lead-svg">{svg_open_wall_check()}</div>'
         + step_card(
@@ -1074,51 +1151,30 @@ def build_guided_html() -> str:
             None,
             'Open-wall measurements from Steps 7 and 8 are saved before drywall goes up.',
         )
+        + step_summary_card(
+            'Step 10', 'Pre-drywall check',
+            [
+                'Pie safe top gap sealed with foam backer rod and sealant; three round left-side vents still open.',
+                'Left, Center, and Right hardware boxes blocked; open-wall notes saved.',
+                'Spaces behind blocks clear of wires, shallow stud holes plated, and sink-wall electrical ready.',
+            ],
+        )
+        + step_oneline_card('Step 11', f'<strong>Close {HIN(0.5)} drywall.</strong>')
     )
     part3 = (
-        '<div class="part-group" id="part-3" data-part="Part 3 · Open-wall check" data-target-screens="2.5" data-target-controls="10" data-target-words="500">'
-        + sheet_wrap('Part 3', 'Part 3 of 5 · Before hanging drywall',
-                     'Open-wall check',
-                     'Record installed block and stud positions while framing is open.',
+        '<div class="part-group" id="part-3" data-part="Part 3 · Open-wall check and close-in" data-target-screens="2.5" data-target-controls="10" data-target-words="500">'
+        + sheet_wrap('Part 3', 'Part 3 of 5 · Open-wall check and close-in',
+                     'Open-wall check and close-in',
+                     f'Record installed block and stud positions while framing is open, verify the three checkpoints, and close {HIN(0.5)} drywall.',
                      p3_body, 4, total_pg)
         + '</div>'
     )
 
-    # ---- PART 4 (Page 5): Close in (Steps 10 to 11) ----
+    # ---- PART 4 (Page 5): Mount shelves — measure, cut, and level (Steps 12 to 13) ----
     p4_body = (
-        f'<div class="svg-box lead-svg">{svg_pre_drywall_ready()}</div>'
-        + step_card(
-            'Step 10', 'Confirm pre-drywall checks are done',
-            'Confirm that the pie safe top gap has foam backer rod and sealant with its three round left-side vents still open (Part 1), hardware zones are blocked (Part 2), open-wall notes are saved (Part 3), and sink-wall electrical rough-in is ready.',
-            [],
-            'Saved open-wall notes from Part 3, flashlight.',
-            'Stop if the pie safe top gap is unsealed or any wire sits behind a blocking patch.',
-            'All pre-drywall items are confirmed complete.',
-        )
-        + step_card(
-            'Step 11', f'Close the wall with {HIN(0.5)} drywall and paint',
-            f'Hang, tape, finish, and paint the {HIN(0.5)} drywall across the south wall.',
-            [f'<strong>Drywall thickness:</strong> {HIN(0.5)}'],
-            f'{HIN(0.5)} drywall on site, standard drywall and painting tools.',
-            None,
-            'South wall is finished smooth and painted, ready for cabinets, counter, and window trim.',
-        )
-    )
-    part4 = (
-        '<div class="part-group" id="part-4" data-part="Part 4 · Close in" data-target-screens="2.5" data-target-controls="10" data-target-words="450">'
-        + sheet_wrap('Part 4', 'Part 4 of 5 · Drywall and paint',
-                     'Close in the south wall',
-                     'Close the wall normally once the pie safe top gap, hardware blocking, and open-wall check are done.',
-                     p4_body, 5, total_pg)
-        + '</div>'
-    )
-
-    # ---- PART 5 (Page 6): Shelves last (Steps 12 to 14) ----
-    p5_body = (
         '<div class="panel hold"><h2>Wait for finishes and the owner\'s mounting choice</h2>'
-        '<ul><li>Mount shelves only after the corner upper cabinet and crown, counter and <span class="nb">4\u00a0in.</span> stone backsplash lip, window trim, wall paint, and the owner\'s mounting choice are in place.</li></ul></div>'
-        + photo_mounting_options_html()
-        + f'<div class="svg-box part5-svg">{svg_three_mountings()}</div>'
+        f'<ul><li>Mount shelves only after the corner upper cabinet and crown, counter and {HIN(4)} stone backsplash lip, window trim, wall paint, and the owner\'s mounting choice are in place.</li></ul></div>'
+        f'<div class="svg-box lead-svg">{svg_cut_and_level()}</div>'
         + step_card(
             'Step 12', f'Measure installed window trim and cut walnut for {HIN(2.5)} gaps on both sides',
             f'Hook <span class="nb">0{NB}in.</span> in the left corner, measure right to the outer left edge of the installed window trim, and cut the three walnut planks to leave {HIN(2.5)} clear at both the corner cabinet and the window trim.',
@@ -1143,24 +1199,52 @@ def build_guided_html() -> str:
             f'For thinner shelves ({HIN(1.25)} or {HIN(1.5)}), confirm with the owner whether bottom or top faces hold.',
             f'Shelf 1 bottom aligns with the {HIN(54)} corner cabinet bottom, and all three lines are level.',
         )
+    )
+    part4 = (
+        '<div class="part-group" id="part-4" data-part="Part 4 · Mount shelves: measure, cut, and level" data-target-screens="2.5" data-target-controls="10" data-target-words="500">'
+        + sheet_wrap('Part 4', 'Part 4 of 5 · Mount shelves',
+                     'Mount shelves: measure, cut, and level',
+                     f'Keep a {HIN(2.5)} gap at both the corner cabinet and the window trim, and project level lines for all three shelves.',
+                     p4_body, 5, total_pg)
+        + '</div>'
+    )
+
+    # ---- PART 5 (Page 6): Mount shelves — Step 14 hardware options and install ----
+    p5_body = (
+        '<div class="panel open"><h2>Open decision: the owner chooses one of these three mounting options</h2>'
+        '<ul><li>All three options attach into your Part 2 Left, Center, and Right blocking patches. Follow only the instructions below for the option the owner picks.</li></ul></div>'
+        + photo_mounting_options_html()
+        + f'<div class="svg-box part5-svg">{svg_three_mountings_side()}</div>'
         + step_card(
-            'Step 14', 'Fasten the owner\'s chosen hardware into studs and blocking patches',
-            'Using your Part 3 open-wall notes, drive screws into the studs and localized Left, Center, and Right blocking patches, then install and level all three shelves.',
-            [
-                f'<strong>Concealed steel bar span, from left corner:</strong> {HRNG(29.25, 63.25)}',
-                f'<strong>Aluminum wall rail cut length:</strong> {HRNG(34, 36)}',
-                f'<strong>Brass bracket lines, from left corner ({HIN(4)} off outlets):</strong> about {HIN(33)} and {HIN(59)}',
-            ],
-            'Drill, pilot bits, driver, level, owner\'s chosen hardware and structural screws.',
-            f'If brass brackets are chosen and the left outlet sits near {HIN(30)}, shift bracket or box to keep {HIN(4)} clearance.',
-            f'Every fastener bites solid wood, shelves sit level, and {HIN(2.5)} gaps match on both ends.',
+            'Step 14 · Option 1', 'Concealed steel rods',
+            f'Using your Part 3 open-wall notes, center each {HIN(34)} steel bar on your laser line, drive structural wood screws into studs and Left, Center, and Right blocking (rod tips level to {HIN(0.0625)} up), drill the three {HIN(0.5)} by {HIN(6)} back holes in the walnut plank, and slide it flush to the wall.',
+            [f'<strong>Steel bar span, from left corner:</strong> {HRNG(29.25, 63.25)}'],
+            None,
+            None,
+            f'All screws bite solid wood, plank pushes tight to wall with no rock, and {HIN(2.5)} end gaps match.',
+        )
+        + step_card(
+            'Step 14 · Option 2', 'Aluminum interlocking rail',
+            'Route the back slot along each walnut plank and screw the shelf channel inside it. Cut the aluminum wall rail, screw it level into studs and Left, Center, and Right blocking on your laser line, hang the shelf onto the wall rail, and tighten the bottom set screws from underneath.',
+            [f'<strong>Aluminum wall rail cut length:</strong> {HRNG(34, 36)}'],
+            None,
+            None,
+            f'Interlocking rails seat flush to wall, bottom set screws lock snug, and {HIN(2.5)} end gaps match.',
+        )
+        + step_card(
+            'Step 14 · Option 3', 'Cast brass brackets',
+            f'Mark two plumb bracket lines per shelf at least {HIN(4)} clear of the {HIN(42)} counter outlet boxes, pre-drill and drive solid brass wood screws through the {HIN(7.375)} wall legs into your Left and Right blocking patches, set the walnut plank with {HIN(2.5)} end gaps, and fasten up into the plank.',
+            [f'<strong>Brass bracket lines, from left corner:</strong> about {HIN(33)} and {HIN(59)}'],
+            None,
+            f'If the left outlet sits near {HIN(30)}, shift the bracket or box to keep {HIN(4)} clearance.',
+            f'Both brass legs sit plumb, all brass screws bite solid wood, and {HIN(2.5)} end gaps match.',
         )
     )
     part5 = (
-        '<div class="part-group" id="part-5" data-part="Part 5 · Shelves last" data-target-screens="2.5" data-target-controls="10" data-target-words="650">'
-        + sheet_wrap('Part 5', 'Part 5 of 5 · Final trim stage',
-                     'Shelves last',
-                     f'Keep a {HIN(2.5)} gap at both the corner cabinet and the window trim; mount once the owner picks hardware.',
+        '<div class="part-group" id="part-5" data-part="Part 5 · Mount shelves: Step 14 hardware options" data-target-screens="2.5" data-target-controls="10" data-target-words="650">'
+        + sheet_wrap('Part 5', 'Part 5 of 5 · Mount shelves · Step 14',
+                     'Mount shelves: Step 14 hardware options',
+                     'Three options under consideration — follow the instructions for whichever option the owner chooses.',
                      p5_body, 6, total_pg)
         + '</div>'
     )
@@ -1172,7 +1256,7 @@ def build_guided_html() -> str:
         '<ul>'
         '<li>Use solid wood scraps and screws already on site for the hardware blocking patches — nothing to buy for blocking lumber.</li>'
         '<li>Check site stock for backer rod, exterior polyurethane sealant, and steel nail plates before buying.</li>'
-        '<li>Hold walnut plank and bracket purchases until the owner chooses the mounting option, depth, and thickness.</li>'
+        '<li>Walnut planks and mounting brackets are an open owner decision — hold purchases until the mounting option, depth, and thickness are chosen.</li>'
         '</ul>'
         '</div>'
         '<table class="shop">'
@@ -1181,17 +1265,17 @@ def build_guided_html() -> str:
         '<tr><td>Part 1 · Pie safe</td><td>Polyurethane sealant</td><td>Exterior-grade polyurethane cartridge run over the backer rod (never spray foam alone)</td></tr>'
         '<tr><td>Part 2 · Blocking</td><td>Wood blocking</td><td>Use solid wood scraps already on site at Left, Center, and Right hardware zones (nothing to buy)</td></tr>'
         f'<tr><td>Part 2 · Blocking</td><td>Screws &amp; steel nail plates</td><td>Structural wood screws from site stock; {HIN(0.0625)} steel nail plates for stud holes within {HIN(1.25)} of face</td></tr>'
-        f'<tr><td>Part 4 · Close in</td><td>Drywall and finish</td><td>{HIN(0.5)} drywall sheets (on site), screws, joint tape, compound, primer, and paint</td></tr>'
-        f'<tr><td>Part 5 · Shelves</td><td>Walnut planks (3, OPEN)</td><td>Solid American black walnut, matte clear waterborne or hardwax-oil finish; about {HRNG(39.5, 40)} long ({HIN(2.5)} gap each side); depth ({HIN(11)} drawn) and thickness ({HRNG(1.25, 2)}) open</td></tr>'
+        f'<tr><td>Part 3 · Close in</td><td>Drywall and finish</td><td>{HIN(0.5)} drywall sheets (on site), screws, joint tape, compound, primer, and paint</td></tr>'
+        f'<tr><td>Part 4 · Mount shelves</td><td>Walnut planks (3)</td><td>Solid American black walnut, matte clear waterborne or hardwax-oil finish; about {HRNG(39.5, 40)} long ({HIN(2.5)} gap each side); depth ({HIN(11)} drawn) and thickness ({HRNG(1.25, 2)}) follow mounting choice</td></tr>'
         '</table>'
         '<div class="panel open">'
-        '<h2>Candidate shelf-mounting hardware (all 3 options open — owner chooses later)</h2>'
+        '<h2>Candidate shelf-mounting hardware (open decision — owner chooses one option)</h2>'
         '</div>'
         '<table class="shop">'
-        '<tr><th>Open option</th><th>Candidate product and fasteners</th></tr>'
-        f'<tr><td><strong>1. Concealed steel rods</strong><br>(OPEN)</td><td>Shelfology Aksel HD, {HIN(34)} concealed steel floating bracket, item SHF160856 (three {HIN(0.5)} by {HIN(6)} rods), three total; at least six <span class="nb">#12 x 2\u20111/2{NB}in.</span> pan or truss-head structural wood screws per bar into studs and blocking.</td></tr>'
-        f'<tr><td><strong>2. Aluminum rail</strong><br>(OPEN)</td><td>Hovr Classic ({HIN(1.5)} shelf) or Hovr Slim ({HIN(1.25)} shelf) interlocking aluminum bracket system, three sets cut to {HRNG(34, 36)} in routed back slot; fasten per maker\'s instructions.</td></tr>'
-        f'<tr><td><strong>3. Cast brass brackets</strong><br>(OPEN)</td><td>Solid cast aged/antique brass L-brackets, about {HIN(9.875)} deep by {HIN(7.375)} high, six total (two per shelf); such as House of Antique Hardware or Rejuvenation {HIN(10)} solid brass, with <span class="nb">#10</span> or <span class="nb">#12</span> brass wood screws.</td></tr>'
+        '<tr><th>Option</th><th>Candidate product and fasteners</th></tr>'
+        f'<tr><td><strong>1. Concealed steel rods</strong></td><td>Shelfology Aksel HD, {HIN(34)} concealed steel floating bracket, item SHF160856 (three {HIN(0.5)} by {HIN(6)} rods), three total; at least six <span class="nb">#12 x 2\u20111/2{NB}in.</span> pan or truss-head structural wood screws per bar into studs and blocking.</td></tr>'
+        f'<tr><td><strong>2. Aluminum rail</strong></td><td>Hovr Classic ({HIN(1.5)} shelf) or Hovr Slim ({HIN(1.25)} shelf) interlocking aluminum bracket system, three sets cut to {HRNG(34, 36)} in routed back slot; fasten per maker\'s instructions.</td></tr>'
+        f'<tr><td><strong>3. Cast brass brackets</strong></td><td>Solid cast aged/antique brass L-brackets, about {HIN(9.875)} deep by {HIN(7.375)} high, six total (two per shelf); such as House of Antique Hardware or Rejuvenation {HIN(10)} solid brass, with <span class="nb">#10</span> or <span class="nb">#12</span> brass wood screws.</td></tr>'
         '</table>'
     )
     shop = (
@@ -1203,7 +1287,7 @@ def build_guided_html() -> str:
         + '</div>'
     )
 
-    doc_title = 'Unit 4 — Kitchen South Wall: Walnut Shelves and Hardware Blocking (Guided Plan, Rev R1, EN, staged)'
+    doc_title = 'Unit 4 — Kitchen South Wall: Walnut Shelves and Hardware Blocking (Guided Plan, Rev R1, EN)'
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'

@@ -36,7 +36,7 @@ CHROME = (os.environ.get('CHROME') or next((c for c in ['/Applications/Google Ch
 
 FONT = "'DejaVu Sans','IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif"
 ADDRESS = '1231 11th Ave, Unit 4'
-ISSUE_DATE = '16 Dec 2026'
+ISSUE_DATE = '17 Dec 2026'
 
 C = dict(
     fg='#1d2326',
@@ -280,7 +280,7 @@ def title_block(sid: str, title: str, sub: str, hold: str, scale_note: str,
         f'<div class="tb-sub small">{esc(sub)}</div>'
         '</div>'
         '<div class="tb-cell tb-status">'
-        '<div class="tb-st small">Staged Builder Plan · EN · DRAFT</div>'
+        '<div class="tb-st small">Builder Plan · EN</div>'
         '<div class="small">From the subfloor: add about 3/4\u00a0in.</div>'
         f'<div class="tb-hold small">{esc(hold)}</div>'
         '</div>'
@@ -939,7 +939,7 @@ def build_sheets() -> str:
          'No cable behind blocking', 'About 2 in. per ft on paper', 'KS', ['kitchen']),
         ('Sheet 5', 'Pie safe: seal the top gap first', 'Foam backer rod first, then sealant; side vents open',
          'Seal top gap; side vents stay open', 'Photo and diagram', 'KS', ['kitchen']),
-        ('Sheet 6', 'Owner choice: shelf mounting', 'Three open options; localized blocking supports all three',
+        ('Sheet 6', 'Mount shelves: hardware options', 'Open owner decision among three options; blocking supports all three',
          'Open until the owner chooses', 'Equal scale (1-1/2 in. per ft)', None, ['kitchen']),
         ('Sheet 7', 'Materials, tolerances and open items', 'Takeoff, rules, and items to measure or decide',
          'Verify site stock and spans', 'Schedule and list', None, ['kitchen']),
@@ -954,11 +954,11 @@ def build_sheets() -> str:
     B.append(
         '<div class="grid-2"><div class="col">'
         '<h1>Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan</h1>'
-        f'<p class="small">Staged English Builder Plan, Rev R1, {ISSUE_DATE} · Solid American black walnut, matte clear finish.</p>'
+        f'<p class="small">English Builder Plan, Rev R1, {ISSUE_DATE} · Solid American black walnut, matte clear finish.</p>'
         '<div class="box lock"><div class="box-t">Highlights</div>'
         + ml(
             f'<strong>3 shelves:</strong> bottoms settled at {IN(54)}, {IN(68.25)} and {IN(82.5)} AFF; drawn {IN(11)} deep and {IN(1.75)} thick (depth and thickness open with mounting).',
-            '<strong>3 open mounting options (owner chooses later):</strong> concealed steel rods, aluminium interlocking rail, or exposed cast brass brackets.',
+            '<strong>3 mounting options (open owner decision):</strong> concealed steel rods, aluminium interlocking rail, or exposed cast brass brackets.',
             f'<strong>{IN(2.5)} gap on either side:</strong> {IN(2.5)} clear from the {IN(24)} SE corner upper cabinet and {IN(2.5)} clear from the window casing.',
             '<strong>Pie safe top gap sealed first:</strong> push foam backer rod into the small top gap and seal against rain before blocking and drywall go in (side vents stay open so moisture can escape).',
         ) + '</div>'
@@ -968,7 +968,7 @@ def build_sheets() -> str:
         '<li><strong>Block only the hardware mounting zones (Sheet 3):</strong> use wood scraps on site in the Left, Mid and Right hardware zones where no stud already sits.</li>'
         '<li><strong>Open-wall check (Sheet 4):</strong> write down installed block and stud positions from the SE corner and bare subfloor (tape photo requested, never a hold).</li>'
         f'<li><strong>Close in</strong> with 1/2{NB}in. drywall once rough-in checks are done.</li>'
-        f'<li><strong>Shelves last (Sheet 6):</strong> mount after the corner upper + crown, counter + 4{NB}in. stone upstand, and window casing, keeping a {IN(2.5)} gap on both sides.</li>'
+        f'<li><strong>Mount shelves (Sheet 6):</strong> mount after the corner upper + crown, counter + 4{NB}in. stone upstand, and window casing, keeping a {IN(2.5)} gap on both sides.</li>'
         '</ol>'
         '<div class="box hold"><div class="box-t">Holds</div>'
         '<div class="note">Do not install blocking or drywall over the pie safe until its top gap is sealed against rain.</div>'
@@ -1074,29 +1074,29 @@ def build_sheets() -> str:
     # ---- Sheet 6 ----
     B.append(
         '<div class="body">'
-        '<p class="small"><strong>Open: the owner chooses later.</strong> Real-life example photos and side sections for the three open mounting options (none selected yet; localized blocking on Sheet 3 supports all three).</p>'
+        '<p class="small"><strong>Open decision (owner chooses later):</strong> Choose one of the three mounting options below; localized blocking on Sheet 3 supports all three.</p>'
         '<div class="grid-3">'
-        f'<div class="opt"><h3>Option 1: Concealed steel rods (OPEN)</h3>{mount_option_photo_html("M1")}{svg_option("M1")}'
+        f'<div class="opt"><h3>Option 1: Concealed steel rods</h3>{mount_option_photo_html("M1")}{svg_option("M1")}'
         + ml(f'Steel wall bar: {IN(34)} ({RNG(29.25, 63.25)} from left corner)',
              f'Three hidden rods: {IN(0.5)} dia. by {IN(6)} into shelf',
              f'Shelf thickness: {RNG(1.75, 2)} walnut (can add slim brass front rail)',
              'Load: 80–100 lb/rod (240+ lb/shelf); clear of 42 in. outlets') +
         '</div>'
-        f'<div class="opt"><h3>Option 2: Aluminium rail (OPEN)</h3>{mount_option_photo_html("M2")}{svg_option("M2")}'
+        f'<div class="opt"><h3>Option 2: Aluminium rail</h3>{mount_option_photo_html("M2")}{svg_option("M2")}'
         + ml(f'Interlocking rail length: {RNG(34, 36)} in routed back dado',
              f'Shelf thickness: {IN(1.5)} or {IN(1.25)} walnut + bottom set screws',
              'Attachment: studs + Left, Center & Right patches',
              'Load: up to 300 lb (confirm bottom vs top height datum)') +
         '</div>'
-        f'<div class="opt"><h3>Option 3: Cast brass brackets (OPEN)</h3>{mount_option_photo_html("M3")}{svg_option("M3")}'
+        f'<div class="opt"><h3>Option 3: Cast brass brackets</h3>{mount_option_photo_html("M3")}{svg_option("M3")}'
         + ml(f'Two exposed cast brass L-brackets/shelf: {IN(9.875)} deep x {IN(7.375)} leg',
              f'Bracket lines from left corner: about {IN(33)} and {IN(59)}',
              f'Shelf thickness: {RNG(1.25, 1.5)} walnut (6 brackets total)',
              f'Outlets: keep {IN(4)}+ from {IN(42)} boxes (shift ~{IN(30)} box or bracket)') +
         '</div>'
         '</div>'
-        '<h2>Candidate hardware for the three open options</h2>'
-        '<table class="compact"><tr><th>Open option</th><th>Candidate product</th></tr>'
+        '<h2>Candidate hardware for the three options</h2>'
+        '<table class="compact"><tr><th>Option</th><th>Candidate product</th></tr>'
         f'<tr><td>Concealed steel rods</td><td>Shelfology Aksel HD, {IN(34)}, concealed steel floating bracket, SHF160856</td></tr>'
         f'<tr><td>Aluminium rail</td><td>Hovr Classic (for {IN(1.5)} shelf) or Hovr Slim (for {IN(1.25)} shelf), 6063-T6 aluminium bracket system</td></tr>'
         f'<tr><td>Cast brass brackets</td><td>Solid cast aged/antique brass L-bracket, about {IN(9.875)} deep by {IN(7.375)} high (6 total); e.g. House of Antique Hardware or Rejuvenation {IN(10)} solid brass</td></tr></table>'
@@ -1105,9 +1105,9 @@ def build_sheets() -> str:
     )
     # ---- Sheet 7 ----
     items = [
-        ('Shelf mounting: concealed steel rods, aluminium rail or cast brass brackets', 'Owner, later', 'Shelves (step 5)'),
-        (f'Shelf depth ({IN(11)} drawn, {RNG(10.75, 11.25)} S4S, or {IN(10)}) and thickness', 'Owner, with mounting', 'Shelves (step 5)'),
-        (f'Thinner shelves: hold {IN(54)}/{IN(68.25)}/{IN(82.5)} bottom faces (recommended) or top faces', 'Owner, with mounting', 'Shelves (step 5)'),
+        ('Shelf mounting: concealed steel rods, aluminium rail or cast brass brackets', 'Owner, later', 'Mount shelves'),
+        (f'Shelf depth ({IN(11)} drawn, {RNG(10.75, 11.25)} S4S, or {IN(10)}) and thickness', 'Owner, with mounting', 'Mount shelves'),
+        (f'Thinner shelves: hold {IN(54)}/{IN(68.25)}/{IN(82.5)} bottom faces (recommended) or top faces', 'Owner, with mounting', 'Mount shelves'),
         ('Pie safe top gap: foam backer rod diameter, window-base moisture check, sealant product pick', 'Crew / site lead', 'Step 1'),
         (f'Floor build-up above bare subfloor, estimated about {IN(0.75)}', 'Crew, measure scrap', 'Step 2'),
         (f'Stud centres ({RNG(26, 66)}) and pipe position/top near {IN(20)} from SE corner', 'Crew, open wall', 'Steps 2–3'),
@@ -1146,7 +1146,7 @@ def build_sheets() -> str:
     for idx, ((sid, title, sub_, hold, scale_note, face_key, rooms), body_html) in enumerate(zip(sheets_meta, B), start=1):
         tb_html = title_block(sid, title, sub_, hold, scale_note, idx, total_pg, face_key, rooms)
         sections.append(f'<section class="sheet slide" data-sid="{esc(sid)}" data-title="{esc(title)}">\n{body_html}\n{tb_html}\n</section>')
-    doc_title = 'Unit 4 — Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan (Builder Plan, Rev R1, EN, staged)'
+    doc_title = 'Unit 4 — Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan (Builder Plan, Rev R1, EN)'
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<title>{esc(doc_title)}</title>\n<style>{CSS}{SHEETS_CSS}</style>\n</head>\n'
             '<body data-page-fill="natural">\n<main id="out">\n' + '\n'.join(sections) + '\n</main>\n</body>\n</html>\n')
