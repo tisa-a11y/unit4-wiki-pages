@@ -1,11 +1,11 @@
-# Kitchen wainscot, 4" MDF ceiling crown and whole-unit trim rollup: save point
+# Kitchen Board-and-Batten Wainscot & 4" Primed MDF Ceiling Crown Builder Plan: Save Point
 
-Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
+English Builder Plan (Kitchen-only). 9 Letter-landscape sheets, `Sheet 1` to `Sheet 9`.
 
-## Status (17 Dec 2026 — `2026-12-17T09:26:00Z`)
+## Status (17 Dec 2026 — `2026-12-17T10:32:00Z`)
 
 - **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Guided Plan and no Spanish (`_ES`) in this pass.
-- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and updated 17 Dec from `49e08f7` by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) per root's 17 Dec page-read handoff (`03 Audits/2026-12-17_Root_Kitchen-Wainscot-and-Crown_Draft-Fixes_Handoff-to-Antigravity.md`) and Tisa's 17 Dec range-wall decisions (`[RUL-20261217-03..08]`, `[RUL-20261217-12..14]`).
+- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/cleaned 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–02:12 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **simple Kitchen-only material & stick takeoff**, and **spacious, code-free human readability**.
 - Guided Plan and Spanish (`_ES`) wait for Tisa's Builder Plan review and publish go (`plan-producer` §1 rule 6).
 
 ## Owner decisions
@@ -39,22 +39,31 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
   - Unassigned `1/4"` across the `66-1/4"` West range wall (`18" + 30" + 18" = 66"` in `kitchen/SPEC.md`), and whether `Cloé Crème` tile stops at `117-1/2"` AFF inside the `9-5/8"` hood-crown gap or continues `4"` higher to `121-1/2"` AFF.
   - Group 1 (Living + Dining), Group 2 (Bedroom) and Group 3 (Hallway) store frame profiles, Group 4 (Bathroom) optional under-cap moulding, and whether `KW-01` and `KW-11` stay in this kitchen set or move to their own whole-unit trim plan.
 
+## Direct Owner Rulings Carried (`2026-12-17 01:26–02:12 PT`, Tisa Vo -> `ag-unit4-desktop-516c1cb5`)
+
+Logged verbatim in `to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`:
+1. **Kitchen-only scope (`02:07:09–02:09:36 PT`):** *"you're only supposed to be scoped to the kitchen"* · *"Yes, strip out whole unit map and make this kitchen only"*. Removed the whole-unit 5-group map and `Groups 1–4` rollup, renamed the output files to `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.{html,pdf}`, and excluded the out-of-scope West range-wall stone-ledge section (*"this has nothing to do with the waincoting so not your problem"*, `01:26:28 PT`), covering only the two `28-5/16"` range-wall `4"` ceiling crown runs flanking the `8-5/8"` hood shroud (`[RUL-20261217-25, -29]` also withdrew moving the right range counter outlet `W2-N` to the North wall).
+2. **3 open-wall wainscot sections + verified refrigerator backing (`02:08:42 PT`):** *"and there are only 3 sections of open wall that need the wainscoting, while i need you to verify whether the area behind the fridge needs it"*. Verified against `manuals/Haier-QJS15HYRFS-Installation-Manual.pdf` (`49-1000588 Rev. 1`, pp. 7–9, 20) & Spec Sheet (p. 2): Haier requires a **`2"` (`50 mm`) rear condenser air clearance** (`0"` sides, `0"` top). Behind the `28"` fridge (`54"`–`82"` north) and on the `14-1/2"` hallway pier (`82"`–`96-1/2"` north), install **no `36"` wainscot** (a `1-1/2"` cap at `36"` AFF would choke rear airflow or push the counter-depth fridge out); run **`9-1/2" × 3/4"` baseboard continuously (`42-1/2"`)** from the `18"` base cabinet side to the reused Hallway Edwardian casing, sitting cleanly inside the `2"` rear air gap (`1-1/4"` air space left) and cutting out of Stick 3.
+3. **Factory-primed MDF S4S boards approved for wainscot (`02:09:18 PT`):** *"i also specified to the gemini session that i'm totally okay with using cheaper mdf for this"*. Specified factory-primed MDF S4S boards (`1×3` battens, `1×4` top rail, `1×2` flat cap, `1×12` ripped to `9-1/2"` baseboard) alongside the `4"` primed MDF ceiling crown, with double shellac/urethane sealing on all raw cut and ripped edges and elastomeric paintable caulk along the floor joint (noting solid finger-jointed primed pine as a 1-for-1 substitute for the `3` floor baseboard sticks if preferred).
+4. **Simple Kitchen takeoff totals + Reused original Edwardian doorway casing details (`02:11:11 PT`):** *"i only needed the material and total for takeoff. ugh this is stupid. keep in mind that we are reusing the original edwardian casing, so addressing how two different profiles are supposed to meet should be addressed"*. Added enlarged `Detail 1` (same-wall plinth square-butt vs. thinner moulded edge `45°` eased chamfer at East Hallway opening) and `Detail 2` (inside-corner batten scribe + `1-1/2"` proud cap `45°` mitered self-return `1/8"` shy of casing at Southwest rear door) on `Sheet 7`, plus a clean 5-row Kitchen-only material & stick takeoff on `Sheet 9` (`4 × 16-ft` crown + `12 × 8-ft` boards = `16` sticks total).
+5. **Spacious, code-free human readability (`02:12:05–02:12:14 PT`):** *"The builder plan also has to be human readable. this means you have to format it so that it's cloean to read. right now it's messy and convoluted and full of messy numbers and codes"*. Stripped every shorthand code (`KW-..`, `C-1..C-6R`, `KD-1..KD-4`, `G1..G5`, `W2-N`, `N-LOW`, `W-NOOK`, `SW-ENTRY`, `REF-1`, `HD-1`), increased cell/card breathing room, and verified all 9 rendered pages visually at `1650 px`.
+
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `a605eb88cdc4859c834dd3f9ef5d3727dd999a2d45866ea340f407b818c93f7a` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages, `792 × 612 pt`) | `e8d0a13cb29755641af5e2ab537b61a41ac5ff90bd46aa9debf29b2482d3fddf` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `61f1cbfcdfbc69dedd877bc4046fe734f0dd9f246640d600db66af0de1f6c98a` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `032cdb61685c6bfa5b7f11ff088bdcceaae30722788cf2f15c666f160efab5d7` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (9 pages, `792 × 612 pt`) | `4032f774b2ede8ab241d53101e6945e1bb3c296d031070480b740dfc2629d3c0` |
+| `src/build_kitchen_wainscot_plan.py` | `1da246a44bb9316c31a0230ddb9d3d60579568cb9e6baecf90ee8336d32613a9` |
 
-As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
+As-authored (16 Dec to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
 ## How to change this plan
 
-Edit `src/build_kitchen_whole_unit_wainscot_plan.py`, then from the repo root:
+Edit `src/build_kitchen_wainscot_plan.py`, then from the repo root:
 
 ```
-PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_whole_unit_wainscot_plan.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_wainscot_plan.py
 python3 tools/check_print_sheets.py plans/trim-sheets/kitchen/*.html
 ```
 
@@ -357,3 +366,13 @@ Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-w
   - Split slash-joined multi-measurement table cells onto one measurement per line across `KW-02`, `KW-04`..`KW-07`, `KW-11`; cleared label/line touches on `KW-01`, `KW-02`, `KW-04` (`North bay 2` vs. `31-3/4"` rail and `N-LOW` box), `KW-05`, `KW-06`, `KW-08` (`KD-1`..`KD-4`), `KW-10`, and `KW-11`. All `12/12` rasterized pages verified visually clean.
 - **Next action (`2026-12-17T09:26:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for root check and Tisa's review. Do not merge until Tisa gives her publish go.
 - **09:26Z Hold Update (`put the ledge plan on hold until i get more info`):** Stamped the West range wall stone ledge (`KW-06`, plus cross-references on `KW-00`, `KW-02`, `KW-08`, `KW-09`, `KW-10`, `KW-11`) **`ON HOLD, pending owner`** and removed every printed ledge height (`0` occurrences of `43-3/4"`, `45"` ledge, `36"–45"`, `40-1/4"–45-3/4"`, or `9"` stone ledge across all 12 sheets), re-verified via `check_print_sheets.py` (`0` findings), embedded DOM audit (`0` findings), and print-size (`1650 px`) PNG inspection.
+
+
+## 17 Dec 2026 (`10:32Z`) Kitchen-Only Redesign, Fridge OEM Check & Edwardian Casing Pass (`ag-unit4-desktop-516c1cb5`)
+
+- Rebuilt as a spacious, code-free **9-sheet Kitchen-only Builder Plan** (`Sheet 1` to `Sheet 9`, `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.{html,pdf}` from `src/build_kitchen_wainscot_plan.py`) carrying all six direct owner directives from `2026-12-17 01:26–02:12 PT`.
+- **Verification checks passed:**
+  - `build_kitchen_wainscot_plan.py` embedded sheet audit: `9` sheets, min HTML `12px`, min SVG `11px`, `249` SVG labels, `external=none`, `banned=none` (including active regex bans on all cryptic codes and whole-unit tags), `DOM findings=0`: **PASS**.
+  - `python3 tools/check_print_sheets.py`: `0` findings: **PASS**.
+  - Visual print-size (`1650 px` wide) PNG inspection of all `9/9` PDF pages (`page_01.png`..`page_09.png`): zero text-to-line or text-to-box collisions, zero clipped title-block strings, generous whitespace, and clear visual hierarchy.
+- **Next action (`2026-12-17T10:32:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review and publish go.
