@@ -6327,10 +6327,15 @@ function show(key){
     const hostedWithPrefs = (hosted && hosted.indexOf("./wiki-docs/") === 0 && /\.html(?:[?#]|$)/i.test(hosted))
       ? (hosted + (hosted.indexOf("?") >= 0 ? "&" : "?") + "lang=" + encodeURIComponent(LANG === "ru" ? "ru" : (LANG === "es" ? "es" : "en")) + "&theme=" + encodeURIComponent(currentWikiTheme()))
       : hosted;
-    const driveBtn=(/^2026-/.test(id)||hosted)?'':'<a class="btn ghost" href="'+docUrl(d)+'" target="_blank" rel="noopener">'+esc(t("openInDrive"))+'</a>';
-    const hostedBtn=hostedWithPrefs?'<a class="btn ghost" href="'+esc(hostedWithPrefs)+'">'+esc(t("openFullPage"))+'</a>':'';
-    const frameSrc=hostedWithPrefs?hostedWithPrefs:('https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview');
-    const hintHtml=hosted?'':'<p class="hint" style="color:var(--muted);font-size:13px;margin-top:8px">'+esc(t("drivePreviewHint"))+'</p>';
+    const pdfUrl = PDF_BLOBS[id];
+    const localHtmlPath = (!hostedWithPrefs && d && typeof d.htmlPath === "string" && /\.html(?:[?#]|$)/i.test(d.htmlPath))
+      ? ("./" + d.htmlPath.replace(/^\.\//, ""))
+      : "";
+    const fullPageHref = hostedWithPrefs || localHtmlPath;
+    const driveBtn=(/^2026-/.test(id)||hosted||pdfUrl||localHtmlPath)?'':'<a class="btn ghost" href="'+docUrl(d)+'" target="_blank" rel="noopener">'+esc(t("openInDrive"))+'</a>';
+    const hostedBtn=fullPageHref?'<a class="btn ghost" href="'+esc(fullPageHref)+'">'+esc(t("openFullPage"))+'</a>':'';
+    const frameSrc=fullPageHref?fullPageHref:('https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview');
+    const hintHtml=(hosted||localHtmlPath)?'':'<p class="hint" style="color:var(--muted);font-size:13px;margin-top:8px">'+esc(t("drivePreviewHint"))+'</p>';
     window.__u4ActiveDocContext = {
       id: id,
       title: L.t,
@@ -6338,7 +6343,6 @@ function show(key){
       roomLabel: parent ? pageLabel(parent) : t("unitTitle"),
       targetPage: targetPage || 0
     };
-    const pdfUrl = PDF_BLOBS[id];
     const backLink = '<a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>';
     const viewerBar = '<div class="vbar">'+backLink+driveBtn+hostedBtn+'</div>';
     const pdfMenuTitle = (LANG === "es" ? d.menuTitleEs : LANG === "ru" ? d.menuTitleRu : d.menuTitleEn) || L.t;
