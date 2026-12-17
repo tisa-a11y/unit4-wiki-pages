@@ -132,7 +132,7 @@ def bedroom_page():
              prop_zones=[(34.8125, 38.8125, '4" gap'), (81.8125, 85.8125, '4" gap')]),
     ])
     corner = D.frame_corner('bed-corner', face_in=1.75)
-    outlet = D.outlet_band('bed-outlet', circuit_num='11')
+    outlet = D.outlet_band('bed-outlet', circuit_num='9')
     proj = D.projection_order('bed-proj', with_rail=True)
     leg = legend('bed-legend', outlets=('plate', 'exist', 'patch'))
 
@@ -178,14 +178,14 @@ def living_dining_page():
         UNIT, 'lr-key', (1.25, 0.72, 7.75, 5.72), 92,
         {
             'LN': dict(color=C['primary'], label='North wall (verify width)', label_at=(4.85, 1.76), dash='9 4'),
-            'LW': dict(color=C['primary'], label='West pocket wall', label_at=(2.58, 3.3), dash='9 4',
+            'LW': dict(color=C['primary'], label='West pocket wall', label_at=(2.70, 3.60), dash='9 4',
                        segments=[(0, lw['south_pier_in'] / lw_tot), ((lw['south_pier_in'] + lw['opening_in']) / lw_tot, 1)]),
             'LS': dict(color=C['primary'], label='South fireplace wall (taped)', label_at=(3.15, 4.82)),
         },
         'Living Room key plan', room_fill={'living': '#e8f1f5'},
         labels=[
-            dict(at=(4.5, 3.1), text='Living Room', size=14, weight=700),
-            dict(at=(4.5, 3.36), text=f'3 framed walls · {n_liv} frames · no chair rail', size=10.67, fill=C['muted']),
+            dict(at=(4.95, 2.68), text='Living Room', size=14, weight=700),
+            dict(at=(4.95, 2.94), text=f'3 framed walls · {n_liv} frames · no chair rail', size=10.67, fill=C['muted']),
             dict(at=(6.98, 3.28), text='East bay', size=11, weight=700, fill=C['muted'], rot=90),
             dict(at=(6.8, 3.28), text='paint only', size=10.67, fill=C['muted'], rot=90),
             dict(at=(fp_xm, 5.5), text='fireplace mantel · shelf width 65"', size=10.67, fill=C['fg'], italic=True),
@@ -202,15 +202,15 @@ def living_dining_page():
         UNIT, 'dr-key', (-2.55, 0.72, 3.25, 5.72), 92,
         {
             'DN': dict(color=C['primary'], label='North wall (verify width)', label_at=(0.52, 1.42), dash='9 4'),
-            'DE': dict(color=C['primary'], label='East pocket wall', label_at=(1.22, 3.3), dash='9 4',
+            'DE': dict(color=C['primary'], label='East pocket wall', label_at=(1.18, 3.60), dash='9 4',
                        segments=[(0, de['north_pier_in'] / de_tot), ((de['north_pier_in'] + de['opening_in']) / de_tot, 1)]),
             'DS': dict(color=C['primary'], label='South buffet wall (taped)', label_at=(-0.05, 4.84)),
-            'DW': dict(color=C['primary'], label='West Subpanel wall (hold)', label_at=(-0.92, 1.92), dash='9 4'),
+            'DW': dict(color=C['primary'], label='West Subpanel wall (hold)', label_at=(-0.66, 1.92), dash='9 4'),
         },
         'Dining Room key plan', room_fill={'dining': '#e8f1f5'},
         labels=[
-            dict(at=(-0.05, 2.86), text='Dining Room', size=14, weight=700),
-            dict(at=(-0.05, 3.12), text=f'4 framed walls · {n_din} frames · no chair rail', size=10.67, fill=C['muted']),
+            dict(at=(0.12, 2.38), text='Dining Room', size=14, weight=700),
+            dict(at=(0.12, 2.64), text=f'4 framed walls · {n_din} frames · no chair rail', size=10.67, fill=C['muted']),
             dict(at=(-0.05, 4.56), text='built-in 3-bay buffet · mantel width 76-1/4"', size=10.67, fill=C['primary'], italic=True),
             dict(at=(-1.82, sub_y + 0.04), text='Dining Subpanel', size=10.67, weight=700, fill=C['crimson'], anchor='start'),
             dict(at=(2.48, 3.1), text='Living Room (beyond east wall)', size=10.67, fill=C['muted'], italic=True, rot=90),
@@ -251,8 +251,8 @@ def living_dining_page():
     fig(D.overmantel('ld-overmantel'), 'Overmantel', 'fig-ld-overmantel')
     fig(D.subpanel_bay('ld-subpanel'), 'Dining Subpanel bay', 'fig-ld-subpanel')
     fig(D.pocket_pier('ld-pier'), 'Pocket pier', 'fig-ld-pier')
-    fig(D.device_rule('ld-device', circuit_num='11'), 'Living outlet rule', 'fig-ld-device')
-    fig(D.device_rule('dr-device', circuit_num='12'), 'Dining outlet rule', 'fig-dr-device')
+    fig(D.device_rule('ld-device', circuit_num='9'), 'Living outlet rule', 'fig-ld-device')
+    fig(D.device_rule('dr-device', circuit_num='10'), 'Dining outlet rule', 'fig-dr-device')
     fig(D.projection_order('ld-proj', with_rail=False), 'Projection check', 'fig-ld-proj')
     fig(legend('ld-legend', schematic=True, outlets=('plate', 'exist', 'patch')), 'Legend', 'fig-ld-legend')
 

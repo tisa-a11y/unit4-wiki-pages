@@ -208,12 +208,12 @@ def frame_corner(fid, face_in=1.75, open_lines=None):
             size=11, lead=17)
     y = 204
     y = g.note(rx, y, 'lock', 'LOCKED', ['Dry-fit four separate pieces per frame on the wall in', 'painter’s tape; never preassemble on a bench jig.'])
-    y = g.note(rx, y, 'rec', '', ['Stud nail length follows profile thickness (candidate table);', 'drive 23-ga angled pin pairs in lath at 6" to 8" O.C.'])
+    y = g.note(rx, y, 'rec', '', ['Stud nail length follows profile thickness (candidate table);', 'cross-pin mitre corners and pin lath in angled pairs.'])
     g.note(rx, y, 'rec', '', ['Recut any open mitre so wood meets tight before caulking.'])
     return g.render()
 
 
-def outlet_band(fid, base_top=9.5, frame_bottom=13.5, circuit_num='11'):
+def outlet_band(fid, base_top=9.5, frame_bottom=13.5, circuit_num='9'):
     """Outlet plate centred in the finished 4 in. gap above the baseboard."""
     s = 20.0
     w, h = 540, 412
@@ -288,7 +288,7 @@ def projection_order(fid, with_rail=True):
     return g.render()
 
 
-def device_rule(fid, circuit_num='11'):
+def device_rule(fid, circuit_num='9'):
     """Living/Dining outlets: horizontal-only plate in 4 in. gap or kept existing opening."""
     s = 8.2
     w, h = 740, 520
@@ -483,7 +483,7 @@ def pocket_pier(fid):
     nx = 500
     y = 58
     y = g.note(nx, y, 'hold', 'HOLD', ['No screws, no brads and no electrical boxes', 'anywhere over pocket-door cavities.'])
-    y = g.note(nx, y, 'rec', '', ['Fasten with 23-ga headless pins only, driven in', 'opposing angled pairs at 6" to 8" O.C.'])
+    y = g.note(nx, y, 'rec', '', ['Fasten with 23-ga headless pins only, driven in', 'opposing angled pairs (4" to 6" O.C. for 3/4" trim).'])
     y = g.note(nx, y, 'rec', '', ['Pin length at most trim plus plaster and lath', 'minus 1/8"; test on a scrap stack first.'])
     g.note(nx, y, 'rec', '', ['Roll both pocket doors open and shut before', 'and after pinning each pier.'])
     return g.render()

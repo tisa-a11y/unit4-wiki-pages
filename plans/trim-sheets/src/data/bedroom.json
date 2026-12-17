@@ -126,7 +126,7 @@
           "orient": "h",
           "note": "",
           "note_kind": "open",
-          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 9",
           "station_note": "14-1/16\" from 0 (open)",
           "access": {
             "faceplate_position": "not established",
@@ -144,7 +144,7 @@
           "note": "",
           "note_side": "left",
           "note_kind": "open",
-          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 9",
           "station_note": "108-1/16\" from 0 (open)",
           "access": {
             "faceplate_position": "not established",
@@ -227,7 +227,7 @@
         "{{lock|LOCKED}} Start layout at the closet-niche opening line (plumb string from west entry wall face); the closet niche stays plain drywall with one rod (keep closet ceiling open until temporary attic access prerequisites clear).",
         "{{lock|LOCKED}} Symmetrical three-bay layout about the wall centreline with a middle chair rail centred at 36 in. AFF and 4 in. reveals between bays.",
         "{{prop|OPEN}} Lower 2 (behind bed, drawn dashed): keep or leave plain wall behind the mattress.",
-        "{{lock|LOCKED}} West bedside and East bedside outlets are new horizontal openings centred in the 4 in. gap above the baseboard on shared Room Circuit 11."
+        "{{lock|LOCKED}} West bedside and East bedside outlets are new horizontal openings centred in the 4 in. gap above the baseboard on shared Room Circuit 9."
       ],
       "tags": [],
       "plain_name": "North headboard wall",
@@ -344,7 +344,7 @@
             2.0,
             8.5
           ],
-          "record": "existing baseboard opening taking new cable on shared Room Circuit 11",
+          "record": "existing baseboard opening taking new cable on shared Room Circuit 9",
           "label_dx": -9.0
         }
       ],
@@ -389,7 +389,7 @@
       "source_line": "Horizontal wall length awaits field tape from the east bay corner to the west entry corner; vertical datums are confirmed.",
       "sheet_notes": [
         "{{lock|LOCKED}} South wall carries three equal bays (Upper 1 to Upper 3 above Lower 1 to Lower 3) symmetrical about its centreline, divided by a continuous corner-to-corner chair rail centred at 36 in. AFF.",
-        "{{lock|LOCKED}} South baseboard outlet reuses the existing baseboard opening horizontally with new cable on shared Room Circuit 11; patch unused old plaster holes flush.",
+        "{{lock|LOCKED}} South baseboard outlet reuses the existing baseboard opening horizontally with new cable on shared Room Circuit 9; patch unused old plaster holes flush.",
         "{{unk|VERIFY}} This wall backs the Living Room north wall: locate studs, cables and pipes before driving finish nails or brads."
       ],
       "base_label": "Retained",

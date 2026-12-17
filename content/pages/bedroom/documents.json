@@ -2,7 +2,7 @@
   {
     "title": "Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf",
     "titleEn": "Bedroom Trim — Wall-by-Wall Guided Plan (Rev R4 · 4 Pages) · English",
-    "titleEs": "Molduras de Recámara — Guía Mural Pared por Pared (Rev R4 · 4 Páginas) · inglés",
+    "titleEs": "Molduras de Recámara — Guía de Molduras, Muro por Muro (Rev R4 · 4 Páginas) · inglés",
     "titleRu": "Молдинги (Спальня) — постенный план (Rev R4 · 4 стр.) · английский",
     "id": "u4-bedroom-trim-guided-plan-r4-en",
     "path": "plans/trim-sheets/bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf",
@@ -17,16 +17,16 @@
     "groupEs": "Planos guiados",
     "groupRu": "Пошаговые планы",
     "menuTitleEn": "Bedroom trim — Wall-by-Wall Guided Plan (R4)",
-    "menuTitleEs": "Molduras de Recámara — guía mural pared por pared (R4)",
+    "menuTitleEs": "Molduras de Recámara — guía de molduras, muro por muro (R4)",
     "menuTitleRu": "Молдинги (Спальня) — постенный план (R4)",
-    "menuNoteEn": "1 wall per page (4 pages) · exact 1:1 scale · 36\" middle chair rail, headboard, bay & closet",
-    "menuNoteEs": "1 muro por página (4 páginas) · escala 1:1 · guardasilla central a 36\", cabecera, mirador y clóset",
-    "menuNoteRu": "1 стена на стр. (4 стр.) · масштаб 1:1 · средний молдинг 36\", изголовье, эркер и ниша"
+    "menuNoteEn": "1 wall per page (4 pages) · 1/2\" = 1'-0\" print scale · 36\" middle chair rail, headboard, bay & closet",
+    "menuNoteEs": "1 muro por página (4 páginas) · escala 1/2\" = 1'-0\" · guardasilla central a 36\", cabecera, mirador y clóset",
+    "menuNoteRu": "1 стена на стр. (4 стр.) · масштаб 1/2\" = 1'-0\" · средний молдинг 36\", изголовье, эркер и ниша"
   },
   {
     "title": "Unit4-Bedroom-Trim-Guided-Plan_R4_ES.pdf",
     "titleEn": "Bedroom Trim — Wall-by-Wall Guided Plan (Rev R4 · 4 Pages) · Spanish",
-    "titleEs": "Molduras de Recámara — Guía Mural Pared por Pared (Rev R4 · 4 Páginas) · español",
+    "titleEs": "Molduras de Recámara — Guía de Molduras, Muro por Muro (Rev R4 · 4 Páginas) · español",
     "titleRu": "Молдинги (Спальня) — постенный план (Rev R4 · 4 стр.) · испанский",
     "id": "u4-bedroom-trim-guided-plan-r4-es",
     "path": "plans/trim-sheets/bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_ES.pdf",
@@ -41,11 +41,11 @@
     "groupEs": "Planos guiados",
     "groupRu": "Пошаговые планы",
     "menuTitleEn": "Bedroom trim — Wall-by-Wall Guided Plan (R4)",
-    "menuTitleEs": "Molduras de Recámara — guía mural pared por pared (R4)",
+    "menuTitleEs": "Molduras de Recámara — guía de molduras, muro por muro (R4)",
     "menuTitleRu": "Молдинги (Спальня) — постенный план (R4)",
-    "menuNoteEn": "1 wall per page (4 pages) · exact 1:1 scale · 36\" middle chair rail, headboard, bay & closet",
-    "menuNoteEs": "1 muro por página (4 páginas) · escala 1:1 · guardasilla central a 36\", cabecera, mirador y clóset",
-    "menuNoteRu": "1 стена на стр. (4 стр.) · масштаб 1:1 · средний молдинг 36\", изголовье, эркер и ниша"
+    "menuNoteEn": "1 wall per page (4 pages) · 1/2\" = 1'-0\" print scale · 36\" middle chair rail, headboard, bay & closet",
+    "menuNoteEs": "1 muro por página (4 páginas) · escala 1/2\" = 1'-0\" · guardasilla central a 36\", cabecera, mirador y clóset",
+    "menuNoteRu": "1 стена на стр. (4 стр.) · масштаб 1/2\" = 1'-0\" · средний молдинг 36\", изголовье, эркер и ниша"
   },
   {
     "title": "Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf",

@@ -44,11 +44,11 @@ def _make_entries(
         fname = f"{stem}_{rev}_{sfx}"
         if is_guided:
             title_en = f"{en_room} Trim — Wall-by-Wall Guided Plan (Rev {rev} · {pages} Pages) · {lang_en}"
-            title_es = f"Molduras de {es_room} — Guía Mural Pared por Pared (Rev {rev} · {pages} Páginas) · {lang_es}"
+            title_es = f"Molduras de {es_room} — Guía de Molduras, Muro por Muro (Rev {rev} · {pages} Páginas) · {lang_es}"
             title_ru = f"Молдинги ({ru_room}) — постенный план (Rev {rev} · {pages} стр.) · {lang_ru}"
             group_en, group_es, group_ru = "Guided Plans", "Planos guiados", "Пошаговые планы"
             menu_en = f"{en_room} trim — Wall-by-Wall Guided Plan ({rev})"
-            menu_es = f"Molduras de {es_room} — guía mural pared por pared ({rev})"
+            menu_es = f"Molduras de {es_room} — guía de molduras, muro por muro ({rev})"
             menu_ru = f"Молдинги ({ru_room}) — постенный план ({rev})"
         else:
             title_en = f"{en_room} Trim — Builder Plan (Rev {rev} · {pages} Pages) · {lang_en}"
@@ -99,9 +99,9 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         en_room="Living Room",
         es_room="Sala",
         ru_room="Гостиная",
-        note_en="1 wall per page (4 pages) · exact 1:1 scale · fireplace, North, pocket doors & East bay",
-        note_es="1 muro por página (4 páginas) · escala 1:1 · chimenea, norte, puertas corredizas y mirador",
-        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · камин, север, раздвижные двери и эркер",
+        note_en="1 wall per page (4 pages) · 1/2\" = 1'-0\" print scale · fireplace, North, pocket doors & East bay",
+        note_es="1 muro por página (4 páginas) · escala 1/2\" = 1'-0\" · chimenea, norte, puertas corredizas y mirador",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1/2\" = 1'-0\" · камин, север, раздвижные двери и эркер",
         include_es=include_es,
     )
     dr_g = _make_entries(
@@ -114,9 +114,9 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         en_room="Dining Room",
         es_room="Comedor",
         ru_room="Столовая",
-        note_en="1 wall per page (4 pages) · exact 1:1 scale · built-in buffet, pocket doors, North & Subpanel hold",
-        note_es="1 muro por página (4 páginas) · escala 1:1 · aparador fijo, puertas corredizas, norte y subtablero",
-        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · встроенный буфет, раздвижные двери, север и подщиток",
+        note_en="1 wall per page (4 pages) · 1/2\" = 1'-0\" print scale · built-in buffet, pocket doors, North & Subpanel hold",
+        note_es="1 muro por página (4 páginas) · escala 1/2\" = 1'-0\" · aparador fijo, puertas corredizas, norte y subtablero",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1/2\" = 1'-0\" · встроенный буфет, раздвижные двери, север и подщиток",
         include_es=include_es,
     )
     br_g = _make_entries(
@@ -129,9 +129,9 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         en_room="Bedroom",
         es_room="Recámara",
         ru_room="Спальня",
-        note_en="1 wall per page (4 pages) · exact 1:1 scale · 36\" middle chair rail, headboard, bay & closet",
-        note_es="1 muro por página (4 páginas) · escala 1:1 · guardasilla central a 36\", cabecera, mirador y clóset",
-        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · средний молдинг 36\", изголовье, эркер и ниша",
+        note_en="1 wall per page (4 pages) · 1/2\" = 1'-0\" print scale · 36\" middle chair rail, headboard, bay & closet",
+        note_es="1 muro por página (4 páginas) · escala 1/2\" = 1'-0\" · guardasilla central a 36\", cabecera, mirador y clóset",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1/2\" = 1'-0\" · средний молдинг 36\", изголовье, эркер и ниша",
         include_es=include_es,
     )
     hw_g = _make_entries(
@@ -144,9 +144,9 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         en_room="Hallway",
         es_room="Pasillo",
         ru_room="Коридор",
-        note_en="1 wall per page (3 pages) · exact 1:1 scale · East entry, North doors & South gallery",
-        note_es="1 muro por página (3 páginas) · escala 1:1 · entrada este, puertas norte y galería sur",
-        note_ru="1 стена на стр. (3 стр.) · масштаб 1:1 · восточный вход, северные двери и южная галерея",
+        note_en="1 wall per page (3 pages) · 1/2\" = 1'-0\" print scale · East entry, North doors & South gallery",
+        note_es="1 muro por página (3 páginas) · escala 1/2\" = 1'-0\" · entrada este, puertas norte y galería sur",
+        note_ru="1 стена на стр. (3 стр.) · масштаб 1/2\" = 1'-0\" · восточный вход, северные двери и южная галерея",
         include_es=include_es,
     )
 

@@ -112,7 +112,7 @@
           "orient": "h",
           "status": "unknown",
           "note": "",
-          "record": "one north horizontal outlet on shared Room Circuit 11",
+          "record": "one north horizontal outlet on shared Room Circuit 9",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
@@ -176,7 +176,7 @@
         "{{lock|LOCKED}} Vertical heights follow Sheet LR-01, parallel to the retained baseboard and upper rail (no chair rail).",
         "{{prop|OPEN}} Bay proportion: 1 : 2 : 1 centre-wide layout (drawn) versus three equal bays per tier (table below).",
         "{{prop|OPEN}} Wall switch sits inside the Upper 1 zone: tape switch edge first and narrow or shift Upper 1 to hold 4 in. clear.",
-        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap (or verified existing spot) on Room Circuit 11; patch unused holes."
+        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap (or verified existing spot) on Room Circuit 9; patch unused holes."
       ],
       "field_blanks": [
         [
@@ -329,7 +329,7 @@
       "source_line": "Pier widths await field tape; frames are drawn dashed holding a 4 in. clear margin plumb off the widest flared head-casing ear tip.",
       "sheet_notes": [
         "{{lock|LOCKED}} Measure the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip so upper and lower pier stiles align in one straight vertical line.",
-        "{{hold|HOLD}} Pocket-door cavities (hatched): drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs at 6 in. to 8 in. O.C. Roll both pocket doors open and shut before and after pinning."
+        "{{hold|HOLD}} Pocket-door cavities (hatched): locate the pocket-end stud before driving any finish nail within 3 in. of the hatched boundary; over the pocket cavity, drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs (6 in. to 8 in. O.C., or 4 in. to 6 in. O.C. for 3/4 in. moulding). Roll both pocket doors open and shut before and after pinning."
       ],
       "field_blanks": [
         [
@@ -465,7 +465,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening or new 4 in. band opening on shared Room Circuit 11: horizontal plate; position not yet taped."
+          "record": "existing opening or new 4 in. band opening on shared Room Circuit 9: horizontal plate; position not yet taped."
         },
         {
           "id": "West flank outlet",
@@ -478,7 +478,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening or new 4 in. band opening on shared Room Circuit 11: horizontal plate; position not yet taped."
+          "record": "existing opening or new 4 in. band opening on shared Room Circuit 9: horizontal plate; position not yet taped."
         }
       ],
       "tags": [
@@ -548,7 +548,7 @@
       "sheet_notes": [
         "{{lock|LOCKED}} Flanking upper and lower frames align plumb in one vertical line by holding a 4 in. horizontal margin off the furthest-projecting mantel shelf ends (never notch moulding around the shelf).",
         "{{lock|LOCKED}} Overmantel outside width matches the 65 in. mantel top shelf so its outer stiles align with the shelf ends.",
-        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 11 flanking the fireplace.",
+        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 9 flanking the fireplace.",
         "{{unk|VERIFY}} Fireplace-wall tape read 103-1/2 in. AFF to the upper-rail underside; re-tape floor-to-rail height against the 104 in. room datum before cutting vertical stiles."
       ],
       "field_blanks": [
@@ -675,7 +675,7 @@
           "note": "",
           "note_kind": "open",
           "note_side": "left",
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; for sideboard, serving & vacuum): 1 north outlet only; recommended station 71-3/4 in. DN-L2 centre (alt ≈68-7/16 in. from casing edge); station OPEN (____); unused existing hole: patch over.",
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (for sideboard, serving & vacuum): 1 north outlet only; recommended station 71-3/4 in. Lower 2 centre (alt about 68-7/16 in. from casing edge); station OPEN (____); unused existing hole: patch over.",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
@@ -748,7 +748,7 @@
       "sheet_notes": [
         "{{prop|OPEN}} North wall bay count: two equal bays per tier (drawn) versus three equal bays per tier (table below; both options are included in the stick takeoff).",
         "{{hold|HOLD}} Wall switch sits just east of the hallway-door casing: tape switch edge first and keep Upper 1 at least 4 in. clear (never notch moulding).",
-        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap above the retained baseboard (or verified existing spot) on shared Room Circuit 12; patch unused holes."
+        "{{lock|LOCKED}} North outlet sits horizontally in the 4 in. gap above the retained baseboard (or verified existing spot) on shared Room Circuit 10; patch unused holes."
       ],
       "length_label_print": "Working clear run: about 97\" from hallway casing to corner (verify in field)",
       "ceiling_note": "Verify local rail height",
@@ -905,7 +905,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; east buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (east buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
         },
         {
           "id": "West flank outlet",
@@ -918,7 +918,7 @@
             3.0,
             13.0
           ],
-          "record": "existing opening (seen in photo, verify) or new opening, on shared room circuit (REC: #17; west buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
+          "record": "existing opening (seen in photo, verify) or new opening, on shared Room Circuit 10 (west buffet flank, for buffet, serving & lamps): horizontal plate; station OPEN to tape."
         }
       ],
       "hold_lines": [],
@@ -999,8 +999,8 @@
       "source_line": "Field-taped south wall with permanent 3-bay built-in buffet. Re-tape east and west side gaps to both the mantel ends and cabinet base before cutting flank frames.",
       "sheet_notes": [
         "{{lock|LOCKED}} Over-buffet frame matches the 76-1/4 in. buffet top mantel width; flanking upper and lower stiles hold 4 in. plumb off the mantel ends (never notch around overhang).",
-        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 12 flanking the built-in buffet.",
-        "{{unk|VERIFY}} Side-gap tape endpoints (mantel end versus cabinet base side) were unconfirmed: re-tape both east and west gaps from corners to mantel ends and to cabinet sides before cutting."
+        "{{lock|LOCKED}} East flank outlet and West flank outlet sit horizontally on shared Room Circuit 10 flanking the built-in buffet.",
+        "{{unk|VERIFY}} Earlier side-gap tape readings (35-3/16 in. east, 34-9/16 in. west) did not record whether the endpoint was the mantel end or cabinet base side: re-tape both east and west gaps from corners to mantel ends and to cabinet sides before cutting."
       ],
       "entry_list": [
         {
@@ -1239,7 +1239,7 @@
       "source_line": "Pier widths await field tape; frames are drawn dashed holding a 4 in. clear margin plumb off the widest flared head-casing ear tip.",
       "sheet_notes": [
         "{{lock|LOCKED}} Measure the 4 in. side margin plumb from the furthest-projecting flared head-casing ear tip so upper and lower pier stiles align in one straight vertical line.",
-        "{{hold|HOLD}} Pocket-door cavities (hatched): drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs at 6 in. to 8 in. O.C. Roll both pocket doors open and shut before and after pinning."
+        "{{hold|HOLD}} Pocket-door cavities (hatched): locate the pocket-end stud before driving any finish nail within 3 in. of the hatched boundary; over the pocket cavity, drive no screws, brads or nails, and set 0 electrical boxes. Fasten moulding with 23-ga headless pins only in opposing angled pairs (6 in. to 8 in. O.C., or 4 in. to 6 in. O.C. for 3/4 in. moulding). Roll both pocket doors open and shut before and after pinning."
       ],
       "ceiling_note": "Verify local rail height",
       "plain_name": "East pocket-door wall",

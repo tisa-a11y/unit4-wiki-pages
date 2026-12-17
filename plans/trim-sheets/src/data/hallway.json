@@ -706,7 +706,7 @@
         {
           "id": "RAIL-R",
           "x0": 0,
-          "x1": 104.3125,
+          "x1": 104.0625,
           "y0": 38.5,
           "y1": 41,
           "status": "locked",
@@ -822,7 +822,7 @@
           "note": "",
           "note_kind": "open",
           "label_side": "left",
-          "record": "One Hallway horizontal receptacle H1 on south wall opposite Bathroom (shared Room Circuit 12; horizontal in 4 in. gap above kept 9-1/2 in. baseboard or verified existing spot; exact station confirmed on site)."
+          "record": "One Hallway horizontal receptacle H1 on south wall opposite Bathroom (shared Room Circuit 10; horizontal in 4 in. gap above kept 9-1/2 in. baseboard or verified existing spot; exact station confirmed on site)."
         },
         {
           "id": "box",
@@ -846,7 +846,7 @@
       "sheet_notes": [
         "{{lock|DECIDED}} Gallery chair rail runs from the east outside corner to 1/4 in. clear of the Dining door casing (mitred self-returns at both ends), above three equal lower panels.",
         "{{unk|VERIFY}} Equal-panel width rule: tape clear span from the east outside corner to the Dining door outer casing edge, subtract the four 4 in. reveals, and divide equally across three panels (west pier past Dining door stays plain).",
-        "{{lock|LOCKED}} Hallway outlet mounts horizontally below the three south panels (centred at 11-1/2 in. AFF above the baseboard, or at the verified existing spot) on Room Circuit 12; patch unused plaster holes.",
+        "{{lock|LOCKED}} Hallway outlet mounts horizontally below the three south panels (centred at 11-1/2 in. AFF above the baseboard, or at the verified existing spot) on Room Circuit 10; patch unused plaster holes.",
         "{{hold|HOLD}} Switch-height open wire box above the gallery rail: electrician confirms inactive status and clears for a flush plaster patch before painting."
       ],
       "tags": [

@@ -118,7 +118,7 @@
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Living Room receptacles (Circuit 11)",
+    "title": "Living Room receptacles (Circuit 9)",
     "blocks": [
      0,
      1
@@ -138,7 +138,7 @@
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Frame schedule, profile candidates & takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
@@ -262,14 +262,14 @@
      0,
      1,
      2,
-     3,
-     4
+     3
     ]
    },
    {
     "sid": "DR-04a",
     "title": "South buffet wall: verification table",
     "blocks": [
+     4,
      5,
      6
     ]
@@ -298,7 +298,7 @@
   "DR-06": [
    {
     "sid": "DR-06",
-    "title": "Dining Room receptacles (Circuit 12)",
+    "title": "Dining Room receptacles (Circuit 10)",
     "blocks": [
      0,
      1
@@ -318,7 +318,7 @@
   "DR-07": [
    {
     "sid": "DR-07",
-    "title": "Frame schedule, profile candidates & takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
@@ -438,7 +438,7 @@
   "BR-04": [
    {
     "sid": "BR-04",
-    "title": "Bedroom receptacles (Circuit 11)",
+    "title": "Bedroom receptacles (Circuit 9)",
     "blocks": [
      0,
      1,
@@ -452,7 +452,7 @@
   "BR-05": [
    {
     "sid": "BR-05",
-    "title": "Bedroom schedule, candidates & takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
@@ -731,7 +731,7 @@
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Contactos de Sala (Circuito 11)",
+    "title": "Contactos de Sala (Circuito 9)",
     "blocks": [
      0,
      1
@@ -751,7 +751,7 @@
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Tabla de marcos, candidatos y tiras",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,
@@ -875,14 +875,14 @@
      0,
      1,
      2,
-     3,
-     4
+     3
     ]
    },
    {
     "sid": "DR-04a",
     "title": "Muro sur aparador: tabla verificación",
     "blocks": [
+     4,
      5,
      6
     ]
@@ -911,7 +911,7 @@
   "DR-06": [
    {
     "sid": "DR-06",
-    "title": "Contactos de Comedor (Circuito 12)",
+    "title": "Contactos de Comedor (Circuito 10)",
     "blocks": [
      0,
      1
@@ -931,7 +931,7 @@
   "DR-07": [
    {
     "sid": "DR-07",
-    "title": "Tabla de marcos, candidatos y tiras",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,
@@ -1051,7 +1051,7 @@
   "BR-04": [
    {
     "sid": "BR-04",
-    "title": "Contactos de Recámara (Circuito 11)",
+    "title": "Contactos de Recámara (Circuito 9)",
     "blocks": [
      0,
      1,
@@ -1065,7 +1065,7 @@
   "BR-05": [
    {
     "sid": "BR-05",
-    "title": "Tabla, candidatos y tiras de Recámara",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,

@@ -460,8 +460,9 @@ def profile_candidates_table(room_key):
         ]
     rows += [
         ('All four rooms shared 8-ft stick order (full option set)', '96 sticks', '96 sticks', '96 sticks'),
-        ('Finish nail into located studs (minimum 3/4" wood bite)', '2" 18-ga brad', '2" 18-ga brad', '2-1/2" 16-ga nail'),
-        ('Maximum 23-ga angled pin in lath or pocket/riser bay (test scrap)', '1-1/4"', '1-3/8"', '1-1/2"'),
+        ('Assumed plaster & wood-lath thickness (confirm at box opening)', '1" plaster & lath', '1" plaster & lath', '1" plaster & lath'),
+        ('Finish nail into located studs (minimum 3/4" wood bite)', '2-1/8" 18-ga brad', '2-1/2" 16-ga nail', '2-1/2" 16-ga nail'),
+        ('Max 23-ga angled pin (trim + 1" wall minus 1/8"; test scrap)', '1-1/4" (6"–8" O.C.)', '1-7/16" (use 1-3/8" pin)', '1-5/8" (use 1-1/2", 4"–6" O.C.)'),
         ('Dry-room wood priming before finish paint', 'Prime bare faces & cut ends', 'Pre-primed; seal cut ends',
          'Prime bare faces & cut ends'),
     ]
@@ -477,15 +478,15 @@ def profile_candidates_table(room_key):
 
 def fastening_table(include_rail=False, include_pocket=False, include_infill=False, include_subpanel=False):
     rows = [
-        ('Picture-frame moulding on plaster walls (3/8" or 9/16" thick candidate)',
-         'Drive 2 in. 18-ga finish brads into located studs (at least 3/4 in. wood bite), plus 23-ga headless pins in opposing angled pairs at 6 in. to 8 in. O.C. into wood lath between studs.'),
-        ('Picture-frame moulding on plaster walls (3/4" thick candidate)',
-         'Drive 2-1/2 in. 16-ga finish nails into located studs so fasteners reach at least 3/4 in. into framing through plaster and lath, plus 23-ga angled headless pin pairs in wood lath between studs.'),
+        ('Picture-frame moulding on plaster walls (3/8" thick candidate)',
+         'Assumes 1 in. plaster and wood lath (confirm at an outlet or patch opening): drive 2-1/8 in. 18-ga finish brads into located studs (3/4 in. wood bite), cross-pin outside mitre corners from both directions, and drive 23-ga angled headless pin pairs at 6 in. to 8 in. O.C. into wood lath between studs.'),
+        ('Picture-frame moulding on plaster walls (9/16" or 3/4" thick candidate)',
+         'Assumes 1 in. plaster and wood lath: drive 2-1/2 in. 16-ga finish nails into located studs (15/16 in. or 3/4 in. wood bite), cross-pin outside mitre corners from both directions, and drive 23-ga angled headless pin pairs into wood lath between studs.'),
     ]
     if include_pocket:
         zone_lbl = 'Pocket-door piers and Dining Subpanel riser bay' if include_subpanel else 'Pocket-door piers (pins-only cavities)'
         rows.append((zone_lbl,
-                     'Drive 23-ga headless pins only in opposing angled pairs at 6 in. to 8 in. O.C.; maximum pin length is moulding thickness plus plaster and lath minus 1/8 in. (test on scrap stack; drive no brads or screws).'))
+                     'Drive 23-ga headless pins only in opposing angled pairs (6 in. to 8 in. O.C. for 3/8 in. or 9/16 in. trim; 4 in. to 6 in. O.C. for 3/4 in. trim); maximum pin length is moulding thickness plus 1 in. plaster and lath minus 1/8 in. (1-1/4 in., 1-3/8 in. stock, or 1-1/2 in. stock; test scrap stack; no brads or screws).'))
     if include_rail:
         rows.append(('Middle or gallery chair rail',
                      'Drive two 2-1/2 in. 16-ga finish nails into every marked stud; nail 45° bevel scarf joints directly through the lap into a located stud; pin mitred self-returns with 23-ga pins.'))
@@ -556,16 +557,16 @@ def living_room():
               f'Individual-room Builder Plan, Revision R3, {ISSUE_DATE}.</p>'
               '<p><strong>Open frame profile (one store choice for all four rooms):</strong> The owner selects one shared hardwood '
               'picture-frame profile at the store for Living Room, Dining Room, Bedroom and Hallway from three 8-ft candidates '
-              '(Sheet LR-06). Drawings use the 1-3/4 in. candidate face width; frame outside positions and outside sizes do not change.</p>', 'lead'),
+              '(Sheet LR-06a). Drawings use the 1-3/4 in. candidate face width; frame outside positions and outside sizes do not change.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Settled decisions for the Living Room</div>'
               + locked_line('No middle chair rail in the Living Room or Dining Room; two tiers of picture-frame moulding sit between the retained baseboard and retained upper picture rail, holding a 4 in. clear reveal at all trim edges and between tiers.')
               + locked_line('South fireplace wall takes 3 upper frames and 2 lower frames spaced 4 in. plumb off the mantel top-shelf ends, with the Overmantel matching the mantel top-shelf width; cut each piece to fit on site.')
               + locked_line('Retained baseboards, door and window casings, and upper picture rail stay; fasten new moulding with finish nails or brads into studs and 23-ga angled headless pins into wood lath (pins only over pocket-door cavities).')
-              + locked_line('Three horizontal-only receptacles (North outlet, East flank outlet, West flank outlet; 0 in East bay, 0 on West pocket-door wall) on shared Room Circuit 11.')
+              + locked_line('Three horizontal-only receptacles (North outlet, East flank outlet, West flank outlet; 0 in East bay, 0 on West pocket-door wall) on shared Room Circuit 9.')
               + locked_line('Monochrome white color-drench finish across walls, mouldings, baseboards, casings, upper picture rail, fireplace mantel and ceiling.')
               + '</div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open owner selections and site checks</div>'
-              + open_line('Picture-frame moulding profile: owner chooses one shared profile for all four rooms at the store from the three hardwood candidates compared on Sheet LR-06.')
+              + open_line('Picture-frame moulding profile: owner chooses one shared profile for all four rooms at the store from the three hardwood candidates compared on Sheet LR-06a.')
               + open_line('North wall bay layout (1 : 2 : 1 centre-wide layout as drawn versus three equal bays per tier), plus taping full wall width, wall switch edge, and North outlet centre.', 'Sheet LR-02.')
               + open_line('West pocket-door pier clear widths to widest flared head-casing ear tips, plus re-taping floor-to-rail height (103-1/2 in. fireplace-wall tape versus 104 in. unit datum) across all walls.', 'Sheets LR-01 to LR-04.')
               + open_line('Working clearance above mantel shelf (drawn at 8 in.), receptacle cover-plate style, and white color-drench shade and sheen sample boards.', 'Sheets LR-03, LR-05, LR-06.')
@@ -635,28 +636,28 @@ def living_room():
     lr_cards = [
         p.blk('<div class="card"><div class="card-h">North outlet — North wall (1 receptacle)</div>'
               '<p><span class="k">Serves:</span> Sofa, console table and vacuum.</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; horizontal 1-gang plate centred in the 4 in. gap above baseboard (or verified existing opening; patch unused hole flush).</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap above baseboard (or verified existing opening; patch unused hole flush).</p>'
               '<p><span class="k">Field tape:</span> Outer edge of hallway casing (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">East flank outlet — South wall, east of fireplace</div>'
               '<p><span class="k">Serves:</span> Lamps, media and seating.</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; horizontal 1-gang plate at verified flank opening or centred in the 4 in. gap above baseboard.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate at verified flank opening or centred in the 4 in. gap above baseboard.</p>'
               '<p><span class="k">Field tape:</span> East bay-return corner (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">West flank outlet — South wall, west of fireplace</div>'
               '<p><span class="k">Serves:</span> Lamps, media and seating (0 outlets in East bay; 0 on West pocket-door wall).</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; horizontal 1-gang plate at verified flank opening or centred in the 4 in. gap above baseboard.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate at verified flank opening or centred in the 4 in. gap above baseboard.</p>'
               '<p><span class="k">Field tape:</span> South-west corner to outlet centre: ____ in.</p></div>', 'c'),
     ]
-    p.sheet('LR-05', 'Living Room receptacles (Circuit 11)', [
-        p.fig('fig-ld-device', '<strong>Horizontal cover-plate clearance.</strong> Standard horizontal 1-gang cover plate leaves 5/8 in. clear reveal top and bottom inside the 4 in. gap.'),
+    p.sheet('LR-05', 'Living Room receptacles (Circuit 9)', [
+        p.fig('fig-ld-device', '<strong>Horizontal cover-plate clearance.</strong> Standard 4-1/2 in. × 2-3/4 in. horizontal 1-gang cover plate leaves 5/8 in. clear reveal top and bottom inside the 4 in. gap.'),
         p.blk('<div class="box"><div class="box-t">Electrical coordination</div>'
-              '<p>The Living Room has 3 horizontal receptacles (North outlet, East flank outlet, West flank outlet) fed on shared Room Circuit 11 (daisy-chained with Bedroom). '
+              '<p>The Living Room has 3 horizontal receptacles (North outlet, East flank outlet, West flank outlet) fed on shared Room Circuit 9 (daisy-chained with Bedroom). '
               'For circuit routing, cable protection, attic junction boxes and plaster rough-in methods, see the <strong>Whole-Unit Electrical Plan</strong>.</p></div>', 'wide'),
         p.brk('Living Room receptacle locations'),
-        p.h('Living Room receptacle schedule (Circuit 11)'),
+        p.h('Living Room receptacle schedule (Circuit 9)'),
     ] + lr_cards, cont=['Living Room receptacle locations'])
     status_map = {'LN': 'Verify width & switch', 'LW': 'Verify head-casing ears', 'LS': 'Taped wall — cut to fit'}
     body = ''.join(B.frame_rows(W[k], W[k]['plain_name'], status_map[k]) for k in ('LN', 'LW', 'LS'))
-    p.sheet('LR-06', 'Frame schedule, profile candidates & takeoff', [
+    p.sheet('LR-06', 'Frame schedule & stick takeoff', [
         p.blk(f'<p><strong>{n_sized} frames across the Living Room (North wall, West pocket-door wall, South fireplace wall; no middle chair rail).</strong> '
               'Outside frame positions and outside sizes below stay unchanged across all three open moulding candidates.</p>', 'wide'),
         p.blk(f'<table>{schedule_head(True)}<tbody>{body}</tbody></table>', 'wide'),
@@ -691,16 +692,16 @@ def dining_room():
               f'Individual-room Builder Plan, Revision R3, {ISSUE_DATE}.</p>'
               '<p><strong>Open frame profile (one store choice for all four rooms):</strong> The owner selects one shared hardwood '
               'picture-frame profile at the store for Dining Room, Living Room, Bedroom and Hallway from three 8-ft candidates '
-              '(Sheet DR-07). Drawings use the 1-3/4 in. candidate face width; frame outside positions and outside sizes do not change.</p>', 'lead'),
+              '(Sheet DR-07a). Drawings use the 1-3/4 in. candidate face width; frame outside positions and outside sizes do not change.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Settled decisions for the Dining Room</div>'
               + locked_line('No middle chair rail in the Dining Room or Living Room; two tiers of picture-frame moulding sit between the retained baseboard and retained upper picture rail, holding a 4 in. clear reveal at all trim edges and between tiers.')
               + locked_line('South buffet wall permanent 3-bay built-in buffet: Over-buffet frame matches the buffet top-mantel width, and flanking upper and lower stiles hold 4 in. plumb off the mantel ends.')
               + locked_line('Retained baseboards, casings and upper picture rail stay; once the former Kitchen doorway on the West wall closes, fit primed pine baseboard infill (check salvaged south-wall piece first) and matched upper-rail infill before framing.')
-              + locked_line('Three horizontal-only receptacles (North outlet, East flank outlet, West flank outlet; 0 outlets on West Dining Subpanel wall or East pocket-door wall) on shared Room Circuit 12.')
+              + locked_line('Three horizontal-only receptacles (North outlet, East flank outlet, West flank outlet; 0 outlets on West Dining Subpanel wall or East pocket-door wall) on shared Room Circuit 10.')
               + locked_line('Monochrome white color-drench finish across walls, mouldings, baseboards, casings, upper picture rail, built-in buffet and ceiling.')
               + '</div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open owner selections, site checks and active holds</div>'
-              + open_line('Picture-frame moulding profile: owner chooses one shared profile for all four rooms at the store from the three hardwood candidates compared on Sheet DR-07.')
+              + open_line('Picture-frame moulding profile: owner chooses one shared profile for all four rooms at the store from the three hardwood candidates compared on Sheet DR-07a.')
               + open_line('North wall bay count (two equal bays per tier as drawn versus three equal bays per tier), plus taping full clear width, wall switch edge east of hallway casing, and North outlet centre.', 'Sheet DR-02.')
               + open_line('South buffet wall side-gap check: re-tape east and west gaps from corners to both the mantel ends and cabinet base sides before cutting flank frames; confirm working clearance above buffet top (drawn at 8 in.).', 'Sheet DR-04.')
               + open_line('West Dining Subpanel wall HOLD: wait until former Kitchen doorway closes flush and cover is measured; fasten across the no-nail riser bay above the panel with 23-ga angled headless pins only. Confirm cover-plate style and white paint samples.', 'Sheets DR-05 to DR-07.')
@@ -782,24 +783,24 @@ def dining_room():
     dr_cards = [
         p.blk('<div class="card"><div class="card-h">North outlet — North wall (1 receptacle)</div>'
               '<p><span class="k">Serves:</span> Sideboard, serving and vacuum across the clear north wall.</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 12; horizontal 1-gang plate centred in the 4 in. gap above baseboard (recommended under Lower 2 centre; patch unused hole flush).</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 10; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap above baseboard (recommended under Lower 2 centre; patch unused hole flush).</p>'
               '<p><span class="k">Field tape:</span> Outer edge of hallway-door casing (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">East flank outlet — South wall, east of buffet</div>'
               '<p><span class="k">Serves:</span> Buffet serving and lamp.</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 12; horizontal 1-gang plate clear of the built-in buffet base.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 10; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate clear of the built-in buffet base.</p>'
               '<p><span class="k">Field tape:</span> South-east corner (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">West flank outlet — South wall, west of buffet</div>'
               '<p><span class="k">Serves:</span> Buffet serving and lamp (0 outlets on West Dining Subpanel wall or East pocket-door wall).</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 12; horizontal 1-gang plate clear of the built-in buffet base.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 10; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate clear of the built-in buffet base.</p>'
               '<p><span class="k">Field tape:</span> South-west corner to outlet centre: ____ in.</p></div>', 'c'),
     ]
-    p.sheet('DR-06', 'Dining Room receptacles (Circuit 12)', [
-        p.fig('fig-dr-device', '<strong>Horizontal cover-plate clearance.</strong> Standard horizontal 1-gang cover plate centred in the 4 in. gap above the retained baseboard.'),
+    p.sheet('DR-06', 'Dining Room receptacles (Circuit 10)', [
+        p.fig('fig-dr-device', '<strong>Horizontal cover-plate clearance.</strong> Standard 4-1/2 in. × 2-3/4 in. horizontal 1-gang cover plate centred in the 4 in. gap above the retained baseboard.'),
         p.blk('<div class="box"><div class="box-t">Electrical coordination</div>'
-              '<p>The Dining Room is wired as an ordinary room with 3 horizontal receptacles (North outlet, East flank outlet, West flank outlet; 0 on the Dining Subpanel wall) fed on shared Room Circuit 12 (daisy-chained with the Hallway outlet). '
+              '<p>The Dining Room is wired as an ordinary room with 3 horizontal receptacles (North outlet, East flank outlet, West flank outlet; 0 on the Dining Subpanel wall) fed on shared Room Circuit 10 (daisy-chained with the Hallway outlet). '
               'For Dining Subpanel breaker landing, circuit routing and plaster rough-in methods, see the <strong>Whole-Unit Electrical Plan</strong>.</p></div>', 'wide'),
         p.brk('Dining Room receptacle locations'),
-        p.h('Dining Room receptacle schedule (Circuit 12)'),
+        p.h('Dining Room receptacle schedule (Circuit 10)'),
     ] + dr_cards, cont=['Dining Room receptacle locations'])
     status_map = {
         'DN': 'Verify width · 2 vs 3 bays',
@@ -808,7 +809,7 @@ def dining_room():
         'DW': 'HOLD until doorway closes',
     }
     body = ''.join(B.frame_rows(W[k], W[k]['plain_name'], status_map[k]) for k in ('DN', 'DE', 'DS', 'DW'))
-    p.sheet('DR-07', 'Frame schedule, profile candidates & takeoff', [
+    p.sheet('DR-07', 'Frame schedule & stick takeoff', [
         p.blk(f'<p><strong>{n_sized} frames drawn across the Dining Room (19 frames if North wall uses 3 bays; no middle chair rail).</strong> '
               'Once the held former Kitchen doorway on the West wall closes, also fit 1 stick of 9-1/2 in. primed pine baseboard (if salvaged piece is not used) and 1 stick of matched upper picture rail.</p>', 'wide'),
         p.blk(f'<table>{schedule_head(True)}<tbody>{body}</tbody></table>', 'wide'),
@@ -843,17 +844,17 @@ def bedroom():
               f'Individual-room Builder Plan, Revision R4, {ISSUE_DATE}.</p>'
               '<p><strong>Open frame profile (one store choice for all four rooms):</strong> Picture-frame moulding shares the single '
               'hardwood profile chosen by the owner at the store across Living Room, Dining Room, Bedroom and Hallway from three 8-ft '
-              'candidates (Sheet BR-05). Drawings use the 1-3/4 in. candidate face width; Bedroom additionally carries its separate '
+              'candidates (Sheet BR-05a). Drawings use the 1-3/4 in. candidate face width; Bedroom additionally carries its separate '
               'middle chair rail centred at 36 in. AFF.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Settled decisions for the Bedroom</div>'
               + locked_line('Middle chair rail plus two tiers of picture-frame moulding on the North headboard wall and South wall only; the East bay-window wall and West entry and closet wall take no new moulding (closet niche stays plain drywall with one basic rod).')
               + locked_line('North headboard wall layout starts at the closet-niche opening line (plumb string from west wall face); keep the open closet ceiling untouched until all temporary attic access prerequisites clear.')
               + locked_line('Retained baseboards, door and window casings, and confirmed 104 in. upper picture rail stay; fasten new trim with finish nails, brads and 23-ga angled headless pins.')
-              + locked_line('Three horizontal-only receptacles (West bedside and East bedside new openings in the 4 in. gap on the North wall; South baseboard outlet reusing the existing baseboard opening on the South wall) on shared Room Circuit 11.')
+              + locked_line('Three horizontal-only receptacles (West bedside and East bedside new openings in the 4 in. gap on the North wall; South baseboard outlet reusing the existing baseboard opening on the South wall) on shared Room Circuit 9.')
               + locked_line('Monochrome dark color-drench finish across Bedroom walls, mouldings, middle chair rail, baseboards, casings, upper picture rail and ceiling.')
               + '</div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open owner selections and site checks</div>'
-              + open_line('Picture-frame moulding profile (shared across all four rooms) and Bedroom middle chair-rail profile: owner chooses at store from the hardwood candidates and rail stock options compared on Sheet BR-05.')
+              + open_line('Picture-frame moulding profile (shared across all four rooms) and Bedroom middle chair-rail profile: owner chooses at store from the hardwood candidates and rail stock options compared on Sheet BR-05a.')
               + open_line('Lower 2 behind the bed on the North headboard wall (drawn dashed): install the lower centre frame behind the mattress or leave that bay plain wall.', 'Sheet BR-02.')
               + open_line('Tape full horizontal lengths of the North headboard wall (from closet-niche opening line to bay corner) and South wall (bay corner to entry corner), plus exact outlet centres.', 'Sheets BR-02 to BR-04.')
               + open_line('Receptacle cover-plate style, and dark color-drench shade and sheen sample boards in room light.', 'Sheets BR-04, BR-05.')
@@ -899,23 +900,23 @@ def bedroom():
     br_cards = [
         p.blk('<div class="card"><div class="card-h">West bedside outlet — North headboard wall</div>'
               '<p><span class="k">Serves:</span> West bedside lamp and charger (centred under Lower 1).</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; new horizontal 1-gang plate centred in the 4 in. gap above baseboard.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; new 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap above baseboard.</p>'
               '<p><span class="k">Field tape:</span> Closet-niche opening line (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">East bedside outlet — North headboard wall</div>'
               '<p><span class="k">Serves:</span> East bedside lamp and charger (centred under Lower 3).</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; new horizontal 1-gang plate centred in the 4 in. gap above baseboard.</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; new 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap above baseboard.</p>'
               '<p><span class="k">Field tape:</span> Closet-niche opening line (0 in.) to outlet centre: ____ in.</p></div>', 'c'),
         p.blk('<div class="card"><div class="card-h">South baseboard outlet — South wall opposite bed</div>'
               '<p><span class="k">Serves:</span> Dresser, mirror, TV and vacuum (0 centreline, bay or closet outlets).</p>'
-              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 11; horizontal 1-gang plate reusing the existing baseboard opening (patch unused holes flush).</p>'
+              '<p><span class="k">Circuit &amp; plate:</span> Shared Room Circuit 9; 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate reusing the existing baseboard opening (patch unused holes flush).</p>'
               '<p><span class="k">Field tape:</span> West entry corner to outlet centre: ____ in.</p></div>', 'c'),
     ]
-    p.sheet('BR-04', 'Bedroom receptacles (Circuit 11)', [
-        p.fig('fig-bed-outlet', '<strong>Horizontal cover-plate clearance.</strong> Standard horizontal 1-gang plate centred in the 4 in. gap (bedside outlets), or reusing the existing baseboard spot on the South wall.'),
+    p.sheet('BR-04', 'Bedroom receptacles (Circuit 9)', [
+        p.fig('fig-bed-outlet', '<strong>Horizontal cover-plate clearance.</strong> Standard 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap (bedside outlets), or reusing the existing baseboard spot on the South wall.'),
         p.blk('<div class="box"><div class="box-t">Electrical &amp; attic-access coordination</div>'
-              '<p>The Bedroom has 3 horizontal receptacles (West bedside, East bedside, South baseboard outlet) fed on shared Room Circuit 11 (daisy-chained with Living Room). '
+              '<p>The Bedroom has 3 horizontal receptacles (West bedside, East bedside, South baseboard outlet) fed on shared Room Circuit 9 (daisy-chained with Living Room). '
               'Keep the open closet ceiling untouched until low-voltage switch wire coiling, the permanent outside-landing hatch, and furnace passage checks clear. See the <strong>Whole-Unit Electrical Plan</strong>.</p></div>'),
-        p.h('Bedroom receptacle schedule (Circuit 11)'),
+        p.h('Bedroom receptacle schedule (Circuit 9)'),
     ] + br_cards, cont=['Bedroom receptacle locations'])
 
     body = (B.frame_rows(A, A['plain_name'], 'Verify wall length') + B.frame_rows(Cw, Cw['plain_name'], 'Verify wall length'))
@@ -942,7 +943,7 @@ def bedroom():
         '<td class="num">20-3/8 LF</td><td class="num">23-3/8 LF</td><td class="num">2</td><td class="num"><strong>3</strong></td></tr>'
         '</tbody></table>'
     )
-    p.sheet('BR-05', 'Bedroom schedule, candidates & takeoff', [
+    p.sheet('BR-05', 'Frame schedule & stick takeoff', [
         p.blk(f'<p><strong>{n} picture frames and 2 middle chair-rail runs on the North headboard wall and South wall (dark color-drench; tape walls before cutting).</strong></p>', 'wide'),
         p.blk(f'<table>{schedule_head(True)}<tbody>{body}</tbody></table>', 'wide'),
         p.h('Middle chair-rail schedule (separate from picture-frame moulding; never pool with Hallway gallery rail)'),
@@ -977,18 +978,18 @@ def hallway():
               f'Individual-room Builder Plan, Revision R5, {ISSUE_DATE}.</p>'
               '<p><strong>Open frame profile (one store choice for all four rooms):</strong> Hallway lower panels share the single '
               'hardwood picture-frame profile chosen by the owner at the store across Living Room, Dining Room, Bedroom and Hallway '
-              'from three 8-ft candidates (Sheet H-04). Drawings use the 1-3/4 in. candidate face width; Hallway additionally carries '
+              'from three 8-ft candidates (Sheet H-04c). Drawings use the 1-3/4 in. candidate face width; Hallway additionally carries '
               'its separate 2-1/2 in. gallery chair rail.</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Settled and decided rules for the Hallway</div>'
               + decided_line('Hallway gallery chair rail sits with its top at 41 in. AFF (aligning with the upper-frame bottom across Living, Dining and Bedroom), above one tier of lower panels and a clear upper gallery wall.')
               + locked_line('North doorway wall framing: 1 lower panel on the wide middle stretch between the Bathroom door and Laundry closet door; the narrower west and east end stretches carry the gallery chair rail only.')
               + locked_line('Retained baseboards, door casings and confirmed 104 in. upper picture rail stay across all three walls (no ceiling crown exists in the Hallway).')
               + locked_line('Gallery rail terminations: mitred 45° self-return stopped 1/4 in. clear of retained door casings (and at the east outside corner by Living Room), 45° outside mitre wrap around the west outside corner, and square butt-and-scribe at inside corners.')
-              + locked_line('One Hallway receptacle sits on the South gallery wall opposite the Bathroom, horizontal in the 4 in. gap above the retained baseboard (or verified existing spot) on shared Room Circuit 12.')
+              + locked_line('One Hallway receptacle sits on the South gallery wall opposite the Bathroom, horizontal in the 4 in. gap above the retained baseboard (or verified existing spot) on shared Room Circuit 10.')
               + locked_line('Monochrome white color-drench finish across Hallway walls, lower panels, gallery rail, baseboards, casings, upper picture rail and ceiling.')
               + '</div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open owner selections and site checks</div>'
-              + open_line('Picture-frame moulding profile (shared across all four rooms) and 2-1/2 in. gallery chair-rail profile: owner chooses at store (compared on Sheet H-04).')
+              + open_line('Picture-frame moulding profile (shared across all four rooms) and 2-1/2 in. gallery chair-rail profile: owner chooses at store (compared on Sheet H-04c).')
               + open_line('East entry wall panel outline: single picture-frame outline matching all other rooms (recommended) versus adding a second inner outline 2 in. inside the outer edge (uses the same 8-stick Hallway order).', 'Sheet H-01.')
               + open_line('Tape clear corner-to-casing and casing-to-casing spans on all three walls; verify Bathroom outward-swing door stop and Laundry bookcase-door sweep clearance; confirm Hallway outlet spot.', 'Sheets H-01 to H-03.')
               + open_line('Electrician confirms inactive status of the switch-height open wire box on the South gallery wall before flush plaster patching; confirm cover-plate style and white paint samples.', 'Sheets H-03, H-04.')
@@ -999,7 +1000,7 @@ def hallway():
         p.blk('<div class="box"><div class="box-t">Walls in the Hallway</div>'
               '<p><strong>East entry wall:</strong> Facing the unit entry door (1 lower panel). '
               '<strong>North doorway wall:</strong> Bathroom outward-swing door, wide middle stretch (1 lower panel), and Laundry bookcase door (0 outlets). '
-              '<strong>South gallery wall:</strong> Long wall opposite the Bathroom with 3 equal lower panels, 1 horizontal outlet on Room Circuit 12, and the Dining Room door at the west end.</p></div>'),
+              '<strong>South gallery wall:</strong> Long wall opposite the Bathroom with 3 equal lower panels, 1 horizontal outlet on Room Circuit 10, and the Dining Room door at the west end.</p></div>'),
         index_block(p, 13),
         p.brk('Hallway key plan'),
         p.fig('fig-hall-key', '<strong>Hallway key plan.</strong> North is up. East entry wall faces the entry door (1 panel); North doorway wall frames the middle stretch between Bathroom and Laundry doors; South gallery wall carries 3 equal lower panels and 1 horizontal receptacle.'),
@@ -1048,7 +1049,7 @@ def hallway():
         p.h('Hallway vertical height schedule (one measurement per row)'),
         p.blk(hall_heights),
         p.blk('<div class="box"><div class="box-t">Electrical coordination (South gallery wall)</div>'
-              '<p>The Hallway receptacle sits horizontally in the 4 in. gap above the retained baseboard on the South gallery wall opposite the Bathroom, fed on shared Room Circuit 12 (daisy-chained with Dining Room). '
+              '<p>The Hallway receptacle uses a standard 4-1/2 in. × 2-3/4 in. horizontal 1-gang plate centred in the 4 in. gap above the retained baseboard (leaving 5/8 in. clear top and bottom) on the South gallery wall opposite the Bathroom, fed on shared Room Circuit 10 (daisy-chained with Dining Room). '
               'For circuit routing, open wire-box hold clearance and rough-in methods, see the <strong>Whole-Unit Electrical Plan</strong>.</p></div>'),
         p.brk('Hallway panel schedule & stick takeoff'),
         p.h('Hallway lower panel schedule (working widths before field tape)'),
