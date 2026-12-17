@@ -442,6 +442,9 @@ html[data-theme="dark"] .u4-rail-plan-tag {
   margin: 0 0 4px;
 }
 .u4-r15-notice li p:last-child { margin-bottom: 0; }
+.u4-r15-notice > p {
+  margin: 8px 0 0;
+}
 html[data-theme="dark"] .u4-r15-notice {
   border-color: #d94136;
   background: #2d1210;
@@ -5365,7 +5368,7 @@ function docsBlock(key){
 
 function crewRoom(p, srcMd){
   const es = LANG==="es", ru = LANG==="ru"; const {secs} = crewSplit(srcMd);
-  const noticeSec = secs.find(s=>/^(?:READ FIRST|LEA PRIMERO)\b/i.test(s.h));
+  const noticeSec = secs.find(s=>/^(?:(?:READ FIRST|LEA PRIMERO)\b|ПРОЧТИТЕ СНАЧАЛА(?=$|[\s:—–-]))/i.test(s.h));
   const concept = secs.find(s=>/^(?:(?:Concept|Concepto)\b|Концепция(?=$|[\s:—–-]))/i.test(s.h));
   const rest = secs.filter(s=>s!==concept && s!==noticeSec && s.h);
   const label = pageLabel(p);
