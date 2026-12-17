@@ -9,7 +9,7 @@
 img { object-fit: contain; }
 html, body {
   margin: 0; padding: 0; background: #ffffff; color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 8.1pt; line-height: 1.28;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -26,19 +26,19 @@ html, body {
 }
 .hdr-left { flex: 1; min-width: 0; }
 .hdr-left .kicker {
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  font-size: 6.2pt; font-weight: 800; letter-spacing: 0.03em;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 6.2pt; font-weight: 700; letter-spacing: 0.03em;
   text-transform: uppercase; color: #1e3a2f;
 }
 .hdr-left h1 { margin: 1.5px 0 0 0; font-size: 10.2pt; line-height: 1.15; color: #0f172a; }
 .hdr-right-wrap { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .hdr-right {
-  text-align: right; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  text-align: right; font-family: "Courier New", Courier, monospace;
   font-size: 6.3pt; color: #334155; line-height: 1.22;
 }
 .sheet-badge {
   display: inline-block; background: #1f5f7a; color: #ffffff;
-  font-weight: 800; font-size: 8.0pt; padding: 1px 7px; border-radius: 4px; margin-bottom: 1.5px;
+  font-weight: 700; font-size: 8.0pt; padding: 1px 7px; border-radius: 4px; margin-bottom: 1.5px;
 }
 .qr-box {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -47,8 +47,8 @@ html, body {
 }
 .qr-box svg { width: 38px; height: 38px; display: block; }
 .qr-cap {
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  font-size: 4.5pt; font-weight: 800; color: #1f5f7a; line-height: 1; margin-top: 1px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 4.5pt; font-weight: 700; color: #1f5f7a; line-height: 1; margin-top: 1px;
 }
 .hold-bar {
   background: #fffbeb; border: 1.1px solid #e5b869; border-left: 5px solid #b45309;
@@ -80,8 +80,8 @@ html, body {
 .kpi-cell {
   background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 5px;
 }
-.kpi-lbl { font-size: 5.8pt; font-weight: 800; text-transform: uppercase; color: #475569; font-family: monospace; }
-.kpi-val { font-size: 8.8pt; font-weight: 800; color: #0f172a; }
+.kpi-lbl { font-size: 5.8pt; font-weight: 700; text-transform: uppercase; color: #475569; font-family: monospace; }
+.kpi-val { font-size: 8.8pt; font-weight: 700; color: #0f172a; }
 .kpi-sub { font-size: 6.0pt; color: #64748b; }
 .slot-box {
   background: #ffffff; border: 1px solid #cbd5e1; border-left: 3.5px solid #1f5f7a;
@@ -93,13 +93,13 @@ html, body {
 .chk-list li, .bul-list li { margin-bottom: 1.8px; line-height: 1.16; }
 table { width: 100%; border-collapse: collapse; font-size: 6.7pt; margin-bottom: 4px; }
 th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: left; vertical-align: top; line-height: 1.2; }
-th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
+th { background: #e3eef2; font-weight: 700; color: #0f172a; font-size: 6.6pt; }
 table.compact-tbl { font-size: 8pt; margin-bottom: 3px; }
 table.compact-tbl th, table.compact-tbl td { padding: 2px 3.5px; line-height: 1.12; }
 table.compact-tbl th { font-size: 8pt; }
 .ftr {
   display: flex; justify-content: space-between; align-items: center;
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 6.0pt; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 2.5px; margin-top: 3px; flex-shrink: 0;
 }
 /* PANEL-VIEW:BEGIN css */
@@ -109,7 +109,7 @@ table.compact-tbl th { font-size: 8pt; }
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
 .pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.2pt 2.6pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.02}
 .pv-table th{background:#e7eeea;font-size:8pt}
-.pv-table td.pv-n{font-weight:700;font-size:9pt;text-align:center;line-height:1}
+.pv-table td.pv-n{font-weight: 700;font-size:9pt;text-align:center;line-height:1}
 .pv-table tr.pv-spare td{color:#48524e}
 .pv-table .pv-sku{font-size:8pt;color:#3b4541;white-space:nowrap}
 .pv-table td:nth-child(6){white-space:nowrap}

@@ -1,6 +1,6 @@
 # Dining Subpanel Builder Plan: save point, 2026-12-17
 
-**Status: staged on branch `dining-subpanel-breaker-numbers-reconciled` (Draft PR `#76`; Steps A–F complete + 2026-12-17 14:01 PT owner formal decision `[RUL-20261217-84]`, `[RUL-20261217-85]` applied: attic furnace & attic service outlet removed entirely, rooms/bathroom/laundry promoted from 11–14 to 9–12, spaces 13–20 eight open spares, `#R15-NOTICE` removed, EN panel-view SVGs updated), ready for owner review.** Not a cut, order or install release.
+**Status: PUBLISHED LIVE on the Crew Wiki (`origin/main`, PR `#76`, on Tisa's explicit publish go `2026-12-17 15:19:23 PT`: *"go ahead and publish it"*; formerly staged on branch `dining-subpanel-breaker-numbers-reconciled` (Draft PR `#76`; Steps A–F complete + 2026-12-17 14:01 PT owner formal decision `[RUL-20261217-84]`, `[RUL-20261217-85]` applied: attic furnace & attic service outlet removed entirely, rooms/bathroom/laundry promoted from 11–14 to 9–12, spaces 13–20 eight open spares, `#R15-NOTICE` removed, EN panel-view SVGs updated), ready for owner review.** Not a cut, order or install release.
 
 - **Location:** `tisa-a11y/unit4-wiki-pages` branch `dining-subpanel-breaker-numbers-reconciled` (`/Users/tisavo/Code/unit4-wiki-pages-dining-subpanel-20261217`, Draft PR `#76`).
 - **Last source on `origin/main`:** commit `a618b1909762151d0e2207b0a77efa3e13dbcdf8` (`Merge pull request #74 from tisa-a11y/fix/electrical-r14-notice-one-pass`).
@@ -18,8 +18,8 @@
 
 | Artifact | Path | Pages / Size | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 7 (`DS-01..DS-07`, `#R15-NOTICE` removed) | `fdb7eaa2e8b00b7799d28997ccd3157a9a7a96b809804b95f97415c5736a5360` |
-| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 7 pages (Letter landscape) | `22aa022da04cb81b4b4a7788ce9f8c1f06d98af1b11cbff88b92559c0ba80921` |
+| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 7 (`DS-01..DS-07`, `#R15-NOTICE` removed) | `f83cdfeaf916e2ae87f37281202648efec5c25b4a8116db47b674a96ff1d85ed` |
+| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 7 pages (Letter landscape) | `ca52d1a18a208d608c7b13e5d36bf7061e59b956f1b794c163e793ff54fcb240` |
 | Panel Front SVG (EN) | `documents/electrical/panel-view/Dining-Subpanel_panel-front_EN.svg` | `540 × 672` viewBox | `ece18739a02be2c89fcc193378ac741dd721c62908e8a58f5ed10cdee403745a` |
 | Cable Entries SVG (EN) | `documents/electrical/panel-view/Dining-Subpanel_cable-entries_EN.svg` | `540 × 672` viewBox | `6e1f7059f574a819dc413f489f76c279a503dfcd9b8398485a7a6f338495077f` |
 
