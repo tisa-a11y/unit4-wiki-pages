@@ -1246,14 +1246,14 @@
   },
   {
     "title": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf",
-    "titleEn": "Whole-Unit Electrical Master Sheets Builder Plan R14 (12 pages, E-01 to E-12: Dining Subpanel 1–20, 4 EMT conduits, all rooms & manuals) · English",
-    "titleEs": "Plan de obra eléctrico maestro de toda la unidad R14 (12 hojas, E-01 a E-12: subtablero 1–20, 4 tubos EMT, cuartos y manuales) · inglés",
-    "titleRu": "Рабочий мастер-электроплан всей квартиры R14 (12 стр., E-01–E-12: щиток 1–20, 4 трубы EMT, комнаты и инструкции) · английский",
+    "titleEn": "Whole-Unit Electrical Master Sheets Builder Plan R14 (13 pages, notice + E-01 to E-12: Dining Subpanel 1–20, 4 EMT conduits, all rooms & manuals) · English",
+    "titleEs": "Plan de obra eléctrico maestro de toda la unidad R14 (13 hojas, aviso + E-01 a E-12: subtablero 1–20, 4 tubos EMT, cuartos y manuales) · inglés",
+    "titleRu": "Рабочий мастер-электроплан всей квартиры R14 (13 стр., уведомление + E-01–E-12: щиток 1–20, 4 трубы EMT, комнаты и инструкции) · английский",
     "id": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN",
     "path": "wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf",
     "date": "2026-12-10",
     "rev": "R14",
-    "pages": 12,
+    "pages": 13,
     "lang": "en",
     "pairId": "u4-electrical-master-r14-pdf",
     "pin": true,
@@ -1263,20 +1263,20 @@
     "menuTitleEn": "Electrical master sheets",
     "menuTitleEs": "Planos maestros eléctricos",
     "menuTitleRu": "Основные электрические схемы",
-    "menuNoteEn": "",
-    "menuNoteEs": "",
-    "menuNoteRu": ""
+    "menuNoteEn": "Includes Rev R15 read-first notice",
+    "menuNoteEs": "Incluye aviso Rev R15 de leer primero",
+    "menuNoteRu": "Включает уведомление Rev R15"
   },
   {
     "title": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf",
-    "titleEn": "Whole-Unit Electrical Master Sheets Builder Plan R14 (12 pages, E-01 to E-12: Dining Subpanel 1–20, 4 EMT conduits, all rooms & manuals) · Spanish",
-    "titleEs": "Plan de obra eléctrico maestro de toda la unidad R14 (12 hojas, E-01 a E-12: subtablero 1–20, 4 tubos EMT, cuartos y manuales) · español",
-    "titleRu": "Рабочий мастер-электроплан всей квартиры R14 (12 стр., E-01–E-12: щиток 1–20, 4 трубы EMT, комнаты и инструкции) · испанский",
+    "titleEn": "Whole-Unit Electrical Master Sheets Builder Plan R14 (13 pages, notice + E-01 to E-12: Dining Subpanel 1–20, 4 EMT conduits, all rooms & manuals) · Spanish",
+    "titleEs": "Plan de obra eléctrico maestro de toda la unidad R14 (13 hojas, aviso + E-01 a E-12: subtablero 1–20, 4 tubos EMT, cuartos y manuales) · español",
+    "titleRu": "Рабочий мастер-электроплан всей квартиры R14 (13 стр., уведомление + E-01–E-12: щиток 1–20, 4 трубы EMT, комнаты и инструкции) · испанский",
     "id": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES",
     "path": "wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf",
     "date": "2026-12-10",
     "rev": "R14",
-    "pages": 12,
+    "pages": 13,
     "lang": "es",
     "pairId": "u4-electrical-master-r14-pdf",
     "pin": true,
@@ -1286,9 +1286,9 @@
     "menuTitleEn": "Electrical master sheets",
     "menuTitleEs": "Planos maestros eléctricos",
     "menuTitleRu": "Основные электрические схемы",
-    "menuNoteEn": "",
-    "menuNoteEs": "",
-    "menuNoteRu": ""
+    "menuNoteEn": "Includes Rev R15 read-first notice",
+    "menuNoteEs": "Incluye aviso Rev R15 de leer primero",
+    "menuNoteRu": "Включает уведомление Rev R15"
   },
   {
     "title": "e-4-en.pdf",
@@ -1308,9 +1308,9 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
-    "menuNoteEs": "Use la parte 1 para los números de interruptor",
-    "menuNoteRu": "Номера автоматов см. en la parte 1"
+    "menuNoteEn": "Use Part 1 for breaker numbers; wiring is one pass",
+    "menuNoteEs": "Use Parte 1 para pastillas; cableado en una pasada",
+    "menuNoteRu": "Номера автоматов в ч. 1; проводка за один проход"
   },
   {
     "title": "e-4-es.pdf",
@@ -1330,9 +1330,9 @@
     "menuTitleEn": "Room outlets & plaster access",
     "menuTitleEs": "Contactos de habitación y acceso al yeso",
     "menuTitleRu": "Розетки в комнате и проход через штукатурку",
-    "menuNoteEn": "Use Part 1 for breaker numbers",
-    "menuNoteEs": "Use la parte 1 para los números de interruptor",
-    "menuNoteRu": "Номера автоматов см. en la parte 1"
+    "menuNoteEn": "Use Part 1 for breaker numbers; wiring is one pass",
+    "menuNoteEs": "Use Parte 1 para pastillas; cableado en una pasada",
+    "menuNoteRu": "Номера автоматов в ч. 1; проводка за один проход"
   },
   {
     "title": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf",

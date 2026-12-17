@@ -6,12 +6,14 @@
 
 ## 1. Files & Hashes
 
+- **2026-12-16 notice update (`unit4-ehd`):** Added a 1-page Rev R15 read-first notice sheet (`#R15-NOTICE`, EN in `builder-en.html`, ES in `builder-es.html`) at the front of the Dining Subpanel Builder Plan and rebuilt `builder-en.pdf` / `builder-es.pdf` (`7 -> 8` pages; sheets `DS-01..DS-07` unchanged) so crews see the owner's one-pass wiring decision (electrical spec Rev R15) while the Rev R15 redraw is in progress. Also added a top notice banner to `index.html`.
+
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 7 (`DS-01..DS-07`) | `3711406e62d7c6df40071a896c48a5bb469d53a5259137413300641129b6be64` |
-| Builder Plan HTML (ES) | `plans/dining-subpanel/builder-es.html` | 7 (`DS-01..DS-07`) | `91bae8ac153558bfb56e1cd454a044c5f86e80eb484a4940ee2eb3db41871e07` |
-| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 7 | `10dc3eacc4949d8368163625923812de2dd98ab218a78f6c0018aac16414810d` |
-| Builder Plan PDF (ES) | `plans/dining-subpanel/builder-es.pdf` | 7 | `ccf949ebf42cfee14b41eabb19dcec8c332ac0055bcf4bfecde003a3074b6942` |
+| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 8 (`R15-NOTICE`, `DS-01..DS-07`) | `de36d688036400ddbbb8e570898d721b153c49b86a64ed4ad613ddbef2077e2f` |
+| Builder Plan HTML (ES) | `plans/dining-subpanel/builder-es.html` | 8 (`R15-NOTICE`, `DS-01..DS-07`) | `7468a6b01de85e8cbfe4974397647bc1cc7b1ba614021c2229de3a921b8422dd` |
+| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 8 | `89e2afb0136028edbe045f023b31b993b123ae3a1e0fd6fe06f84744c7e0ca49` |
+| Builder Plan PDF (ES) | `plans/dining-subpanel/builder-es.pdf` | 8 | `293f966697f8e08e560ca92d62809d77cf3e06ede9006a7271c6e16c7079f28b` |
 | Interactive Plan App | `plans/dining-subpanel/whole-unit-elec-guide.js` | 3 steps | `c1f0c3b84355eeeab14de9727925ed3508bf817dda983c8ef62c9a5dc0e33407` |
 | Canonical Electrical Seed | `content/data/whole-unit-electrical-master-data.json` | — | `2544d63b0832d9a642cc18639aeab385e5ee01d873fd5980a1f20b616a7ed58c` |
 
