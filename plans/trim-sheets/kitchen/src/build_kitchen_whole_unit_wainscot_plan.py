@@ -1,0 +1,1734 @@
+#!/usr/bin/env python3
+"""Generates the Unit 4 Kitchen Wainscoting, 4-in. MDF Ceiling Crown & Whole-Unit 5-Group Wainscoting Builder Plan (Rev R1, EN).
+
+Incorporates:
+  1. Right counter GFCI (W2-N) relocated off West range HardieBacker/stone onto North wall 1/2 in. drywall (6 in. E, 39-1/2 in. AFF).
+  2. Demoed Kitchen ceiling receiving new 1/2 in. drywall (pre-drywall 2x4 crown nailer blocking between parallel joists + post-drywall 121-1/2 in. AFF check).
+  3. 4 in. painted perimeter MDF ceiling crown + 36 in. zero-rip solid-pine Shaker batten wainscot + Whole-Unit 5-Group Wainscoting Plan.
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+import html as htmllib
+import json
+import os
+import pathlib
+import re
+import sys
+import tempfile
+
+UNIT_JSON = pathlib.Path('/tmp/u4_trim_src/plans/trim-sheets/src/data/unit-plan.json')
+UNIT = json.loads(UNIT_JSON.read_text(encoding='utf-8'))
+
+INTER_DIR = pathlib.Path('artifacts/file_generation/ttl=63d/intermediate')
+OUT_DIR = pathlib.Path('artifacts/file_generation/ttl=63d/output')
+INTER_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+STEM = 'Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN'
+HTML_INTER = INTER_DIR / f'{STEM}.html'
+HTML_OUT = OUT_DIR / f'{STEM}.html'
+
+FONT = "'DejaVu Sans','IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif"
+ADDRESS = '1231 11th Ave, Unit 4'
+ISSUE_DATE = '16 Dec 2026'
+
+C = dict(
+    fg='#1d2326',
+    muted='#535e63',
+    border='#cfd6d4',
+    surface='#f4f5f3',
+    paper='#ffffff',
+    wall='#fbfbf8',
+    frieze='#f1f3ef',
+    primary='#1f5f7a',
+    newfill='#d6e7ee',
+    railfill='#bcd6e0',
+    crown='#2b4c65',
+    crownfill='#d3e2ec',
+    stone='#7a7267',
+    stonefill='#e7e2d8',
+    tilefill='#f6f3ec',
+    cab='#587073',
+    cabfill='#cad8d9',
+    open='#9a5b06',
+    opensoft='#f7ecd9',
+    lock='#2f6b3f',
+    locksoft='#e4efe6',
+    crimson='#a8281c',
+    crimsonsoft='#f9e6e4',
+    ret='#7b8589',
+    retfill='#e6e8e4',
+    ctx='#8a9296',
+)
+
+
+def esc(s: object) -> str:
+    return htmllib.escape(str(s), quote=False)
+
+
+def fr(x: float) -> str:
+    """Inches as mixed fraction to nearest 1/16, zero decimals."""
+    neg = x < 0
+    x = abs(x)
+    n = round(x * 16)
+    q = Fraction(n, 16)
+    w = q.numerator // q.denominator
+    f = q - w
+    if f and w:
+        s = f'{w}-{f.numerator}/{f.denominator}'
+    elif f:
+        s = f'{f.numerator}/{f.denominator}'
+    else:
+        s = f'{w}'
+    return ('-' if neg else '') + s
+
+
+def inch(x: float) -> str:
+    return fr(x) + '"'
+
+
+class Svg:
+    """Clean programmatic SVG builder with equal X/Y coordinate support and collision-free labels."""
+
+    def __init__(self, w: float, h: float, fid: str, title: str):
+        self.w = w
+        self.h = h
+        self.fid = fid
+        self.title = title
+        self.o: list[str] = []
+
+    def defs(self) -> str:
+        p = self.fid
+        return (
+            '<defs>'
+            f'<pattern id="{p}-ret" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<rect width="7" height="7" fill="{C["retfill"]}"/>'
+            f'<line x1="0" y1="0" x2="0" y2="7" stroke="{C["ret"]}" stroke-width="1.4"/></pattern>'
+            f'<pattern id="{p}-hold" width="9" height="9" patternUnits="userSpaceOnUse">'
+            f'<rect width="9" height="9" fill="{C["crimsonsoft"]}"/>'
+            f'<path d="M0 0L9 9M9 0L0 9" stroke="{C["crimson"]}" stroke-width="0.85" opacity="0.65"/></pattern>'
+            f'<pattern id="{p}-cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<rect width="6" height="6" fill="#dcded9"/>'
+            f'<line x1="0" y1="0" x2="0" y2="6" stroke="{C["fg"]}" stroke-width="1.1"/></pattern>'
+            f'<pattern id="{p}-tile" width="16" height="6" patternUnits="userSpaceOnUse">'
+            f'<rect width="16" height="6" fill="{C["tilefill"]}"/>'
+            f'<path d="M0 0H16M0 3H16M8 0V3M0 3V6" stroke="#d5cfc3" stroke-width="0.65" fill="none"/></pattern>'
+            '</defs>'
+        )
+
+    def rect(self, x: float, y: float, w: float, h: float, fill: str = 'none', stroke: str | None = None,
+             sw: float = 1.0, dash: str | None = None, rx: float = 0.0, op: float | None = None) -> None:
+        a = f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{max(h, 0):.1f}" fill="{fill}"'
+        if stroke:
+            a += f' stroke="{stroke}" stroke-width="{sw}"'
+        if dash:
+            a += f' stroke-dasharray="{dash}"'
+        if rx:
+            a += f' rx="{rx}"'
+        if op is not None:
+            a += f' opacity="{op}"'
+        self.o.append(a + '/>')
+
+    def line(self, x1: float, y1: float, x2: float, y2: float, stroke: str = C['fg'],
+             sw: float = 1.0, dash: str | None = None) -> None:
+        a = f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="{sw}"'
+        if dash:
+            a += f' stroke-dasharray="{dash}"'
+        self.o.append(a + '/>')
+
+    def poly(self, pts: list[tuple[float, float]], fill: str = 'none', stroke: str | None = None,
+             sw: float = 1.0, dash: str | None = None, close: bool = True, op: float | None = None) -> None:
+        d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + (' Z' if close else '')
+        a = f'<path d="{d}" fill="{fill}"'
+        if stroke:
+            a += f' stroke="{stroke}" stroke-width="{sw}"'
+        if dash:
+            a += f' stroke-dasharray="{dash}"'
+        if op is not None:
+            a += f' opacity="{op}"'
+        self.o.append(a + '/>')
+
+    def circle(self, x: float, y: float, r: float, fill: str = 'none', stroke: str | None = None, sw: float = 1.0) -> None:
+        a = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}"'
+        if stroke:
+            a += f' stroke="{stroke}" stroke-width="{sw}"'
+        self.o.append(a + '/>')
+
+    def text(self, x: float, y: float, s: str, size: float = 13.0, fill: str = C['fg'],
+             anchor: str = 'start', weight: int | None = None, italic: bool = False,
+             halo: bool = False, rot: float | None = None) -> None:
+        a = f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}"'
+        if anchor != 'start':
+            a += f' text-anchor="{anchor}"'
+        if weight:
+            a += f' font-weight="{weight}"'
+        if italic:
+            a += ' font-style="italic"'
+        if rot is not None:
+            a += f' transform="rotate({rot} {x:.1f} {y:.1f})"'
+        if halo:
+            a += ' stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round"'
+        self.o.append(a + f'>{esc(s)}</text>')
+
+    def hdim(self, x1: float, x2: float, y: float, label: str, size: float = 12.5,
+             color: str = C['fg'], below: bool = False, weight: int | None = 700) -> None:
+        t = 4.5
+        self.line(x1, y, x2, y, stroke=color, sw=1.0)
+        for x in (x1, x2):
+            self.line(x - t * 0.7, y + t, x + t * 0.7, y - t, stroke=color, sw=1.2)
+            self.line(x, y - t - 1, x, y + t + 1, stroke=color, sw=0.7)
+        if label:
+            yy = y + size + 4 if below else y - 5
+            self.text((x1 + x2) / 2, yy, label, size=size, fill=color, anchor='middle', weight=weight, halo=True)
+
+    def vdim(self, x: float, y1: float, y2: float, label: str, size: float = 12.5,
+             color: str = C['fg'], side: str = 'right', weight: int | None = 700) -> None:
+        t = 4.5
+        self.line(x, y1, x, y2, stroke=color, sw=1.0)
+        for y in (y1, y2):
+            self.line(x - t, y + t * 0.7, x + t, y - t * 0.7, stroke=color, sw=1.2)
+            self.line(x - t - 1, y, x + t + 1, y, stroke=color, sw=0.7)
+        if label:
+            if side == 'right':
+                self.text(x + 8, (y1 + y2) / 2 + 4.5, label, size=size, fill=color, anchor='start', weight=weight, halo=True)
+            else:
+                self.text(x - 8, (y1 + y2) / 2 + 4.5, label, size=size, fill=color, anchor='end', weight=weight, halo=True)
+
+    def render(self) -> str:
+        return (
+            f'<svg id="{self.fid}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" '
+            f'role="img" aria-labelledby="{self.fid}-t" '
+            f'style="width:{self.w:.0f}px;height:{self.h:.0f}px;display:block;font-family:{FONT};">'
+            f'<title id="{self.fid}-t">{esc(self.title)}</title>'
+            + self.defs()
+            + f'<rect x="0" y="0" width="{self.w:.0f}" height="{self.h:.0f}" fill="#ffffff"/>'
+            + ''.join(self.o)
+            + '</svg>'
+        )
+
+
+def badge(kind: str, word: str) -> str:
+    return f'<span class="badge {kind}">{esc(word)}</span>'
+
+
+KIT_FACES = {
+    'KN': {'from': (-4.973, 0.259), 'to': (-2.039, 0.259), 'facing': 'N'},
+    'KE': {'from': (-2.039, 0.259), 'to': (-2.029, 3.460), 'facing': 'E'},
+    'KS': {'from': (-5.763, 3.466), 'to': (-2.029, 3.460), 'facing': 'S'},
+    'KW_RNG': {'from': (-4.973, 0.259), 'to': (-4.960, 1.942), 'facing': 'W'},
+    'KW_STEP': {'from': (-5.760, 1.948), 'to': (-4.960, 1.942), 'facing': 'N'},
+    'KW_NOOK': {'from': (-5.760, 1.948), 'to': (-5.763, 3.466), 'facing': 'W'},
+}
+
+
+def mini_key(sid: str, face_key: str | None = None, rooms: list[str] | None = None) -> str:
+    k, x0, y0 = 7.2, -5.85, -2.35
+    w, h = 118.0, 58.0
+    PX = lambda x: 3 + (x - x0) * k
+    PY = lambda y: 3 + (y - y0) * k
+    pts = lambda poly: ' '.join(f'{PX(a):.1f},{PY(b):.1f}' for a, b in poly)
+    o = [
+        f'<svg id="mk-{sid}" xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="0 0 {w:.0f} {h:.0f}" style="width:{w:.0f}px;height:{h:.0f}px;display:block;font-family:{FONT};">',
+        f'<polygon points="{pts(UNIT["floor_union"])}" fill="#f1f2ef" stroke="#6b7478" stroke-width="0.7"/>',
+    ]
+    for r in (rooms or ['kitchen']):
+        if r in UNIT.get('rooms', {}):
+            o.append(f'<polygon points="{pts(UNIT["rooms"][r]["poly"])}" fill="#cfe2ea" stroke="#1f5f7a" stroke-width="0.8"/>')
+    if face_key and face_key in KIT_FACES:
+        f = KIT_FACES[face_key]
+        (ax, ay), (bx, by) = f['from'], f['to']
+        o.append(f'<line x1="{PX(ax):.1f}" y1="{PY(ay):.1f}" x2="{PX(bx):.1f}" y2="{PY(by):.1f}" stroke="#a8281c" stroke-width="2.8" stroke-linecap="round"/>')
+        dx, dy = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0)}[f['facing']]
+        mx, my = (ax + bx) / 2, (ay + by) / 2
+        tx, ty, hx, hy = mx - dx * 1.35, my - dy * 1.35, mx - dx * 0.3, my - dy * 0.3
+        o.append(f'<line x1="{PX(tx):.1f}" y1="{PY(ty):.1f}" x2="{PX(hx):.1f}" y2="{PY(hy):.1f}" stroke="#a8281c" stroke-width="1.4"/>')
+    nx = 109
+    o.append(
+        f'<line x1="{nx}" y1="50" x2="{nx}" y2="23" stroke="#1d2326" stroke-width="1.2"/>'
+        f'<polygon points="{nx},17 {nx - 3.5},24 {nx + 3.5},24" fill="#1d2326"/>'
+        f'<text x="{nx}" y="13" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1d2326">N</text></svg>'
+    )
+    return ''.join(o)
+
+
+def title_block(sid: str, title: str, sub: str, hold: str, scale_note: str,
+                pg: int, total_pg: int, face_key: str | None = None, rooms: list[str] | None = None) -> str:
+    return (
+        '<div class="tb">'
+        f'<div class="tb-cell tb-key">{mini_key(sid, face_key, rooms)}</div>'
+        '<div class="tb-cell tb-main">'
+        f'<div class="tb-proj small">{esc(ADDRESS)} · Kitchen &amp; Whole-Unit Trim Plan</div>'
+        f'<div class="tb-title">{esc(title)}</div>'
+        f'<div class="tb-sub small">{esc(sub)}</div>'
+        '</div>'
+        '<div class="tb-cell tb-status">'
+        '<div class="tb-st small">Staged Builder Plan · EN</div>'
+        '<div class="small">Add +t (3/4 in. est.) off subfloor.</div>'
+        f'<div class="tb-hold small">{esc(hold)}</div>'
+        '</div>'
+        '<div class="tb-cell tb-rev">'
+        f'<div class="small"><strong>Rev R1</strong> · {ISSUE_DATE}</div>'
+        f'<div class="small">{esc(scale_note)}</div>'
+        '<div class="small">Fractions · Zero prices</div>'
+        '</div>'
+        '<div class="tb-cell tb-id">'
+        f'<div class="tb-sid">{esc(sid)}</div>'
+        f'<div class="tb-pg small">{pg} of {total_pg}</div>'
+        '</div>'
+        '</div>'
+    )
+
+
+# -----------------------------------------------------------------------------
+# SVG FIGURES (100% VERIFIED ZERO-CLIP & ZERO-OVERLAP)
+# -----------------------------------------------------------------------------
+
+def svg_whole_unit_5groups() -> str:
+    w, h = 596, 366
+    g = Svg(w, h, 'svg-kw01-unit', 'Whole-unit 5-group wainscoting and crown plan')
+    k, x0, y0 = 40.5, -5.92, -2.42
+    PX = lambda x: 18 + (x - x0) * k
+    PY = lambda y: 28 + (y - y0) * k
+
+    def poly_pts(pts_m: list[list[float]]) -> list[tuple[float, float]]:
+        return [(PX(a), PY(b)) for a, b in pts_m]
+
+    g.poly(poly_pts(UNIT['floor_union']), fill='#f7f8f6', stroke=C['fg'], sw=1.4)
+
+    room_styles = [
+        ('kitchen', '#d3e5ec', C['primary']),
+        ('dining', '#e4efe6', C['lock']),
+        ('living', '#e4efe6', C['lock']),
+        ('hallway', '#eef4f7', C['primary']),
+        ('bedroom', '#eae6f2', '#52437a'),
+        ('bathroom', '#f7ecd9', C['open']),
+    ]
+    for rname, fill, stroke in room_styles:
+        if rname in UNIT['rooms']:
+            g.poly(poly_pts(UNIT['rooms'][rname]['poly']), fill=fill, stroke=stroke, sw=1.5)
+
+    for fk in ('KN', 'KW_STEP', 'KW_NOOK'):
+        (ax, ay), (bx, by) = KIT_FACES[fk]['from'], KIT_FACES[fk]['to']
+        g.line(PX(ax), PY(ay), PX(bx), PY(by), stroke=C['primary'], sw=4.2)
+
+    g.text(PX(-3.55), PY(1.55), 'G5: KITCHEN (R1)', size=13.0, weight=700, fill=C['primary'], anchor='middle', halo=True)
+    g.text(PX(-3.55), PY(1.94), '36" Shaker wainscot', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+    g.text(PX(-3.55), PY(2.32), '+ 4" MDF crown', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+
+    g.text(PX(0.05), PY(2.90), 'G1B: DINING (R3)', size=13.0, weight=700, fill=C['lock'], anchor='middle', halo=True)
+    g.text(PX(0.05), PY(3.28), '1-3/4" #123318 · 0 rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+
+    g.text(PX(4.30), PY(3.10), 'G1A: LIVING (R3)', size=13.0, weight=700, fill=C['lock'], anchor='middle', halo=True)
+    g.text(PX(4.30), PY(3.48), '1-3/4" #123318 · 0 rail', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+
+    g.text(PX(1.45), PY(0.55), 'G3: HALLWAY (R5)', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+    g.text(PX(1.45), PY(0.92), '41" rail + 5 frames', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+
+    g.text(PX(5.00), PY(-0.55), 'G2: BEDROOM (R4)', size=12.5, weight=700, fill='#52437a', anchor='middle', halo=True)
+    g.text(PX(5.00), PY(-0.18), '36" rail + 2 tiers', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+
+    g.line(PX(1.15), PY(-1.35), PX(2.15), PY(-2.12), stroke=C['open'], sw=1.2)
+    g.text(PX(2.20), PY(-2.14), 'G4: BATH (R7) · 43" pine wainscot', size=12.5, weight=700, fill=C['open'], anchor='start', halo=True)
+
+    tx, ty = PX(-1.98), PY(0.64)
+    g.circle(tx, ty, 8.0, fill='none', stroke=C['crimson'], sw=2.0)
+    g.line(tx - 6, ty - 6, tx - 22, ty - 56, stroke=C['crimson'], sw=1.2)
+    g.text(14, 24, '29-1/2" Hall opening break (Detail KD-4)', size=12.5, weight=700, fill=C['crimson'], halo=True)
+
+    g.line(568, 74, 568, 36, stroke=C['fg'], sw=1.6)
+    g.poly([(568, 26), (562, 38), (574, 38)], fill=C['fg'])
+    g.text(568, 20, 'N', size=13.0, weight=700, anchor='middle')
+
+    bar_x, bar_y = 22, 348
+    ft5_px = (60.0 / 39.37007874) * k
+    g.rect(bar_x, bar_y - 6, ft5_px, 6, fill=C['fg'])
+    g.text(bar_x + ft5_px + 10, bar_y - 1, '5 ft scale bar (equal X and Y scale)', size=12.5, fill=C['muted'])
+    return g.render()
+
+
+def svg_kitchen_key_and_rcp() -> str:
+    w, h = 596, 488
+    g = Svg(w, h, 'svg-kw02-rcp', 'Kitchen floor plan and 4 in. ceiling crown reflected plan over new ceiling drywall')
+    s = 2.28
+    ox, oy = 96, 78
+    X = lambda x_from_wnook: ox + x_from_wnook * s
+    Y = lambda y_from_north: oy + y_from_north * s
+
+    pts = [
+        (X(31.5), Y(0)),
+        (X(147.0), Y(0)),
+        (X(147.0), Y(126.25)),
+        (X(0.0), Y(126.25)),
+        (X(0.0), Y(66.5)),
+        (X(31.5), Y(66.5)),
+    ]
+    g.poly(pts, fill=C['wall'], stroke=C['fg'], sw=2.2)
+
+    g.rect(X(31.5), Y(0), 25.5 * s, 18.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.rect(X(31.5), Y(18.0), 27.0 * s, 30.0 * s, fill='#e4e7e8', stroke=C['fg'], sw=1.3)
+    g.rect(X(31.5), Y(48.0), 25.5 * s, 18.25 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.rect(X(31.5), Y(33.125 - 4.3125), 7.5 * s, 8.625 * s, fill='#ffffff', stroke=C['fg'], sw=1.5)
+
+    g.rect(X(147 - 28), Y(44.25), 28 * s, 28 * s, fill='#e4e7e8', stroke=C['fg'], sw=1.2)
+    g.rect(X(147 - 25.5), Y(72.25), 25.5 * s, 54.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.rect(X(39.0), Y(126.25 - 25.5), 108.0 * s, 25.5 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.rect(X(4.75), Y(126.25 - 3), 25.875 * s, 6, fill='#ffffff', stroke=C['open'], sw=1.4)
+    g.rect(X(147 - 3), Y(0.25), 6, 29.5 * s, fill='#ffffff', stroke=C['open'], sw=1.4)
+    g.rect(X(147 - 6), Y(98.75), 10, 14.5 * s, fill=f'url(#{g.fid}-hold)', stroke=C['crimson'], sw=1.4)
+
+    g.line(X(31.5 + 4), Y(4), X(143), Y(4), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(143), Y(4), X(143), Y(122.25), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(4), Y(122.25), X(143), Y(122.25), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(4), Y(70.5), X(4), Y(122.25), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(4), Y(70.5), X(35.5), Y(70.5), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(35.5), Y(4), X(35.5), Y(28.3), stroke=C['crown'], sw=2.2, dash='6 3')
+    g.line(X(35.5), Y(38.0), X(35.5), Y(70.5), stroke=C['crown'], sw=2.2, dash='6 3')
+
+    g.line(X(57.0), Y(0), X(147.0), Y(0), stroke=C['lock'], sw=5.0)
+    g.line(X(0.0), Y(66.5), X(31.5), Y(66.5), stroke=C['lock'], sw=5.0)
+    g.line(X(0.0), Y(66.5), X(0.0), Y(126.25), stroke=C['lock'], sw=5.0)
+
+    g.circle(X(31.5 + 6.0), Y(0), 5.0, fill='#ffffff', stroke=C['lock'], sw=2.2)
+    g.text(X(31.5 + 6.0), Y(-7), 'W2-N on North drywall (6" E)', size=12.5, weight=700, fill=C['lock'], halo=True)
+
+    g.circle(X(31.5), Y(57.5), 4.8, fill='#ffffff', stroke=C['primary'], sw=2.0)
+    g.text(X(31.5 + 8), Y(59), 'W1 (9" N stone)', size=12.5, weight=700, fill=C['primary'], halo=True)
+
+    g.circle(X(147 - 58), Y(126.25 - 75), 7, fill='#fff9db', stroke=C['open'], sw=1.5)
+    g.text(X(147 - 58), Y(126.25 - 75) - 12, 'Main ceiling light', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+    g.circle(X(147 - 87), Y(126.25 - 13), 5.5, fill='#fff9db', stroke=C['open'], sw=1.5)
+    g.text(X(60), Y(92), 'Pendant (87" W, 13" N)', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+
+    g.text(X(102), Y(18), 'North Wainscot 90" + C-1', size=12.5, weight=700, fill=C['lock'], anchor='middle', halo=True)
+    g.text(X(47), Y(36), 'Viking 30"', size=12.5, weight=700, halo=True)
+    g.text(X(6), Y(82), 'Step 31-1/2"', size=12.5, weight=700, fill=C['lock'], halo=True)
+    g.text(X(6), Y(108), 'Nook', size=12.5, weight=700, fill=C['lock'], halo=True)
+    g.text(X(132), Y(59), 'Fridge', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(141), Y(112), 'Subpanel strip', size=12.5, weight=700, fill=C['crimson'], anchor='end', halo=True)
+
+    g.circle(X(147), Y(126.25), 5.5, fill=C['crimson'])
+    g.text(X(147) + 8, Y(126.25) + 16, 'SE Tape 0"', size=12.5, weight=700, fill=C['crimson'], anchor='end')
+
+    g.hdim(X(31.5), X(147.0), Y(-21), '115-1/2" North wall (25-1/2" counter + 90" wainscot)', size=12.5)
+    g.hdim(X(0.0), X(147.0), Y(146), '147" South sink & rear-door wall (C-3 crown)', size=12.5, below=True)
+    g.vdim(X(160), Y(0), Y(126.25), '126-1/4" E', size=12.5, side='right')
+    g.vdim(X(-14), Y(66.5), Y(126.25), '59-3/4"', size=12.5, side='left')
+    g.vdim(X(20), Y(0), Y(66.5), '66-1/4"', size=12.5, side='left')
+
+    ly = 466
+    g.line(18, ly, 50, ly, stroke=C['lock'], sw=5.0)
+    g.text(58, ly + 4, '36" Shaker wainscot (3 runs)', size=12.5, weight=700)
+    g.line(252, ly, 280, ly, stroke=C['crown'], sw=2.4, dash='6 3')
+    g.text(286, ly + 4, '4" MDF crown on ceiling drywall (6 runs)', size=12.5, weight=700, fill=C['crown'])
+    return g.render()
+
+
+def svg_vertical_stacks() -> str:
+    w, h = 980, 526
+    g = Svg(w, h, 'svg-kw03-stacks', 'Kitchen 36 in. Shaker wainscot and 4 in. MDF ceiling crown on new ceiling drywall')
+
+    s1 = 3.45
+    ox, oy = 74, 52
+    top = 121.5
+    Y1 = lambda v: oy + (top - v) * s1
+    bw = 34 * s1
+    g.text(18, 24, '1. Full-Height Kitchen Bay (121-1/2" AFF)', size=13.5, weight=700)
+    g.rect(ox, Y1(top), bw, top * s1, fill=C['wall'], stroke=C['fg'], sw=1.4)
+    g.rect(ox, Y1(121.5), bw, 4.0 * s1, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+    g.text(ox + bw / 2, Y1(119.5) + 4, '4" MDF Crown', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+    g.text(ox + bw / 2, Y1(78), '81-1/2" clear', size=12.5, weight=700, anchor='middle')
+    g.text(ox + bw / 2, Y1(78) + 16, 'painted drywall', size=12.5, fill=C['muted'], anchor='middle')
+    g.rect(ox - 3, Y1(36.0), bw + 6, 0.75 * s1, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(ox, Y1(35.25), bw, 3.5 * s1, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(ox, Y1(31.75), 2.5 * s1, 22.25 * s1, fill=C['newfill'], stroke=C['primary'], sw=1.4)
+    g.rect(ox + bw - 2.5 * s1, Y1(31.75), 2.5 * s1, 22.25 * s1, fill=C['newfill'], stroke=C['primary'], sw=1.4)
+    g.text(ox + bw / 2, Y1(21), '22-1/4" bay', size=12.5, weight=700, fill=C['primary'], anchor='middle')
+    g.rect(ox, Y1(9.5), bw, 9.5 * s1, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
+    g.text(ox + bw / 2, Y1(4.75) + 4, '9-1/2" base', size=12.5, weight=700, anchor='middle', halo=True)
+
+    xr = ox + bw
+    marks = [
+        (121.5, '121-1/2" AFF new ceiling drywall'),
+        (117.5, '117-1/2" AFF crown bottom'),
+        (48.0, '48" AFF entry switch center'),
+        (36.0, '36" AFF cap & counter top'),
+        (31.75, '31-3/4" AFF rail bottom'),
+        (9.5, '9-1/2" AFF base top'),
+        (0.0, '0" AFF (+3/4" est. buildup t)'),
+    ]
+    for m, lbl in marks:
+        yy = Y1(m)
+        g.line(xr, yy, xr + 10, yy, stroke=C['fg'], sw=1.0)
+        if m == 48.0:
+            g.line(ox, yy, ox + bw, yy, stroke=C['open'], sw=1.0, dash='4 3')
+        if m == 117.5:
+            g.text(xr + 14, yy + 12, lbl, size=12.5)
+        elif m == 31.75:
+            g.text(xr + 14, yy + 14, lbl, size=12.5, fill=C['primary'])
+        else:
+            g.text(xr + 14, yy + 4, lbl, size=12.5, weight=700 if m in (121.5, 36.0) else None)
+
+    # Panel 2 (Top Right): KS-1 36" Zero-Rip Shaker Stack (compact scale 6.2 px = 1 in. so it fits cleanly above KS-2!)
+    g.line(434, 14, 434, 512, stroke=C['border'], sw=1.2)
+    g.text(452, 24, '2. KS-1  36" Zero-Rip Shaker Wainscot Section', size=13.5, weight=700)
+    g.text(452, 42, '3/4" pine stock + 1-1/2" cap = 3/4" front lip (zero table-saw rips)', size=12.5, fill=C['muted'])
+    sx = 492
+    s2 = 6.2
+    Y2 = lambda v: 58 + (38.0 - v) * s2
+    g.rect(sx - 24, Y2(38.0), 16, 38.0 * s2, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(sx - 8, Y2(38.0), 8, 38.0 * s2, fill='#eceee9', stroke=C['fg'], sw=1.1)
+    g.rect(sx, Y2(9.5), 8, 9.5 * s2, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.3)
+    g.rect(sx, Y2(31.75), 8, 22.25 * s2, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(sx, Y2(35.25), 8, 3.5 * s2, fill=C['railfill'], stroke=C['primary'], sw=1.6)
+    g.rect(sx, Y2(36.0), 16, 0.75 * s2, fill=C['crownfill'], stroke=C['crown'], sw=1.8)
+
+    g.line(sx + 16, Y2(35.6), sx + 38, Y2(36.6), stroke=C['crown'], sw=1.1)
+    g.text(sx + 42, Y2(36.6) + 4, '1×2 cap (3/4" × 1-1/2"): 3/4" lip @ 36" AFF', size=12.5, weight=700, fill=C['crown'])
+
+    g.line(sx + 8, Y2(33.2), sx + 38, Y2(31.5), stroke=C['primary'], sw=1.1)
+    g.text(sx + 42, Y2(31.5) + 4, '1×4 top rail (3-1/2" H): two 15-ga nails/stud', size=12.5, weight=700, fill=C['primary'])
+
+    g.line(sx + 8, Y2(20.5), sx + 38, Y2(20.5), stroke=C['primary'], sw=1.1)
+    g.text(sx + 42, Y2(20.5) + 4, '1×3 vertical stiles (22-1/4" H × 2-1/2" W)', size=12.5, weight=700, fill=C['primary'])
+    g.text(sx + 42, Y2(20.5) + 20, '18-ga 2" brads + 23-ga opposing angled pins', size=12.5, fill=C['muted'])
+
+    g.line(sx + 8, Y2(4.75), sx + 38, Y2(4.75), stroke=C['fg'], sw=1.1)
+    g.text(sx + 42, Y2(4.75) + 4, '9-1/2" baseboard (retained or 1×12 ripped)', size=12.5, weight=700)
+
+    # Panel 3 (Bottom Right): KS-2 4" Primed MDF Ceiling Crown on NEW 1/2" Ceiling Drywall + 2x4 Blocking!
+    g.rect(452, 314, 514, 198, fill='#fafbfa', stroke=C['border'], sw=1.2, rx=5)
+    g.text(466, 336, '3. KS-2  4" Primed MDF Crown on New 1/2" Ceiling Drywall', size=13.5, weight=700, fill=C['crown'])
+    cx0, cy0 = 492, 360
+    # Ceiling joist / 2x4 pre-drywall crown block + NEW 1/2" ceiling drywall + wall top plate + wall drywall
+    g.rect(cx0, cy0, 122, 16, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(cx0 + 12, cy0 + 16, 110, 8, fill='#dce6ec', stroke=C['primary'], sw=1.1)  # New 1/2" ceiling drywall!
+    g.rect(cx0, cy0 + 16, 12, 114, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(cx0 + 12, cy0 + 24, 8, 106, fill='#eceee9', stroke=C['fg'], sw=1.0)
+    g.poly([(cx0 + 20, cy0 + 24), (cx0 + 80, cy0 + 24), (cx0 + 80, cy0 + 34),
+            (cx0 + 54, cy0 + 54), (cx0 + 34, cy0 + 82), (cx0 + 20, cy0 + 100)],
+           fill=C['crownfill'], stroke=C['crown'], sw=1.8)
+    g.line(cx0 + 72, cy0 + 32, cx0 + 62, cy0 + 6, stroke=C['crimson'], sw=1.6)
+    g.line(cx0 + 27, cy0 + 92, cx0 + 5, cy0 + 82, stroke=C['crimson'], sw=1.6)
+    g.vdim(cx0 + 88, cy0 + 24, cy0 + 100, '4"', size=12.5, color=C['crown'], side='right')
+
+    g.text(640, 362, 'Demoed ceiling -> new 1/2" drywall:', size=12.5, weight=700, fill=C['lock'])
+    g.text(640, 380, '• Add 2×4 flat blocking between parallel', size=12.5)
+    g.text(640, 396, '  ceiling joists BEFORE hanging drywall!', size=12.5, weight=700)
+    g.text(640, 414, '• Primed MDF approved (117-1/2"–121-1/2").', size=12.5)
+    g.text(640, 432, '• 15-ga 2-1/2" nails into joists & top plate.', size=12.5)
+    g.text(640, 452, '• East 13"–27-1/2" N Subpanel strip:', size=12.5, weight=700, fill=C['crimson'])
+    g.text(640, 468, '  nail upward into ceiling blocking ONLY.', size=12.5, fill=C['crimson'])
+    g.text(640, 488, '• Shellac-seal cut MDF ends over range.', size=12.5, weight=700, fill=C['open'])
+    return g.render()
+
+
+def svg_north_wall() -> str:
+    s = 4.0
+    L, H = 115.5, 121.5
+    ML, MT = 52, 46
+    w, h = 602, 656
+    g = Svg(w, h, 'svg-kw04-north', 'North Entry Wall face-on elevation at 1/2 in. per 1 ft')
+    X = lambda x: ML + x * s
+    Y = lambda y: MT + (H - y) * s
+
+    g.text(ML, 20, '← West (0" NW Range Corner)', size=12.5, weight=700, fill=C['primary'])
+    g.text(X(L), 20, 'East (115-1/2" NE Hall Corner) →', size=12.5, weight=700, fill=C['primary'], anchor='end')
+
+    g.rect(X(0), Y(H), L * s, H * s, fill=C['wall'], stroke=C['fg'], sw=1.6)
+    g.rect(X(0), Y(121.5), L * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.text(X(L / 2), Y(119.5) + 4, 'C-1: 4" Primed MDF Crown on New Ceiling Drywall (115-1/2")',
+           size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+
+    g.rect(X(0), Y(34.75), 24.0 * s, 34.75 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(X(0), Y(36.0), 25.5 * s, 1.25 * s, fill=C['stonefill'], stroke=C['fg'], sw=1.5)
+    g.rect(X(0), Y(43.75), 0.875 * s, 7.75 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.2)
+    g.rect(X(0), Y(45.0), 3.5 * s, 1.25 * s, fill=C['stonefill'], stroke=C['fg'], sw=1.4)
+    g.text(X(12.5), Y(20), 'Right B18', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(12.5), Y(15), '25-1/2" counter', size=12.5, anchor='middle', halo=True)
+
+    pw, ph = 4.5, 2.75
+    wx = 6.0
+    g.rect(X(wx - pw / 2), Y(39.5 + ph / 2), pw * s, ph * s, fill='#f7f3e8', stroke=C['lock'], sw=2.0, rx=2)
+    g.circle(X(wx - 0.9), Y(39.5), 1.6, fill=C['lock'])
+    g.circle(X(wx + 0.9), Y(39.5), 1.6, fill=C['lock'])
+    g.line(X(wx + pw / 2), Y(39.5), X(14), Y(56), stroke=C['lock'], sw=1.2)
+    g.text(X(15), Y(58), 'W2-N (Relocated to Drywall!)', size=12.5, weight=700, fill=C['lock'], halo=True)
+    g.text(X(15), Y(58) + 16, '6" E (5-1/2"–6-1/2"), 39-1/2" AFF', size=12.5, fill=C['fg'], halo=True)
+
+    g.rect(X(25.5), Y(9.5), 90.0 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
+    g.rect(X(25.5), Y(35.25), 90.0 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X(25.5), Y(36.0), 90.0 * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+
+    bays = [26.6875, 26.625, 26.6875]
+    cur = 25.5
+    for idx in range(4):
+        g.rect(X(cur), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+        if idx < 3:
+            bw_in = bays[idx]
+            cx = cur + 2.5 + bw_in / 2
+            g.text(X(cx), Y(26.5), f'KN-B{idx + 1}', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+            g.text(X(cx), Y(21.5), f'{inch(bw_in)} W', size=12.5, fill=C['fg'], anchor='middle', halo=True)
+            g.text(X(cx), Y(16.8), '× 22-1/4" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
+            cur += 2.5 + bw_in
+
+    nlx = 70.5
+    g.rect(X(nlx - pw / 2), Y(13.5 + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
+    g.text(X(nlx), Y(4.5), 'N-LOW (70-1/2" E, 13-1/2" AFF)', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
+
+    swx = 109.5
+    g.rect(X(swx - 2.25), Y(48.0 + 2.25), 4.5 * s, 4.5 * s, fill=C['opensoft'], stroke=C['fg'], sw=1.5, rx=2)
+    g.line(X(swx - 2.25), Y(48.0), X(95), Y(68), stroke=C['fg'], sw=1.0)
+    g.text(X(94), Y(70), 'SW-ENTRY 2-gang dimmers', size=12.5, weight=700, anchor='end', halo=True)
+    g.text(X(94), Y(70) + 16, '6" W of NE · 48" AFF', size=12.5, fill=C['muted'], anchor='end', halo=True)
+
+    y_d1 = Y(0) + 24
+    y_d2 = Y(0) + 52
+    g.hdim(X(0), X(25.5), y_d1, '25-1/2" counter', size=12.5)
+    g.hdim(X(25.5), X(115.5), y_d1, '90" Shaker wainscot (4 × 1×3 stiles + 3 bays)', size=12.5, color=C['primary'])
+    g.hdim(X(0), X(115.5), y_d2, '115-1/2" total North wall (wall-to-wall; field tape ____)', size=12.5)
+
+    xr = X(L) + 8
+    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (48.0, '48"'), (36.0, '36"'), (9.5, '9-1/2"'), (0.0, '0"')):
+        g.line(X(L), Y(aff), xr, Y(aff), stroke=C['fg'], sw=1.0)
+        yy = Y(aff) + (10 if aff == 117.5 else 4)
+        g.text(xr + 4, yy, lbl, size=12.5, weight=700 if aff in (121.5, 36.0) else None)
+    return g.render()
+
+
+def svg_step_and_nook() -> str:
+    s = 4.0
+    H = 121.5
+    MT = 46
+    w, h = 602, 656
+    g = Svg(w, h, 'svg-kw05-step-nook', 'Step Return Wall and West Rear-Door Nook Wall elevations')
+    Y = lambda y: MT + (H - y) * s
+
+    ox1 = 26
+    L1 = 31.5
+    X1 = lambda x: ox1 + x * s
+    g.text(ox1, 18, 'Step Return (31-1/2")', size=13.0, weight=700, fill=C['primary'])
+    g.text(ox1, 34, '← Nook | Step →', size=12.5, fill=C['muted'])
+
+    g.rect(X1(0), Y(H), L1 * s, H * s, fill=C['wall'], stroke=C['fg'], sw=1.6)
+    g.rect(X1(0), Y(121.5), L1 * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.text(X1(L1 / 2), Y(111), 'C-5 Crown', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+    g.text(X1(L1 / 2), Y(94), '90° outside', size=12.5, fill=C['crown'], anchor='middle')
+    g.text(X1(L1 / 2), Y(94) + 16, 'corner wrap', size=12.5, fill=C['crown'], anchor='middle')
+
+    g.rect(X1(0), Y(9.5), L1 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
+    g.rect(X1(0), Y(35.25), L1 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X1(0), Y(36.0), (L1 + 0.75) * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+    g.rect(X1(0), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X1(L1 - 2.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.text(X1(L1 / 2), Y(26.0), 'KS-B1', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+    g.text(X1(L1 / 2), Y(21.0), '26-1/2" W', size=12.5, anchor='middle', halo=True)
+    g.text(X1(L1 / 2), Y(16.2), '× 22-1/4" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
+
+    g.hdim(X1(0), X1(L1), Y(0) + 26, '31-1/2" Step', size=12.5, color=C['primary'])
+    g.text(X1(L1 / 2), Y(0) + 50, '45° cap return at', size=12.5, fill=C['muted'], anchor='middle')
+    g.text(X1(L1 / 2), Y(0) + 65, 'right range corner', size=12.5, fill=C['muted'], anchor='middle')
+
+    ox2 = 252
+    L2 = 59.75
+    X2 = lambda x: ox2 + x * s
+    g.text(ox2, 18, 'West Rear-Door Nook (59-3/4")', size=13.0, weight=700, fill=C['primary'])
+    g.text(ox2, 34, '← South (0" SW) | North (59-3/4") →', size=12.5, fill=C['muted'])
+
+    g.rect(X2(0), Y(H), L2 * s, H * s, fill=C['wall'], stroke=C['fg'], sw=1.6)
+    g.rect(X2(0), Y(121.5), L2 * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.text(X2(L2 / 2), Y(119.5) + 4, 'C-4: 4" MDF Crown (59-3/4")', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+
+    g.rect(X2(12), Y(96), 36 * s, 38 * s, fill='none', stroke=C['ctx'], sw=1.2, dash='3 3')
+    g.text(X2(30), Y(76), 'Gallery wall above 36" cap', size=12.5, fill=C['muted'], italic=True, anchor='middle')
+    g.line(X2(0), Y(78.625), X2(25.875), Y(78.625), stroke=C['open'], sw=1.1, dash='5 3')
+    g.text(X2(2), Y(82), 'Rear door top 78-5/8"', size=12.5, fill=C['open'], halo=True)
+
+    g.rect(X2(0), Y(9.5), L2 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
+    g.rect(X2(0), Y(35.25), L2 * s, 3.5 * s, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X2(0), Y(36.0), L2 * s, 0.75 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+    g.rect(X2(0), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X2(L2 - 2.5), Y(31.75), 2.5 * s, 22.25 * s, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(X2(28.625), Y(31.75), 2.5 * s, 22.25 * s, fill='none', stroke=C['open'], sw=1.2, dash='4 3')
+
+    g.text(X2(L2 / 2), Y(26.5), 'KW-B1: 54-3/4" × 22-1/4"', size=12.5, weight=700, fill=C['primary'], anchor='middle', halo=True)
+    g.text(X2(L2 / 2), Y(21.0), '(Dashed: 2-bay 26-1/8" option)', size=12.5, fill=C['open'], anchor='middle', halo=True)
+
+    g.rect(X2(44.0 - 2.25), Y(13.5 + 1.375), 4.5 * s, 2.75 * s, fill='#ffffff', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
+    g.text(X2(32.0), Y(4.5), 'W-NOOK (44" N, 13-1/2" AFF)', size=12.5, weight=700, fill=C['open'], anchor='middle', halo=True)
+
+    g.hdim(X2(0), X2(L2), Y(0) + 26, '59-3/4" Nook (tape SW casing)', size=12.5, color=C['primary'])
+
+    xr = X2(L2) + 8
+    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (78.625, '78-5/8"'), (36.0, '36"'), (9.5, '9-1/2"'), (0.0, '0"')):
+        g.line(X2(L2), Y(aff), xr, Y(aff), stroke=C['fg'], sw=1.0)
+        yy = Y(aff) + (10 if aff == 117.5 else 4)
+        g.text(xr + 4, yy, lbl, size=12.5, weight=700 if aff in (121.5, 36.0) else None)
+    return g.render()
+
+
+def svg_west_range_wall() -> str:
+    s = 4.0
+    L, H = 66.25, 121.5
+    ML, MT = 108, 46
+    w, h = 548, 656
+    g = Svg(w, h, 'svg-kw06-range', 'West Range Wall coupled crown, Cloe tile, 9 in. stone ledge and single W1 outlet')
+    X = lambda x: ML + x * s
+    Y = lambda y: MT + (H - y) * s
+
+    g.text(X(L / 2), 20, '← South (0" Step) | North (66-1/4" NW) →', size=12.5, weight=700, fill=C['primary'], anchor='middle')
+
+    g.rect(X(0), Y(H), L * s, H * s, fill=C['wall'], stroke=C['fg'], sw=1.6)
+    g.rect(X(0), Y(117.5), L * s, 72.5 * s, fill=f'url(#{g.fid}-tile)', stroke=C['stone'], sw=1.1)
+
+    hcl = 33.125
+    sh_w = 8.625
+    g.rect(X(hcl - sh_w / 2), Y(121.5), sh_w * s, 39.5 * s, fill='#e3e7e9', stroke=C['fg'], sw=1.6)
+    g.poly([(X(hcl - 14.9375), Y(67.5)), (X(hcl + 14.9375), Y(67.5)),
+            (X(hcl + 14.9375), Y(71.0)), (X(hcl + sh_w / 2), Y(82.0)), (X(hcl - sh_w / 2), Y(82.0)),
+            (X(hcl - 14.9375), Y(71.0))],
+           fill='#d5dce0', stroke=C['fg'], sw=1.6)
+    g.text(X(hcl), Y(72.5), 'Zephyr Savona 30" Hood', size=12.5, weight=700, anchor='middle', halo=True)
+    g.rect(X(35.25 - 1.0), Y(86.0), 2.0 * s, 3.0 * s, fill='#ffffff', stroke=C['crimson'], sw=1.3, dash='3 2')
+
+    c_left_end = hcl - sh_w / 2 - 0.5
+    c_right_start = hcl + sh_w / 2 + 0.5
+    g.rect(X(0), Y(121.5), c_left_end * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.8)
+    g.rect(X(c_right_start), Y(121.5), (L - c_right_start) * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.8)
+    g.line(X(c_left_end - 1.5), Y(121.5), X(c_left_end - 1.5), Y(117.5), stroke=C['crown'], sw=1.2)
+    g.line(X(c_right_start + 1.5), Y(121.5), X(c_right_start + 1.5), Y(117.5), stroke=C['crown'], sw=1.2)
+    g.text(X(13.5), Y(111), 'C-6L: 28-5/16"', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+    g.text(X(52.5), Y(111), 'C-6R: 28-5/16"', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+    g.text(X(hcl), Y(97), '8-5/8"', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(hcl), Y(92), 'shroud', size=12.5, anchor='middle', halo=True)
+
+    g.text(X(13), Y(56), 'Cloe Creme', size=12.5, weight=700, fill=C['stone'], anchor='middle', halo=True)
+    g.text(X(13), Y(51), '2-1/2" × 8"', size=12.5, fill=C['stone'], anchor='middle', halo=True)
+    g.text(X(53), Y(56), 'UNBROKEN', size=12.5, weight=700, fill=C['lock'], anchor='middle', halo=True)
+    g.text(X(53), Y(51), '(W2 moved N)', size=12.5, fill=C['lock'], anchor='middle', halo=True)
+
+    g.rect(X(0), Y(43.75), L * s, 7.75 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.5)
+    g.rect(X(0), Y(45.0), L * s, 1.25 * s, fill='#d6cfc2', stroke=C['fg'], sw=1.7)
+
+    g.rect(X(9.0 - 2.25), Y(39.5 + 1.375), 4.5 * s, 2.75 * s, fill='#f7f3e8', stroke=C['fg'], sw=1.6, rx=2)
+    g.circle(X(9.0 - 0.9), Y(39.5), 1.4, fill=C['fg'])
+    g.circle(X(9.0 + 0.9), Y(39.5), 1.4, fill=C['fg'])
+
+    g.rect(X(0), Y(36.0), 18.0 * s, 36.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(X(18.0), Y(36.0), 30.0 * s, 36.0 * s, fill='#dfe4e6', stroke=C['fg'], sw=1.6)
+    g.rect(X(18.0), Y(37.0), 30.0 * s, 1.0 * s, fill='#bac2c6', stroke=C['fg'], sw=1.2)
+    g.rect(X(48.0), Y(36.0), 18.25 * s, 36.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(X(53.0 - 1.375), Y(16.0 + 2.25), 2.75 * s, 4.5 * s, fill='#ffffff', stroke=C['primary'], sw=1.3, dash='3 2')
+
+    g.text(X(9.0), Y(21), 'Left B18', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(33.0), Y(22), '30" Viking Range', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(33.0), Y(16), '(1" island trim)', size=12.5, fill=C['muted'], anchor='middle', halo=True)
+    g.text(X(57.0), Y(26), 'Right B18', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(57.0), Y(8), 'RG box in cab', size=12.5, fill=C['primary'], anchor='middle', halo=True)
+
+    g.line(X(0) - 6, Y(39.5), X(6.75), Y(39.5), stroke=C['primary'], sw=1.0)
+    g.text(X(0) - 10, Y(39.5) + 4, 'W1 @ 39-1/2"', size=12.5, weight=700, fill=C['primary'], anchor='end')
+    g.line(X(0) - 6, Y(45.0), X(0), Y(45.0), stroke=C['fg'], sw=1.0)
+    g.text(X(0) - 10, Y(45.0) - 2, '45" ledge', size=12.5, weight=700, anchor='end')
+
+    xr = X(L) + 8
+    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (84.5, '84-1/2" HD-1'), (67.5, '67-1/2" hood'), (45.0, '45" ledge'), (36.0, '36" counter'), (0.0, '0"')):
+        g.line(X(L), Y(aff), xr, Y(aff), stroke=C['fg'], sw=1.0)
+        yy = Y(aff) + (10 if aff == 117.5 else 4)
+        g.text(xr + 4, yy, lbl, size=12.5, weight=700 if aff in (121.5, 45.0, 36.0) else None)
+
+    g.hdim(X(0), X(18), Y(0) + 24, '18"', size=12.5)
+    g.hdim(X(18), X(48), Y(0) + 24, '30" Viking', size=12.5)
+    g.hdim(X(48), X(66.25), Y(0) + 24, '18-1/4"', size=12.5)
+    g.hdim(X(0), X(66.25), Y(0) + 52, '66-1/4" West Range Wall (1 stone cutout W1 only)', size=12.5)
+    return g.render()
+
+
+def svg_east_wall() -> str:
+    s = 4.0
+    L, H = 126.25, 121.5
+    ML, MT = 28, 46
+    w, h = 612, 656
+    g = Svg(w, h, 'svg-kw07-east', 'East Wall face-on elevation at 1/2 in. per 1 ft')
+    X = lambda x: ML + x * s
+    Y = lambda y: MT + (H - y) * s
+
+    g.text(ML, 18, '← North (NE Hallway Corner)', size=12.5, weight=700, fill=C['primary'])
+    g.text(X(L), 18, 'South (SE Tape 0" Corner) →', size=12.5, weight=700, fill=C['primary'], anchor='end')
+
+    g.rect(X(0), Y(H), L * s, H * s, fill=C['wall'], stroke=C['fg'], sw=1.6)
+    g.rect(X(0), Y(121.5), L * s, 4.0 * s, fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.text(X(56), Y(119.5) + 4, 'C-2: 4" MDF Crown on New Ceiling Drywall (126-1/4")', size=12.5, weight=700, fill=C['crown'], anchor='middle', halo=True)
+
+    g.rect(X(0.25), Y(82.5), 33.0 * s, 82.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.1)
+    g.rect(X(0.25), Y(79.0), 29.5 * s, 79.0 * s, fill='#ffffff', stroke=C['fg'], sw=1.4)
+    g.text(X(15.0), Y(48), 'Hall Opening', size=12.5, weight=700, anchor='middle')
+    g.text(X(15.0), Y(43), '29-1/2" × 79"', size=12.5, fill=C['muted'], anchor='middle')
+    g.text(X(15.0), Y(98), '38-1/2" drywall', size=12.5, fill=C['muted'], anchor='middle')
+
+    g.rect(X(29.75), Y(9.5), 14.5 * s, 9.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.2)
+    g.text(X(36.0), Y(58), '14-1/2" pier', size=12.5, weight=700, fill=C['primary'], anchor='middle', rot=-90, halo=True)
+    g.text(X(40.5), Y(58), 'Base only', size=12.5, fill=C['muted'], anchor='middle', rot=-90, halo=True)
+
+    g.rect(X(44.25), Y(69.875), 28.0 * s, 69.875 * s, fill='#e3e7e9', stroke=C['fg'], sw=1.5)
+    g.text(X(58.25), Y(44), '28" Haier Fridge', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(58.25), Y(38), '69-7/8" H', size=12.5, fill=C['muted'], anchor='middle', halo=True)
+    g.rect(X(48.25 - 1.375), Y(12.0 + 2.25), 2.75 * s, 4.5 * s, fill='#ffffff', stroke=C['primary'], sw=1.3, dash='3 2')
+    g.text(X(52.0), Y(12.0) + 4, 'REF-1 @ 12"', size=12.5, fill=C['primary'], halo=True)
+
+    g.rect(X(98.75), Y(121.5), 14.5 * s, 68.5 * s, fill=f'url(#{g.fid}-hold)', stroke=C['crimson'], sw=1.6, dash='5 3')
+
+    g.rect(X(72.25), Y(36.0), 18.0 * s, 36.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(X(90.25), Y(36.0), 36.0 * s, 36.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(X(72.25), Y(40.0), 54.0 * s, 4.0 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.4)
+    g.text(X(81.25), Y(20), 'DB18-3', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(108.25), Y(20), 'LS36 Corner Base', size=12.5, weight=700, anchor='middle', halo=True)
+
+    for ex, elbl in ((81.25, 'E2'), (116.25, 'E1')):
+        g.rect(X(ex - 2.25), Y(42.0 + 1.375), 4.5 * s, 2.75 * s, fill='#f7f3e8', stroke=C['fg'], sw=1.5, rx=2)
+        g.text(X(ex), Y(46.8), f'{elbl} @ 42"', size=12.5, weight=700, anchor='middle', halo=True)
+
+    g.rect(X(72.25), Y(94.0), 30.0 * s, 40.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.5, op=0.85)
+    g.rect(X(102.25), Y(94.0), 24.0 * s, 40.0 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.5, op=0.85)
+    g.rect(X(72.25), Y(97.0), 54.0 * s, 3.0 * s, fill='#9bb2b5', stroke=C['cab'], sw=1.5)
+    g.text(X(86.0), Y(76), 'W3040 Upper', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(115.0), Y(82), 'WDC2440', size=12.5, weight=700, anchor='middle', halo=True)
+    g.text(X(106.0), Y(65), 'Subpanel Red Zone', size=12.5, weight=700, fill=C['crimson'], anchor='middle', halo=True)
+    g.text(X(106.0), Y(108), '20-1/2" drywall', size=12.5, weight=700, fill=C['crimson'], anchor='middle', halo=True)
+
+    g.hdim(X(0), X(29.75), Y(0) + 24, '29-3/4"', size=12.5)
+    g.hdim(X(29.75), X(44.25), Y(0) + 24, '14-1/2"', size=12.5)
+    g.hdim(X(44.25), X(72.25), Y(0) + 24, '28" Fridge', size=12.5)
+    g.hdim(X(72.25), X(126.25), Y(0) + 24, '54" East Cabinets', size=12.5)
+    g.hdim(X(0), X(126.25), Y(0) + 52, '126-1/4" East Wall (SE Tape 0" right; field check 125")', size=12.5)
+
+    xr = X(L) + 8
+    for aff, lbl in ((121.5, '121-1/2"'), (117.5, '117-1/2"'), (97.0, '97"'), (53.0, '53"'), (40.0, '40"'), (36.0, '36"'), (0.0, '0"')):
+        g.line(X(L), Y(aff), xr, Y(aff), stroke=C['fg'], sw=1.0)
+        yy = Y(aff) + (10 if aff == 117.5 else 4)
+        g.text(xr + 4, yy, lbl, size=12.5, weight=700 if aff in (121.5, 36.0) else None)
+    return g.render()
+
+
+def svg_joinery_details() -> str:
+    w, h = 980, 610
+    g = Svg(w, h, 'svg-kw08-details', 'Enlarged joinery and electrical coordination details KD-1 through KD-4')
+    g.line(490, 12, 490, 598, stroke=C['border'], sw=1.2)
+    g.line(12, 305, 968, 305, stroke=C['border'], sw=1.2)
+
+    # KD-1 (Top Left, max x <= 474)
+    g.text(18, 25, 'KD-1  NW Corner Plan: W2-N on North 1/2" Drywall', size=13.0, weight=700, fill=C['lock'])
+    g.text(18, 42, 'Top-down slice at 39-1/2" AFF (zero right stone cutout)', size=12.5, fill=C['muted'])
+    ox, oy = 46, 94
+    s = 6.2
+    g.text(ox, oy - 28, 'North 1/2" drywall (cut W2-N box here)', size=12.5, weight=700, fill=C['lock'])
+    g.rect(ox - 16, oy - 20, 194, 14, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(ox, oy - 6, 178, 6, fill='#eceee9', stroke=C['fg'], sw=1.2)
+    g.rect(ox - 22, oy - 20, 16, 162, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(ox - 6, oy, 6, 142, fill='#d5d8d6', stroke=C['fg'], sw=1.1)
+    g.rect(ox, oy, 0.875 * s, 142, fill=C['stonefill'], stroke=C['stone'], sw=1.4)
+    g.line(ox + 3.5 * s, oy, ox + 3.5 * s, oy + 142, stroke=C['stone'], sw=1.2, dash='5 3')
+    g.rect(ox + 0.875 * s, oy, 24.625 * s, 18.25 * s, fill='#faf9f5', stroke=C['cab'], sw=1.3)
+    g.rect(ox + 0.875 * s, oy + 18.25 * s, 25.0 * s, 26, fill='#dfe4e6', stroke=C['fg'], sw=1.3)
+    g.text(ox + 84, oy + 18.25 * s + 17, 'Viking Range (18-1/4" S)', size=12.5, weight=700, anchor='middle')
+
+    bx = ox + 0.875 * s + 6.0 * s
+    g.rect(bx - 2.25 * s, oy - 18, 4.5 * s, 12, fill='#ffffff', stroke=C['lock'], sw=1.6)
+    g.rect(bx - 2.25 * s, oy, 4.5 * s, 3.5, fill='#f7f3e8', stroke=C['lock'], sw=2.0)
+    g.hdim(ox + 0.875 * s, bx, oy + 32, '6" E', size=12.5, color=C['lock'])
+    g.hdim(bx, ox + 25.5 * s, oy + 32, '18-5/8"', size=12.5, color=C['primary'])
+    g.text(ox + 86, oy + 76, 'Right B18 Counter', size=12.5, fill=C['muted'], anchor='middle')
+    rx_txt = ox + 190
+    g.text(rx_txt, oy + 18, '24" wall-line check:', size=12.5, weight=700)
+    g.text(rx_txt, oy + 38, '• Range: 23-3/8" (PASS)', size=12.5, fill=C['lock'])
+    g.text(rx_txt, oy + 58, '• Nose: 18-5/8" (PASS)', size=12.5, fill=C['lock'])
+    g.text(rx_txt, oy + 78, '• 2-7/8" below 3-1/2"', size=12.5)
+    g.text(rx_txt, oy + 95, '  stone cap ledge', size=12.5)
+
+    # KD-2 (Top Right, x from 506 to <= 964)
+    g.text(506, 25, 'KD-2  4" MDF Crown 45° Returns at 8-5/8" Shroud', size=13.0, weight=700, fill=C['crown'])
+    g.text(506, 42, 'Plan at 121-1/2" new ceiling drywall (1/2" service gap)', size=12.5, fill=C['muted'])
+    hx, hy = 520, 88
+    g.rect(hx, hy, 412, 18, fill=f'url(#{g.fid}-cut)', stroke=C['fg'], sw=1.1)
+    g.rect(hx, hy + 18, 412, 7, fill=f'url(#{g.fid}-tile)', stroke=C['stone'], sw=1.1)
+    sw_px, sd_px = 86.0, 74.0
+    sx0 = hx + 206 - sw_px / 2
+    g.rect(sx0, hy + 25, sw_px, sd_px, fill='#dfe5e8', stroke=C['fg'], sw=1.8)
+    g.text(hx + 206, hy + 52, '8-5/8" W', size=12.5, weight=700, anchor='middle')
+    g.text(hx + 206, hy + 68, '× 7-1/2" D', size=12.5, anchor='middle')
+    g.text(hx + 206, hy + 84, 'Shroud', size=12.5, fill=C['muted'], anchor='middle')
+    cp = 31.0
+    lx1 = sx0 - 6.0
+    rx0 = sx0 + sw_px + 6.0
+    g.poly([(hx, hy + 25), (lx1, hy + 25), (lx1 - cp, hy + 25 + cp), (hx, hy + 25 + cp)],
+           fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.poly([(lx1, hy + 25), (lx1, hy + 25 + cp), (lx1 - cp, hy + 25 + cp)],
+           fill='#ffffff', stroke=C['crown'], sw=1.5)
+    g.poly([(rx0, hy + 25), (hx + 412, hy + 25), (hx + 412, hy + 25 + cp), (rx0 + cp, hy + 25 + cp)],
+           fill=C['crownfill'], stroke=C['crown'], sw=1.7)
+    g.poly([(rx0, hy + 25), (rx0 + cp, hy + 25 + cp), (rx0, hy + 25 + cp)],
+           fill='#ffffff', stroke=C['crown'], sw=1.5)
+    g.text(hx + 66, hy + 45, 'C-6L (28-5/16")', size=12.5, weight=700, fill=C['crown'], anchor='middle')
+    g.text(hx + 346, hy + 45, 'C-6R (28-5/16")', size=12.5, weight=700, fill=C['crown'], anchor='middle')
+    g.text(508, 226, '• Leave 1/2" gap each side so shroud slides off.', size=12.5)
+    g.text(508, 246, '• Seal MDF 45° returns w/ 2 coats shellac primer', size=12.5, weight=700, fill=C['open'])
+    g.text(508, 264, '  before 23-ga stainless pins + 15-ga nails.', size=12.5)
+    g.text(508, 284, '• Cloe tile runs to 121-1/2" inside 9-5/8" gap.', size=12.5)
+
+    # KD-3 (Bottom Left, max x <= 474)
+    g.text(18, 328, 'KD-3  36" Cap Butt at 25-1/2" Counter Nose', size=13.0, weight=700, fill=C['primary'])
+    g.text(18, 345, '1×2 flat cap meets 36" stone counter dead-level', size=12.5, fill=C['muted'])
+    kx, ky = 42, 384
+    g.rect(kx, ky + 16, 146, 126, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
+    g.rect(kx, ky, 160, 16, fill=C['stonefill'], stroke=C['fg'], sw=1.6)
+    g.text(kx + 76, ky + 66, 'Right B18 Counter', size=12.5, weight=700, anchor='middle')
+    g.text(kx + 76, ky + 84, 'Top = 36" AFF', size=12.5, anchor='middle')
+    wx0 = kx + 163
+    g.rect(wx0, ky, 214, 10, fill=C['crownfill'], stroke=C['crown'], sw=1.6)
+    g.rect(wx0, ky + 10, 214, 42, fill=C['railfill'], stroke=C['primary'], sw=1.5)
+    g.rect(wx0, ky + 52, 32, 90, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.text(wx0 + 110, ky + 35, '1×4 Rail (31-3/4"–35-1/4")', size=12.5, weight=700, fill=C['primary'], anchor='middle')
+    g.text(wx0 + 122, ky + 96, 'Bay 1 Drywall', size=12.5, fill=C['muted'], anchor='middle')
+    g.line(kx, ky, wx0 + 220, ky, stroke=C['crimson'], sw=1.2, dash='6 3')
+    g.text(wx0 + 105, ky - 8, 'Continuous 36" AFF laser line', size=12.5, weight=700, fill=C['crimson'], anchor='middle')
+    g.text(18, 550, '• Set laser to installed 36" counter before cutting.', size=12.5)
+    g.text(18, 570, '• 1/8" flexible caulk joint at stone counter lip.', size=12.5)
+    g.text(18, 590, '• Step 115-1/2" W corner: 45° return to left B18.', size=12.5)
+
+    # KD-4 (Bottom Right, x from 506 to <= 964)
+    g.text(506, 328, 'KD-4  Kitchen 36" vs. Hallway 41" Casing Break', size=13.0, weight=700, fill=C['primary'])
+    g.text(506, 345, '29-1/2" × 79" East Hallway opening separates heights', size=12.5, fill=C['muted'])
+    tx, ty = 524, 382
+    g.rect(tx, ty + 48, 122, 104, fill=C['newfill'], stroke=C['primary'], sw=1.5)
+    g.rect(tx, ty + 42, 122, 6, fill=C['crownfill'], stroke=C['crown'], sw=1.5)
+    g.text(tx + 61, ty + 94, 'Kitchen Side', size=12.5, weight=700, fill=C['primary'], anchor='middle')
+    g.text(tx + 61, ty + 112, '36" Shaker Cap', size=12.5, anchor='middle')
+
+    g.rect(tx + 122, ty, 36, 152, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.4)
+    g.text(tx + 140, ty + 76, 'Door Casing', size=12.5, weight=700, anchor='middle', rot=-90, halo=True)
+
+    g.rect(tx + 158, ty + 24, 150, 10, fill=C['railfill'], stroke=C['lock'], sw=1.5)
+    g.rect(tx + 174, ty + 50, 118, 66, fill='none', stroke=C['lock'], sw=1.6)
+    g.rect(tx + 158, ty + 124, 150, 28, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.1)
+    g.text(tx + 233, ty + 18, 'Hallway 41" Rail', size=12.5, weight=700, fill=C['lock'], anchor='middle')
+    g.text(tx + 233, ty + 88, 'Hall 21" Frame', size=12.5, fill=C['lock'], anchor='middle')
+
+    g.text(508, 550, '• Kitchen 36" wainscot stops at NE corner.', size=12.5)
+    g.text(508, 570, '• Hallway 41" rail returns 1/4" off Hall casing.', size=12.5)
+    g.text(508, 590, '• Kitchen 4" MDF crown stays inside Kitchen.', size=12.5)
+    return g.render()
+
+
+def svg_electrical_clearances() -> str:
+    w, h = 480, 560
+    g = Svg(w, h, 'svg-kw09-elec', 'Kitchen horizontal electrical plate clearances against stone, tile and wainscot')
+
+    zones = [
+        (22, '1. West W1 & North Drywall W2-N (39-1/2")',
+         '36" counter · 45" ledge · Biscuit CW-1-BI',
+         [('36" Counter top', 0, 18, C['stonefill']), ('39-1/2" Horizontal GFCI', 32, 26, '#f7f3e8'),
+          ('43-3/4"–45" Ledge', 74, 14, '#d6cfc2')],
+         '2-1/8" above counter · 2-7/8" below ledge'),
+        (158, '2. East E1/E2 & South S1/S2 (42" AFF)',
+         '40" stone upstand (4" H) · Biscuit CW-1-BI',
+         [('36"–40" Stone Upstand', 0, 26, C['stonefill']),
+          ('42" Horizontal GFCI', 34, 26, '#f7f3e8')],
+         '5/8" clear reveal above 40" upstand'),
+        (294, '3. North SW-ENTRY Dimmers (48" AFF)',
+         '6" W of NE corner · Circuit 8 plain dimmers',
+         [('35-1/4"–36" 1×2 Cap', 0, 12, C['crownfill']),
+          ('48" 2-Gang Dimmer Plate', 44, 34, C['opensoft'])],
+         '9-3/4" clear drywall above 36" cap'),
+        (430, '4. Open Low Outlets N-LOW & W-NOOK (13-1/2")',
+         'Centered inside recessed Shaker drywall bays',
+         [('0"–9-1/2" Baseboard', 0, 22, C['retfill']),
+          ('13-1/2" Horizontal Outlet', 38, 26, '#ffffff')],
+         '2-5/8" above base · 10-3/4"+ off stiles'),
+    ]
+    for y0, title, sub, bars, foot in zones:
+        g.rect(10, y0 - 10, 460, 122, fill='#fafbfa', stroke=C['border'], sw=1.1, rx=5)
+        g.text(22, y0 + 8, title, size=13.0, weight=700, fill=C['primary'])
+        g.text(22, y0 + 25, sub, size=12.5, fill=C['muted'])
+        bx = 24
+        for _blbl, dy, bh, bfill in bars:
+            yy = y0 + 94 - dy - bh * 0.65
+            g.rect(bx, yy, 108, max(10, bh * 0.62), fill=bfill, stroke=C['fg'], sw=1.2, rx=1.5)
+        g.text(146, y0 + 54, bars[1][0], size=12.5, weight=700)
+        g.text(146, y0 + 73, bars[0][0], size=12.5, fill=C['muted'])
+        g.text(146, y0 + 95, foot, size=12.5, weight=700, fill=C['lock'])
+    return g.render()
+
+
+def svg_stick_packing() -> str:
+    w, h = 980, 344
+    g = Svg(w, h, 'svg-kw10-sticks', 'Kerf-aware stick packing maps for Kitchen 4 in. MDF crown and 36 in. pine wainscot')
+
+    g.text(14, 22, 'A. 4" Primed MDF Ceiling Crown — 4 × 16-ft Sticks (100% Zero-Scarf Single-Piece Walls)', size=13.0, weight=700, fill=C['crown'])
+    s16 = 2.0
+    ox1 = 76
+    crown_sticks = [
+        ('Stick 1', [(148.0, 'C-3 South 148"'), (37.0, 'C-5 37"')], '6-1/4" rem.'),
+        ('Stick 2', [(128.0, 'C-2 East 128"'), (62.0, 'C-4 Nook 62"')], '1-1/4" rem.'),
+        ('Stick 3', [(118.0, 'C-1 North 118"'), (37.0, 'C-6L'), (34.0, 'C-6R')], '2-1/4" rem.'),
+        ('Stick 4', [], '191-1/2" full spare stick (or 6 × 12-ft sticks w/ 1 South scarf)'),
+    ]
+    for i, (sname, cuts, rem_txt) in enumerate(crown_sticks):
+        yy = 38 + i * 33
+        g.text(14, yy + 15, sname, size=12.5, weight=700)
+        g.rect(ox1, yy, 192 * s16, 21, fill='#f1f3f2', stroke=C['border'], sw=1.1)
+        cur = 0.0
+        for clen, clbl in cuts:
+            g.rect(ox1 + cur * s16, yy, clen * s16 - 1.5, 21, fill=C['crownfill'], stroke=C['crown'], sw=1.3)
+            g.text(ox1 + (cur + clen / 2) * s16, yy + 15, clbl, size=12.5, weight=700, fill=C['crown'], anchor='middle')
+            cur += clen + 0.125
+        if not cuts:
+            g.text(ox1 + 96 * s16, yy + 15, rem_txt, size=12.5, fill=C['muted'], italic=True, anchor='middle')
+        else:
+            g.text(ox1 + 192 * s16 + 10, yy + 15, rem_txt, size=12.5, fill=C['muted'])
+
+    g.text(14, 192, 'B. 36" Solid-Pine Shaker Wainscot — 9 × 8-ft Sticks Order (Zero Table-Saw Ripping)', size=13.0, weight=700, fill=C['primary'])
+    s8 = 3.05
+    pine_rows = [
+        ('1×3 Stiles (3 sticks)', [(22.25, '22-1/4"'), (22.25, '22-1/4"'), (22.25, '22-1/4"'), (22.25, '22-1/4"')],
+         '2 packed / 3 order (8 stiles + 4 spare; covers 2-bay Nook)'),
+        ('1×4 Top Rail (3 sticks)', [(90.0, 'North Rail 90"')],
+         'Stick 1: 90" N | Stick 2: 60-1/2" Nook + 33" Step | Stick 3: spare'),
+        ('1×2 Flat Cap (3 sticks)', [(60.5, 'Nook 60-1/2"'), (33.0, 'Step 33"')],
+         'Stick 1: 90" N | Stick 2: 60-1/2" Nook + 33" Step | Stick 3: spare'),
+        ('1×12 Base Infill (opt.)', [(90.0, '9-1/2" ripped infill (if missing)')],
+         '0 if retained base intact; up to 3 × 8-ft (#333370) if bare'),
+    ]
+    for i, (rname, sample_cuts, note_txt) in enumerate(pine_rows):
+        yy = 208 + i * 33
+        g.text(14, yy + 15, rname, size=12.5, weight=700)
+        bx = 198
+        g.rect(bx, yy, 96 * s8, 21, fill='#f1f3f2', stroke=C['border'], sw=1.1)
+        cur = 0.0
+        for clen, clbl in sample_cuts:
+            fillc = C['retfill'] if 'Base' in rname else C['newfill']
+            strkc = C['ret'] if 'Base' in rname else C['primary']
+            g.rect(bx + cur * s8, yy, clen * s8 - 1.5, 21, fill=fillc, stroke=strkc, sw=1.3)
+            g.text(bx + (cur + clen / 2) * s8, yy + 15, clbl, size=12.5, weight=700, fill=strkc, anchor='middle')
+            cur += clen + 0.125
+        g.text(bx + 96 * s8 + 10, yy + 15, note_txt, size=12.5, fill=C['fg'])
+    return g.render()
+
+
+CSS = r"""
+:root {
+  --fg: #1d2326;
+  --muted: #535e63;
+  --border: #cfd6d4;
+  --primary: #1f5f7a;
+  --crown: #2b4c65;
+  --surface: #f4f5f3;
+  --lock: #2f6b3f;
+  --lock-soft: #e4efe6;
+  --open: #9a5b06;
+  --open-soft: #f7ecd9;
+  --crimson: #a8281c;
+  --crimson-soft: #f9e6e4;
+}
+@page {
+  size: letter landscape;
+  margin: 0;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: var(--fg);
+  font-family: 'DejaVu Sans', 'IBM Plex Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.28;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1056px;
+  height: 815px;
+  padding: 16px 22px 12px;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+  background: #ffffff;
+}
+.sheet:last-of-type {
+  break-after: auto;
+  page-break-after: auto;
+}
+.body {
+  height: 712px;
+  overflow: hidden;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  height: 712px;
+}
+.grid-elev {
+  display: grid;
+  grid-template-columns: 606px 1fr;
+  gap: 12px;
+  height: 712px;
+}
+.grid-elev-range {
+  display: grid;
+  grid-template-columns: 558px 1fr;
+  gap: 12px;
+  height: 712px;
+}
+.grid-elev-east {
+  display: grid;
+  grid-template-columns: 622px 1fr;
+  gap: 12px;
+  height: 712px;
+}
+.grid-elec {
+  display: grid;
+  grid-template-columns: 488px 1fr;
+  gap: 12px;
+  height: 712px;
+}
+.col {
+  min-width: 0;
+  overflow: hidden;
+}
+h1 {
+  font-size: 15pt;
+  font-weight: 800;
+  line-height: 1.16;
+  margin: 0 0 4px;
+  color: var(--primary);
+}
+h2 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 5px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--primary);
+  color: var(--primary);
+}
+p {
+  font-size: 10pt;
+  line-height: 1.25;
+  margin: 0 0 5px;
+}
+ul, ol {
+  margin: 0 0 5px;
+  padding-left: 17px;
+}
+li {
+  font-size: 10pt;
+  line-height: 1.23;
+  margin-bottom: 2px;
+}
+.box {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+}
+.box.lock { border-left-color: var(--lock); background: var(--lock-soft); }
+.box.open { border-left-color: var(--open); background: var(--open-soft); }
+.box.hold { border-left-color: var(--crimson); background: var(--crimson-soft); }
+.box-t {
+  font-size: 10pt;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.note {
+  font-size: 10pt;
+  line-height: 1.23;
+  margin-bottom: 3px;
+}
+.note:last-child { margin-bottom: 0; }
+.badge {
+  display: inline-block;
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.05;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.badge.lock { color: var(--lock); border-color: var(--lock); background: var(--lock-soft); }
+.badge.rec { color: var(--fg); border-color: var(--fg); background: #ffffff; }
+.badge.prop { color: var(--open); border-color: var(--open); border-style: dashed; background: var(--open-soft); }
+.badge.hold { color: var(--crimson); border-color: var(--crimson); background: var(--crimson-soft); }
+.small, .caption {
+  font-size: 9pt;
+  line-height: 1.2;
+}
+.caption {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.svg-wrap {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px;
+  background: #ffffff;
+  display: inline-block;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3px 0 6px;
+}
+th, td {
+  text-align: left;
+  padding: 3px 5px;
+  font-size: 10pt;
+  line-height: 1.2;
+  vertical-align: top;
+}
+th {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+td { border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(even) { background: var(--surface); }
+th.num, td.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tb {
+  height: 64px;
+  border: 1.5px solid var(--fg);
+  display: grid;
+  grid-template-columns: 124px 1fr 246px 176px 76px;
+  background: #ffffff;
+}
+.tb-cell {
+  padding: 3px 6px;
+  border-left: 1px solid var(--fg);
+  overflow: hidden;
+}
+.tb-cell.tb-key {
+  border-left: 0;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tb-proj { color: var(--muted); white-space: nowrap; }
+.tb-title { font-size: 10.5pt; font-weight: 700; line-height: 1.18; white-space: nowrap; }
+.tb-sub { color: var(--fg); white-space: nowrap; }
+.tb-st { font-weight: 700; color: var(--primary); }
+.tb-hold { font-weight: 700; color: var(--crimson); white-space: nowrap; }
+.tb-id { text-align: center; }
+.tb-sid { font-size: 12.5pt; font-weight: 800; line-height: 1.2; color: var(--primary); }
+.tb-pg { color: var(--muted); }
+@media screen {
+  body { background: #7d8386; }
+  .sheet { margin: 14px auto; box-shadow: 0 1px 8px rgba(0,0,0,.45); }
+}
+"""
+
+
+def build_sheets() -> str:
+    # Keep title <= 44 chars and hold <= 33 chars so .tb never truncates!
+    sheets_meta = [
+        ('KW-00', 'Cover: Kitchen locks, drywall outlet & index',
+         'Group 5 Kitchen wainscot & crown + Groups 1 to 4 index',
+         'Pre-drywall crown blocking check', 'Overview and index', None, ['kitchen']),
+        ('KW-01', 'Whole-unit 5-group wainscot & crown map',
+         'All five independent Unit 4 trim groups on one floor plan',
+         'Keep rooms independent on site', 'Equal X and Y scale', None,
+         ['kitchen', 'dining', 'living', 'hallway', 'bedroom', 'bathroom']),
+        ('KW-02', 'Kitchen floor & 4 in. ceiling crown plan',
+         'SE (0 in., 0 in.) origin · 3 wainscot runs · 6 crown runs',
+         'New 1/2 in. ceiling drywall', 'Equal X and Y scale', None, ['kitchen']),
+        ('KW-03', 'Vertical stacks: 36 in. wainscot & 4 in. crown',
+         'Zero-rip pine wainscot + MDF crown on new ceiling drywall',
+         'Confirm buildup t before cutting', 'Equal-scale bay + sections', None, ['kitchen']),
+        ('KW-04', 'North wall (KN): wainscot & drywall W2-N',
+         'Facing North · Left: West (NW), Right: East (NE Hall)',
+         'Verify NW stud for W2-N @ 6 in. E', '1/2 in. per 1 ft at 100% print', 'KN', ['kitchen']),
+        ('KW-05', 'Step return (31-1/2") & West nook (59-3/4")',
+         'Facing North on Step · Facing West on Nook · Equal scale',
+         'Tape SW rear-door casing edge', '1/2 in. per 1 ft at 100% print', 'KW_NOOK', ['kitchen']),
+        ('KW-06', 'West range wall: 9 in. ledge, W1 & crown',
+         'Facing West · Left: South (Step), Right: North (NW)',
+         '1 stone cutout (W1) only', '1/2 in. per 1 ft at 100% print', 'KW_RNG', ['kitchen']),
+        ('KW-07', 'East wall (126-1/4") & South crown checks',
+         'Facing East · Left: North (NE), Right: South (SE 0 in.)',
+         'Subpanel red zone 13–27-1/2 in. N', '1/2 in. per 1 ft at 100% print', 'KE', ['kitchen']),
+        ('KW-08', 'Details KD-1 to KD-4: corner, hood & doorway',
+         'NW drywall GFCI, hood returns, counter nose & Hall break',
+         'Shellac-seal cut MDF over range', 'Shop details: sizes as written', None, ['kitchen']),
+        ('KW-09', 'Electrical device clearances & trim schedule',
+         'Horizontal plates vs. stone ledge, 4 in. upstand & stiles',
+         'C-10 confirms box fill & feeds', 'Schedule: sizes as written', None, ['kitchen']),
+        ('KW-10', 'Kitchen stick maps, fasteners & work order',
+         '16-ft MDF crown + 8-ft pine wainscot + pre-drywall step',
+         'Mechanical fasteners only', 'Cut bars: zero prices', None, ['kitchen']),
+        ('KW-11', 'Whole-unit 5-group rollup & field checklist',
+         'Groups 1 to 5 stick totals (Lowe’s #3095, zero prices)',
+         'Fill ____ tape blanks first', 'Takeoff: sizes as written', None,
+         ['kitchen', 'dining', 'living', 'hallway', 'bedroom', 'bathroom']),
+    ]
+    total_pg = len(sheets_meta)
+
+    idx_rows = ''.join(
+        f'<tr><td><strong>{sid}</strong></td><td>{esc(t)}</td><td class="num">{i + 1}</td></tr>'
+        for i, (sid, t, *_rest) in enumerate(sheets_meta)
+    )
+
+    bodies: list[str] = []
+
+    # --- SHEET 1: KW-00 COVER ---
+    bodies.append(
+        '<div class="grid-2">'
+        '<div class="col">'
+        '<h1>Kitchen Wainscot, 4" MDF Crown &amp; Whole-Unit Trim Plan</h1>'
+        f'<p>Staged English Builder Plan (Rev R1, {ISSUE_DATE}) integrating <strong>Group 5 (Kitchen 36" Shaker wainscot &amp; 4" MDF ceiling crown)</strong> with Unit 4’s five-group whole-unit wainscoting plan.</p>'
+        '<div class="box lock"><div class="box-t">Locked Owner Decisions — Kitchen Trim, Crown &amp; Drywall</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>36" Counter-Aligned Shaker Wainscot:</strong> 9-1/2" base + 22-1/4" vertical 1×3 pine stiles + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap = 36" AFF across North (90"), Step (31-1/2"), and West Nook (59-3/4"). East 14-1/2" fridge pier gets 9-1/2" base only.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Demoed Ceiling -> New 1/2" Drywall + 4" MDF Crown:</strong> Kitchen ceiling was demoed to open joists and gets new 1/2" drywall. Add 2×4 crown blocking between parallel joists before hanging drywall! Wrap 4" primed MDF crown (117-1/2"–121-1/2" AFF) around perimeter with 45° self-returns 1/2" off the 8-5/8" hood shroud.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>West Range 9" Stone Ledge + Cloe Tile:</strong> 36"–45" AFF stone riser + 3-1/2" cap ledge across 66-1/4", with Cloe Creme 2-1/2" × 8" tile from 45" to 117-1/2" AFF (0 metal edge trim).</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Right Counter GFCI Moved to North Drywall (W2-N):</strong> Moves off West tile backer onto North 1/2" drywall (5-1/2"–6-1/2" E of NW corner, 39-1/2" AFF horizontal Biscuit GFCI) — <strong>only 1 stone cutout (W1 @ 9" N)</strong>! East/South GFCIs @ 42" AFF.</div>'
+        '</div>'
+        '</div>'
+        '<div class="col">'
+        '<div class="box open"><div class="box-t">Open Field Checks &amp; Active Holds</div>'
+        f'<div class="note">{badge("hold", "HOLD")} <strong>Pre-Close-In &amp; Subpanel Strip:</strong> Add ceiling crown blocking &amp; record open-wall tape checks before hanging 1/2" ceiling/wall drywall. Over East 13"–27-1/2" N Subpanel strip, nail C-2 crown into ceiling blocking ONLY.</div>'
+        f'<div class="note">{badge("prop", "OPEN")} <strong>Floor Buildup (+t) &amp; Ceiling Height:</strong> Confirm floor sample t (est. 3/4") and re-tape finished ceiling AFF (121-1/2" baseline) once new 1/2" ceiling drywall is hung.</div>'
+        '</div>'
+        '<h2>Sheets in This Builder Plan Set</h2>'
+        f'<table><thead><tr><th style="width:14%">Sheet</th><th>Title</th><th class="num" style="width:10%">Pg</th></tr></thead><tbody>{idx_rows}</tbody></table>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 2: KW-01 WHOLE-UNIT 5-GROUP MAP ---
+    bodies.append(
+        '<div class="grid-elev">'
+        f'<div class="col"><div class="svg-wrap">{svg_whole_unit_5groups()}</div>'
+        '<div class="caption"><strong>Unit 4 Five-Group Trim Key Plan.</strong> Each room group keeps its own governed datum and profile so trades build one room at a time without doorway height clashes.</div>'
+        '<div class="box" style="margin-top:6px"><div class="box-t">Doorway Casing Sightline Separation Rule (Detail KD-4)</div>'
+        '<p>Door casings form clean architectural breaks: Hallway’s 41" gallery chair rail self-returns 1/4" off the Hallway casing, while Kitchen’s 36" Shaker wainscot stops at the NE inside corner and Kitchen’s 4" MDF crown stays inside the Kitchen ceiling.</p>'
+        '</div></div>'
+        '<div class="col">'
+        '<h2>Whole-Unit Five-Group Architecture</h2>'
+        '<table><thead><tr><th style="width:28%">Group</th><th>Governing Trim &amp; Crown Spec</th></tr></thead><tbody>'
+        '<tr><td><strong>G1: Living &amp; Dining</strong> (R3)</td>'
+        '<td>Locked 3/4" × 1-3/4" hardwood (#123318); 2 tiers, <strong>0 LF chair rail</strong>; 9-1/2" base to 103-1/2" / 104" upper rail; white color-drench; 6 horizontal outlets (Circuits 11 &amp; 12).</td></tr>'
+        '<tr><td><strong>G2: Bedroom</strong> (R4)</td>'
+        '<td>Independent 1-1/4" 2-tier frames on N &amp; S walls + <strong>36" AFF</strong> chair rail; dark color-drench; 0 crown; 3 horizontal outlets (Circuit 11).</td></tr>'
+        '<tr><td><strong>G3: Hallway</strong> (R5)</td>'
+        '<td>Retained 9-1/2" base + <strong>5 locked 21" lower frames</strong> (middle-only North L-P2) + 2-1/2" gallery rail at <strong>38-1/2"–41" AFF</strong>; 104" rail stays; white color-drench; H1 on Circuit 12.</td></tr>'
+        '<tr><td><strong>G4: Bathroom</strong> (R7)</td>'
+        '<td>Purchased <strong>43" AFF solid-pine</strong> stack (0 MDF, 0 crown): 1×8 base + 29-3/8" 1×3 stiles + 1×6 rail + 1×2 cap under 43" sill + #8167 beads + 4 open under-cap options + Bay 2 3/4" sink spacer.</td></tr>'
+        '<tr><td><strong>G5: Kitchen</strong> (R1, <em>Here</em>)</td>'
+        '<td><strong>36" AFF pine Shaker wainscot</strong> (9-1/2" base + 22-1/4" 1×3 stiles + 1×4 rail + 1×2 cap) on 3 walls + <strong>4" primed MDF crown</strong> on new 1/2" ceiling drywall; W2-N on North drywall.</td></tr>'
+        '</tbody></table>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 3: KW-02 KITCHEN FLOOR & REFLECTED CEILING PLAN ---
+    bodies.append(
+        '<div class="grid-elev">'
+        f'<div class="col"><div class="svg-wrap">{svg_kitchen_key_and_rcp()}</div></div>'
+        '<div class="col">'
+        '<h2>Kitchen Wainscot (3) &amp; MDF Crown Runs (6)</h2>'
+        '<table><thead><tr><th>ID</th><th>Span</th><th>Wainscot &amp; Crown Scope</th></tr></thead><tbody>'
+        '<tr><td><strong>KN</strong><br>North</td><td>90" wainscot<br>115-1/2" C-1</td><td>3 Shaker bays from 25-1/2" counter to NE corner; W2-N @ 6" E drywall; C-1 coped.</td></tr>'
+        '<tr><td><strong>STEP</strong></td><td>31-1/2" wain.<br>31-1/2" C-5</td><td>1 Shaker bay; 45° outside miter return at 115-1/2" W range corner on cap &amp; C-5.</td></tr>'
+        '<tr><td><strong>NOOK</strong><br>West</td><td>59-3/4" wain.<br>59-3/4" C-4</td><td>1 wide gallery bay (or 2-bay option); deduct proud SW door casing; C-4 coped.</td></tr>'
+        '<tr><td><strong>RNG</strong><br>West</td><td>0" wainscot<br>2×28-5/16"</td><td>9" stone ledge + Cloe tile + single W1 cutout; C-6L/C-6R 45° return 1/2" off shroud.</td></tr>'
+        '<tr><td><strong>KE</strong><br>East</td><td>14-1/2" base<br>126-1/4" C-2</td><td>Base only on fridge pier; C-2 nails into ceiling blocking ONLY across 13"–27-1/2" N.</td></tr>'
+        '<tr><td><strong>KS</strong><br>South</td><td>0" wainscot<br>147" C-3</td><td>Cabinets + rear door; C-3 clears 104-1/16" window head by 13-7/16".</td></tr>'
+        '</tbody></table>'
+        '<div class="box lock"><div class="box-t">Pre-Drywall Open-Ceiling Crown Prep</div>'
+        '<p>Because the Kitchen ceiling was demoed to open joists and gets new 1/2" drywall:<br>'
+        '• Add <strong>2×4 flat blocking</strong> flush with joist bottoms along walls parallel to joists (and over East 13"–27-1/2" N) before hanging ceiling drywall.<br>'
+        '• Sink pendant (87" W × 13" N) clears 3-1/8" crown projection by ~9-7/8".</p></div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 4: KW-03 VERTICAL STACKS ---
+    bodies.append(
+        '<div class="body">'
+        f'<div class="svg-wrap">{svg_vertical_stacks()}</div>'
+        '<div class="grid-2" style="height:auto;margin-top:6px">'
+        '<div class="box lock" style="margin:0"><div class="box-t">Zero-Rip Closure: 9-1/2" + 22-1/4" + 3-1/2" + 3/4" = 36" AFF</div>'
+        '<p>Standard S4S 1×3 (2-1/2"), 1×4 (3-1/2"), and 1×2 (3/4" × 1-1/2") pine boards stack directly to <strong>36" AFF</strong> with zero lengthwise ripping (only miter/crosscuts, plus optional 1×12 ripped to 9-1/2" if baseboard is missing).</p></div>'
+        '<div class="box open" style="margin:0"><div class="box-t">New Ceiling Drywall + Primed MDF Crown Rules</div>'
+        '<p>Hang and tape new 1/2" ceiling drywall first, then verify ceiling AFF before snapping the 4" crown baseline. Shellac-seal all cut MDF miter/return ends (2 coats over West range) and fasten with 15-ga 2-1/2" nails + 23-ga return pins.</p></div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 5: KW-04 NORTH ENTRY WALL & W2-N DRYWALL OUTLET ---
+    bodies.append(
+        '<div class="grid-elev">'
+        f'<div class="col"><div class="svg-wrap">{svg_north_wall()}</div></div>'
+        '<div class="col">'
+        '<h2>North Wall (KN): Wainscot &amp; Drywall W2-N</h2>'
+        '<div class="box lock"><div class="box-t">Right Counter GFCI (W2-N) Moved to Drywall</div>'
+        '<p>Moving W2-N off the West range tile backer onto North 1/2" drywall above the 25-1/2" right B18 counter requires <strong>only a drywall box cut</strong> — zero right-side stone or HardieBacker cutout!</p>'
+        '</div>'
+        '<table><thead><tr><th>Item</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
+        '<tr><td><strong>W2-N</strong></td><td class="num"><strong>6" E</strong> (5-1/2"–6-1/2")<br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI in 1/2" drywall; 23-3/8" reach to range (&lt;= 24" max).</td></tr>'
+        '<tr><td><strong>Stiles 1..4</strong></td><td class="num">25-1/2", 54-11/16",<br>83-7/8", 113" E</td><td>Four 1×3 (2-1/2" × 22-1/4") pine stiles (1×4 alt. gives 25-5/16" bays).</td></tr>'
+        '<tr><td><strong>Bays 1..3</strong></td><td class="num">26-11/16" clear<br>(26-5/8" Bay 2)</td><td>9-1/2" to 31-3/4" AFF; absorb ±1/16" tape delta in center bay KN-B2.</td></tr>'
+        '<tr><td><strong>N-LOW</strong></td><td class="num"><strong>70-1/2" E</strong><br><strong>13-1/2" AFF</strong></td><td>OPEN w/ C-10: centered in KN-B2 (10-3/4" off stiles; splits 90" into 45"+45").</td></tr>'
+        '<tr><td><strong>SW-ENTRY</strong></td><td class="num">109-1/2" E (6" W)<br>48" AFF</td><td>2-gang plastic box (24 cu in), 2 plain LED dimmers (#8); 9-3/4" above cap.</td></tr>'
+        '<tr><td><strong>Crown C-1</strong></td><td class="num">0" to 115-1/2" E<br>117-1/2"–121-1/2"</td><td>Unbroken 4" MDF stick over new ceiling drywall; coped ends.</td></tr>'
+        '</tbody></table>'
+        '<div class="box open"><div class="box-t">North Wall Field Tape Checks</div>'
+        '<p>Tape total width (____ in.), counter depth (____ in.), and NW corner stud edge before cutting W2-N.</p></div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 6: KW-05 STEP RETURN & WEST NOOK ---
+    bodies.append(
+        '<div class="grid-elev">'
+        f'<div class="col"><div class="svg-wrap">{svg_step_and_nook()}</div></div>'
+        '<div class="col">'
+        '<h2>Step Return (31-1/2") &amp; West Nook (59-3/4")</h2>'
+        '<table><thead><tr><th>Element</th><th class="num">Size / Pos</th><th>Layout &amp; Fit Rule</th></tr></thead><tbody>'
+        '<tr><td><strong>KS-STEP Bay</strong></td><td class="num">26-1/2" × 22-1/4"</td><td>Two 2-1/2" 1×3 stiles across 31-1/2" (24-1/2" clear if 1×4 stiles).</td></tr>'
+        '<tr><td><strong>Step Corner</strong><br>(115-1/2" W)</td><td class="num">45° miter return</td><td>Return 1×4 rail and 1×2 cap around 90° corner to left B18 cabinet side.</td></tr>'
+        '<tr><td><strong>Crown C-5</strong></td><td class="num">31-1/2" + miter</td><td>Cope at NW nook corner; 45° outside miter onto West range C-6L.</td></tr>'
+        '<tr><td><strong>KW-NOOK 1-Bay</strong></td><td class="num">54-3/4" × 22-1/4"</td><td>Primary calm gallery bay; deduct SW rear-door outer casing if proud.</td></tr>'
+        '<tr><td><strong>2-Bay Option</strong></td><td class="num">2 × 26-1/8"</td><td>Open field option: add 1 center stile at 28-5/8"–31-1/8" N if preferred.</td></tr>'
+        '<tr><td><strong>W-NOOK</strong></td><td class="num">44" N · 13-1/2"</td><td>OPEN w/ C-10: clears BOTH 1-bay &amp; 2-bay stiles (&lt;= 44" wall reach).</td></tr>'
+        '</tbody></table>'
+        '<div class="box"><div class="box-t">Rear-Door Swing &amp; Former Chase Check</div>'
+        '<p>Check 25-7/8" × 78-5/8" inward door leaf + knob clearance against 1-1/2" wainscot cap (add hinge-pin stop if needed), and tape former duct chase patch on Step wall (____ in.).</p></div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 7: KW-06 WEST RANGE WALL ---
+    bodies.append(
+        '<div class="grid-elev-range">'
+        f'<div class="col"><div class="svg-wrap">{svg_west_range_wall()}</div></div>'
+        '<div class="col">'
+        '<h2>West Range Chimney Breast (66-1/4")</h2>'
+        '<div class="box lock"><div class="box-t">Single-Cutout Stone Ledge + Crown Framing</div>'
+        '<p>Because W2-N moved onto North 1/2" drywall, the 66-1/4" × 9" stone plinth riser needs <strong>only 1 cutout (W1 @ 9" N)</strong>. Cloe Creme 2-1/2" × 8" tile runs 45" to 117-1/2" AFF under C-6L/C-6R MDF crown (0 metal trim).</p></div>'
+        '<table><thead><tr><th>Element</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
+        '<tr><td><strong>Stone Ledge</strong></td><td class="num">0"–66-1/4" N<br>36"–45" AFF</td><td>3/4" heatproof stone riser + continuous 1-1/4" × 3-1/2" deep cap ledge.</td></tr>'
+        '<tr><td><strong>W1 Left GFCI</strong></td><td class="num"><strong>9" N</strong><br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI (CW-1-BI) in ~1-1/4" stone/backer mud ring.</td></tr>'
+        '<tr><td><strong>Right Stone</strong></td><td class="num">48"–66-1/4" N<br>36"–45" AFF</td><td><strong>0 cutouts in stone or HardieBacker</strong> (served by North drywall W2-N).</td></tr>'
+        '<tr><td><strong>RG Outlet</strong></td><td class="num">50"–64" N<br>12"–20" AFF</td><td>Plastic box inside right B18 back wall (Circuit 6; 0 box behind range).</td></tr>'
+        '<tr><td><strong>Cloe Tile</strong></td><td class="num">0"–66-1/4" N<br>45"–117-1/2"</td><td>Cloe Creme 2-1/2" × 8" (33-3/8 sq ft; runs to 121-1/2" in 9-5/8" hood gap).</td></tr>'
+        '<tr><td><strong>HD-1 Box</strong></td><td class="num">33-1/8"±2-1/4"<br>83"–86" AFF</td><td>Flush 1-gang hardwire box (~1" proud) inside 8-5/8" shroud (Circuit 7).</td></tr>'
+        '<tr><td><strong>C-6L / C-6R</strong></td><td class="num">2 × 28-5/16"<br>117-1/2"–121-1/2"</td><td>Symmetric 4" MDF crown; 45° self-returns 1/2" clear of 8-5/8" shroud.</td></tr>'
+        '</tbody></table>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 8: KW-07 EAST WALL & SOUTH CROWN ---
+    bodies.append(
+        '<div class="grid-elev-east">'
+        f'<div class="col"><div class="svg-wrap">{svg_east_wall()}</div></div>'
+        '<div class="col">'
+        '<h2>East Wall (126-1/4") &amp; South Crown</h2>'
+        '<div class="box hold"><div class="box-t">Red No-Screw Zone (East 13" to 27-1/2" N)</div>'
+        '<p>Dining Subpanel tub sits 1/8"–5/8" behind drywall (53"–77" AFF) with steel-plated risers to 121-1/2" AFF. Across <strong>13"–27-1/2" N</strong>, nail C-2 crown <strong>upward into ceiling blocking ONLY</strong> (0 lower wall nails)!</p></div>'
+        '<table><thead><tr><th>Zone</th><th class="num">Position</th><th>Trim &amp; Crown Rule</th></tr></thead><tbody>'
+        '<tr><td><strong>Fridge Pier</strong></td><td class="num">82"–96-1/2" N<br>(14-1/2" W)</td><td><strong>9-1/2" baseboard only</strong> (0 wainscot) so 28" Haier fridge doors open past 90°.</td></tr>'
+        '<tr><td><strong>E1 &amp; E2</strong></td><td class="num">10" &amp; 45" N<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (#1) 2" above 40" AFF (4" H) stone upstand.</td></tr>'
+        '<tr><td><strong>East Frieze</strong></td><td class="num">0"–54" N<br>~97"–117-1/2"</td><td>~20-1/2" clear painted drywall above dusty slate blue-green (G1) upper crown.</td></tr>'
+        '<tr><td><strong>South Window</strong></td><td class="num">72-7/8"–106-11/16"<br>Head 104-1/16"</td><td>Leaves <strong>13-7/16" clear drywall</strong> below 117-1/2" C-3 ceiling crown.</td></tr>'
+        '<tr><td><strong>S1 &amp; S2</strong></td><td class="num">~30" &amp; ~55" W<br><strong>42" AFF</strong></td><td>Horizontal Biscuit GFCIs (#2A) above 40" upstand, below 54" walnut shelf.</td></tr>'
+        '</tbody></table>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 9: KW-08 ENLARGED JOINERY DETAILS ---
+    bodies.append(
+        '<div class="body">'
+        f'<div class="svg-wrap">{svg_joinery_details()}</div>'
+        '<div class="caption"><strong>Enlarged Construction Details KD-1 to KD-4.</strong> Cope all inside 90° crown and baseboard corners; miter outside corners 45° at the 115-1/2" W range step and 8-5/8" hood shroud returns, sealing all cut MDF faces with shellac primer before nailing into new ceiling drywall + backing.</div>'
+        '</div>'
+    )
+
+    # --- SHEET 10: KW-09 ELECTRICAL CLEARANCE SCHEDULE ---
+    bodies.append(
+        '<div class="grid-elec">'
+        f'<div class="col"><div class="svg-wrap">{svg_electrical_clearances()}</div></div>'
+        '<div class="col">'
+        '<h2>Kitchen Trim-Adjacent Electrical Schedule</h2>'
+        '<p>See <strong>Whole-Unit Electrical Plan (Rev R14)</strong> for circuit pulls &amp; attic metal boxes. Every counter outlet is a horizontal 20A GFCI on LINE only.</p>'
+        '<table><thead><tr><th>ID</th><th>Location</th><th class="num">AFF</th><th>Substrate &amp; Trim Clearance</th></tr></thead><tbody>'
+        '<tr><td><strong>W1</strong> (#2B)</td><td>West 9" N</td><td class="num">39-1/2"</td><td>~1-1/4" stone/backer ring (ONLY West stone cutout); Biscuit CW-1-BI.</td></tr>'
+        '<tr><td><strong>W2-N</strong> (#2B)</td><td><strong>North 6" E</strong></td><td class="num"><strong>39-1/2"</strong></td><td><strong>Moved to 1/2" drywall!</strong> Flush drywall box above right B18; Biscuit CW-1-BI.</td></tr>'
+        '<tr><td><strong>E1, E2</strong> (#1)</td><td>East 10", 45" N</td><td class="num">42"</td><td>1/2" drywall above 40" stone upstand (stay below 53" Subpanel zone).</td></tr>'
+        '<tr><td><strong>S1, S2</strong> (#2A)</td><td>South 30", 55" W</td><td class="num">42"</td><td>Pie-safe infill blocking above 40" upstand; Biscuit CW-1-BI.</td></tr>'
+        '<tr><td><strong>SW-ENTRY</strong></td><td>North 6" W NE</td><td class="num">48"</td><td>2-gang box (&gt;=24 cu in), 2 plain dimmers (#8); 9-3/4" above 36" cap.</td></tr>'
+        '<tr><td><strong>N-LOW</strong></td><td>North 70-1/2" E</td><td class="num">13-1/2"</td><td>OPEN w/ C-10: Bay 2 center (10-3/4" clear of Stiles 2 &amp; 3).</td></tr>'
+        '<tr><td><strong>W-NOOK</strong></td><td>Nook 44" N</td><td class="num">13-1/2"</td><td>OPEN w/ C-10: clears both 1-bay &amp; 2-bay stiles (&lt;=44" reach).</td></tr>'
+        '</tbody></table>'
+        '<div class="box lock"><div class="box-t">NW Corner-Stud Boring for W1 -> W2-N</div>'
+        '<p>Drill NW corner studs level with an auger bit (impact driver permitted) + 1/16" steel nail plates where hole edge &lt; 1-1/4" from stud face.</p></div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 11: KW-10 STICK PACKING, FASTENERS & ORDER OF WORK ---
+    bodies.append(
+        '<div class="body">'
+        f'<div class="svg-wrap">{svg_stick_packing()}</div>'
+        '<div class="grid-2" style="height:auto;margin-top:5px">'
+        '<div class="col">'
+        '<h2>Fastening &amp; Priming (Mechanical Only)</h2>'
+        '<table><thead><tr><th style="width:32%">Part</th><th>Fasteners &amp; Sealing</th></tr></thead><tbody>'
+        '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush w/ open ceiling joists along parallel walls &amp; East 13"–27-1/2" N before 1/2" ceiling drywall.</td></tr>'
+        '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" finish nails into ceiling joists/blocking &amp; top plate @ 16" O.C. (ceiling-only over Subpanel); 2 coats shellac on cut MDF.</td></tr>'
+        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Two 15-ga 2-1/2" nails/stud on 1×4 rail; 18-ga 2" brads on 1×2 cap &amp; 1×3 stiles + 23-ga opposing angled pins @ 6"–8".</td></tr>'
+        '</tbody></table>'
+        '</div>'
+        '<div class="col">'
+        '<h2>Site Order of Work (8 Steps)</h2>'
+        '<ol>'
+        '<li>Rough in W2-N on North drywall (6" E), install 2×4 ceiling crown blocking in open joists, and record open-wall tape measurements.</li>'
+        '<li>Hang, tape, and prime new 1/2" ceiling &amp; wall drywall (+ West 1/2" HardieBacker); re-tape finished ceiling AFF.</li>'
+        '<li>Set base cabinets, level 36" counters, 9" West stone plinth ledge (1 cutout W1), and Cloe tile to 117-1/2" AFF.</li>'
+        '<li>Pre-prime pine wainscot backs/ends; shellac-seal cut MDF crown ends.</li>'
+        '<li>Snap 4" crown baseline on new ceiling/wall drywall; hang MDF crown (coped inside corners, 1/2"-clear hood returns).</li>'
+        '<li>Verify or fit 9-1/2" baseboards on KN, Step, Nook &amp; 14-1/2" fridge pier.</li>'
+        '<li>Laser 36" counter top; nail 1×4 rail, 1×2 cap, and plumb 22-1/4" stiles.</li>'
+        '<li>Fill, caulk (1/8" flexible joint at counter), HEPA-sand, and enamel paint.</li>'
+        '</ol>'
+        '</div>'
+        '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 12: KW-11 WHOLE-UNIT 5-GROUP ROLLUP & FIELD CHECKLIST ---
+    bodies.append(
+        '<div class="grid-2">'
+        '<div class="col">'
+        '<h2>Whole-Unit 5-Group Takeoff Rollup (Zero Prices)</h2>'
+        '<p>Kerf-aware stick counts (95-1/2" usable/8-ft, 1/8" kerf; SF Lowe’s #3095 items).</p>'
+        '<table><thead><tr><th>Group &amp; Part</th><th>Profile / Item #</th><th class="num">Net LF</th><th class="num">Order</th></tr></thead><tbody>'
+        '<tr><td><strong>G1: Living+Dining</strong></td><td>1-3/4" hardwood <strong>#123318</strong></td><td class="num">416-1/2 LF</td><td class="num"><strong>64 × 8-ft</strong>*</td></tr>'
+        '<tr><td><strong>G1: DW Base</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">4 LF</td><td class="num"><strong>1 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G2: Bedroom</strong></td><td>1-1/4" frames + 36" rail</td><td class="num">144 / 20-3/8</td><td class="num"><strong>22 + 4 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G3: Hallway</strong></td><td>5 frames + 41" rail #27215</td><td class="num">43-7/8 / 19-2/3</td><td class="num"><strong>8 + 4 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G4: Bathroom R7</strong></td><td>43" pine on site + opt.</td><td class="num">10-1/3 opt.</td><td class="num"><strong>0 or +2 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Crown</strong></td><td>4" primed MDF #115505</td><td class="num">45-1/2 LF</td><td class="num"><strong>4 × 16-ft</strong>**</td></tr>'
+        '<tr><td><strong>G5: Kit. Stiles</strong></td><td>1×3 pine <strong>#1320683</strong></td><td class="num">14-7/8 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Rail</strong></td><td>1×4 pine <strong>#333365</strong></td><td class="num">15-1/3 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Kit. Cap</strong></td><td>1×2 pine <strong>#1320682</strong></td><td class="num">15-1/3 LF</td><td class="num"><strong>3 × 8-ft</strong></td></tr>'
+        '<tr><td><strong>G5: Base (opt.)</strong></td><td>1×12 pine <strong>#333370</strong></td><td class="num">0–16-1/2 LF</td><td class="num"><strong>0–3 × 8-ft</strong></td></tr>'
+        '</tbody></table>'
+        '<p class="small">*66 sticks if 3-bay Dining North. **Or 6 × 12-ft sticks (1 South scarf).</p>'
+        '</div>'
+        '<div class="col">'
+        '<h2>Pre-Cut Field Tape Checklist (Fill ____ First)</h2>'
+        '<table><thead><tr><th>#</th><th>Field Check</th><th class="num">Plan</th><th class="num">Taped</th></tr></thead><tbody>'
+        '<tr><td><strong>1</strong></td><td>Open-ceiling 2×4 crown blocking installed?</td><td class="num">Req’d</td><td class="num">____</td></tr>'
+        '<tr><td><strong>2</strong></td><td>Finished ceiling AFF after new 1/2" drywall</td><td class="num">121-1/2"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>3</strong></td><td>Confirmed finished floor buildup thickness t</td><td class="num">3/4" est.</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>4</strong></td><td>Installed B18 countertop top off bare subfloor</td><td class="num">36-3/4"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>5</strong></td><td>North wall total width &amp; B18 counter depth</td><td class="num">115-1/2" / 25-1/2"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>6</strong></td><td>NW corner stud edge for W2-N (5-1/2"–6-1/2" E)</td><td class="num">6" E</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>7</strong></td><td>Step return width &amp; former duct chase patch</td><td class="num">31-1/2"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>8</strong></td><td>West nook width &amp; SW door casing projection</td><td class="num">59-3/4"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>9</strong></td><td>West range width &amp; Zephyr shroud centerline</td><td class="num">66-1/4" / 33-1/8"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>10</strong></td><td>East wall width, 14-1/2" pier &amp; Subpanel mark</td><td class="num">126-1/4"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>11</strong></td><td>South wall width &amp; window head-to-ceiling gap</td><td class="num">147" / 13-7/16"</td><td class="num">____ "</td></tr>'
+        '<tr><td><strong>12</strong></td><td>Retained 9-1/2" base intact on KN/Step/Nook/Pier?</td><td class="num">Verify</td><td class="num">____</td></tr>'
+        '</tbody></table>'
+        '</div>'
+        '</div>'
+    )
+
+    assert len(bodies) == len(sheets_meta)
+    sections: list[str] = []
+    for idx, ((sid, title, sub, hold, scale_note, face_key, rooms), body_html) in enumerate(zip(sheets_meta, bodies), start=1):
+        tb_html = title_block(sid, title, sub, hold, scale_note, idx, total_pg, face_key, rooms)
+        sections.append(
+            f'<section class="sheet slide" data-sid="{esc(sid)}" data-title="{esc(title)}">\n'
+            f'{body_html}\n'
+            f'{tb_html}\n'
+            '</section>'
+        )
+
+    doc_title = 'Unit 4 — Kitchen Wainscot, 4 in. MDF Ceiling Crown & Whole-Unit Wainscoting Builder Plan (Rev R1, EN)'
+    return (
+        '<!DOCTYPE html>\n'
+        '<html lang="en">\n'
+        '<head>\n'
+        '<meta charset="utf-8">\n'
+        f'<title>{esc(doc_title)}</title>\n'
+        f'<style>{CSS}</style>\n'
+        '</head>\n'
+        '<body data-page-fill="natural">\n'
+        '<main id="out">\n'
+        + '\n'.join(sections)
+        + '\n</main>\n</body>\n</html>\n'
+    )
+
+
+BANNED = [
+    r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed',
+    r'\bJohn\b', r'\bErvin\b', r'\b' + 'Ti' + r'sa\b', r'Todoist',
+    r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit',
+    r'magicplan\.app', r'drive\.google', r'\bRUL-[A-Za-z0-9_-]*', r'\bIMG_\d+',
+    r'\b[\w-]+\.(?:json|py|md|html|pdf)\b', r'\b\d+\.\d+\b', r'\bHX-[A-Z0-9]+\b',
+    r'57 pages', r'Letter landscape', r'OWNER DEC\b', r'SITE FIT', r'SW\?', r'\bTBD\b',
+    r'R2 model', r'SPEC F1', r'sym\.-?net', r'\bOPEN W\b',
+    r'bite-?size', r'DIY\s+(?:guide|teaching)', r'true scale', r'\b1:1\b', r'Magicplan', r'Earlier study',
+    r'\badhesive\b', r'\bglued\b', r'\bglue\b', r'WM164', r'circuit\s*#?10\b', r'circuit\s*#?17\b', r'Bath\s*#?13\b',
+]
+
+DOM_CHECK_JS = r"""
+() => {
+  const out = [];
+  const R = (el) => el.getBoundingClientRect();
+  const inside = (r, b, t = 1.5) => r.left >= b.left - t && r.top >= b.top - t && r.right <= b.right + t && r.bottom <= b.bottom + t;
+  document.querySelectorAll('.sheet').forEach((sheet, i) => {
+    const sid = sheet.dataset.sid, sr = R(sheet), f = [];
+    const body = sheet.firstElementChild;
+    if (body.scrollHeight > body.clientHeight + 2) {
+      f.push('fit: body vertical overflow (' + body.scrollHeight + ' > ' + body.clientHeight + ')');
+    }
+    sheet.querySelectorAll('.col').forEach((col, ci) => {
+      if (col.scrollHeight > col.clientHeight + 2) {
+        f.push('fit: col ' + ci + ' vertical overflow (' + col.scrollHeight + ' > ' + col.clientHeight + ')');
+      }
+    });
+    sheet.querySelectorAll('.box, table').forEach(bx => {
+      if (bx.scrollWidth > bx.clientWidth + 2) {
+        f.push('fit: horizontal overflow in ' + bx.tagName + ': "' + bx.textContent.trim().slice(0, 50) + '"');
+      }
+    });
+    const tb = sheet.querySelector('.tb');
+    if (!inside(R(tb), sr)) f.push('fit: title block outside sheet');
+    for (const sel of ['.tb-title', '.tb-hold', '.tb-sid']) {
+      const e = tb.querySelector(sel);
+      if (e && e.scrollWidth > e.clientWidth + 1) f.push('fit: title block clipped ' + sel + ': ' + e.textContent);
+    }
+    let minHtml = 99, minSvg = 99, nText = 0;
+    const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (!n.textContent.trim()) continue;
+      const pe = n.parentElement;
+      if (pe.closest('svg')) continue;
+      const fs = parseFloat(getComputedStyle(pe).fontSize);
+      minHtml = Math.min(minHtml, fs);
+      if (fs < 10.66) f.push('lettering: HTML text ' + fs.toFixed(2) + 'px');
+    }
+    sheet.querySelectorAll('svg').forEach(svg => {
+      const vb = svg.viewBox.baseVal, r = R(svg);
+      if (!vb || !vb.width) return;
+      const k = r.width / vb.width;
+      if (!inside(r, sr, 2.0)) f.push('fit: svg outside sheet: ' + svg.id);
+      const texts = Array.from(svg.querySelectorAll('text')).map(t => ({
+        s: t.textContent,
+        r: R(t),
+        fs: parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) * k
+      }));
+      nText += texts.length;
+      for (const a of texts) {
+        if (!a.s.trim()) continue;
+        minSvg = Math.min(minSvg, a.fs);
+        if (a.fs < 10.66) f.push('lettering: SVG label ' + a.fs.toFixed(2) + 'px in ' + svg.id + ': "' + a.s + '"');
+        if (!inside(a.r, r, 2.0)) f.push('clip: SVG label off canvas in ' + svg.id + ': "' + a.s + '"');
+      }
+      for (let x = 0; x < texts.length; x++) {
+        for (let y = x + 1; y < texts.length; y++) {
+          const a = texts[x], b = texts[y];
+          if (!a.s.trim() || !b.s.trim()) continue;
+          const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+          const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+          if (w > 2.5 && h > 5.0) {
+            f.push('overlap in ' + svg.id + ': "' + a.s + '" / "' + b.s + '" (' + w.toFixed(0) + 'x' + h.toFixed(0) + ')');
+          }
+        }
+      }
+    });
+    if (sheet.querySelector('img, a[href], script, iframe')) f.push('content: external tag present');
+    out.push({page: i + 1, sid, minHtml: +minHtml.toFixed(2), minSvg: minSvg === 99 ? null : +minSvg.toFixed(2), labels: nText, findings: f});
+  });
+  return out;
+}
+"""
+
+
+def run_checks(html_path: pathlib.Path) -> int:
+    text = html_path.read_text(encoding='utf-8')
+    static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in text]
+    plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<!--.*?-->', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S), flags=re.S))
+    words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain, flags=re.I if 'adhesive' in pat or 'glue' in pat or 'diy' in pat.lower() or 'bite' in pat.lower() else 0)})
+
+    from selenium import webdriver
+    from selenium.webdriver.chrome import options as chrome_options
+    from selenium.webdriver.chrome import service as chrome_service
+
+    with tempfile.TemporaryDirectory(prefix='kw_chk_') as td:
+        xdg_cfg = os.path.join(td, '.config')
+        xdg_cache = os.path.join(td, '.cache')
+        os.makedirs(os.path.join(xdg_cfg, 'chromium', 'Crash Reports'), exist_ok=True)
+        os.makedirs(xdg_cache, exist_ok=True)
+        env = {**os.environ, 'HOME': td, 'XDG_CONFIG_HOME': xdg_cfg, 'XDG_CACHE_HOME': xdg_cache, 'CHROME_CONFIG_HOME': xdg_cfg}
+        opts = chrome_options.Options()
+        for flag in ('--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu',
+                     '--disable-software-rasterizer', '--disable-extensions', '--no-first-run',
+                     '--no-default-browser-check', '--disable-crash-reporter', '--allow-file-access-from-files',
+                     '--window-size=1280,1024', f'--user-data-dir={td}', f'--crash-dumps-dir={td}'):
+            opts.add_argument(flag)
+        drv = webdriver.Chrome(options=opts, service=chrome_service.Service(env=env))
+        try:
+            drv.get(html_path.resolve().as_uri())
+            sheets = drv.execute_script(f'return ({DOM_CHECK_JS})();')
+        finally:
+            try:
+                drv.quit()
+            except Exception:
+                pass
+
+    fnd = [(s['sid'], x) for s in sheets for x in s['findings']]
+    bad = len(fnd) + len(words) + len(static)
+    print(
+        f"{STEM}: {len(sheets)} sheets · min HTML {min(s['minHtml'] for s in sheets)}px · "
+        f"min SVG {min(s['minSvg'] for s in sheets if s['minSvg'])}px · "
+        f"{sum(s['labels'] for s in sheets)} SVG labels · external={static or 'none'} · "
+        f"banned={words or 'none'} · DOM findings={len(fnd)}"
+    )
+    for sid, x in fnd:
+        print(f"   [{sid}] {x}")
+    return bad
+
+
+def main() -> int:
+    html_str = build_sheets()
+    HTML_INTER.write_text(html_str, encoding='utf-8')
+    HTML_OUT.write_text(html_str, encoding='utf-8')
+    print(f"Wrote {HTML_OUT} ({len(html_str)} bytes)")
+    bad = run_checks(HTML_INTER)
+    print("SHEET AUDIT:", "PASS" if bad == 0 else f"FAIL ({bad})")
+    return 0 if bad == 0 else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
