@@ -68,10 +68,22 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
 - KW-10 stick bars for the 1×4 rail and 1×2 cap draw only one stick each, while the text lists three.
 - The kitchen wainscot and crown are not yet in `kitchen/SPEC.md` or `continuity/CURRENT-DECISIONS.md`; they live only in the 16 Dec owner record. Write them in once Tisa settles the height.
 
-## Review
+## Review (16 Dec 2026, round 1): FAIL, a fix pass is needed
 
-Cross-family review receipt goes to `04 Reviews/` in the Unit 4 share (Records, Build, Reader; Gemini through `agy`). Preview record below once presented.
+- The receipt is in the Unit 4 share: `04 Reviews/2026-12-16_Kitchen-Wainscot-Crown-R1_Cross-Family-Review_Gemini.md`.
+- Route: consumer Gemini, Task mode, Carbon, one chat per role. Candidate `409c86e`. 0 candidate bytes changed.
+- Results:
+  - Records: PASS WITH FIXES.
+  - Build: FAIL (6 blocking).
+  - Reader: FAIL (6 blocking).
+- The merged fix list (12 groups) is in the receipt. One Reader finding was rejected: the KW-05 crown band is drawn at 4".
+- The W2-N datum item goes to the electrical specialist and `electrical/SPEC.md` before the sheets change.
+- Build and Reader each recommend: keep the wainscot at 36", and build the West nook as 2 bays. Both are still Tisa's decisions, along with:
+  - the Group 1 frame profile;
+  - whether the whole-unit rollup stays on this kitchen plan.
 
 ## Preview to Tisa
 
-(filled in at review start)
+- 16 Dec 2026, about 17:35 PT, at review start: the PDF was sent to Tisa through the Claude app's file delivery, which reaches her phone. The phone link is the GitHub view of the PDF on the branch: `https://github.com/tisa-a11y/unit4-wiki-pages/blob/feat/kitchen-wainscot-and-crown-20261216/plans/trim-sheets/kitchen/Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf`. The same link was opened in the Claude Code Browser pane (tab-3). The pane could not be brought forward, because the session was not open in any app window then.
+- Draft PR: tisa-a11y/unit4-wiki-pages#68 (do not merge).
+- Work record: Bead `unit4-61d.1`.
