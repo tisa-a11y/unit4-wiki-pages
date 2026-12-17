@@ -114,9 +114,9 @@
   },
   "ui_chrome_i18n": {
     "title": {
-      "en": "Dining Subpanel · 14 circuits + 6 spares",
-      "es": "Subtablero del Comedor · 14 circuitos y 6 reservas",
-      "ru": "Щиток столовой: 14 линий и 6 резервных мест"
+      "en": "Dining Subpanel · 20 spaces (1–8 kitchen & lights, 9–10 HVAC, 11–14 rooms, 15–20 spares)",
+      "es": "Subtablero del Comedor · 20 espacios (1–8 cocina y luces, 9–10 clima, 11–14 cuartos, 15–20 reservas)",
+      "ru": "Щиток столовой: 20 мест (1–8 кухня и свет, 9–10 отопление, 11–14 комнаты, 15–20 резерв)"
     },
     "subtitle": {
       "en": "One lighting circuit for everything except the bathroom and the laundry closet light. The laundry closet light stays on its own existing circuit.",
@@ -124,9 +124,9 @@
       "ru": "Одна линия освещения для всего, кроме ванной и света в кладовой прачечной; он остаётся на своей существующей линии."
     },
     "legend": {
-      "en": "Proposed connections shown on E-02A and E-06A. Existing markers locate devices requiring tracing.",
-      "es": "Conexiones propuestas en E-02A y E-06A. Rastrear los equipos existentes.",
-      "ru": "Предлагаемые подключения на E-02A и E-06A. Существующие устройства требуют трассировки."
+      "en": "One-pass wiring shown on sheets E-01 to E-12. Only the traced laundry-closet light circuit and existing smoke-alarm wiring stay on the old panel.",
+      "es": "Cableado en una pasada en láminas E-01 a E-12. Solo la luz rastreada del clóset de lavandería y el cableado de detectores siguen en el tablero anterior.",
+      "ru": "Разводка в один этап на листах E-01–E-12. На старом щите остаются только свет кладовой прачечной и проводка датчиков дыма."
     },
     "clean_room_name_only_svg_rule": "Tab 1 & Sheet E-01 room polygons MUST render clean localized room names ONLY (zero circuit numbers, door sizes, or wire gauges inside room shapes; outside-Door-4 hatch labeled HATCH, never D4 or cryptic panel/door codes)."
   },
@@ -236,8 +236,8 @@
         "t_in_default": 0.75
       },
       "kitchen_counter_height_aff_in": {
-        "default": 44.0,
-        "alt": 41.0
+        "east_and_south_aff_in": 42.0,
+        "west_range_wall": "stay_in_place_horizontal_field_taped"
       },
       "common_room_outlet_height_aff_in": {
         "open_question_note": "18 in applies only to the laundry-closet receptacle. For room outlets reuse a suitable existing opening or center the horizontal faceplate in the actual finished 4 in band. Resolve the associated laundry device and its height against the WashTower plan before construction.",
@@ -658,7 +658,7 @@
         "height": 78.0,
         "code_ref": "2025 CEC / NEC 110.26(A)"
       },
-      "feeder_reconciliation_note": "Feeder locked at 80A (#4 AWG Cu in 1 in exterior EMT — retiring 100A / #3 Cu); keep side-entry notches & wall closure on hold pending PG&E service and main/feeder breaker details.",
+      "feeder_reconciliation_note": "Feeder locked at 80 A (3x #4 AWG Cu + 1x #8 AWG Cu ground in 1 in EMT into the south-side knockout via a centered 1-3/8 in south-stud bore, plastic insulating bushing); keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side feeder and sets 1 or 2 top spares.",
       "provenance": "owner-locked",
       "cable_entry_coordination": {
         "source_record": "to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
@@ -671,7 +671,7 @@
         "physical_ko_assignments": null,
         "installed_connector_models": null,
         "actual_neutral_and_ground_terminal_ratings": null,
-        "coordination_sheet": "E-02A",
+        "coordination_sheet": "E-02",
         "source_manufacturer_links": [
           "https://www.eaton.com/us/en-us/skuPage.BRP20L125G.html",
           "https://www.aifittings.com/media/spec-sheets/NM942.pdf"
@@ -2100,8 +2100,12 @@
       "double_gfci_free": true,
       "devices": [
         "SW-ENTRY",
-        "L1-MAIN",
-        "PEND-1",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "P1",
         "DNL",
         "DNS",
         "LVL",
@@ -2835,21 +2839,18 @@
   ],
   "devices_by_room_and_elevation": {
     "kitchen": {
-      "sheet": "E-03",
+      "sheet": "E-04..E-06",
       "horizontal_bore_bands_aff_in": {
         "east": {
-          "sa_a_band_in": 50.0,
-          "ref_band_in": 52.5,
-          "warning": "Stay strictly below 53\" Subpanel no-screw zone & 54-3/8\" Subpanel sill block"
+          "circuit_1_band_in": 34.0,
+          "circuit_3_band_in": 24.0,
+          "warning": "Stay strictly below 53\"–77\" Dining Subpanel no-screw zone & 54-3/8\" Subpanel sill block"
         },
         "south": {
-          "sa_b_band_in": 30.0,
-          "gd_feed_band_in": 26.0,
-          "dw_band_in": 24.0,
-          "gd_switched_band_in": 20.0
+          "shared_row_2a_4_5_band_in": 30.0
         },
         "west": {
-          "sa_c_band_in": 50.0,
+          "bundle_2b_6_7_route": "unbroken_attic_drop_behind_blocking_min_1_25_in",
           "keep_clear_blocking_aff_in": [
             [
               68.0,
@@ -2953,44 +2954,44 @@
               }
             },
             {
-              "id": "S-B2",
+              "id": "S-B15",
               "start_in": 36.0,
-              "end_in": 48.0,
+              "end_in": 51.0,
               "label": {
-                "en": "12\" Trash Pull-Out (prior check locked)",
-                "es": "Basura Extraíble 12\" (22 nov)",
-                "ru": "Выдвижная мусорка 12\""
+                "en": "15\" Regular Base Cabinet",
+                "es": "Gabinete Base Regular 15\"",
+                "ru": "Обычный нижний шкаф 15\""
               }
             },
             {
               "id": "S-DW",
-              "start_in": 48.0,
-              "end_in": 72.0,
+              "start_in": 51.0,
+              "end_in": 75.0,
               "label": {
-                "en": "24\" Finished-Front Dishwasher (panel-ready retired)",
-                "es": "Lavavajillas 24\" Frente Terminado",
-                "ru": "Посудомойка 24\" с фасадом"
+                "en": "24\" Finished-Front Dishwasher (model open)",
+                "es": "Lavavajillas 24\" Frente Terminado (modelo abierto)",
+                "ru": "Посудомойка 24\" с фасадом (модель открыта)"
               }
             },
             {
               "id": "S-SINK",
-              "start_in": 72.0,
-              "end_in": 102.0,
-              "center_in": 87.0,
+              "start_in": 75.0,
+              "end_in": 108.0,
+              "center_in": 91.5,
               "label": {
-                "en": "30\" Sink Base (plan-derived CL 87\" — verify vs. 90\" window CL)",
-                "es": "Gabinete Fregadero 30\" (eje 87\" — verificar vs 90\")",
-                "ru": "Шкаф мойки 30\" (ось 87\" — сверить с 90\")"
+                "en": "33\" SB33 Sink Base (center 91-1/2\" W — follows cabinet order)",
+                "es": "Gabinete Fregadero 33\" SB33 (centro 91-1/2\" O — sigue pedido de gabinetes)",
+                "ru": "Шкаф мойки 33\" SB33 (ось 91-1/2\" З — по заказу шкафов)"
               }
             },
             {
               "id": "S-END",
-              "start_in": 102.0,
-              "end_in": 108.0,
+              "start_in": 108.0,
+              "end_in": 111.0,
               "label": {
-                "en": "6\" End Filler",
-                "es": "Relleno Final 6\"",
-                "ru": "Добор 6\""
+                "en": "2\" to 3-1/2\" Return Filler (scribed on site)",
+                "es": "Relleno Final 2\" a 3-1/2\" (ajustado en obra)",
+                "ru": "Добор 2\"–3-1/2\" (подгонка по месту)"
               }
             },
             {
@@ -3108,15 +3109,14 @@
           "datum": "N of SE corner",
           "measure_boundary": "aff",
           "station_in": 10.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
+          "aff_in": 42.0,
           "x_in": 147.0,
           "y_in": 224.0,
-          "provenance": "plan-derived",
+          "provenance": "owner-locked",
           "label": {
-            "en": "East 1 — 20A Slim TR GFCI (LINE/LOAD -> E2)",
-            "es": "Este 1 — GFCI 20A Delgado (LINE/LOAD -> E2)",
-            "ru": "Восток 1 — УЗО 20А розетка (LINE/LOAD -> E2)"
+            "en": "East 1 — 20A Horizontal GFCI on LINE only (42\" AFF +t)",
+            "es": "Este 1 — GFCI 20A Horizontal solo en LINE (42\" AFF +t)",
+            "ru": "Восток 1 — Горизонтальная розетка GFCI 20А только на LINE (42\" AFF +t)"
           }
         },
         {
@@ -3128,15 +3128,14 @@
           "datum": "N of SE corner",
           "measure_boundary": "aff",
           "station_in": 45.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
+          "aff_in": 42.0,
           "x_in": 147.0,
           "y_in": 189.0,
-          "provenance": "plan-derived",
+          "provenance": "owner-locked",
           "label": {
-            "en": "East 2 — Plain White TR Duplex (LOAD from E1)",
-            "es": "Este 2 — Contacto Blanco TR (LOAD de E1)",
-            "ru": "Восток 2 — Белая розетка TR (LOAD от E1)"
+            "en": "East 2 — 20A Horizontal GFCI on LINE only (42\" AFF +t)",
+            "es": "Este 2 — GFCI 20A Horizontal solo en LINE (42\" AFF +t)",
+            "ru": "Восток 2 — Горизонтальная розетка GFCI 20А только на LINE (42\" AFF +t)"
           }
         },
         {
@@ -3147,15 +3146,15 @@
           "wall": "east",
           "datum": "N of SE corner",
           "measure_boundary": "aff",
-          "station_in": 68.0,
-          "aff_in": 15.0,
+          "station_in": 78.0,
+          "aff_in": 12.0,
           "x_in": 147.0,
-          "y_in": 166.0,
-          "provenance": "manual-specified",
+          "y_in": 156.0,
+          "provenance": "owner-locked",
           "label": {
-            "en": "REF-1 — 15A White TR Recessed Duplex (or 20A Single 5-20R per CEC 210.21(B)(1))",
-            "es": "REF-1 — Empotrado Blanco TR 15A Doble (o 20A Sencillo 5-20R)",
-            "ru": "REF-1 — Утопленная двойная розетка 15А (или одиночная 20А 5-20R)"
+            "en": "REF-1 — Plain 20A TR Duplex in flush 1-gang plastic box (12\" AFF +t, BRN120A1CS Dual-Function breaker)",
+            "es": "REF-1 — Contacto Doble 20A TR en caja plástica al ras (12\" AFF +t, interruptor BRN120A1CS Dual-Function)",
+            "ru": "REF-1 — Розетка 20А TR в пластиковой коробке заподлицо (12\" AFF +t, автомат BRN120A1CS)"
           }
         },
         {
@@ -3166,16 +3165,15 @@
           "wall": "south",
           "datum": "W of SE corner",
           "measure_boundary": "aff",
-          "station_in": 24.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
-          "x_in": 123.0,
+          "station_in": 30.0,
+          "aff_in": 42.0,
+          "x_in": 117.0,
           "y_in": 234.0,
-          "provenance": "plan-derived",
+          "provenance": "owner-locked",
           "label": {
-            "en": "South 1 — 20A Slim TR GFCI (LINE/LOAD -> S2)",
-            "es": "Sur 1 — GFCI 20A Delgado (LINE/LOAD -> S2)",
-            "ru": "Юг 1 — УЗО 20А розетка (LINE/LOAD -> S2)"
+            "en": "South 1 — 20A Horizontal GFCI on LINE only (42\" AFF +t, new cover-wall blocking)",
+            "es": "Sur 1 — GFCI 20A Horizontal solo en LINE (42\" AFF +t, respaldo muro nuevo)",
+            "ru": "Юг 1 — Горизонтальная розетка GFCI 20А только на LINE (42\" AFF +t)"
           }
         },
         {
@@ -3186,17 +3184,15 @@
           "wall": "south",
           "datum": "W of SE corner",
           "measure_boundary": "aff",
-          "station_in": 62.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
-          "x_in": 85.0,
+          "station_in": 55.0,
+          "aff_in": 42.0,
+          "x_in": 92.0,
           "y_in": 234.0,
-          "hold": "HOLD verify 87\"/90\" window CL",
-          "provenance": "plan-derived",
+          "provenance": "owner-locked",
           "label": {
-            "en": "South 2* — Plain White TR Duplex (LOAD from S1 · HOLD verify CL)",
-            "es": "Sur 2* — Contacto Blanco TR (LOAD de S1 · PAUSA verificar eje)",
-            "ru": "Юг 2* — Белая розетка TR (LOAD от S1 · ПАУЗА сверить ось)"
+            "en": "South 2 — 20A Horizontal GFCI on LINE only (42\" AFF +t, new cover-wall blocking)",
+            "es": "Sur 2 — GFCI 20A Horizontal solo en LINE (42\" AFF +t, respaldo muro nuevo)",
+            "ru": "Юг 2 — Горизонтальная розетка GFCI 20А только на LINE (42\" AFF +t)"
           }
         },
         {
@@ -3207,16 +3203,19 @@
           "wall": "south",
           "datum": "W of SE corner",
           "measure_boundary": "aff",
-          "station_in": 76.0,
-          "aff_in": 14.0,
-          "x_in": 71.0,
+          "station_in": 79.0,
+          "station_window_in": [
+            78.5,
+            80.0
+          ],
+          "aff_in": 15.0,
+          "x_in": 68.0,
           "y_in": 234.0,
-          "hold": "HOLD verify 87\"/90\" window CL",
           "provenance": "owner-locked",
           "label": {
-            "en": "Under-Sink 2-Gang LEFT — #3 20A Slim TR GFCI LINE-only (separate neutral)",
-            "es": "Bajo Fregadero IZQ — #3 GFCI 20A solo LINE (neutro separado)",
-            "ru": "Под мойкой ЛЕВ — #3 УЗО 20А только LINE (отдельный ноль)"
+            "en": "Under-Sink 2-Gang LEFT — #4 Dishwasher 20A GFCI on LINE only (separate neutral; model open)",
+            "es": "Bajo Fregadero IZQ — #4 Lavavajillas GFCI 20A solo en LINE (neutro separado; modelo abierto)",
+            "ru": "Под мойкой ЛЕВ — #4 Посудомойка GFCI 20А только на LINE (отдельная нейтраль; модель открыта)"
           }
         },
         {
@@ -3227,80 +3226,62 @@
           "wall": "south",
           "datum": "W of SE corner",
           "measure_boundary": "aff",
-          "station_in": 76.0,
-          "aff_in": 14.0,
-          "x_in": 71.0,
+          "station_in": 79.0,
+          "station_window_in": [
+            78.5,
+            80.0
+          ],
+          "aff_in": 15.0,
+          "x_in": 68.0,
           "y_in": 234.0,
-          "hold": "HOLD verify 87\"/90\" window CL",
           "provenance": "owner-locked",
           "label": {
-            "en": "Under-Sink 2-Gang RIGHT — #4 15A (5-15R) Slim TR GFCI LINE-only (separate neutral)",
-            "es": "Bajo Fregadero DER — #4 GFCI 15A (5-15R) solo LINE (neutro separado)",
-            "ru": "Под мойкой ПРАВ — #4 УЗО 15А (5-15R) только LINE (отдельный ноль)"
-          }
-        },
-        {
-          "id": "GD-AIR",
-          "circuit": 5,
-          "panel": "DINING_SUBPANEL",
-          "room": "kitchen",
-          "wall": "south",
-          "datum": "W of SE corner",
-          "measure_boundary": "aff",
-          "station_in": 90.0,
-          "aff_in": 36.0,
-          "x_in": 57.0,
-          "y_in": 234.0,
-          "control_medium": "pneumatic_air_tube_zero_line_voltage_at_deck",
-          "hold": "HOLD verify 87\"/90\" window CL",
-          "provenance": "plan-derived",
-          "label": {
-            "en": "Sink-Deck Pneumatic Air Button (clear air tube to #4 module; zero 120V at deck)",
-            "es": "Botón Neumático en Cubierta (tubo de aire a #4; cero 120V en cubierta)",
-            "ru": "Пневмокнопка на мойке (воздушная трубка к #4; без 120В на столешнице)"
+            "en": "Under-Sink 2-Gang RIGHT — #5 Unswitched 15A GFCI on LINE only for future tenant disposal (no disposal or air switch installed)",
+            "es": "Bajo Fregadero DER — #5 GFCI 15A sin interruptor solo en LINE para futuro triturador (sin equipo ni botón neumático)",
+            "ru": "Под мойкой ПРАВ — #5 Некоммутируемая розетка GFCI 15А на LINE под будущий измельчитель (прибор не ставится)"
           }
         },
         {
           "id": "W1",
           "circuit": 2,
+          "space": 2,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
           "measure_boundary": "aff",
           "station_in": 9.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
+          "aff_in": null,
+          "height_status": "field_tape_current_spot",
           "x_in": 31.5,
           "y_in": 165.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "West 1 — 20A Slim TR GFCI (LINE/LOAD -> W2, ~1\" tile mud ring)",
-            "es": "Oeste 1 — GFCI 20A Delgado (LINE/LOAD -> W2, anillo ~1\" azulejo)",
-            "ru": "Запад 1 — УЗО 20А розетка (LINE/LOAD -> W2, кольцо ~1\" под плитку)"
-          },
-          "space": 2
+            "en": "West 1 — 20A Horizontal GFCI on LINE only (stays near current West-wall spot; field-tape height)",
+            "es": "Oeste 1 — GFCI 20A Horizontal solo en LINE (queda cerca de su punto actual en muro Oeste; medir altura en sitio)",
+            "ru": "Запад 1 — Горизонтальная розетка GFCI 20А на LINE (остаётся на западной стене; высоту замерить по месту)"
+          }
         },
         {
           "id": "W2",
           "circuit": 2,
+          "space": 2,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
           "measure_boundary": "aff",
           "station_in": 57.0,
-          "aff_in": 44.0,
-          "alt_aff_in": 41.0,
+          "aff_in": null,
+          "height_status": "field_tape_current_spot",
           "x_in": 31.5,
           "y_in": 117.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "West 2 — Plain White TR Duplex (LOAD from W1, ~1\" tile mud ring)",
-            "es": "Oeste 2 — Contacto Blanco TR (LOAD de W1, anillo ~1\" azulejo)",
-            "ru": "Запад 2 — Белая розетка TR (LOAD от W1, кольцо ~1\" под плитку)"
-          },
-          "space": 2
+            "en": "West 2 — 20A Horizontal GFCI on LINE only (stays near current West-wall spot, not North wall; field-tape height)",
+            "es": "Oeste 2 — GFCI 20A Horizontal solo en LINE (queda en muro Oeste, no en muro Norte; medir altura en sitio)",
+            "ru": "Запад 2 — Горизонтальная розетка GFCI 20А на LINE (остаётся на западной стене, не на северной; замерить по месту)"
+          }
         },
         {
           "id": "RG-1",
@@ -3310,19 +3291,23 @@
           "wall": "west",
           "datum": "N of SW step",
           "measure_boundary": "aff",
-          "station_in": 33.0,
-          "aff_in": 3.0,
+          "station_in": 56.0,
+          "station_window_in": [
+            50.0,
+            64.0
+          ],
+          "aff_in": 16.0,
           "allowed_aff_band_in": [
-            0.5625,
-            4.9375
+            12.0,
+            20.0
           ],
           "x_in": 31.5,
-          "y_in": 141.0,
-          "provenance": "manual-specified",
+          "y_in": 118.0,
+          "provenance": "owner-locked",
           "label": {
-            "en": "RG-1 — 15A White TR Recessed (low Viking pocket beside <=2\" gas shutoff)",
-            "es": "RG-1 — Empotrado Blanco TR 15A (hueco bajo Viking junto a llave gas <=2\")",
-            "ru": "RG-1 — Утопленная розетка 15А (нижняя ниша Viking рядом с газовым краном <=2\")"
+            "en": "RG-1 — 15A GFCI Outlet on LINE in right base cabinet back wall (50\"–64\" N, 12\"–20\" AFF +t for Viking 4 ft cord; 15A AFCI breaker BRN115AFCS; no box behind range)",
+            "es": "RG-1 — Contacto GFCI 15A en respaldo del gabinete base derecho (50\"–64\" N, 12\"–20\" AFF +t para cordón 4 pies Viking; interruptor AFCI BRN115AFCS; cero caja detrás)",
+            "ru": "RG-1 — Розетка GFCI 15А на задней стенке правого шкафа (50\"–64\" С, 12\"–20\" AFF +t под шнур Viking 4 фута; автомат AFCI BRN115AFCS; за плитой розетки нет)"
           }
         },
         {
@@ -3333,7 +3318,7 @@
           "wall": "west",
           "datum": "N of SW step",
           "measure_boundary": "aff",
-          "station_in": 35.25,
+          "station_in": 33.0,
           "offset_tolerance_in": "33\" ± 2-1/4\"",
           "aff_in": 84.5,
           "allowed_aff_band_in": [
@@ -3341,17 +3326,18 @@
             86.0
           ],
           "x_in": 31.5,
-          "y_in": 138.75,
+          "y_in": 141.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "HD-1 — Flush 1-gang 2\"×3\" (~1\" proud, direct hardwire inside 8-5/8\" shroud; banned 4\"×4\" @ 100\")",
-            "es": "HD-1 — Caja 1 módulo 2\"×3\" (~1\" salida, conexión directa dentro del ducto; prohibida 4\"×4\" a 100\")",
-            "ru": "HD-1 — Врезная коробка 2\"×3\" (~1\" выступ, прямое подключение в коробе; запрещена 4\"×4\" на 100\")"
+            "en": "HD-1 — Existing flush 1-gang hood box (~1\" proud, Zephyr Savona ZSA-E30AS direct hardwire inside 8-5/8\" shroud + BRLWCS breaker lock-off)",
+            "es": "HD-1 — Caja sencilla existente (~1\" salida, campana Zephyr Savona ZSA-E30AS directa en chimenea + seguro BRLWCS)",
+            "ru": "HD-1 — Существующая коробка вытяжки (~1\" выступ, Zephyr Savona ZSA-E30AS + блокиратор BRLWCS)"
           }
         },
         {
           "id": "SW-ENTRY",
           "circuit": 8,
+          "proposed_circuit": 8,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "north",
@@ -3363,68 +3349,138 @@
           "y_in": 108.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "Entry 2 dimmers, 2-gang box (Main Light | Sink Pendants)",
-            "es": "Entrada: 2 atenuadores, caja doble (Principal | Colgantes)",
-            "ru": "У входа: 2 диммера, двойная коробка (Основной | Подвесы)"
-          },
-          "proposed_circuit": 8
+            "en": "Entry 2 plain LED+ dimmers in deep 2-gang 24+ cu in plastic box (22/24 cu in fill, neutral capped; Dimmer 1: 5× 4\" recessed cans R1–R5 | Dimmer 2: sink pendant P1; rough in box + 3× 14/2 cables pre-drywall)",
+            "es": "Entrada: 2 atenuadores LED+ sencillos en caja plástica doble profunda 24+ pulg³ (Atenuador 1: 5 botes 4\" R1–R5 | Atenuador 2: colgante tarja P1; dejar caja y 3 cables 14/2 antes de tabla-roca)",
+            "ru": "У входа: 2 простых диммера LED+ в глубокой двойной коробке 24+ куб. дюйм (Диммер 1: 5 светильников 4\" R1–R5 | Диммер 2: подвес мойки P1; заложить коробку и 3 кабеля 14/2 до обшивки)"
+          }
         },
         {
-          "id": "L1-MAIN",
+          "id": "R1",
           "circuit": 8,
+          "proposed_circuit": 8,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
-          "datum": "Kitchen floor center",
-          "measure_boundary": "wall_to_wall",
-          "x_in": 89.0,
-          "y_in": 159.0,
+          "datum": "85-1/2\" W of SE (83\"–86\"), 93\" N of S (88\"–98\")",
+          "measure_boundary": "finished_face",
+          "x_in": 61.5,
+          "y_in": 141.0,
           "aff_in": 121.5,
-          "provenance": "plan-derived",
+          "draft": true,
+          "provenance": "owner-draft",
           "label": {
-            "en": "Kitchen Main Ceiling Light (JA8 dimmer)",
-            "es": "Luz Principal Techo Cocina (atenuador JA8)",
-            "ru": "Основной потолочный свет кухни (диммер JA8)"
-          },
-          "proposed_circuit": 8
+            "en": "Draft R1 — 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) canless LED downlight on Dimmer 1 (>=10\" in front of hood lip, >=18\" clear of 6\" duct; drill ceiling hole after cabinets install)",
+            "es": "Borrador R1 — Bote LED 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) en Atenuador 1 (>=10\" frente a campana, >=18\" del ducto 6\"; perforar techo después de instalar gabinetes)",
+            "ru": "Черновик R1 — Потолочный светильник 4\" ICAT JA8 (90+ CRI, 2700K/3000K) на Диммере 1 (сверлить потолок после установки шкафов)"
+          }
         },
         {
-          "id": "PEND-1",
+          "id": "R2",
           "circuit": 8,
+          "proposed_circuit": 8,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
-          "datum": "75\" W of SE, 15\" N of S wall",
-          "measure_boundary": "wall_to_wall",
-          "x_in": 72.0,
-          "y_in": 219.0,
+          "datum": "30\" W of SE (28\"–33\"), 93\" N of S (88\"–98\")",
+          "measure_boundary": "finished_face",
+          "x_in": 117.0,
+          "y_in": 141.0,
           "aff_in": 121.5,
-          "provenance": "plan-derived",
+          "draft": true,
+          "provenance": "owner-draft",
           "label": {
-            "en": "Sink Pendant East (#7)",
-            "es": "Colgante Fregadero Este (#7)",
-            "ru": "Подвес над мойкой Восток (#7)"
-          },
-          "proposed_circuit": 8
+            "en": "Draft R2 — 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) canless LED downlight on Dimmer 1 (3 cables meet here — add 4\" metal splice box beside R2 if driver box not marked for 3 cables; drill after cabinets)",
+            "es": "Borrador R2 — Bote LED 4\" regressed ICAT JA8 en Atenuador 1 (3 cables — agregar caja metálica 4\" junto a R2 si el driver no admite 3 cables; perforar tras gabinetes)",
+            "ru": "Черновик R2 — Потолочный светильник 4\" ICAT JA8 на Диммере 1 (3 кабеля — коробка 4\" рядом при необходимости; после шкафов)"
+          }
         },
         {
-          "id": "PEND-2",
+          "id": "R3",
           "circuit": 8,
+          "proposed_circuit": 8,
           "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
-          "datum": "99\" W of SE, 15\" N of S wall",
-          "measure_boundary": "wall_to_wall",
-          "x_in": 48.0,
-          "y_in": 219.0,
+          "datum": "30\" W of SE (28\"–33\"), 36\" N of S (33\"–40\")",
+          "measure_boundary": "finished_face",
+          "x_in": 117.0,
+          "y_in": 198.0,
           "aff_in": 121.5,
-          "provenance": "plan-derived",
+          "draft": true,
+          "provenance": "owner-draft",
           "label": {
-            "en": "Sink Pendant West (#7)",
-            "es": "Colgante Fregadero Oeste (#7)",
-            "ru": "Подвес над мойкой Запад (#7)"
-          },
-          "proposed_circuit": 8
+            "en": "Draft R3 — 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) canless LED downlight on Dimmer 1 (>=12\" clear past 14-1/2\" East upper + crown; drill after cabinets)",
+            "es": "Borrador R3 — Bote LED 4\" regressed ICAT JA8 en Atenuador 1 (>=12\" libre de alacena Este 14-1/2\" + corona; perforar tras gabinetes)",
+            "ru": "Черновик R3 — Потолочный светильник 4\" ICAT JA8 на Диммере 1 (>=12\" от верхнего шкафа; после шкафов)"
+          }
+        },
+        {
+          "id": "R4",
+          "circuit": 8,
+          "proposed_circuit": 8,
+          "panel": "DINING_SUBPANEL",
+          "room": "kitchen",
+          "wall": "ceiling",
+          "datum": "85-1/2\" W of SE (78\"–86\"), 36\" N of S (36\"–40\")",
+          "measure_boundary": "finished_face",
+          "x_in": 61.5,
+          "y_in": 198.0,
+          "aff_in": 121.5,
+          "draft": true,
+          "provenance": "owner-draft",
+          "label": {
+            "en": "Draft R4 — 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) canless LED downlight on Dimmer 1 (>=22\" center-to-center from P1, taped after P1 set; drill after cabinets)",
+            "es": "Borrador R4 — Bote LED 4\" regressed ICAT JA8 en Atenuador 1 (>=22\" centro a centro desde P1; perforar tras gabinetes)",
+            "ru": "Черновик R4 — Потолочный светильник 4\" ICAT JA8 на Диммере 1 (>=22\" между центрами с P1; после шкафов)"
+          }
+        },
+        {
+          "id": "R5",
+          "circuit": 8,
+          "proposed_circuit": 8,
+          "panel": "DINING_SUBPANEL",
+          "room": "kitchen",
+          "wall": "ceiling",
+          "datum": "130\" W of SE (128\"–132\"), 36\" N of S (30\"–38\")",
+          "measure_boundary": "finished_face",
+          "x_in": 17.0,
+          "y_in": 198.0,
+          "aff_in": 121.5,
+          "draft": true,
+          "provenance": "owner-draft",
+          "label": {
+            "en": "Draft R5 — 4\" regressed ICAT JA8 (90+ CRI, 2700K/3000K) canless LED downlight on Dimmer 1 (flush ceiling trim in 31-1/2\" × 59-3/4\" rear-door nook; drill after cabinets)",
+            "es": "Borrador R5 — Bote LED 4\" regressed ICAT JA8 en Atenuador 1 (al ras en nicho puerta trasera 31-1/2\" × 59-3/4\"; perforar tras gabinetes)",
+            "ru": "Черновик R5 — Потолочный светильник 4\" ICAT JA8 на Диммере 1 (ниша задней двери; после шкафов)"
+          }
+        },
+        {
+          "id": "P1",
+          "circuit": 8,
+          "proposed_circuit": 8,
+          "panel": "DINING_SUBPANEL",
+          "room": "kitchen",
+          "wall": "ceiling",
+          "datum": "91-1/2\" W of SE (90\"–93\", on 33\" SB33 sink base center), 13\" N of S (12\"–15\")",
+          "measure_boundary": "finished_face",
+          "x_in": 55.5,
+          "y_in": 221.0,
+          "aff_in": 121.5,
+          "shade_bottom_aff_band_in": [
+            68.0,
+            72.0
+          ],
+          "shade_diameter_band_in": [
+            7.0,
+            11.0
+          ],
+          "draft": true,
+          "provenance": "owner-draft",
+          "label": {
+            "en": "Draft P1 — Sink Window Pendant on Dimmer 2 (91-1/2\" W × 13\" N on SB33 center, 7\"–11\" shade, 68\"–72\" AFF +t shade bottom; joist-braced 4\" metal ceiling box set from attic AFTER ceiling drywall & cabinets install — do NOT brace P1 box pre-drywall)",
+            "es": "Borrador P1 — Colgante sobre Fregadero en Atenuador 2 (91-1/2\" O × 13\" N al centro de SB33, pantalla 7\"–11\", borde inferior 68\"–72\" AFF +t; caja metálica 4\" con soporte entre vigas instalada desde el ático DESPUÉS de techo y gabinetes — NO fijar antes de tabla-roca)",
+            "ru": "Черновик P1 — Подвес у окна над мойкой на Диммере 2 (91-1/2\" З × 13\" С по оси SB33, плафон 7\"–11\", низ 68\"–72\" AFF +t; металлическая коробка 4\" между балками ставится с чердака ПОСЛЕ потолка и шкафов)"
+          }
         }
       ]
     },
@@ -5256,7 +5312,7 @@
     },
     "e06a_non_kitchen_distribution_requirement_2026_12_04": {
       "source": "Tisa (2026-12-04), via root/oversight",
-      "requirement": "Sheet E-06A must show the full non-kitchen circuit distribution: outlets, the three centered ceiling lights (BDL, DNL, LVL), switches, the bathroom J-box, and a SEPARATE laundry RECEPTACLE feed.",
+      "requirement": "Sheet E-07..E-10 must show the full non-kitchen circuit distribution: outlets, the three centered ceiling lights (BDL, DNL, LVL), switches, the bathroom J-box, and a SEPARATE laundry RECEPTACLE feed.",
       "kept_old_circuit": "Reconciled by the owner 2026-12-04 19:52 PT (RUL-20261204-26): the laundry closet light stays on its own existing circuit; the laundry receptacle feed stays separate on circuit 14.",
       "unresolved": "Resolved 2026-12-04 19:52 PT (RUL-20261204-26 item 2): one laundry closet receptacle at 18 in AFF, roughed in (owner-reported, not field-verified by an agent). No second receptacle.",
       "owner": "whole_unit_electrical_update (actual topology revision, not just labels)",

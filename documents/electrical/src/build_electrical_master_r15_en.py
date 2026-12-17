@@ -159,7 +159,7 @@ def svg_e01_unit_plan() -> str:
         da = f' stroke-dasharray="{dash}"' if dash else ""
         g.append(f'<polygon points="{pts(poly)}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{da}/>')
 
-    # 2. Architectural Landmarks (updated South 33" sink base 75"-108" W & W2-N on North return)
+    # 2. Architectural Landmarks (updated South 33" sink base 75"-108" W & W1, W2 on West range wall)
     g.append(f'<rect x="{X(39):.1f}" y="{Y(210):.1f}" width="{108*s:.1f}" height="{24*s:.1f}" fill="#e2ece8" stroke="{LINE}"/>')
     g.append(f'<rect x="{X(123):.1f}" y="{Y(150):.1f}" width="{24*s:.1f}" height="{84*s:.1f}" fill="#e2ece8" stroke="{LINE}"/>')
     g.append(f'<rect x="{X(121):.1f}" y="{Y(148):.1f}" width="{26*s:.1f}" height="{30*s:.1f}" fill="#d5e0dc" stroke="{METAL_LINE}"/>')
@@ -207,6 +207,10 @@ def svg_e01_unit_plan() -> str:
     g.append(f'<polyline points="{pts([(222, 184), (398, 84)])}" fill="none" stroke="{TEAL}" stroke-width="1.5" stroke-dasharray="4 3"/>')
     for lcx, lcy in [(174, 100), (241, 184), (398, 184), (398, 84)]:
         g.append(f'<circle cx="{X(lcx):.1f}" cy="{Y(lcy):.1f}" r="4.3" fill="{PAPER}" stroke="{TEAL_DARK}" stroke-width="1.7"/>')
+    # Draft Kitchen 5x 4" regressed ICAT JA8 cans (R1-R5) + P1 sink pendant (91 1/2" W, 13" N) on Circuit 8
+    for rcx, rcy in [(61.5, 141), (117, 141), (117, 198), (61.5, 198), (17, 198)]:
+        g.append(f'<circle cx="{X(rcx):.1f}" cy="{Y(rcy):.1f}" r="3.3" fill="{PAPER}" stroke="{BLUE_RUN}" stroke-width="1.5" stroke-dasharray="2.5 1.8"/>')
+    g.append(f'<circle cx="{X(55.5):.1f}" cy="{Y(221):.1f}" r="4.0" fill="{AMBER_SOFT}" stroke="{PURPLE_RUN}" stroke-width="1.7"/>')
 
     # South-side 80A feeder entering Dining Subpanel south knockout (Y=227)
     g.append(f'<polyline points="{pts([(147, 248), (147, 227)])}" fill="none" stroke="{RUST}" stroke-width="3.2" marker-end="url(#arrAmb)"/>')
@@ -301,8 +305,8 @@ def svg_e01_unit_plan() -> str:
     # Top Label Layer
     lbl.append(txt(X(110), Y(49), "Landing", fs=11.5, fw=650, fill=MUTED))
     lbl.append(txt(X(110), Y(101), "24×36 Hatch (hold)", fs=10.8, fw=750, fill=RUST))
-    lbl.append(txt(X(78), Y(178), "Kitchen", fs=13.5, fw=800, fill=TEAL_DARK))
-    lbl.append(txt(X(78), Y(193), "One pass (#1–#8)", fs=11, fw=700, fill=TEAL_DARK))
+    lbl.append(txt(X(89), Y(165), "Kitchen", fs=13.5, fw=800, fill=TEAL_DARK))
+    lbl.append(txt(X(89), Y(178), "One pass (#1–#8)", fs=11, fw=700, fill=TEAL_DARK))
     lbl.append(txt(X(236), Y(66), "Bath #13", fs=11.5, fw=750, fill=TEAL_DARK))
     lbl.append(txt(X(296), Y(50), "Laundry", fs=10.2, fw=750, fill=TEAL_DARK))
     lbl.append(txt(X(296), Y(62), "(#14)", fs=10.2, fw=750, fill=TEAL_DARK))
@@ -994,9 +998,9 @@ def svg_e06_kitchen_west_lights() -> str:
 
     o.append(txt(KX(143), ky0 - 8, "SW-ENTRY: 2 plain dimmers (6″ W of NE, 48″ AFF)", fs=10.2, fw=750, fill=TEAL_DARK, anchor="end"))
     o.append(txt(KX(138), KY(183), "Kitchen Light Box", fs=9.8, fw=750, fill=AMBER, anchor="end"))
-    o.append(txt(442, 304, "Draft spots (not fixed): drill no ceiling holes until cabinets", fs=9.9, fw=750, fill=RUST, anchor="start", halo=False))
-    o.append(txt(442, 319, "install. Only SW-ENTRY & its 3 cables rough in pre-drywall.", fs=9.8, fw=650, fill=INK, anchor="start", halo=False))
-    o.append(txt(442, 334, "Light Box splices feed + SW-ENTRY + 4 room feeds live now.", fs=9.8, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
+    o.append(txt(442, 304, "Draft spots: drill no ceiling holes & set no P1 box until", fs=9.8, fw=750, fill=RUST, anchor="start", halo=False))
+    o.append(txt(442, 319, "ceiling drywall & cabinets install (only SW-ENTRY + 3 cables", fs=9.7, fw=650, fill=INK, anchor="start", halo=False))
+    o.append(txt(442, 334, "now). Old main light, flush mounts & 87″ pendant cancelled.", fs=9.7, fw=700, fill=TEAL_DARK, anchor="start", halo=False))
 
     o.append("</svg>")
     return "".join(o)
@@ -1954,8 +1958,8 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         ("RG-1", "6 · Gas range", "56″ N of S step (50″–64″ N)", "12″–20″ AFF (+3/4″ subfl.)", "1-gang plastic on right base back", "15 A GFCI outlet on LINE for Viking 4 ft cord (15 A AFCI breaker BRN115AFCS; no box behind range)"),
         ("Fut. 240 V", "Conduit B path", "42″ N (clear of 0″–18″ gas bay)", "6″–18″ AFF (+3/4″ subfl.)", "Empty 1″ EMT to 4-11/16″ metal box", "Pull string + blank cover; future stranded THHN via JB-CONDUIT-B (no wire now)"),
         ("HD-1", "7 · Range hood", "33″ ± 2 1/4″ N of S step", "83″–86″ AFF (+3/4″ subfl.)", "Existing flush 1-gang set 1″ proud", "Zephyr Savona ZSA-E30AS hardwired inside chimney + BRLWCS breaker lock"),
-        ("SW-ENTRY", "8 · Lights (now)", "6″ W of NE corner, North wall", "48″ AFF (48 3/4″ subfl.)", "Deep 2-gang plastic (22 / 34 cu in)", "Install box + 3× 14/2 cables before North wall closes; two plain dimmers (model OPEN)"),
-        ("R1–R5 & P1", "8 · Lights (draft)", "R1–R5 cans; P1 at 91 1/2″ W × 13″ N", "Ceiling / 68″ shade (after cabs)", "5× 4″ IC JA8 cans + braced metal P1", "Draft spots — drill ceiling holes AFTER cabinets install (R2: 4″ metal splice box if 3-cable)"),
+        ("SW-ENTRY", "8 · Lights (now)", "6″ W of NE corner, North wall", "48″ AFF (48 3/4″ subfl.)", "Deep 2-gang plastic (22 / 24+ cu in)", "Install box + 3× 14/2 pre-drywall; cap white neutral (CEC 404.2(C)); 2 plain LED+ dimmers (OPEN)"),
+        ("R1–R5 & P1", "8 · Lights (draft)", "R1–R5 cans; P1 at 91 1/2″ W × 13″ N", "Ceiling / 68″–72″ shade (+t)", "5× 4″ regressed ICAT JA8 + 4″ metal P1", "90+ CRI 2700K/3000K cans & 7″–11″ P1 set AFTER ceiling & cabs (do NOT brace P1 box pre-drywall)"),
     ]
     tr_e06 = "".join(
         f"<tr><td class='nowrap'><strong>{esc(b)}</strong></td><td class='nowrap'>{esc(c)}</td><td>{esc(s)}</td><td class='nowrap'>{esc(h)}</td><td>{esc(bx)}</td><td>{esc(n)}</td></tr>"
@@ -1964,7 +1968,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     b6 = f"""
     <figure>
       {svg_e06_kitchen_west_lights()}
-      <figcaption>Left &amp; Center: West range wall (W1 and W2 stay about where they are on the West wall and turn horizontal, no height printed; 1/2″ HardieBacker 500 runs floor-to-crown behind the range plus full width above counter, with 1/2″ drywall behind the two base cabinets and 0 stud shims; hold board closure until ledge form &amp; blocking set — see Kitchen Electrical Plan &amp; West Range Wall Plan). Right: Circuit 8 draft 5-downlight (R1: 85 1/2 W, 93 N; R2: 30 W, 93 N; R3: 30 W, 36 N; R4: 85 1/2 W, 36 N [22″+ off P1]; R5: 130 W, 36 N) + P1 (91 1/2 W, 13 N) plan.</figcaption>
+      <figcaption>Left &amp; Center: West range wall (W1 and W2 stay about where they are on the West wall and turn horizontal, no height printed; 1/2″ HardieBacker 500 runs floor-to-crown behind the range plus full width above counter, with 1/2″ drywall behind the two base cabinets and 0 stud shims; hold board closure until ledge form &amp; blocking set — see Kitchen Electrical Plan &amp; West Range Wall Plan). Right: Circuit 8 draft 5× 4″ regressed ICAT JA8 downlights (R1: 85 1/2 W, 93 N; R2: 30 W, 93 N [4″ metal splice box if 3-cable]; R3: 30 W, 36 N; R4: 85 1/2 W, 36 N [22″+ off P1]; R5: 130 W, 36 N) + P1 (91 1/2 W, 13 N on SB33 center, 7″–11″ shade, 68″–72″ AFF +t bottom).</figcaption>
     </figure>
     <table class="compact-table">
       <thead>
@@ -2122,7 +2126,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
     open_rows = [
         ("1 · Top spare conduits", "Run 1 spare (Conduit B 1 1/4″ center) vs 2 spares (B + Conduit C 2 5/8″ S)", "Conduit B & JB-CONDUIT-B set; seal C KO if 1", "Two 1 1/4″ spares (B & C)"),
         ("2 · Dishwasher (Brk 4)", "24″ finished-front dishwasher (51″–75″ W; model not chosen yet)", "20 A 12/2 & left under-sink GFCI at 79″ W", "Confirm model pre-hookup"),
-        ("3 · Kitchen lights (8)", "2 plain dimmers + draft 5× 4″ cans (R1–R5) & P1 pendant (91 1/2″ W, models OPEN)", "SW-ENTRY + 3 cables pre-drywall; holes after cabs", "Plain sliders; 9″ shade"),
+        ("3 · Kitchen lights (8)", "2 plain LED+ dimmers + draft 5× 4″ regressed ICAT JA8 cans & P1 (7″–11″ shade, 68″–72″ AFF)", "SW-ENTRY + 3 cables now; holes & P1 box after cabs", "Plain sliders; ~9″ shade"),
         ("4 · West ledge & N/step walls", "West ledge form (3 forms) & blocking (~2″ above taped W1, W2); N/step wall rule", "W1 & W2 stay on West wall (horiz.); hold West board", "Pick ledge form; check N/step"),
         ("5 · Attic outlet (Brk 10)", "Opt. A: HVAC contractor installs; Opt. B: our crew runs 12/2 GFCI", "Space 10 & S-top KO reserved (attic lt HVAC)", "Option A (HVAC contractor)"),
         ("6 · Room switches & Hall (8)", "Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds", "Neutral at switches; trace kept laundry light", "Dimmers; Hall Opt. A"),
@@ -2228,7 +2232,7 @@ def build_html(*, vendor_prefix: str, edition_nav: str = "") -> str:
         <ul>
           <li>Subfloor build-up <strong>+t (~3/4″)</strong> confirmed; E1/E2/S1/S2 at <strong>42″ AFF</strong>; West range wall <strong>W1 &amp; W2</strong> stay near current West-wall spots (made horizontal, field-taped — see Kitchen Electrical Plan &amp; West Range Wall Plan); under-sink 2-gang at <strong>78 1/2″–80″ W</strong>.</li>
           <li>East <strong>13″–27 1/2″ N × 53″–77″ AFF</strong> screw-free; flat 2×4 crown blocking (13″–27 1/2″ N); West <strong>1/2″ HardieBacker</strong> floor-to-crown behind range + full width above counter (1/2″ drywall behind base cabinets; hold board until ledge form &amp; blocking set); cables 1 1/4″+ behind stud faces.</li>
-          <li>SW-ENTRY + 3 cables roughed in; <strong>no kitchen ceiling light holes</strong> until cabinets are in. Keep Dining subpanel stud-bay collar open for south-side feeder &amp; top spares.</li>
+          <li>SW-ENTRY + 3 cables roughed in; <strong>no kitchen ceiling light holes and no braced P1 box</strong> until ceiling drywall &amp; cabinets are in. Keep Dining subpanel stud-bay collar open for south-side feeder &amp; top spares.</li>
         </ul>
       </div>
       <div class="callout">

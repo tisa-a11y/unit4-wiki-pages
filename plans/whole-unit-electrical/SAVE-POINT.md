@@ -1,7 +1,7 @@
 # SAVE POINT · Unit 4 Whole-Unit Electrical Builder Plan & Interactive Plan (`E-01`–`E-12`)
 
-- **Date (`date -u`):** `2026-12-17T09:52:20Z` (`2026-12-17 01:52 PT` · Step 1 Breaker-Number Reconciliation & One-Pass Update, continuing task `unit4-3d4`, `unit4-ehd` closed into `unit4-3d4`, folding `unit4-d34.5`)
-- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T09:52:20Z`
+- **Date (`date -u`):** `2026-12-17T10:25:00Z` (`2026-12-17 02:25 PT` · Step 2 On-Screen Pages, Kitchen Ceiling Lights Sync & Superseded Packet Links, continuing task `unit4-3d4`, `unit4-ehd` closed into `unit4-3d4`, folding `unit4-d34.5`)
+- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T10:25:00Z`
 - **Author Seat & Model:** Google Antigravity desktop (`ag-mbp-4db2e1f7`), **Gemini 4 Carbon (High)** (`0` subagents used).
 - **Branch & Draft PR:** `electrical-r15-one-pass-redraw` (Draft PR `#71`, staged git-first save point; `0` merge to `main`; Spanish editions skipped/on hold per owner directive `2026-12-17`).
 - **Handoff Chain:**
@@ -10,18 +10,19 @@
   3. Root handoff & sweep: `03 Audits/2026-12-16_Root_Electrical-R15-One-Pass-Redraw_Handoff-to-Antigravity.md` and `03 Audits/2026-12-17_Root_Breaker-Number-Reconciliation_Sweep_R1.md`
   4. Beads work record: `unit4-3d4` (folding `unit4-ehd` and `unit4-d34.5`)
 
-## 1. Files & SHA-256 Hashes (Step 1)
+## 1. Files & SHA-256 Hashes (Steps 1 & 2)
 
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---:|---|
-| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 12 (`E-01`–`E-12`) | `3009a9ec9d285a38e7b19aebc065cf9df487eace2ed8ce56d4e98c1c1e61bd52` |
-| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 12 (was 17 w/ notice) | `52a0e861eaa3507d75878b2e2e39f3b9a02ecdac363ca062a6bd1b2ec376ca45` |
-| Electrical Master Sheets HTML (EN) | `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` | 12 (`E-01`–`E-12`) | `2806dfcccf3581b829c1658608e96ed0fd41f2a727bc8c289bf7729078bf02fd` |
-| Electrical Master Sheets PDF (EN) | `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` | 12 (R14 was 13 w/ notice) | `79ad4cc13883c49b1f13119c5d2b094e4de00ba62bbed3fbb3b9e4f52552cdc2` |
-| Python 3 Sheet Generator (EN) | `documents/electrical/src/build_electrical_master_r15_en.py` | — | `91f1579fe2c1f8a0e1e90c436e6c7d456e8ccaca38c39dbc20b9e9b214fe4c99` |
+| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 12 (`E-01`–`E-12`) | `cf18d6bf12e7dd5b33956f5dc6c728ff243e1ae9facaf7c6d33540a87254f789` |
+| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 12 (was 17 w/ notice) | `a410e9606c769800c12bfbb6585b42542d8bcaa1638b4de875f3a7ae56a387a3` |
+| Electrical Master Sheets HTML (EN) | `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` | 12 (`E-01`–`E-12`) | `aa3b04bd1180b2dc38cbfcd11634fb906a8cd4e729aa4cd2e53e62fbab6b8e63` |
+| Electrical Master Sheets PDF (EN) | `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` | 12 (R14 was 13 w/ notice) | `b3c797bcbd83aedc076ec643d940ef17235e3483474b46d2242ba99143c9baf7` |
+| Python 3 Sheet Generator (EN) | `documents/electrical/src/build_electrical_master_r15_en.py` | — | `2b356f429bfa89c196c3f83cafda150c21f8412b07d130da16517e4685122480` |
 | Interactive Guide Script (both copies byte-identical) | `plans/whole-unit-electrical/whole-unit-elec-guide.js` & `plans/dining-subpanel/whole-unit-elec-guide.js` | 3 steps | `ecbf07513e218638b5774192529eebdd3bcde68831e8c38f3ae1a7d9c7d47f60` |
-| Working Drawings Loader | `plans/whole-unit-electrical/master-details.js` | 5 tabs (`E-02, E-03, E-07, E-08, E-10`) | `604102a0616369b3b7f6315ff7c87e81ce5ea8f060905eebb25d06f27d2aaece` |
-| Canonical Electrical Master Data | `content/data/whole-unit-electrical-master-data.json` | 20 spaces | `ddd66c93962734ae22c201dcb3d8da9d76b905fcb53acfa821d21b9b0d9d6e1c` |
+| On-Screen Interactive Plan Shells | `plans/whole-unit-electrical/index.html` & `plans/dining-subpanel/index.html` | — | `599cd386f9f2f899...` / `73fa4df0cc1dbf6b...` |
+| Working Drawings Loader | `plans/whole-unit-electrical/master-details.js` | 6 tabs (`E-02, E-03, E-06, E-07, E-08, E-10`) | `e91913368e3092f0f2bb8b681a59b1c404cdceee728742a5d5fce123e9b11752` |
+| Canonical Electrical Master Data | `content/data/whole-unit-electrical-master-data.json` | 20 spaces | `10947313b4bb7afb49408a6263934ad4bb2bb74fbd6c36fe361e21c164f96ac7` |
 | Builder Plan HTML/PDF (ES) | `plans/whole-unit-electrical/builder-es.{html,pdf}` | **ON HOLD** (untouched) | Skipped per owner directive (`"skip the spanish for now"`) |
 
 ## 2. Space-by-Space Breaker Reconciliation Table (Spaces 1 to 20, Before vs After, Per File)

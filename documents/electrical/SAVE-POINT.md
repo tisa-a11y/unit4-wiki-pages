@@ -1,23 +1,24 @@
 # SAVE POINT · Unit 4 Electrical Master Sheets & Whole-Unit Electrical Builder Plan (One-Pass Update, `unit4-3d4`)
 
-- **Date (`date -u`):** `2026-12-17T09:52:20Z` (`2026-12-17 01:52 PT` · Step 1 Breaker-Number Reconciliation & One-Pass Update on `electrical-r15-one-pass-redraw`, continuing task `unit4-3d4`, Draft PR `#71`)
-- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T09:52:20Z`
+- **Date (`date -u`):** `2026-12-17T10:25:00Z` (`2026-12-17 02:25 PT` · Step 2 On-Screen Pages, Kitchen Ceiling Lights Sync & Superseded Packet Links on `electrical-r15-one-pass-redraw`, continuing task `unit4-3d4`, Draft PR `#71`)
+- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–151) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T10:25:00Z`
 - **Author Seat & Model:** Google Antigravity desktop (`ag-mbp-4db2e1f7`), **Gemini 4 Carbon (High)** (`0` subagents used).
 - **Handoff Chain:** Owner record `to-triage/2026-12-16_tisa_owner_Dining-Subpanel-Single-Pass-Whole-Unit-Wiring-Greenlight` (`1rzzSULsNphPz4y6OJRxOF7OVI3eF47iwAvMDYSS2yR8`) -> `electrical/SPEC.md` (lines 3–64 & 127–151) & `kitchen/SPEC.md` (lines 216–227) -> `03 Audits/2026-12-16_Root_Electrical-R15-One-Pass-Redraw_Handoff-to-Antigravity.md` & `03 Audits/2026-12-17_Root_Breaker-Number-Reconciliation_Sweep_R1.md` -> existing plan task `unit4-3d4` (`unit4-ehd` closed into `unit4-3d4`; `unit4-d34.5` folded in).
 - **Scope & Spanish Hold:** Updates `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` + `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` (`12` pages exact), `plans/whole-unit-electrical/*`, `plans/dining-subpanel/whole-unit-elec-guide.js` (byte-identical to `plans/whole-unit-electrical/whole-unit-elec-guide.js`) & `plans/dining-subpanel/index.html`, and `content/data/whole-unit-electrical-master-data.json`. Spanish editions are skipped/on hold per owner directive (`2026-12-17`: `"skip the spanish for now"`). Rev R14 and Rev R9 files below remain untouched on disk as history.
 
-## Step 1 Files & SHA-256 Manifest
+## Steps 1 & 2 Files & SHA-256 Manifest
 
 | File | Role | Pages | SHA-256 |
 |---|---|---:|---|
-| `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` | Self-contained English HTML + programmatic equal-scale inline SVG source (`E-01`–`E-12`, plain plan names, zero header dates) | 12 sheets | `2806dfcccf3581b829c1658608e96ed0fd41f2a727bc8c289bf7729078bf02fd` |
-| `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` | Plain-Chrome Portrait Letter English PDF (`1` sheet = `1` page exact; R14 was 13 pages w/ notice) | 12 pages | `79ad4cc13883c49b1f13119c5d2b094e4de00ba62bbed3fbb3b9e4f52552cdc2` |
-| `plans/whole-unit-electrical/builder-en.html` | Whole-Unit Electrical Builder Plan HTML (EN, synced from generator) | 12 sheets | `3009a9ec9d285a38e7b19aebc065cf9df487eace2ed8ce56d4e98c1c1e61bd52` |
-| `plans/whole-unit-electrical/builder-en.pdf` | Plain-Chrome Whole-Unit Electrical Builder Plan PDF (EN; was 17 pages w/ notice) | 12 pages | `52a0e861eaa3507d75878b2e2e39f3b9a02ecdac363ca062a6bd1b2ec376ca45` |
-| `documents/electrical/src/build_electrical_master_r15_en.py` | Python 3 stdlib generator for both `_EN.html` and `builder-en.html` | — | `91f1579fe2c1f8a0e1e90c436e6c7d456e8ccaca38c39dbc20b9e9b214fe4c99` |
+| `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` | Self-contained English HTML + programmatic equal-scale inline SVG source (`E-01`–`E-12`, plain plan names, zero header dates) | 12 sheets | `aa3b04bd1180b2dc38cbfcd11634fb906a8cd4e729aa4cd2e53e62fbab6b8e63` |
+| `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` | Plain-Chrome Portrait Letter English PDF (`1` sheet = `1` page exact; R14 was 13 pages w/ notice) | 12 pages | `b3c797bcbd83aedc076ec643d940ef17235e3483474b46d2242ba99143c9baf7` |
+| `plans/whole-unit-electrical/builder-en.html` | Whole-Unit Electrical Builder Plan HTML (EN, synced from generator) | 12 sheets | `cf18d6bf12e7dd5b33956f5dc6c728ff243e1ae9facaf7c6d33540a87254f789` |
+| `plans/whole-unit-electrical/builder-en.pdf` | Plain-Chrome Whole-Unit Electrical Builder Plan PDF (EN; was 17 pages w/ notice) | 12 pages | `a410e9606c769800c12bfbb6585b42542d8bcaa1638b4de875f3a7ae56a387a3` |
+| `documents/electrical/src/build_electrical_master_r15_en.py` | Python 3 stdlib generator for both `_EN.html` and `builder-en.html` | — | `2b356f429bfa89c196c3f83cafda150c21f8412b07d130da16517e4685122480` |
 | `plans/whole-unit-electrical/whole-unit-elec-guide.js` & `plans/dining-subpanel/whole-unit-elec-guide.js` | Byte-identical 3-step interactive subpanel guide scripts (`SLOTS` synced via `tools/panel_view.py build`) | — | `ecbf07513e218638b5774192529eebdd3bcde68831e8c38f3ae1a7d9c7d47f60` |
-| `plans/whole-unit-electrical/master-details.js` | Reconciled working-drawings loader (`E-02, E-03, E-07, E-08, E-10`) | — | `604102a0616369b3b7f6315ff7c87e81ce5ea8f060905eebb25d06f27d2aaece` |
-| `content/data/whole-unit-electrical-master-data.json` | Canonical 20-space whole-unit electrical master data (`53` device `(x_in, y_in)` coordinates preserved) | — | `ddd66c93962734ae22c201dcb3d8da9d76b905fcb53acfa821d21b9b0d9d6e1c` |
+| `plans/whole-unit-electrical/index.html` & `plans/dining-subpanel/index.html` | Reconciled on-screen interactive pages (temporary out-of-date notices removed; active one-pass hold strip unhidden) | — | `599cd386f9f2f899...` / `73fa4df0cc1dbf6b...` |
+| `plans/whole-unit-electrical/master-details.js` | Reconciled working-drawings loader (`E-02, E-03, E-06, E-07, E-08, E-10`) | — | `e91913368e3092f0f2bb8b681a59b1c404cdceee728742a5d5fce123e9b11752` |
+| `content/data/whole-unit-electrical-master-data.json` | Canonical 20-space whole-unit electrical master data (updated with draft 5-can `R1–R5` + `P1` kitchen ceiling lights & 33″ sink base) | — | `10947313b4bb7afb49408a6263934ad4bb2bb74fbd6c36fe361e21c164f96ac7` |
 
 ## Step 1 Space-by-Space Breaker Reconciliation Table (Spaces 1 to 20, Before vs After, Per File)
 
