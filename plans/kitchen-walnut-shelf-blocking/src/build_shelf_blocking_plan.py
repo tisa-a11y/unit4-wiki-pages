@@ -805,9 +805,9 @@ def pie_diagram() -> str:
     g.rect(70, 112, 150, 8, fill=C['opensoft'], stroke=C['open'], sw=1.6, dash='4 2')
     g.circle(74, 116, 5, fill=C['open'])
     g.circle(216, 116, 5, fill=C['open'])
-    g.text(228, 104, 'closure across', size=11.5, fill=C['open'], weight=700)
-    g.text(228, 118, 'the top (material', size=11.5, fill=C['open'], weight=700)
-    g.text(228, 132, 'to be confirmed)', size=11.5, fill=C['open'], weight=700)
+    g.text(236, 90, 'seal across the', size=11.5, fill=C['open'], weight=700)
+    g.text(236, 104, 'top gap, from', size=11.5, fill=C['open'], weight=700)
+    g.text(236, 118, 'inside', size=11.5, fill=C['open'], weight=700)
     g.rect(220, 20, 10, 210, fill='#f4f4f2', stroke=C['fg'], sw=1.0)
     g.text(236, 200, 'new cover', size=11.5, weight=700)
     g.text(236, 214, 'wall, later', size=11.5, weight=700)
@@ -846,8 +846,8 @@ def build_sheets() -> str:
          'Blocking before drywall', 'About 1 in. per ft on paper', 'KS', ['kitchen']),
         ('KSH-03', 'Section, fastening and clearances', 'Through Row 1 and Shelf 1 · open-wall check',
          'No cable behind blocking', 'About 2 in. per ft on paper', 'KS', ['kitchen']),
-        ('KSH-04', 'Pie safe: seal the top first', 'Required before the wall is closed over',
-         'Seal material to be confirmed', 'Photo and diagram', 'KS', ['kitchen']),
+        ('KSH-04', 'Pie safe: seal the top first', 'Seal the top gaps from inside, keep vents',
+         'Seal top; leave side vents open', 'Photo and diagram', 'KS', ['kitchen']),
         ('KSH-05', 'Owner choice: shelf mounting', 'Three options; the blocking serves all three',
          'Open until the owner chooses', 'Diagrams, equal scale', None, ['kitchen']),
         ('KSH-06', 'Open items and checks on site', 'Measure, confirm or decide before the step named',
@@ -863,14 +863,14 @@ def build_sheets() -> str:
         f'<p>Staged English Builder Plan, Rev R1, {ISSUE_DATE}. Three dark walnut shelves on the south sink wall, between the SE corner upper and the south window, over the 15" base and the dishwasher. Shelf heights, positions and blocking are taken from the shelving write-up of 16 Dec. How the shelves are mounted is <strong>not chosen yet</strong>; the blocking is laid out so every option stays open.</p>'
         '<h2>Order of work</h2>'
         '<ol>'
-        '<li><strong>Seal the pie safe top (required, minimum).</strong> Close the open band above the old pie safe top board before the wall is closed over. Material to be confirmed by the owner. See KSH-04.</li>'
+        '<li><strong>Seal the pie safe top against rain (required).</strong> From inside, seal the gaps at the top of the old pie safe before the wall is closed over. Leave the side vent openings open for airflow. No work from outside. See KSH-04.</li>'
         '<li><strong>Install the blocking.</strong> Three rows of 2x6 laid flat between studs, 24" to 70" W, centres 54-3/4", 69", 83-1/4". Add the brass-bracket backing too (suggestion), so any mounting can be chosen later. See KSH-02 and KSH-03.</li>'
         '<li><strong>Open-wall check.</strong> Measure and write down every band, stud and box position from the SE corner and from the bare subfloor. A photo with a tape in the frame is requested, not required. See KSH-03.</li>'
         '<li><strong>Close in</strong> with 1/2" drywall only when the kitchen close-in hold is met (kitchen record).</li>'
         '<li><strong>Shelves come last:</strong> after the SE corner upper and its crown, the counter and stone upstand, and the window casing are in. Mount per the owner\'s choice (KSH-05). Measure the real span and set equal 2-1/2" gaps at both ends.</li>'
         '</ol>'
         '<div class="box hold"><div class="box-t">Holds</div>'
-        '<div class="note">Do not close the wall over the pie safe until at least its top part is sealed (owner, 16 Dec).</div>'
+        '<div class="note">Do not close the wall over the pie safe until its top gaps are sealed against rain (owner, 16 Dec). Leave the side vents open.</div>'
         '<div class="note">Do not cut walnut to length until the outer edge of the window casing is measured.</div>'
         '<div class="note">Do not drill for brackets until the owner picks the mounting.</div></div>'
         '</div><div class="col">'
@@ -953,22 +953,22 @@ def build_sheets() -> str:
         f'<div class="svg-wrap">{pie_diagram()}</div></div><div class="col">'
         '<h2>Seal the pie safe top before the wall is closed</h2>'
         '<div class="box hold"><div class="box-t">Required (owner, 16 Dec)</div>'
-        '<div class="note">"The pie safe has to be sealed. At minimum the top part should be sealed with something before being walled off."</div>'
-        '<div class="note">The sealing material is <strong>to be confirmed</strong> by the owner.</div></div>'
-        '<div class="box sugg"><div class="box-t">Suggestion: minimum top seal (project manager)</div>'
+        '<div class="note"><strong>Seal the gaps at the top against rain, working from inside.</strong> The outside of the pie safe is two stories up: no work from outside.</div>'
+        '<div class="note"><strong>Leave the side vent openings open</strong> for airflow. Do not screen, block or fully close the recess, so moisture is not trapped.</div>'
+        '<div class="note">The sealing product is the crew\'s pick.</div></div>'
+        '<div class="box sugg"><div class="box-t">Suggestion: how to seal the top (project manager)</div>'
         '<ol><li>Treat the old paint as lead: mist, hand-scrape loose paint, HEPA vacuum. No dry sanding.</li>'
-        '<li>Close the dark band above the top board with plywood or a 2x cut to fit across the opening.</li>'
-        '<li>Fireblock foam at the edges.</li>'
-        '<li>Polyurethane sealant at the joint.</li></ol></div>'
-        '<h2>Also on the kitchen record</h2>'
-        '<div class="note">Seal and weatherproof the exterior openings and cover over the recess. Inspect the substrate and weather barrier, repair damage and water entry, and record the closure before covering.</div>'
+        '<li>Plywood or a 2x cut to fit across the top gap.</li>'
+        '<li>Exterior polyurethane sealant at its edges.</li></ol></div>'
+        '<div class="box open"><div class="box-t">Requested check (not required)</div>'
+        '<div class="note">Before sealing, shine a flashlight up the top gap and take a photo of where it leads.</div></div>'
         '<h2>Seen in the photos, to verify on site (Ph)</h2>'
         '<div class="note">Recess left of the window, from about counter height up, about 26" to 59" W (E).</div>'
         '<div class="note">A dark open band above the top board; where it ends is not visible.</div>'
-        '<div class="note">Two vent holes in a side panel.</div>'
+        '<div class="note">Two vent holes in a side panel: these stay open.</div>'
         '<div class="note">Dark, stained wood near the window base; moisture and cause not known.</div>'
-        '<div class="box open"><div class="box-t">How the shelves relate</div>'
-        '<div class="note">The shelves hang on the new cover wall in front of the closed recess. They are not shelves inside the recess. The kitchen record (22 Nov) says "no retained recess or open shelves" for the pie safe; the same record also plans open shelves next to the SE corner upper. Owner to confirm the wording. Not settled in this plan.</div></div>'
+        '<div class="box"><div class="box-t">How the shelves relate</div>'
+        '<div class="note">The walnut shelves go on the finished wall face after the recess is covered. They are not shelves inside the recess. The kitchen record\'s "no open shelves" (22 Nov) is about the recess itself.</div></div>'
         '</div></div>'
     )
     # ---- KSH-05 ----
@@ -1005,9 +1005,8 @@ def build_sheets() -> str:
     # ---- KSH-06 ----
     items = [
         ('Shelf mounting M1, M2 or M3', 'Owner, later', 'Shelves (step 5)'),
-        ('Pie safe seal material', 'Owner', 'Close-in (step 4)'),
-        ('Pie safe: top end of the dark band, vent holes, water damage, exact outline', 'Crew, on site', 'Step 1'),
-        ('Kitchen record says "no open shelves" for the pie safe; shelves sit on the cover wall', 'Owner to confirm wording', 'Records only'),
+        ('Pie safe: where the top gap leads (flashlight photo requested), water damage, exact outline', 'Crew, on site', 'Step 1'),
+        ('Pie safe top seal product (plywood or 2x plus exterior sealant suggested)', 'Crew', 'Step 1'),
         ('Brass-bracket backing at 33" and 59" W, 46" to 86" (suggestion)', 'Owner or project manager', 'Step 2'),
         ('S1 and S2 height: 42" (electrical record) or 44" (write-up)', 'Electrician and owner', 'Step 2'),
         ('With M3: S1 at about 30" is 3" from the 33" bracket, needs 4"', 'With the mounting choice', 'Step 5'),
@@ -1027,7 +1026,7 @@ def build_sheets() -> str:
         '<table><tr><th>#</th><th>Item</th><th>Who settles</th><th>Before</th></tr>'
         + ''.join(f'<tr><td>{i}</td><td>{esc(t)}</td><td>{esc(w_)}</td><td>{esc(b)}</td></tr>' for i, (t, w_, b) in enumerate(items, 1))
         + '</table>'
-        '<p class="small">Nothing here holds the blocking except items 3, 6, 8, 9, 12 and 13, which are measured on site during step 2.</p>'
+        '<p class="small">Items 5, 7, 8, 11 and 12 are measured or confirmed on site during step 2.</p>'
         '</div>'
     )
 

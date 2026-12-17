@@ -8,9 +8,9 @@
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `4cd1d4b8ceab874df6b44b217bcb3dd353e03324638594617eb33a1369d8380f` |
-| `builder-en.pdf` (7 Letter landscape pages) | `430ad8dc6f65428a6b1d6cdbcfa9831b37104484eb229d8e3399d431f89aa58e` |
-| `src/build_shelf_blocking_plan.py` | `15d722936e0f791d8f45ded3c16ed3608fb2fec8ed1f4ffee5b9f8b0706a07b8` |
+| `builder-en.html` | `639c1f8fc389f731f4944c96763f5158a9fcaa66b209d1654d377c8bc8792596` |
+| `builder-en.pdf` (7 Letter landscape pages) | `54eba907144488e4311095500fd6965cd8efc240ffd5251dc16f569fb43847c3` |
+| `src/build_shelf_blocking_plan.py` | `abbad087fce13c368194e942f16296cd4d803d653cfcac1ad2f72ec41410d6ff` |
 | `assets/south-wall-2026-11-21.jpg` (resized copy of IMG_6104, embedded in KSH-04) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
 Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_plan.py` (writes HTML, plain headless Chrome PDF, runs the DOM sheet audit). Needs `plans/trim-sheets/src/data/unit-plan.json` for the key plan.
@@ -22,10 +22,10 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 
 ## Locked vs open
 - From the write-up (taken as settled per Tisa: "it already determined the height"): shelves 26-1/2 to about 66 W, bottoms 54 / 68-1/4 / 82-1/2 AFF, 11 deep, 1-3/4 thick (for M1); blocking 2x6 flat, #10 x 3, 24 to 70 W, rows centred 54-3/4 / 69 / 83-1/4.
-- Ruling (Tisa 2026-12-16): pie safe top sealed before walled off; material OPEN.
+- Rulings (Tisa 2026-12-16): pie safe top sealed before walled off; method `[RUL-20261216-12]` (18:51 PT): seal the top gaps against rain from inside, leave the side vents open for airflow, no work from outside; product is the crew's pick. KSH-00, KSH-04, KSH-06 updated to it. The kitchen record now reads the 22 Nov "no open shelves" as about the recess itself, so that item left the open list.
 - Mounting M1/M2/M3: OPEN, owner later. Blocking drawn for all three.
-- PM suggestions on the sheets (labelled): pie-safe minimum seal method; solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
-- Open list: KSH-06 (17 items).
+- PM suggestions on the sheets (labelled): pie-safe top seal method (plywood or 2x plus exterior polyurethane sealant, lead-safe handling); solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
+- Open list: KSH-06 (16 items).
 
 ## Checks
 - Sheet audit (copied DOM checker): PASS, 0 findings, min SVG label 11.5 px, min HTML 12 px, no banned words, no decimals, no `$`.
