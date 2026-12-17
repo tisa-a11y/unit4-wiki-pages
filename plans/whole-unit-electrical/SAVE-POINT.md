@@ -1,9 +1,9 @@
 # SAVE POINT · Unit 4 Whole-Unit Electrical Builder Plan & Interactive Plan (`E-01`–`E-12`)
 
-- **Date (`date -u`):** `2026-12-17T22:22:00Z` (`2026-12-17 14:22 PT` · Formal owner decision `[RUL-20261217-84]` & `[RUL-20261217-85]` removing attic furnace, attic outlet, and attic lights & promoting circuits 11–14 to spaces 9–12, plus embedded TrueType `Arial` PDF rendering fix, continuing task `unit4-3d4`)
-- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–149) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T22:22:00Z`
+- **Date (`date -u`):** `2026-12-17T23:22:00Z` (`2026-12-17 15:22 PT` · Published to `origin/main` on owner approval `[RUL-20261217-104]` after applying `[RUL-20261217-84]` & `[RUL-20261217-85]` removing attic furnace, attic outlet, and attic lights & promoting circuits 11–14 to spaces 9–12, plus embedded TrueType `Arial` PDF rendering fix, task `unit4-3d4`)
+- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–149) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T23:22:00Z`
 - **Author Seat & Model:** Google Antigravity desktop (`ag-mbp-4db2e1f7`), **Gemini 4 Carbon (High)** (`0` subagents used).
-- **Branch & Draft PR:** `electrical-r15-one-pass-redraw` (Draft PR `#71`, staged git-first save point; `0` merge to `main`; Spanish editions skipped/on hold per owner directive `2026-12-17`).
+- **Branch & PR:** `electrical-r15-one-pass-redraw` (PR `#71` — **PUBLISHED LIVE to `origin/main`** on owner approval `[RUL-20261217-104]`; Spanish editions skipped/on hold per owner directive `2026-12-17`).
 - **Handoff Chain:**
   1. Owner greenlight record: `to-triage/2026-12-16_tisa_owner_Dining-Subpanel-Single-Pass-Whole-Unit-Wiring-Greenlight` (`1rzzSULsNphPz4y6OJRxOF7OVI3eF47iwAvMDYSS2yR8`)
   2. Governing specs: `electrical/SPEC.md` (lines 3–64 & 127–151) and `kitchen/SPEC.md` ("West range wall ledge and counter outlets: CURRENT RULE", lines 216–227)
