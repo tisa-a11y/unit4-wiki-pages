@@ -13,3 +13,5 @@ Cómo va cada cuarto, qué sigue y qué se mantiene en pausa hasta verificar.
 | **Sala y comedor** | Opción A sin guardasilla (13-1/2"–37" bajos, 41"–99" altos) y moldura comercial definidas | Comparar muestra de perfil 1-1/4" y presentar marcos con cinta desde ejes centrales | Cortar molduras antes de elegir perfil; conectar los contactos de los cuartos al subtablero (después) |
 | **Pasillo** | Puerta abatible de 28" del baño y base de escotilla definidas; trazo R3 en revisión | Fotografiar trazo de escotilla en Puerta 4 y medir paños libres entre chambranas | Cortar plafón o molduras del pasillo antes de aprobar verificaciones |
 | **Muros y pisos** | Piso del baño colocado; 43 hojas de tablaroca de 1/2" por verificar conteo y estiba seca | Confirmar espesor del piso de cocina (+t ~ 3/4") y estiba plana fuera de cocina | Cerrar muros abiertos antes de aprobar las instalaciones |
+
+Filas de Electricidad y Sala y comedor: Texto Rev R14, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.
