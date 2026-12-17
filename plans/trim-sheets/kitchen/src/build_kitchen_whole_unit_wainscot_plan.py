@@ -549,8 +549,8 @@ def svg_north_wall() -> str:
 
     g.rect(X(0), Y(34.75), 24.0 * s, 34.75 * s, fill=C['cabfill'], stroke=C['cab'], sw=1.4)
     g.rect(X(0), Y(36.0), 25.5 * s, 1.25 * s, fill=C['stonefill'], stroke=C['fg'], sw=1.5)
-    g.rect(X(0), Y(43.75), 0.875 * s, 7.75 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.2)
-    g.rect(X(0), Y(45.0), 3.5 * s, 1.25 * s, fill=C['stonefill'], stroke=C['fg'], sw=1.4)
+    g.rect(X(0), Y(43.75), 0.875 * s, 7.75 * s, fill=C['stonefill'], stroke=C['open'], sw=1.1, dash='3 2')
+    g.rect(X(0), Y(45.0), 3.5 * s, 1.25 * s, fill=C['stonefill'], stroke=C['crimson'], sw=1.2, dash='3 2')
     g.text(X(12.0), Y(24.0), 'Range-right', size=12.0, weight=700, anchor='middle', halo=True)
     g.text(X(12.0), Y(19.0), '18" base', size=12.0, weight=700, anchor='middle', halo=True)
     g.text(X(12.0), Y(13.8), '25-1/2" counter', size=11.5, anchor='middle', halo=True)
@@ -689,7 +689,7 @@ def svg_step_and_nook() -> str:
 
 def svg_west_range_wall() -> str:
     w, h = 598, 700
-    g = Svg(w, h, 'svg-kw06-range', 'West Range Wall framing and elevation (1/2 in. per 1 ft) plus equal-scale proposed stone ledge section')
+    g = Svg(w, h, 'svg-kw06-range', 'West Range Wall framing and elevation (1/2 in. per 1 ft) plus equal-scale stone ledge section (ON HOLD, pending owner)')
 
     # --- PANEL 1 (LEFT, x = 0..340): Wall & Concealed Framing Elevation at 1/2 in. per 1 ft (4.0 px/in) ---
     s = 4.0
@@ -758,9 +758,10 @@ def svg_west_range_wall() -> str:
     g.rect(X(9.0 - 2.25), Y(39.5 + 1.375), 4.5 * s, 2.75 * s, fill='#f7f3e8', stroke=C['open'], sw=1.6, dash='3 2', rx=2)
     g.circle(X(9.0 - 0.9), Y(39.5), 1.3, fill=C['open'])
     g.circle(X(9.0 + 0.9), Y(39.5), 1.3, fill=C['open'])
-    g.line(X(47.5), Y(50.2), X(47.5), Y(45.2), stroke=C['open'], sw=1.0)
-    g.text(X(48.5), Y(56.0), 'Ledge & W1 (9" north):', size=11.2, weight=700, fill=C['open'], anchor='middle', halo=True)
-    g.text(X(48.5), Y(51.5), 'PROPOSED / OPEN', size=11.2, weight=700, fill=C['open'], anchor='middle', halo=True)
+    g.rect(X(29.0), Y(59.2), 35.5 * s, 10.5 * s, fill='#fff5f5', stroke=C['crimson'], sw=1.5, rx=3)
+    g.line(X(46.5), Y(48.7), X(46.5), Y(45.2), stroke=C['crimson'], sw=1.2)
+    g.text(X(46.75), Y(55.0), 'Stone Ledge: ON HOLD', size=11.2, weight=700, fill=C['crimson'], anchor='middle')
+    g.text(X(46.75), Y(50.6), 'Pending owner', size=11.0, weight=700, fill=C['crimson'], anchor='middle')
 
     # Base cabinets & substrate below 36" AFF:
     # 1/2" cement backer runs from floor (0") up behind the 30" range + ~3" each side (15" to 51" north);
@@ -794,7 +795,6 @@ def svg_west_range_wall() -> str:
         (117.5, '117-1/2"', C['fg']),
         (86.0, '86"', C['open']),
         (67.0, '67"*', C['fg']),
-        (45.0, '45"*', C['open']),
         (39.5, '39-1/2"*', C['open']),
         (36.0, '36"', C['fg']),
         (0.0, '0"', C['fg']),
@@ -808,7 +808,7 @@ def svg_west_range_wall() -> str:
             yy = Y(aff) + 7
         else:
             yy = Y(aff) + 4
-        g.text(xr + 2, yy, lbl, size=11.0, fill=colr, weight=700 if aff in (121.5, 45.0, 36.0) else None)
+        g.text(xr + 2, yy, lbl, size=11.0, fill=colr, weight=700 if aff in (121.5, 36.0) else None)
 
     g.hdim(X(0), X(18), Y(0) + 22, '18"', size=12.0)
     g.hdim(X(18), X(48), Y(0) + 22, '30" Viking', size=12.0)
@@ -820,20 +820,20 @@ def svg_west_range_wall() -> str:
     g.rect(20, 603, 18, 9, fill='#dce5e2', stroke=C['lock'], sw=1.3, dash='3 2')
     g.text(44, 611, '1/2" backer from floor up (range + ~3" each side)', size=11.0, weight=700, fill=C['lock'])
     g.rect(20, 620, 18, 9, fill='#f7ecd9', stroke=C['open'], sw=1.3, dash='3 2')
-    g.text(44, 628, '2×6 ledge blocking (~2" above outlet, PROPOSED)', size=11.0, fill=C['fg'])
+    g.text(44, 628, '2×6 ledge blocking (ON HOLD, pending owner)', size=11.0, fill=C['crimson'])
     g.rect(20, 637, 18, 7, fill=C['crimson'])
-    g.text(44, 644, 'Three 1/4" steel L-cleats at 43-3/4" (PROPOSED)', size=11.0, fill=C['fg'])
+    g.text(44, 644, 'Three 1/4" steel L-cleats (ON HOLD, pending owner)', size=11.0, fill=C['crimson'])
     g.rect(20, 652, 18, 9, fill='#f3e1c0', stroke=C['open'], sw=1.2, dash='3 2')
     g.text(44, 660, 'Hood wood blocking: 68"–86" & 104"–121-1/2" AFF', size=11.0, fill=C['fg'])
-    g.text(20, 675, '*67" hood: VERIFY IN FIELD (67"–68" target).', size=11.0, fill=C['muted'])
-    g.text(20, 689, '*Ledge height/depth/layout & W1: PROPOSED / OPEN.', size=11.0, fill=C['open'])
+    g.text(20, 675, '*67" hood: VERIFY IN FIELD (67"–68" target); W1 proposed.', size=11.0, fill=C['muted'])
+    g.text(20, 689, 'Stone ledge: ON HOLD, pending owner (no ledge height set).', size=11.0, weight=700, fill=C['crimson'])
 
     # --- DIVIDER ---
     g.line(346, 12, 346, 690, stroke=C['border'], sw=1.2)
 
     # --- PANEL 2 (RIGHT, x = 352..596): Equal-Scale Cross-Section Through Proposed Stone Riser & Cap Ledge ---
-    g.text(356, 18, '2. Ledge Section (Equal X & Y Scale)', size=12.5, weight=700, fill=C['open'])
-    g.text(356, 34, 'PROPOSED / OPEN (options in PR 73)', size=11.5, weight=700, fill=C['open'])
+    g.text(356, 18, '2. Ledge Section — ON HOLD', size=12.5, weight=700, fill=C['crimson'])
+    g.text(356, 34, 'Pending owner (no ledge height set)', size=11.5, weight=700, fill=C['crimson'])
 
     s2 = 13.5   # 13.5 px per 1 in. in BOTH X and Y (true 1:1 aspect ratio)
     x_sf = 408.0   # 0" = front face of wood stud & 2x6 blocking
@@ -894,7 +894,7 @@ def svg_west_range_wall() -> str:
 
     # Clean right-side leaders on Section (x = 482..594, well spaced vertically >= 18px apart!)
     g.line(XS(0.95), YS(46.8), 482, YS(46.8), stroke=C['stone'], sw=0.9)
-    g.text(485, YS(46.8) + 4, 'Cloé tile (above 45")', size=11.2, fill=C['fg'])
+    g.text(485, YS(46.8) + 4, 'Cloé tile (to 117-1/2")', size=11.2, fill=C['fg'])
 
     g.line(XS(4.0), YS(44.4), 482, YS(44.4), stroke=C['fg'], sw=0.9)
     g.text(485, YS(44.4) + 4, '1-1/4" cap (rodded)', size=11.2, weight=700)
@@ -912,21 +912,21 @@ def svg_west_range_wall() -> str:
     sy = 290
     g.rect(354, sy - 10, 238, 412, fill='#fafbfa', stroke=C['border'], sw=1.0, rx=4)
     sec_lines = [
-        ('Rule while open (not locked):', True, C['open']),
-        ('• Horizontal box tucked under ledge;', False, C['fg']),
-        ('  ledge height, depth & 1-piece vs.', False, C['fg']),
-        ('  2-side-pieces layout are OPEN.', True, C['open']),
-        ('• Set 2×6 blocking ~2" above outlet', True, C['open']),
-        ('  (do not treat height as final).', False, C['muted']),
-        ('Section buildup (proposal shown):', True, C['primary']),
+        ('Stone ledge: ON HOLD (pending owner):', True, C['crimson']),
+        ('• Ledge plan is ON HOLD pending owner;', True, C['crimson']),
+        ('  no ledge height is set on this sheet.', False, C['fg']),
+        ('• Hold ledge blocking, cleats & stone', False, C['fg']),
+        ('  cuts until owner lifts this hold', False, C['fg']),
+        ('  (blocking ~2" above outlet when set).', False, C['muted']),
+        ('Section parts (ledge ON HOLD):', True, C['primary']),
         ('• 1/2" cement backer runs from floor', True, C['lock']),
         ('  up behind 30" range (+ a few in.', False, C['lock']),
         ('  each side); drywall behind bases.', False, C['fg']),
-        ('• 2×6 blocking: 40-1/4"–45-3/4" AFF', False, C['fg']),
-        ('  (41" at W1; two 3" screws/stud;', False, C['muted']),
-        ('  cables 1-1/4"+ back + nail plates).', False, C['muted']),
+        ('• 2×6 blocking (ON HOLD): two 3"', False, C['fg']),
+        ('  screws/stud; cables 1-1/4"+ back', False, C['muted']),
+        ('  with 1/16" steel nail plates.', False, C['muted']),
         ('• Notch backer at cleats; 1-1/4" screws.', False, C['fg']),
-        ('• Three 1/4" steel L-cleats at 43-3/4":', False, C['fg']),
+        ('• Three 1/4" steel L-cleats (ON HOLD):', False, C['fg']),
         ('  2-1/2" tongue; #12 × 1-1/2" max.', True, C['crimson']),
         ('• 3/4" (2 cm) stone riser + 1-1/4"', False, C['fg']),
         ('  (3 cm) cap (3-1/2" deep = 2-3/4"', True, C['primary']),
@@ -1093,7 +1093,7 @@ def svg_joinery_details() -> str:
     g.text(508, 226, '• Leave 1/2" gap each side so shroud slides off.', size=12.5)
     g.text(508, 246, '• Seal MDF returns and back bevels: 2 coats shellac.', size=12.5, weight=700, fill=C['open'])
     g.text(508, 264, '  Pre-drill within 1-1/2" of the return tips.', size=12.5)
-    g.text(508, 284, '• Cloé tile runs 45" to 117-1/2" behind shroud; confirm top 4" in gap.', size=12.0)
+    g.text(508, 284, '• Cloé tile runs up to 117-1/2" behind shroud; confirm top 4" in gap.', size=12.0)
 
     # KD-3 (Bottom Left, max x <= 474)
     g.text(18, 328, 'Detail 3 (KD-3)  Wainscot Cap Butt at 25-1/2" Counter Nose', size=13.0, weight=700, fill=C['primary'])
@@ -1147,10 +1147,10 @@ def svg_electrical_clearances() -> str:
 
     zones = [
         (36, '1. West W1 (Proposed) & North W2-N (39-1/2" AFF)',
-         '36" counter · proposed 45" ledge · screwless plate',
+         '36" counter · West stone ledge ON HOLD · screwless plate',
          [('36" Counter top', 0, 18, C['stonefill']), ('39-1/2" Horizontal GFCI', 32, 26, '#f7f3e8'),
-          ('43-3/4"–45" Proposed Ledge', 52, 14, '#d6cfc2')],
-         '2-1/8" above counter · 2-7/8" below proposed ledge'),
+          ('West Stone Ledge (ON HOLD)', 52, 14, '#d6cfc2')],
+         '2-1/8" above counter · ledge ON HOLD'),
         (174, '2. East E1/E2 & South S1/S2 (42" AFF)',
          '40" stone upstand (4" tall) · screwless plate',
          [('36"–40" Stone Upstand', 0, 26, C['stonefill']),
@@ -1487,9 +1487,9 @@ def build_sheets() -> str:
         ('KW-05', 'Step return (31-1/2") & West nook (59-3/4")',
          'Facing North on Step · Facing West on Nook · Equal scale',
          'Tape southwest door casing edge', '1/2 in. per 1 ft at 100% print', 'KW_NOOK', ['kitchen']),
-        ('KW-06', 'West range wall: proposed stone ledge & crown',
+        ('KW-06', 'West range wall: crown, tile & stone ledge (ON HOLD)',
          'Facing West · Left: South step, Right: North corner',
-         'Stone ledge & W1 height PROPOSED', 'Equal X and Y scale', 'KW_RNG', ['kitchen']),
+         'Stone ledge ON HOLD, pending owner', 'Equal X and Y scale', 'KW_RNG', ['kitchen']),
         ('KW-07', 'East wall (126-1/4") & South crown checks',
          'Facing East · Left: North corner, Right: Southeast 0 in.',
          'Subpanel zone 13–27-1/2 in. north', '1/2 in. per 1 ft at 100% print', 'KE', ['kitchen']),
@@ -1533,7 +1533,7 @@ def build_sheets() -> str:
         '</div>'
         '<div class="col">'
         '<div class="box open"><div class="box-t">Proposals, Open Items &amp; Active Holds</div>'
-        f'<div class="note">{badge("prop", "PROPOSED")} <strong>West Range Ledge &amp; Box W1 (OPEN):</strong> ledge height (43-3/4"–45" AFF), ledge depth (3-1/2" / 2-3/4" lip), continuous vs. two side pieces, 2×6 blocking (~2" above outlet), and box W1 at 39-1/2" AFF are proposed / open (KW-06; full options in west range wall plan, draft pull request 73).</div>'
+        f'<div class="note">{badge("hold", "ON HOLD")} <strong>West Range Stone Ledge (Pending Owner):</strong> the West range wall stone ledge (height, depth, layout, 2×6 ledge blocking, and cleats) is <strong>ON HOLD, pending the owner</strong> (KW-06; west range wall plan, draft pull request 73). Box W1 at 39-1/2" AFF is proposed.</div>'
         f'<div class="note">{badge("hold", "HOLD")} <strong>Pre-Close-In &amp; Subpanel Strip:</strong> add ceiling crown blocking and record open-wall tape checks before drywall (KW-10 Step 1). Over East 13" to 27-1/2" north of the southeast corner (Dining Subpanel strip), nail East crown C-2 upward into ceiling blocking only.</div>'
         f'<div class="note">{badge("prop", "OPEN")} <strong>Field &amp; Owner Items:</strong> confirm finished floor buildup (about 3/4") and finished ceiling height (121-1/2" AFF); Living and Dining frame profile (picked at store); range-wall left tile edge; exact heatproof stone; whether KW-01 and KW-11 stay in this set or move to their own plan.</div>'
         '<div class="note"><strong>Key.</strong> AFF: above the finished floor. Crown runs: C-1 North, C-2 East, C-3 South, C-4 West nook, C-5 Step, C-6L and C-6R on the range wall left and right of the hood. W1 and W2-N: West and North counter GFCIs. E1, E2 and S1, S2: East and South counter GFCIs. N-LOW and W-NOOK: required low wall outlets (proposed positions). SW-ENTRY: entry 2-gang dimmers. HD-1: hood hardwire box. RG: range outlet in right 18" base. REF-1: fridge outlet.</div>'
@@ -1581,7 +1581,7 @@ def build_sheets() -> str:
         '<tr><td><strong>North wall</strong></td><td>Wainscot: 89-7/8"<br>Crown C-1: 115-1/2"</td><td>3 bays from 25-1/2" counter (1/8" caulk joint) to northeast corner; W2-N in drywall 5-3/4" east of bare west studs; C-1 coped.</td></tr>'
         '<tr><td><strong>Step wall</strong></td><td>Wainscot: 31-1/2"<br>Crown C-5: 31-1/2"</td><td>1 bay; rail and cap end in a 45° mitered return at the range corner; C-5 wraps that outside corner onto C-6L.</td></tr>'
         '<tr><td><strong>West nook</strong></td><td>Wainscot: 59-3/4"<br>Crown C-4: 59-3/4"</td><td>2 equal bays; 3-1/4" corner batten at step; self-return cap if prouder than southwest door casing; C-4 coped.</td></tr>'
-        '<tr><td><strong>West range</strong></td><td>No wainscot<br>C-6L/R: 2 × 28-5/16"</td><td>Proposed 9" stone ledge + Cloé tile + proposed W1 cutout (see KW-06); C-6L and C-6R 45° self-returns 1/2" off hood shroud.</td></tr>'
+        '<tr><td><strong>West range</strong></td><td>No wainscot<br>C-6L/R: 2 × 28-5/16"</td><td>Stone ledge <strong>ON HOLD</strong> (pending owner, see KW-06) + Cloé tile + proposed W1 (9" north); C-6L and C-6R 45° self-returns 1/2" off hood shroud.</td></tr>'
         '<tr><td><strong>East wall</strong></td><td>Base: 14-1/2"<br>Crown C-2: 126-1/4"</td><td>Base only on fridge pier; nail C-2 into ceiling blocking only across 13" to 27-1/2" north of southeast corner.</td></tr>'
         '<tr><td><strong>South wall</strong></td><td>No wainscot<br>Crown C-3: 147"</td><td>Cabinets + rear door; C-3 clears 104-1/16" window head by 13-7/16".</td></tr>'
         '</tbody></table>'
@@ -1654,16 +1654,16 @@ def build_sheets() -> str:
         '<div class="grid-elev-range">'
         f'<div class="col"><div class="svg-wrap">{svg_west_range_wall()}</div></div>'
         '<div class="col">'
-        '<h2>West Range Wall (66-1/4") — Proposal of Record</h2>'
-        '<div class="box open"><div class="box-t">' + f'{badge("prop", "PROPOSED")} ' + 'Ledge Height, Depth, Layout &amp; W1 (OPEN)</div>'
-        '<p class="small">Ledge height (43-3/4"–45"), depth (3-1/2" / 2-3/4" lip), continuous vs. two side pieces, 9" riser, 2×6 blocking (40-1/4"–45-3/4"; 41" at W1), and W1 at 39-1/2" are <strong>PROPOSED and OPEN</strong>. <strong>Rule:</strong> horizontal box tucked under ledge; blocking ~2" above outlet (not final). <strong>Full options are in the west range wall plan (draft PR 73).</strong></p></div>'
+        '<h2>West Range Wall (66-1/4") — Stone Ledge ON HOLD</h2>'
+        '<div class="box hold"><div class="box-t">' + f'{badge("hold", "ON HOLD")} ' + 'Stone Ledge Plan — Pending Owner</div>'
+        '<p class="small">The West range wall stone ledge (height, depth, layout, 2×6 ledge blocking, and steel cleats) is <strong>ON HOLD, pending the owner</strong>. Print and use no ledge height; hold ledge blocking, cleats, and stone cuts until the owner lifts this hold (west range wall plan: draft PR 73).</p></div>'
         '<div class="box lock"><div class="box-t">' + f'{badge("lock", "LOCKED")} ' + 'Floor-Up Range Backer &amp; 1" Island Trim</div>'
         '<p class="small">Behind the 30" range (+ a few in. each side), <strong>1/2" cement backer runs from the floor up</strong>; 1/2" drywall stays behind the 18" bases. Low <strong>1" island trim</strong> stands.</p></div>'
         '<table><thead><tr><th>Item</th><th class="num">Pos / AFF</th><th>Specification</th></tr></thead><tbody>'
         '<tr><td><strong>Appliances</strong></td><td class="num">18"+30"+18"<br>+1/4" gap</td><td class="small"><strong>Viking VGCC5304BSS</strong> 30" range (1" trim; manual F20543H on file) &amp; <strong>Zephyr ZSA-E30AS</strong> 30" hood (67" plan / 67"–68" target, VERIFY IN FIELD; manual on file).</td></tr>'
-        '<tr><td><strong>Stone Ledge</strong><br>(prop.)</td><td class="num">66-1/4" span<br>36"–45" AFF</td><td class="small">3/4" riser (36"–43-3/4") + 1-1/4" × 3-1/2" cap (2-3/4" lip, rodded bottom, bears on riser + 3 cleats, 100% high-temp silicone). Natural/sintered stone; slab, height, depth &amp; layout OPEN.</td></tr>'
+        '<tr><td><strong>Stone Ledge</strong><br>(ON HOLD)</td><td class="num">66-1/4" span<br><strong>ON HOLD</strong></td><td class="small"><strong>ON HOLD, pending owner</strong> (no ledge height set). Section parts: 3/4" riser + 1-1/4" × 3-1/2" rodded cap (2-3/4" lip, 3 cleats, 100% high-temp silicone; natural/sintered stone; slab, depth &amp; layout open).</td></tr>'
         '<tr><td><strong>W1 &amp; RG</strong></td><td class="num">W1: 9" north<br>39-1/2" (prop.)</td><td class="small">W1: horizontal Biscuit GFCI (~1-1/4" ring; right GFCI is W2-N on North drywall). RG: box in right 18" base (50"–64" north, 12"–20" AFF, circuit 6).</td></tr>'
-        '<tr><td><strong>Tile &amp;<br>HD-1</strong></td><td class="num">45"–117-1/2"<br>HD-1: 83"–86"</td><td class="small">Cloé Crème 2-1/2" × 8" behind hood/shroud (confirm top 4" in gap); left edge Cloé Jolly or painted wood (OPEN). HD-1 in shroud (circuit 7); hood blocking 68"–86" &amp; 104"–121-1/2".</td></tr>'
+        '<tr><td><strong>Tile &amp;<br>HD-1</strong></td><td class="num">To 117-1/2"<br>HD-1: 83"–86"</td><td class="small">Cloé Crème 2-1/2" × 8" up to 117-1/2" crown behind hood/shroud (confirm top 4" in gap); left edge Cloé Jolly or painted wood (OPEN). HD-1 in shroud (circuit 7); hood blocking 68"–86" &amp; 104"–121-1/2".</td></tr>'
         '<tr><td><strong>C-6L &amp;<br>C-6R</strong></td><td class="num">2 × 28-5/16"<br>117-1/2"–121-1/2"</td><td class="small">4" MDF crown; 45° self-returns 1/2" off 8-5/8" shroud; 2 coats shellac on cuts.</td></tr>'
         '</tbody></table>'
         '</div>'
@@ -1706,7 +1706,7 @@ def build_sheets() -> str:
         '<h2>Kitchen Trim-Adjacent Electrical Schedule</h2>'
         '<p>Boxes, cables and circuits are set by the electrician from the <strong>kitchen electrical plan</strong>. This sheet shows where trim meets them.</p>'
         '<table><thead><tr><th>Device</th><th>Location</th><th class="num">AFF</th><th>Substrate &amp; Trim Clearance</th></tr></thead><tbody>'
-        '<tr><td><strong>W1</strong> (2, cable B)</td><td>West, 9" north of step</td><td class="num">39-1/2"<br>(prop.)</td><td><strong>PROPOSED (OPEN):</strong> horizontal GFCI under proposed 43-3/4"–45" ledge; ring flush to stone; Biscuit plate (options in draft PR 73).</td></tr>'
+        '<tr><td><strong>W1</strong> (2, cable B)</td><td>West, 9" north of step</td><td class="num">39-1/2"<br>(prop.)</td><td><strong>Proposed (ledge ON HOLD):</strong> horizontal GFCI; West stone ledge is ON HOLD, pending owner; Biscuit plate (draft PR 73).</td></tr>'
         '<tr><td><strong>W2-N</strong> (2, cable B)</td><td><strong>North, 5-3/4" east of bare studs</strong> (5-1/2"–6-1/2"; 2× block)</td><td class="num"><strong>39-1/2"</strong></td><td><strong>In 1/2" drywall</strong> above range-right 18" base counter. Biscuit screwless plate.</td></tr>'
         '<tr><td><strong>E1, E2</strong> (circuit 1)</td><td>East, ~10" &amp; ~45" north of SE</td><td class="num">42"</td><td>1/2" drywall, <strong>5/8" clear painted reveal</strong> above 40" upstand (below 53" Subpanel zone).</td></tr>'
         '<tr><td><strong>S1, S2</strong> (2, cable A)</td><td>South, ~30" &amp; ~55" west of SE</td><td class="num">42"</td><td>5/8" reveal above 40" upstand, over covered South recess (top rain gap sealed; side vents open).</td></tr>'
@@ -1729,7 +1729,7 @@ def build_sheets() -> str:
         '<h2>Fastening &amp; Sealing (Mechanical Trim Fasteners)</h2>'
         '<table><thead><tr><th style="width:30%">Part</th><th>Fasteners &amp; Sealing</th></tr></thead><tbody>'
         '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush with joist bottoms along parallel walls, East 13"–27-1/2" north, and both hood returns; two 3" screws per end.</td></tr>'
-        '<tr><td><strong>West Ledge &amp; Cleats (Proposed)</strong></td><td>2×6 blocking (~2" above outlet once height confirmed): two 3" screws/stud. Three 1/4" steel cleats (2-1/2" tongue): #12 × 1-1/2" max screws. Backer: 1-1/4" screws (notch at cleat legs). Bed stone riser &amp; rodded cap in <strong>100% high-temperature silicone</strong>.</td></tr>'
+        '<tr><td><strong>West Ledge &amp; Cleats (ON HOLD)</strong></td><td><strong>ON HOLD, pending owner:</strong> 2×6 blocking (~2" above outlet once hold is lifted): two 3" screws/stud. Three 1/4" steel cleats (2-1/2" tongue): #12 × 1-1/2" max screws. Backer: 1-1/4" screws (notch at cleat legs). Bed stone in <strong>100% high-temperature silicone</strong>.</td></tr>'
         '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" nails into joists, blocking and top plate, 16" on center (ceiling only over Subpanel). Pre-drill return tips; 2 coats shellac on cut MDF.</td></tr>'
         '<tr><td><strong>Base, Rail, Cap &amp; Battens</strong></td><td>Rail and base: two 15-ga 2-1/2" nails/stud. Cap: 18-ga 2" brads into rail every 8"–12" + 15-ga 2-1/2" at studs. Battens: 18-ga 2" brads + 23-ga pins (1-3/8" max), angled.</td></tr>'
         '</tbody></table>'
@@ -1737,9 +1737,9 @@ def build_sheets() -> str:
         '<div class="col">'
         '<h2>Site Order of Work (8 Steps)</h2>'
         '<ol>'
-        '<li>Open framing: electrician finishes rough-in per kitchen electrical plan (including required low outlets); add crown blocking, plus West blocking/cleats once ledge height is confirmed; record tape checks; clear close-in hold (South recess top gap sealed with side vents open, South shelf blocking, Subpanel side entry, SE cabinet tape check).</li>'
+        '<li>Open framing: electrician finishes rough-in per kitchen electrical plan (including required low outlets); add crown blocking (West ledge blocking/cleats ON HOLD, pending owner); record tape checks; clear close-in hold (South recess top gap sealed with side vents open, South shelf blocking, Subpanel side entry, SE cabinet tape check).</li>'
         '<li>Hang, tape, and prime new 1/2" ceiling and wall drywall (wainscot bays Level 5), plus West 1/2" cement backer above counter and from the floor up behind the 30" range (+ a few in. each side; drywall behind 18" bases); re-tape ceiling AFF.</li>'
-        '<li>Set base cabinets, counters, and West stone riser + rodded cap ledge (once confirmed, 100% high-temperature silicone); tile range wall below crown.</li>'
+        '<li>Set base cabinets and counters (West stone ledge ON HOLD, pending owner); tile range wall below crown.</li>'
         '<li>Pre-prime pine backs, ends and ripped base edge; shellac-seal cut MDF crown.</li>'
         '<li>Verify hood height &amp; shroud (KW-06); snap crown baseline from scrap at spring angle; hang crown (coped inside corners, 1/2"-clear hood returns); finish top tile course.</li>'
         '<li>After finished floor is down, fit new base: North (to 18" base), Step, Nook, pier.</li>'
@@ -1775,7 +1775,7 @@ def build_sheets() -> str:
         '<div class="col">'
         '<h2>Pre-Cut Field Tape Checklist (Fill ____ First)</h2>'
         '<table><thead><tr><th>#</th><th>Field Check</th><th class="num">Plan</th><th class="num">Taped</th></tr></thead><tbody>'
-        '<tr><td><strong>1</strong></td><td>Ceiling crown blocking installed (plus West ledge blocking &amp; cleats once proposed height is confirmed)</td><td class="num">Yes</td><td class="num">____</td></tr>'
+        '<tr><td><strong>1</strong></td><td>Ceiling crown blocking installed (West ledge blocking &amp; cleats ON HOLD, pending owner)</td><td class="num">Yes</td><td class="num">____</td></tr>'
         '<tr><td><strong>2</strong></td><td>Finished ceiling AFF after new 1/2" drywall</td><td class="num">121-1/2"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>3</strong></td><td>Confirmed finished floor buildup thickness</td><td class="num">~3/4"</td><td class="num">____ "</td></tr>'
         '<tr><td><strong>4</strong></td><td>Installed 18" base countertop top off bare subfloor</td><td class="num">~36-3/4"</td><td class="num">____ "</td></tr>'

@@ -2,7 +2,7 @@
 
 Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
-## Status (17 Dec 2026 — `2026-12-17T08:57:00Z`)
+## Status (17 Dec 2026 — `2026-12-17T09:26:00Z`)
 
 - **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Guided Plan and no Spanish (`_ES`) in this pass.
 - Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and updated 17 Dec from `49e08f7` by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) per root's 17 Dec page-read handoff (`03 Audits/2026-12-17_Root_Kitchen-Wainscot-and-Crown_Draft-Fixes_Handoff-to-Antigravity.md`) and Tisa's 17 Dec range-wall decisions (`[RUL-20261217-03..08]`, `[RUL-20261217-12..14]`).
@@ -32,8 +32,8 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 - **West range wall backer, low island trim & rear clearance: SETTLED (Tisa, 17 Dec 2026, `[RUL-20261217-12..14]`).**
   - Behind the `30"` Viking `VGCC5304BSS` range (plus about `3"` each side), `1/2"` cement backer board runs from the floor (`0"`) up; `1/2"` drywall stays behind the `18"` base cabinets (`KW-00`, `KW-06` elevation and section, `KW-10` Step 2).
   - The low `1"` island trim with no backguard stands (`LOCKED`), and rear clearance is closed (zero flammability/backguard doubt printed on the sheets).
-- **West range wall stone ledge & box `W1`: PROPOSED / OPEN (`[RUL-20261217-03..08, -14]`).**
-  - `KW-06` draws the single proposal of record (`W1` at `39-1/2"` AFF, `3/4"` stone riser `36"` to `43-3/4"`, `1-1/4"` × `3-1/2"` rodded cap `43-3/4"` to `45"` with `2-3/4"` usable lip, `2×6` blocking `~2"` above outlet, three `1/4"` steel L-cleats at `43-3/4"`, `100%` high-temperature silicone), stamped `PROPOSED` and `OPEN`, and points to the **west range wall plan (draft pull request 73)** for full options (ledge height, depth, continuous vs. two side pieces, and `W1` height).
+- **West range wall stone ledge: ON HOLD, PENDING OWNER (Tisa, 17 Dec 2026: *"put the ledge plan on hold until i get more info"*).**
+  - `KW-06` (and cross-references on `KW-00`, `KW-02`, `KW-08`, `KW-09`, `KW-10`, `KW-11`) stamps the West range wall stone ledge, `2×6` ledge blocking, and steel cleats **`ON HOLD, pending owner`**, prints **zero ledge height** anywhere on the sheets, and points to the **west range wall plan (draft pull request 73)**.
 - **Still open, all Tisa's (printed as `OPEN` / `PROPOSED` on the sheets):**
   - West range ledge height, depth, continuous vs. two side pieces, `W1` height (`39-1/2"` proposed), exact heatproof stone slab, and left-edge finish (`Cloé Jolly` trim vs. painted wood).
   - Unassigned `1/4"` across the `66-1/4"` West range wall (`18" + 30" + 18" = 66"` in `kitchen/SPEC.md`), and whether `Cloé Crème` tile stops at `117-1/2"` AFF inside the `9-5/8"` hood-crown gap or continues `4"` higher to `121-1/2"` AFF.
@@ -43,9 +43,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `67f2945fd8dedf1abe2810c30a246c1b720004a4b675b6cab5c13c989f5ababc` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages, `792 × 612 pt`) | `d133291c1b83fec8aafe282f010f3138ddb7f162961abd27376260c985f2adb0` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `3d8526426ceaa21a3aaf963c104e0d7403cba84f9ea3011809178a7fade317e8` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `a605eb88cdc4859c834dd3f9ef5d3727dd999a2d45866ea340f407b818c93f7a` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages, `792 × 612 pt`) | `e8d0a13cb29755641af5e2ab537b61a41ac5ff90bd46aa9debf29b2482d3fddf` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `61f1cbfcdfbc69dedd877bc4046fe734f0dd9f246640d600db66af0de1f6c98a` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -355,4 +355,5 @@ Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-w
   - Generator sheet audit: `12` sheets, min HTML `12px`, min SVG `11px`, `356` SVG labels, `external=none`, `banned=none`, `DOM findings=0`: **PASS**.
   - `tools/check_print_sheets.py`: `0` findings: **PASS**.
   - Split slash-joined multi-measurement table cells onto one measurement per line across `KW-02`, `KW-04`..`KW-07`, `KW-11`; cleared label/line touches on `KW-01`, `KW-02`, `KW-04` (`North bay 2` vs. `31-3/4"` rail and `N-LOW` box), `KW-05`, `KW-06`, `KW-08` (`KD-1`..`KD-4`), `KW-10`, and `KW-11`. All `12/12` rasterized pages verified visually clean.
-- **Next action (`2026-12-17T08:57:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for root check and Tisa's review. Do not merge until Tisa gives her publish go.
+- **Next action (`2026-12-17T09:26:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for root check and Tisa's review. Do not merge until Tisa gives her publish go.
+- **09:26Z Hold Update (`put the ledge plan on hold until i get more info`):** Stamped the West range wall stone ledge (`KW-06`, plus cross-references on `KW-00`, `KW-02`, `KW-08`, `KW-09`, `KW-10`, `KW-11`) **`ON HOLD, pending owner`** and removed every printed ledge height (`0` occurrences of `43-3/4"`, `45"` ledge, `36"–45"`, `40-1/4"–45-3/4"`, or `9"` stone ledge across all 12 sheets), re-verified via `check_print_sheets.py` (`0` findings), embedded DOM audit (`0` findings), and print-size (`1650 px`) PNG inspection.
