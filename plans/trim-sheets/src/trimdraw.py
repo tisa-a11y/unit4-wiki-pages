@@ -14,7 +14,7 @@ rely on colour alone:
 from fractions import Fraction
 import html
 
-FONT = "'DejaVu Sans','IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif"
+FONT = "'DejaVu Sans','IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif"
 
 PRINT = None
 _FLOOR = [0.0]
@@ -145,6 +145,22 @@ class Svg:
     def text(self, x, y, s, size=12, fill=C['fg'], anchor='start', weight=None, rot=None, italic=False,
              halo=False):
         size = _fs(size)
+        txt = str(s)
+        if halo and txt.strip():
+            bw = len(txt) * size * 0.56 + 4.0
+            bh = size * 1.06
+            if anchor == 'middle':
+                bx = x - bw / 2.0
+            elif anchor == 'end':
+                bx = x - bw - 1.0
+            else:
+                bx = x - 2.0
+            by = y - size * 0.82
+            xf = f' transform="rotate({rot} {x:.2f} {y:.2f})"' if rot is not None else ''
+            self.o.append(
+                f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bw:.2f}" height="{bh:.2f}" '
+                f'rx="2.2" fill="{C["paper"]}" opacity="0.88"{xf}/>'
+            )
         a = f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}"'
         if anchor != 'start':
             a += f' text-anchor="{anchor}"'
@@ -154,8 +170,6 @@ class Svg:
             a += ' font-style="italic"'
         if rot is not None:
             a += f' transform="rotate({rot} {x:.2f} {y:.2f})"'
-        if halo:
-            a += f' stroke="{C["paper"]}" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round"'
         self.o.append(a + f'>{esc(s)}</text>')
 
     def lines(self, x, y, rows, size=11, lead=None, **kw):
@@ -181,10 +195,15 @@ class Svg:
         return w
 
     def note(self, x, y, kind, word, rows, size=10.5, lead=14):
-        """Evidence tag followed by one or more text lines. Returns the y for the next note."""
-        tw = self.tag(x, y, word, kind=kind, size=10)
+        """Status tag (or plain bullet when word is empty) followed by one or more text lines."""
+        if word:
+            tw = self.tag(x, y, word, kind=kind, size=10)
+            tx = x + tw + 7
+        else:
+            self.circle(x + 4.5, y - 3.5, 2.2, fill=C['primary'])
+            tx = x + 13
         for i, row in enumerate(rows):
-            self.text(x + tw + 7, y + i * lead, row, size=size)
+            self.text(tx, y + i * lead, row, size=size)
         return y + max(1, len(rows)) * lead + 6
 
     def defs(self):
@@ -303,7 +322,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             f"Standing in the room facing {wall['facing']}; left is {wall['left_dir']}, right is {wall['right_dir']}.")
     X = lambda x: ML + (cl_w + x) * s
     Y = lambda h: MT + (ceil - h) * s
-    f = datums.get('frame_face_nominal', 1.25)
+    f = datums.get('frame_face_nominal', 1.75)
     base_top = wall.get('base_top', datums['base_top'])
     high_u = wall.get('high_under', datums['high_under'])
     high_face = datums.get('high_face_symbol', 2.0)
@@ -642,18 +661,21 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         elif fm.get('label', True):
             cx, cy = x + w / 2 + ldx, y + h / 2 + fm.get('label_dy', 0) * s
             wd, ht = fm['x1'] - fm['x0'], fm['y1'] - fm['y0']
-            size_txt = fm.get('size_label') or f'{inch(wd)} × {inch(ht)}'
-            if w_in >= max(56, est_w(size_txt, 11.5) * 0.96 + 6) and h >= 40:
-                deferred.append((cx, cy - 2, fm['id'], 12.5, C['fg'], 700, None))
-                deferred.append((cx, cy + 13, size_txt, 11.5, stroke, None, None))
-            elif wall.get('stack_narrow_labels') and not fm.get('size_label') and w_in >= max(56, est_w(inch(wd), 11.5) * 0.96 + 6) and h >= 58:
-                deferred.append((cx, cy - 11, fm['id'], 12.5, C['fg'], 700, None))
-                deferred.append((cx, cy + 4, inch(wd), 11.5, stroke, None, None))
-                deferred.append((cx, cy + 18, f'× {inch(ht)}', 11.5, stroke, None, None))
-            elif h >= 86:
-                deferred.append((cx + 4.5, cy, f"{fm['id']}  {size_txt}", 11.5, C['fg'], 700, -90))
-            elif w >= est_w(fm['id'], 11) + 6:
-                deferred.append((cx, cy + 4, fm['id'], 11, C['fg'], 700, None))
+            h_in = h - 2 * f * s
+            w_txt, h_txt = f'Width {inch(wd)}', f'Height {inch(ht)}'
+            max_need = max(est_w(fm['id'], 12), est_w(w_txt, 10.8), est_w(h_txt, 10.8)) * 0.98 + 8
+            if not fm.get('size_label') and w_in >= max(56, max_need) and h_in >= 44:
+                deferred.append((cx, cy - 9, fm['id'], 12, C['fg'], 700, None))
+                deferred.append((cx, cy + 4, w_txt, 10.8, stroke, None, None))
+                deferred.append((cx, cy + 17, h_txt, 10.8, stroke, None, None))
+            elif not fm.get('size_label') and h_in >= max(125, est_w(f"{fm['id']} · {w_txt}", 11) + 12) and w_in >= 32:
+                deferred.append((cx - 3.5, cy, f"{fm['id']} · {w_txt}", 11, C['fg'], 700, -90))
+                deferred.append((cx + 10.5, cy, h_txt, 10.8, stroke, None, -90))
+            elif fm.get('size_label') and w_in >= max(56, est_w(fm['size_label'], 11) * 0.96 + 6) and h_in >= 36:
+                deferred.append((cx, cy - 2, fm['id'], 12, C['fg'], 700, None))
+                deferred.append((cx, cy + 12, fm['size_label'], 10.8, stroke, None, None))
+            elif w_in >= est_w(fm['id'], 11) + 6:
+                deferred.append((cx, cy + 4, fm['id'], 11.5, C['fg'], 700, None))
 
     if hold:
         for i, ln in enumerate(hold.get('lines', [])):
@@ -781,11 +803,11 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 g.circle(X(d['x'] + 0.85), Y(d['aff']), 1.15, fill=C['fg'])
             else:
                 g.circle(X(d['x']), Y(d['aff']), 1.3, fill=C['fg'])
-        lab = d.get('id', '') + ('?' if st == 'unknown' else '')
+        lab = d.get('label') or (d.get('id', '') + ('?' if st == 'unknown' else ''))
         lab_col = C['muted'] if st == 'unknown' else C['fg']
         if d.get('label_in_gap'):
             g.line(X(d['x']), Y(d['aff'] + ph / 2), X(d['x']), Y(10.1), stroke=lab_col, sw=0.85)
-            txt_gap = f"{lab} · {d['note']}" if d.get('note') else (d.get('label') or lab)
+            txt_gap = f"{lab} · {d['note']}" if d.get('note') else lab
             col_gap = C['open'] if d.get('note_kind') == 'open' else lab_col
             deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(11.5) + 3.6, txt_gap, 10.67, col_gap, 700,
                              d.get('label_anchor')))
@@ -796,7 +818,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 deferred.append((X(d['x'] - pw / 2) - 4, Y(d['aff']) + 3.5, d['note'], 9.5, col, None, 'end'))
             else:
                 deferred.append((X(d['x'] + pw / 2) + 4, Y(d['aff']) + 3.5, d['note'], 9.5, col, None, 'start'))
-        if not d.get('id'):
+        if not (d.get('id') or d.get('label')):
             continue
         if d.get('label_side') == 'left':
             deferred.append((X(d['x'] - pw / 2) - 5, Y(d['aff']) + 4, lab, 11.5, lab_col, 700, 'end'))
@@ -992,7 +1014,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             seg = (b - a) * s
             narrow = est_w(lbl, 10.5) > seg - 8
             hdim(g, X(a), X(b), y1, lbl, size=10.5 if narrow else 11.5, raise_by=12 if narrow else 0)
-        g.text(xr + 34, y1 + 27, 'stations from 0 (in.)', size=10, fill=C['muted'])
+        g.text(xr + 34, y1 + 27, 'from 0" start (in.)', size=10, fill=C['muted'])
         row_last_x = [-999.0, -999.0, -999.0]
         row_ys = (20, 31, 42)
         for e in edges:
@@ -1019,7 +1041,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     else:
         hdim(g, X(fx0), X(fx1), y3, len_lbl, size=11.5, weight=700, dash=None if measured else '8 4')
     g.poly([(X(0), y3 + 9), (X(0) + 9, y3 + 15), (X(0), y3 + 21)], fill=C['fg'])
-    g.text(X(0) + 13, y3 + 20, (wall.get('station0_print') if P else None) or wall.get('station0', 'Station 0'), size=11, weight=700)
+    g.text(X(0) + 13, y3 + 20, (wall.get('station0_print') if P else None) or wall.get('station0', '0" start'), size=11, weight=700)
     el, er = wall.get('end_left') or {}, wall.get('end_right') or {}
     if P:
         el, er = {}, {}
@@ -1144,7 +1166,7 @@ def ladder(columns, fid, title, top=108, scale=4.1, guides=None, col_w=138, gap=
                        stroke=st[0], sw=st[3], dash=st[2])
             elif k == 'frame':
                 fx, fw = x + 14, col_w - 28
-                g.path(band_path(fx, y, fw, hh, 1.25 * scale), fill=st[1], rule='evenodd')
+                g.path(band_path(fx, y, fw, hh, 1.75 * scale), fill=st[1], rule='evenodd')
                 g.rect(fx, y, fw, hh, stroke=st[0], sw=st[3], dash=st[2])
             if b.get('label'):
                 g.text(x + col_w / 2, y + hh / 2 + 4, b['label'], size=b.get('size', 10.5), anchor='middle',

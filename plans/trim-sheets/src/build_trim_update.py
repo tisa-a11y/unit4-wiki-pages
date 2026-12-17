@@ -15,7 +15,7 @@ import details as D  # noqa: E402
 ROOT = HERE.parent
 DATA = HERE / 'data'
 OUT = ROOT / 'trim-update'
-ISSUE = '14 Dec 2026'
+ISSUE = '17 Dec 2026'
 STATUS = 'Builder Plan · Verify untaped wall spans on site'
 M2IN = 39.37007874
 
@@ -41,26 +41,44 @@ MO = UNIT['model_openings']
 FACE = {k: v['model_run_in'] for k, v in UNIT['faces'].items()}
 
 
-def frame_rows(w, klass=None, cl=False):
+def frame_rows(w, wall_name=None, status_note=None):
+    """Schedule rows with strictly one measurement per table cell."""
     out = []
+    wname = wall_name or w.get('plain_name') or w.get('id', '')
     for fm in w['frames']:
         wd, ht = fm['x1'] - fm['x0'], fm['y1'] - fm['y0']
-        open_tag = (' ' + ev('prop', 'OPEN')) if (w.get('id') == 'A' and fm.get('status') == 'proposed') else ''
-        cells = [f"<td>{w['id']}</td>", f"<td><strong>{fm['id']}</strong>{open_tag}</td>",
-                 f"<td class='num'>{inch(fm['x0'])} to {inch(fm['x1'])}</td>"]
-        if cl:
-            sg = lambda v: ('−' if v < 0 else '+') + fr(abs(v))
-            cells.append(f"<td class='num'>{sg(fm['x0'] - w['cl'])} to {sg(fm['x1'] - w['cl'])}</td>")
-        cells += [f"<td class='num'>{inch(fm['y0'])} to {inch(fm['y1'])}</td>",
-                  f"<td class='num'>{inch(wd)} × {inch(ht)}</td>"]
-        if klass:
-            cells.append(f'<td>{klass}</td>')
+        st = fm.get('status', '')
+        badge = ''
+        if st == 'proposed':
+            badge = ' ' + ev('prop', 'OPEN' if w.get('id') == 'A' else 'HOLD')
+        elif st == 'hold':
+            badge = ' ' + ev('hold', 'HOLD')
+        cells = [
+            f"<td>{wname}</td>",
+            f"<td><strong>{fm['id']}</strong>{badge}</td>",
+            f"<td class='num'>{inch(fm['x0'])}</td>",
+            f"<td class='num'>{inch(fm['x1'])}</td>",
+            f"<td class='num'>{inch(fm['y0'])}</td>",
+            f"<td class='num'>{inch(fm['y1'])}</td>",
+            f"<td class='num'>{inch(wd)}</td>",
+            f"<td class='num'>{inch(ht)}</td>",
+        ]
+        if status_note is not None:
+            cells.append(f'<td>{status_note}</td>')
         out.append('<tr>' + ''.join(cells) + '</tr>')
     return ''.join(out)
 
 
 def evfmt(text):
-    return re.sub(r'\{\{(\w+)(?:\|([^}]+))?\}\}', lambda m: ev(m.group(1), m.group(2)) if m.group(2) else ev(m.group(1)), text)
+    def _sub(m):
+        kind, word = m.group(1), m.group(2)
+        if kind in ('rec', 'inf') and word in (None, '', 'Spec', 'Calc'):
+            return ''
+        if word in ('Field', 'Photo', 'Scan'):
+            word = 'VERIFY'
+            kind = 'unk'
+        return ev(kind, word) if word else ev(kind)
+    return re.sub(r'\{\{(\w+)(?:\|([^}]+))?\}\}\s*', lambda m: (_sub(m) + ' ') if _sub(m) else '', text)
 
 
 def net_in(w):
@@ -75,23 +93,23 @@ def bedroom_page():
     key = plan(
         UNIT, 'bed-key', (2.35, -2.8, 7.75, 1.8), 96,
         {
-            'BED-A': dict(color=C['primary'], label='Wall A · frames + rail', label_at=(4.97, -1.93)),
-            'BED-C': dict(color=C['primary'], label='Wall C · frames + rail', label_at=(4.95, 1.07)),
+            'BED-A': dict(color=C['primary'], label='North headboard wall · frames + rail', label_at=(5.02, -1.93)),
+            'BED-C': dict(color=C['primary'], label='South wall · frames + rail', label_at=(4.95, 1.07)),
         },
         'Bedroom key plan', room_fill={'bedroom': '#e8f1f5', 'niche': '#f4eede'},
         labels=[
             dict(at=(5.2, -0.62), text='Bedroom', size=14, weight=700),
-            dict(at=(5.2, -0.38), text='155-3/4" × 142-3/16" (scan)', size=10.5, fill=C['muted']),
-            dict(at=(7.05, -0.4), text='Wall B · bay', size=11.5, weight=700, fill=C['muted'], rot=90),
-            dict(at=(6.86, -0.4), text='paint only', size=10.5, fill=C['muted'], rot=90),
-            dict(at=(3.62, 0.56), text='Wall D', size=11.5, weight=700, fill=C['muted'], anchor='start'),
-            dict(at=(3.62, 0.76), text='door · plain wall', size=10.5, fill=C['muted'], anchor='start'),
-            dict(at=(3.075, -1.3), text='Closet niche', size=10.5, weight=700, fill=C['fg'], rot=-90),
-            dict(at=(3.26, -1.3), text='plain · 1 basic rod', size=10, fill=C['muted'], rot=-90),
-            dict(at=(2.95, 0.55), text='Hall', size=11, fill=C['muted'], italic=True),
-            dict(at=(5.0, 1.66), text='Living Room (beyond Wall C)', size=11, fill=C['muted'], italic=True),
+            dict(at=(5.2, -0.36), text='2 framed walls · middle chair rail', size=10.67, fill=C['muted']),
+            dict(at=(7.05, -0.4), text='East bay wall', size=11.5, weight=700, fill=C['muted'], rot=90),
+            dict(at=(6.86, -0.4), text='paint only', size=10.67, fill=C['muted'], rot=90),
+            dict(at=(3.62, 0.56), text='West entry wall', size=11.5, weight=700, fill=C['muted'], anchor='start'),
+            dict(at=(3.62, 0.76), text='door · plain wall', size=10.67, fill=C['muted'], anchor='start'),
+            dict(at=(3.075, -1.3), text='Closet niche', size=10.67, weight=700, fill=C['fg'], rot=-90),
+            dict(at=(3.26, -1.3), text='plain · 1 basic rod', size=10.67, fill=C['muted'], rot=-90),
+            dict(at=(2.95, 0.55), text='Hallway', size=11, fill=C['muted'], italic=True),
+            dict(at=(5.0, 1.66), text='Living Room (beyond south wall)', size=11, fill=C['muted'], italic=True),
         ],
-        notes=['Circle marks Station 0 where that wall’s widths start.', 'Blue line marks walls taking new frames and middle chair rail.'],
+        notes=['Circle marks 0" tape start on each wall.', 'Blue line marks north and south walls taking picture frames and middle chair rail.'],
     )
     elevA = elevation(A, dat, 'bed-a')
     elevC = elevation(Cw, dat, 'bed-c')
@@ -105,23 +123,23 @@ def bedroom_page():
         marks_aff=[0, 9.5, 13.5, 31, 35, 37, 41, 100, 104],
         from_base=[(13.5, '+4"'), (31, '+21-1/2"'), (35, '+25-1/2" rail bottom'), (36, '+26-1/2" rail centre'),
                    (37, '+27-1/2" rail top'), (41, '+31-1/2"'), (100, '+90-1/2"'), (104, '+94-1/2" confirmed')],
-        notes=['Wall A centre upper H-B: 55" to 100" AFF (45" tall).'])
+        notes=['Over-bed upper frame on north wall starts at 55" AFF (height 45").'], face_in=1.75)
     rail = D.rail_ends('bed-railends')
     scarf = D.scarf_zones('bed-scarf', [
-        dict(id='A', length=122.125, frame_x=[(4.5625, 23.5625), (27.5625, 94.5625), (98.5625, 117.5625)],
+        dict(name='North wall', length=122.125, frame_x=[(4.5625, 23.5625), (27.5625, 94.5625), (98.5625, 117.5625)],
              prop_zones=[(27.5625, 94.5625, 'behind headboard')]),
-        dict(id='C', length=120.625, frame_x=[(4.0, 34.8125), (38.8125, 81.8125), (85.8125, 116.625)],
+        dict(name='South wall', length=120.625, frame_x=[(4.0, 34.8125), (38.8125, 81.8125), (85.8125, 116.625)],
              prop_zones=[(34.8125, 38.8125, '4" gap'), (81.8125, 85.8125, '4" gap')]),
     ])
-    corner = D.frame_corner('bed-corner')
-    outlet = D.outlet_band('bed-outlet', circuit_num='11')
+    corner = D.frame_corner('bed-corner', face_in=1.75)
+    outlet = D.outlet_band('bed-outlet', circuit_num='9')
     proj = D.projection_order('bed-proj', with_rail=True)
     leg = legend('bed-legend', outlets=('plate', 'exist', 'patch'))
 
     body = (
         f'<section id="key-plan">{fig(key, "Bedroom key plan", "fig-bed-key")}{fig(leg, "Legend", "fig-bed-legend")}</section>'
-        f'<section id="wall-a">{fig(elevA, "Wall A", "fig-bed-a")}</section>'
-        f'<section id="wall-c">{fig(elevC, "Wall C", "fig-bed-c")}</section>'
+        f'<section id="wall-a">{fig(elevA, "North headboard wall", "fig-bed-a")}</section>'
+        f'<section id="wall-c">{fig(elevC, "South wall", "fig-bed-c")}</section>'
         f'<section id="details">{fig(stack, "Stack", "fig-bed-stack")}{fig(proj, "Projection", "fig-bed-proj")}'
         f'{fig(rail, "Rail ends", "fig-bed-railends")}{fig(scarf, "Scarf zones", "fig-bed-scarf")}'
         f'{fig(corner, "Frame corner", "fig-bed-corner")}</section>'
@@ -159,49 +177,49 @@ def living_dining_page():
     lr_key = plan(
         UNIT, 'lr-key', (1.25, 0.72, 7.75, 5.72), 92,
         {
-            'LN': dict(color=C['primary'], label='LN (untaped)', label_at=(4.85, 1.76), dash='9 4'),
-            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3), dash='9 4',
+            'LN': dict(color=C['primary'], label='North wall (verify width)', label_at=(4.85, 1.76), dash='9 4'),
+            'LW': dict(color=C['primary'], label='West pocket wall', label_at=(2.70, 3.60), dash='9 4',
                        segments=[(0, lw['south_pier_in'] / lw_tot), ((lw['south_pier_in'] + lw['opening_in']) / lw_tot, 1)]),
-            'LS': dict(color=C['primary'], label='LS (170" taped)', label_at=(2.75, 4.84)),
+            'LS': dict(color=C['primary'], label='South fireplace wall (taped)', label_at=(3.15, 4.82)),
         },
         'Living Room key plan', room_fill={'living': '#e8f1f5'},
         labels=[
-            dict(at=(4.5, 3.1), text='Living Room', size=14, weight=700),
-            dict(at=(4.5, 3.36), text=f'3 framed walls · {n_liv} frames · no rail', size=10.5, fill=C['muted']),
+            dict(at=(4.95, 2.68), text='Living Room', size=14, weight=700),
+            dict(at=(4.95, 2.94), text=f'3 framed walls · {n_liv} frames · no chair rail', size=10.67, fill=C['muted']),
             dict(at=(6.98, 3.28), text='East bay', size=11, weight=700, fill=C['muted'], rot=90),
-            dict(at=(6.8, 3.28), text='paint only', size=10.5, fill=C['muted'], rot=90),
-            dict(at=(fp_xm, 5.5), text='fireplace mantel · 65" taped, centred at 85"', size=10.5, fill=C['fg'], italic=True),
-            dict(at=(1.62, 2.9), text='Dining Room (beyond LW)', size=10.5, fill=C['muted'], italic=True, rot=-90),
-            dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
+            dict(at=(6.8, 3.28), text='paint only', size=10.67, fill=C['muted'], rot=90),
+            dict(at=(fp_xm, 5.5), text='fireplace mantel · shelf width 65"', size=10.67, fill=C['fg'], italic=True),
+            dict(at=(1.62, 2.9), text='Dining Room (beyond west wall)', size=10.67, fill=C['muted'], italic=True, rot=-90),
+            dict(at=(5.0, 1.2), text='Bedroom (beyond north wall)', size=11, fill=C['muted'], italic=True),
         ],
         extras=[lr_extras],
-        notes=['Circle marks Station 0. Solid blue marks taped wall LS (170" W, 103-1/2" rail underside).',
-               'Dashed blue marks untaped walls LN and LW; East bay window wall stays paint only.'],
+        notes=['Circle marks 0" tape start. Solid blue marks taped south fireplace wall.',
+               'Dashed blue marks untaped north and west walls; east bay-window wall stays paint only.'],
     )
     fig(lr_key, 'Living Room key plan', 'fig-lr-key')
 
     dr_key = plan(
         UNIT, 'dr-key', (-2.55, 0.72, 3.25, 5.72), 92,
         {
-            'DN': dict(color=C['primary'], label='DN (untaped)', label_at=(0.52, 1.42), dash='9 4'),
-            'DE': dict(color=C['primary'], label='DE', label_at=(1.52, 3.3), dash='9 4',
+            'DN': dict(color=C['primary'], label='North wall (verify width)', label_at=(0.52, 1.42), dash='9 4'),
+            'DE': dict(color=C['primary'], label='East pocket wall', label_at=(1.18, 3.60), dash='9 4',
                        segments=[(0, de['north_pier_in'] / de_tot), ((de['north_pier_in'] + de['opening_in']) / de_tot, 1)]),
-            'DS': dict(color=C['primary'], label='DS (145-11/16" taped)', label_at=(-0.05, 4.84)),
-            'DW': dict(color=C['primary'], label='DW (doorway hold)', label_at=(-1.62, 1.92), dash='9 4'),
+            'DS': dict(color=C['primary'], label='South buffet wall (taped)', label_at=(-0.05, 4.84)),
+            'DW': dict(color=C['primary'], label='West Subpanel wall (hold)', label_at=(-0.66, 1.92), dash='9 4'),
         },
         'Dining Room key plan', room_fill={'dining': '#e8f1f5'},
         labels=[
-            dict(at=(-0.05, 2.86), text='Dining Room', size=14, weight=700),
-            dict(at=(-0.05, 3.12), text=f'4 framed walls · {n_din} frames · no rail', size=10.5, fill=C['muted']),
-            dict(at=(-0.05, 4.56), text='DS: taped 3-bay buffet (76-1/4" × 54-1/2")', size=10.5, fill=C['primary'], italic=True),
-            dict(at=(-1.82, sub_y + 0.04), text='Subpanel', size=10.5, weight=700, fill=C['crimson'], anchor='start'),
-            dict(at=(2.48, 3.1), text='Living Room (beyond DE)', size=10.5, fill=C['muted'], italic=True, rot=90),
-            dict(at=(0.8, 0.9), text='Hall', size=11, fill=C['muted'], italic=True),
+            dict(at=(0.12, 2.38), text='Dining Room', size=14, weight=700),
+            dict(at=(0.12, 2.64), text=f'4 framed walls · {n_din} frames · no chair rail', size=10.67, fill=C['muted']),
+            dict(at=(-0.05, 4.56), text='built-in 3-bay buffet · mantel width 76-1/4"', size=10.67, fill=C['primary'], italic=True),
+            dict(at=(-1.82, sub_y + 0.04), text='Dining Subpanel', size=10.67, weight=700, fill=C['crimson'], anchor='start'),
+            dict(at=(2.48, 3.1), text='Living Room (beyond east wall)', size=10.67, fill=C['muted'], italic=True, rot=90),
+            dict(at=(0.8, 0.9), text='Hallway', size=11, fill=C['muted'], italic=True),
             dict(at=(-2.3, 2.3), text='Kitchen', size=11, fill=C['muted'], italic=True, rot=-90),
         ],
         extras=[dr_extras],
-        notes=['Circle marks Station 0. Solid blue marks taped wall DS (145-11/16" W, 104" rail underside).',
-               'Dashed blue marks walls DN, DE and DW (tape widths on site; 0 outlets on Subpanel wall DW).'],
+        notes=['Circle marks 0" tape start. Solid blue marks taped south buffet wall.',
+               'Dashed blue marks untaped north, east and west walls (0 outlets on west Subpanel wall).'],
     )
     fig(dr_key, 'Dining Room key plan', 'fig-dr-key')
 
@@ -213,7 +231,7 @@ def living_dining_page():
                dict(y0=104, y1=106, kind='ret', label='')],
         marks_aff=[0, 9.5, 13.5, 37, 41, 100, 104],
         from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (100, '+90-1/2"'), (104, '+94-1/2" confirmed')],
-        notes=['37" to 41" AFF: open 4" reveal, no chair rail.'])
+        notes=['Open gap between lower and upper tiers: 4" (no middle chair rail).'], face_in=1.75)
     fig(stack, 'Dining height stack', 'fig-ld-stack')
 
     lr_stack = D.stack_strip(
@@ -223,18 +241,18 @@ def living_dining_page():
                dict(y0=41, y1=99.5, kind='frame', status='recorded', label='upper frame 58-1/2"'),
                dict(y0=103.5, y1=105.5, kind='ret', label='')],
         marks_aff=[0, 9.5, 13.5, 37, 41, 99.5, 103.5],
-        from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (99.5, '+90"'), (103.5, '+94" Living datum')],
-        notes=['Living datum: 103-1/2" rail (94" clear; 58-1/2" uppers).'])
+        from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (99.5, '+90"'), (103.5, '+94" taped rail')],
+        notes=['Taped fireplace-wall rail: 103-1/2" AFF (verify rail height on north and west walls).'], face_in=1.75)
     fig(lr_stack, 'Living height stack', 'fig-lr-stack')
 
     for k in ('LN', 'LW', 'LS', 'DN', 'DS', 'DE', 'DW'):
-        fig(elevation(W[k], dat, f'ld-{k.lower()}'), f'Wall {k}', f'fig-ld-{k.lower()}')
-    fig(D.frame_corner('ld-corner'), 'Frame corner', 'fig-ld-corner')
+        fig(elevation(W[k], dat, f'ld-{k.lower()}'), W[k]['title'], f'fig-ld-{k.lower()}')
+    fig(D.frame_corner('ld-corner', face_in=1.75), 'Frame corner', 'fig-ld-corner')
     fig(D.overmantel('ld-overmantel'), 'Overmantel', 'fig-ld-overmantel')
-    fig(D.subpanel_bay('ld-subpanel'), 'Subpanel bay', 'fig-ld-subpanel')
+    fig(D.subpanel_bay('ld-subpanel'), 'Dining Subpanel bay', 'fig-ld-subpanel')
     fig(D.pocket_pier('ld-pier'), 'Pocket pier', 'fig-ld-pier')
-    fig(D.device_rule('ld-device', circuit_num='11'), 'Living outlet rule', 'fig-ld-device')
-    fig(D.device_rule('dr-device', circuit_num='12'), 'Dining outlet rule', 'fig-dr-device')
+    fig(D.device_rule('ld-device', circuit_num='9'), 'Living outlet rule', 'fig-ld-device')
+    fig(D.device_rule('dr-device', circuit_num='10'), 'Dining outlet rule', 'fig-dr-device')
     fig(D.projection_order('ld-proj', with_rail=False), 'Projection check', 'fig-ld-proj')
     fig(legend('ld-legend', schematic=True, outlets=('plate', 'exist', 'patch')), 'Legend', 'fig-ld-legend')
 
@@ -249,15 +267,15 @@ def hall_columns():
     base = dict(y0=0, y1=9.5, kind='ret', label='base 9-1/2"')
     high_ld = dict(y0=104, y1=106, kind='ret', label='')
     return [
-        dict(title='Dining (Living 103-1/2")', sub='no chair rail', status=('lock', 'LOCKED'),
+        dict(title='Dining & Living', sub='no middle chair rail', status=('lock', 'LOCKED'),
              bands=[base, dict(y0=13.5, y1=37, kind='frame', label='lower 23-1/2"'),
-                    dict(y0=41, y1=100, kind='frame', label='upper 59" (LR 58-1/2")'), high_ld],
+                    dict(y0=41, y1=100, kind='frame', label='upper 59"'), high_ld],
              marks=[9.5, 13.5, 37, 41, 100, 104]),
-        dict(title='Hallway', sub='2-1/2" rail 38-1/2" to 41"', status=('lock', 'DECIDED'),
-             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21" (spans open)'),
+        dict(title='Hallway', sub='gallery rail at 41" top', status=('lock', 'DECIDED'),
+             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21"'),
                     dict(y0=38.5, y1=41, kind='rail', status='locked', label=''), high_ld],
              marks=[9.5, 13.5, 34.5, 38.5, 41, 104]),
-        dict(title='Bedroom', sub='chair rail 35" to 37"', status=('lock', 'LOCKED'),
+        dict(title='Bedroom', sub='middle rail at 36" centre', status=('lock', 'LOCKED'),
              bands=[base, dict(y0=13.5, y1=31, kind='frame', label='lower 17-1/2"'),
                     dict(y0=35, y1=37, kind='rail', label=''),
                     dict(y0=41, y1=100, kind='frame', label='upper 59"'), high_ld],
@@ -289,50 +307,45 @@ def hallway_page():
     key = plan(
         UNIT, 'hall-key', (-2.4, -1.5, 3.8, 1.78), 136,
         {
-            'HALL-E': dict(color=C['primary'], label='Face E', label_at=(-0.64, -0.6), dash='5 3', size=14),
-            'HALL-L': dict(color=C['primary'], label='Face L (middle panel + rail)', label_at=(1.36, 0.18), dash='5 3', size=12,
-                           segments=[(0, 10.9375 / Ltot), (38.9375 / Ltot), 88.4375 / Ltot] if False else [(0, 10.9375 / Ltot), (38.9375 / Ltot, 88.4375 / Ltot), (116.875 / Ltot, 1)]),
-            'HALL-R': dict(color=C['primary'], label='Face R (3 panels + H1)', label_at=(0.58, 0.86), dash='5 3', size=12),
+            'HALL-E': dict(color=C['primary'], label='East entry wall', label_at=(-0.86, -0.6), dash='5 3', size=12.5),
+            'HALL-L': dict(color=C['primary'], label='North doorway wall (middle panel + rail)', label_at=(1.55, 0.18), dash='5 3', size=11.5,
+                           segments=[(0, 10.9375 / Ltot), (38.9375 / Ltot, 88.4375 / Ltot), (116.875 / Ltot, 1)]),
+            'HALL-R': dict(color=C['primary'], label='South gallery wall (3 panels + outlet)', label_at=(0.58, 0.86), dash='5 3', size=11.5),
         },
         'Hallway key plan with door sweeps', room_fill={'hall': '#e8f1f5'},
         labels=[
-            dict(at=(-2.12, -0.52), text='Door 4', size=11, weight=700, rot=-90),
-            dict(at=(-1.15, -1.22), text='lightwell window', size=10.5, fill=C['muted']),
-            dict(at=(0.24, -0.4), text='Bath door A', size=10.5, weight=700),
-            dict(at=(0.24, -0.24), text='hinge west', size=10, fill=C['crimson']),
-            dict(at=(2.21, -0.4), text='Laundry door B', size=10.5, weight=700),
-            dict(at=(2.21, -0.24), text='pivot side open', size=10, fill=C['open']),
-            dict(at=(3.52, 0.55), text='Bedroom door', size=10.5, fill=C['muted'], rot=90),
-            dict(at=(2.62, 1.56), text='Living Room opening', size=10.5, fill=C['muted']),
-            dict(at=(-1.19, 1.24), text='Dining door 33-11/16"', size=10.5, weight=700, fill=C['primary']),
-            dict(at=(-1.19, 1.40), text='+ 11-5/8" west pier to P5 (151-5/8")', size=10, fill=C['fg']),
-            dict(at=(-2.14, 0.62), text='Kitchen opening', size=10.5, fill=C['muted'], rot=-90),
-            dict(at=(-0.3, 0.1), text='P0', size=10.5, weight=700, anchor='start'),
-            dict(at=(-0.3, -1.0), text='P7', size=10.5, weight=700, anchor='start'),
-            dict(at=(3.2, 0.1), text='P1', size=10.5, weight=700, anchor='end'),
-            dict(at=(1.8, 0.96), text='P4', size=10.5, weight=700, anchor='end'),
-            dict(at=(-1.88, 0.88), text='P5', size=10.5, weight=700, anchor='start'),
-            dict(at=(1.38, 0.5), text=f'corridor {inch(cor)} (scan)', size=10.5, anchor='start'),
-            dict(at=(-1.1, -0.2), text='entry', size=11, fill=C['muted'], italic=True),
+            dict(at=(-2.12, -0.52), text='Entry door', size=11, weight=700, rot=-90),
+            dict(at=(-1.32, -1.22), text='lightwell window', size=10.67, fill=C['muted']),
+            dict(at=(0.24, -0.4), text='Bathroom door', size=10.67, weight=700),
+            dict(at=(0.24, -0.24), text='hinge west', size=10.67, fill=C['crimson']),
+            dict(at=(2.21, -0.4), text='Laundry door', size=10.67, weight=700),
+            dict(at=(2.21, -0.24), text='pivot side open', size=10.67, fill=C['open']),
+            dict(at=(3.52, 0.55), text='Bedroom door', size=10.67, fill=C['muted'], rot=90),
+            dict(at=(2.62, 1.56), text='Living Room opening', size=10.67, fill=C['muted']),
+            dict(at=(-1.19, 1.24), text='Dining door: 33-11/16"', size=10.67, weight=700, fill=C['primary']),
+            dict(at=(-1.19, 1.40), text='west pier: 11-5/8" plain', size=10.67, fill=C['fg']),
+            dict(at=(-2.14, 0.62), text='Kitchen opening', size=10.67, fill=C['muted'], rot=-90),
+            dict(at=(1.38, 0.5), text=f'corridor width: {inch(cor)}', size=10.67, anchor='start'),
+            dict(at=(-1.15, -0.18), text='entry', size=11, fill=C['muted'], italic=True),
         ],
         extras=[hall_dims, sweeps],
-        notes=['Blue dashed marks the three Hallway faces (Face R carries three 21" panels and horizontal outlet H1 on Circuit 12).',
-               'Red arc marks Bath door A outward swing; amber dotted arcs mark Laundry Murphy-door pivot sweep options.'],
+        notes=['Blue dashed lines mark the three trimmed hallway walls (south wall carries 3 panels and 1 outlet).',
+               'Red arc marks Bathroom door outward swing; amber dotted arcs mark Laundry bookcase-door sweep options.'],
     )
     fig(key, 'Hallway key plan', 'fig-hall-key')
     fig(legend('hall-legend', study=True, new=True, open_label=True, outlets=('plate',)), 'Legend', 'fig-hall-legend')
-    fig(elevation(W['E'], dat, 'hall-e', opts=dict(max_scale=0.95)), 'Face E', 'fig-hall-e')
-    fig(elevation(W['L'], dat, 'hall-l'), 'Face L', 'fig-hall-l')
-    fig(elevation(W['L1'], dat, 'hall-l1'), 'Face L1', 'fig-hall-l1')
-    fig(elevation(W['L2'], dat, 'hall-l2'), 'Face L2', 'fig-hall-l2')
-    fig(elevation(W['R'], dat, 'hall-r'), 'Face R', 'fig-hall-r')
-    fig(D.frame_corner('hall-corner'), 'Frame corner', 'fig-hall-corner')
+    fig(elevation(W['E'], dat, 'hall-e', opts=dict(max_scale=0.95)), 'East entry wall', 'fig-hall-e')
+    fig(elevation(W['L'], dat, 'hall-l'), 'North doorway wall', 'fig-hall-l')
+    fig(elevation(W['L1'], dat, 'hall-l1'), 'North doorway wall Option 1', 'fig-hall-l1')
+    fig(elevation(W['L2'], dat, 'hall-l2'), 'North doorway wall Option 2', 'fig-hall-l2')
+    fig(elevation(W['R'], dat, 'hall-r'), 'South gallery wall', 'fig-hall-r')
+    fig(D.frame_corner('hall-corner', face_in=1.75), 'Frame corner', 'fig-hall-corner')
     hx = ladder(hall_columns(), 'hall-hx', 'Hallway decided gallery rail aligned with adjacent room bands', top=109,
                 scale=3.45, col_w=146, gap=68,
                 guides=[dict(h=37, color=C['primary'], sw=1.1, dash='6 3'),
                         dict(h=41, color=C['primary'], sw=1.6, dash='6 3', bold=True)],
-                notes=['Shared 41" line: Hallway 2-1/2" rail top (38-1/2" to 41" AFF) aligns with 41" upper-frame bottoms.',
-                       'Lower frames run 13-1/2" to 34-1/2" AFF (21" tall); 41" to 104" stays an open 63" gallery wall.'])
+                notes=['Hallway gallery rail top sits at 41" AFF to align with upper-frame bottoms in adjacent rooms.',
+                       'Upper gallery wall above the 41" rail top stays open for artwork up to the retained upper rail.'])
     fig(hx, 'Hallway bands', 'fig-hall-hx')
     fig(D.hall_rail_ends('hall-ends'), 'Hallway rail ends', 'fig-hall-ends')
 

@@ -3,7 +3,7 @@
   "LR-00": [
    {
     "sid": "LR-00",
-    "title": "Cover: locked rules & field checks",
+    "title": "Cover: settled rules & open choices",
     "blocks": [
      0,
      1,
@@ -31,25 +31,27 @@
   "LR-01": [
    {
     "sid": "LR-01",
-    "title": "Vertical heights & frame corners",
+    "title": "Vertical heights, margins & corners",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "LR-01a",
-    "title": "Frame corner & tape-fit order",
+    "title": "Frame corner & tape-fit sequence",
     "blocks": [
-     3
+     4,
+     5
     ]
    }
   ],
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Living north (LN): 1:2:1 vs 3 bays",
+    "title": "North wall: bay options & switch check",
     "blocks": [
      0,
      1,
@@ -58,37 +60,46 @@
      4,
      5
     ]
+   },
+   {
+    "sid": "LR-02a",
+    "title": "North wall: bay options & switch check, continued",
+    "blocks": [
+     6
+    ]
    }
   ],
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Living south (LS): 170\" fireplace",
+    "title": "South fireplace wall & overmantel",
     "blocks": []
    },
    {
     "sid": "LR-03a",
-    "title": "Living south (LS): overmantel detail",
+    "title": "South fireplace wall: rules & field checks",
     "blocks": [
      0,
      1,
      2,
      3,
-     4
+     4,
+     5,
+     6
     ]
    },
    {
     "sid": "LR-03b",
-    "title": "Living south (LS): 170\" fireplace, continued",
+    "title": "South fireplace wall: overmantel detail",
     "blocks": [
-     5
+     7
     ]
    }
   ],
   "LR-04": [
    {
     "sid": "LR-04",
-    "title": "Living west (LW): pocket-door wall",
+    "title": "West pocket-door wall & pier section",
     "blocks": [
      0,
      1,
@@ -98,7 +109,7 @@
    },
    {
     "sid": "LR-04a",
-    "title": "Living west (LW): pocket-pier detail",
+    "title": "West pocket-door wall: pier detail",
     "blocks": [
      4
     ]
@@ -107,18 +118,18 @@
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Living Room receptacles (Circuit 11)",
+    "title": "Living Room receptacles (Circuit 9)",
     "blocks": [
      0,
-     1,
-     2,
-     3
+     1
     ]
    },
    {
     "sid": "LR-05a",
     "title": "Living Room receptacle locations",
     "blocks": [
+     2,
+     3,
      4,
      5
     ]
@@ -127,7 +138,7 @@
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Schedule & Living + Dining takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
@@ -137,10 +148,16 @@
    },
    {
     "sid": "LR-06a",
-    "title": "Stock, fastening & order of work",
+    "title": "Open profile candidates (store choice)",
     "blocks": [
      4,
-     5,
+     5
+    ]
+   },
+   {
+    "sid": "LR-06b",
+    "title": "Fastening schedule & site order of work",
+    "blocks": [
      6,
      7,
      8,
@@ -153,7 +170,7 @@
   "DR-00": [
    {
     "sid": "DR-00",
-    "title": "Cover: locked rules & field checks",
+    "title": "Cover: settled rules & open choices",
     "blocks": [
      0,
      1,
@@ -181,25 +198,27 @@
   "DR-01": [
    {
     "sid": "DR-01",
-    "title": "Vertical heights & frame corners",
+    "title": "Vertical heights, margins & corners",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "DR-01a",
-    "title": "Frame corner & tape-fit order",
+    "title": "Frame corner & tape-fit sequence",
     "blocks": [
-     3
+     4,
+     5
     ]
    }
   ],
   "DR-02": [
    {
     "sid": "DR-02",
-    "title": "Dining north (DN): 2 vs 3 bays, O-1",
+    "title": "North wall: 2 vs 3 bays & outlet",
     "blocks": [
      0,
      1,
@@ -207,23 +226,30 @@
      3,
      4
     ]
+   },
+   {
+    "sid": "DR-02a",
+    "title": "North wall: bay options",
+    "blocks": [
+     5
+    ]
    }
   ],
   "DR-03": [
    {
     "sid": "DR-03",
-    "title": "Dining east (DE): pocket-door wall",
+    "title": "East pocket-door wall & pier section",
     "blocks": [
      0,
      1,
-     2,
-     3
+     2
     ]
    },
    {
     "sid": "DR-03a",
-    "title": "Dining east (DE): pocket-pier detail",
+    "title": "East pocket-door wall: pier detail",
     "blocks": [
+     3,
      4
     ]
    }
@@ -231,7 +257,7 @@
   "DR-04": [
    {
     "sid": "DR-04",
-    "title": "Dining south (DS): 145-11/16\" buffet",
+    "title": "South buffet wall: 3-bay built-in buffet",
     "blocks": [
      0,
      1,
@@ -241,7 +267,7 @@
    },
    {
     "sid": "DR-04a",
-    "title": "Dining south (DS): taped dimensions",
+    "title": "South buffet wall: verification table",
     "blocks": [
      4,
      5,
@@ -252,27 +278,7 @@
   "DR-05": [
    {
     "sid": "DR-05",
-    "title": "Dining west (DW): window and Subpanel wall",
-    "blocks": [
-     0,
-     1,
-     2,
-     3,
-     4
-    ]
-   },
-   {
-    "sid": "DR-05a",
-    "title": "Dining west (DW): Subpanel detail",
-    "blocks": [
-     5
-    ]
-   }
-  ],
-  "DR-06": [
-   {
-    "sid": "DR-06",
-    "title": "Dining Room receptacles (Circuit 12)",
+    "title": "West window & Dining Subpanel wall",
     "blocks": [
      0,
      1,
@@ -281,9 +287,29 @@
     ]
    },
    {
+    "sid": "DR-05a",
+    "title": "West wall: Dining Subpanel bay detail",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "DR-06": [
+   {
+    "sid": "DR-06",
+    "title": "Dining Room receptacles (Circuit 10)",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
     "sid": "DR-06a",
     "title": "Dining Room receptacle locations",
     "blocks": [
+     2,
+     3,
      4,
      5
     ]
@@ -292,7 +318,7 @@
   "DR-07": [
    {
     "sid": "DR-07",
-    "title": "Schedule & Living + Dining takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
@@ -302,10 +328,16 @@
    },
    {
     "sid": "DR-07a",
-    "title": "Stock, fastening & order of work",
+    "title": "Open profile candidates (store choice)",
     "blocks": [
      4,
-     5,
+     5
+    ]
+   },
+   {
+    "sid": "DR-07b",
+    "title": "Fastening schedule & site order of work",
+    "blocks": [
      6,
      7,
      8,
@@ -318,7 +350,7 @@
   "BR-00": [
    {
     "sid": "BR-00",
-    "title": "Cover: locked rules & field checks",
+    "title": "Cover: settled rules & open choices",
     "blocks": [
      0,
      1,
@@ -349,44 +381,51 @@
     "title": "Heights, rail ends & frame corners",
     "blocks": [
      0,
-     1
+     1,
+     2,
+     3
     ]
    },
    {
     "sid": "BR-01a",
     "title": "Chair rail ends & stock lengths",
     "blocks": [
-     2,
-     3
+     4,
+     5
     ]
    },
    {
     "sid": "BR-01b",
-    "title": "Frame corner & tape-fit order",
+    "title": "Frame corner & tape-fit sequence",
     "blocks": [
-     4
+     6
     ]
    }
   ],
   "BR-02": [
    {
     "sid": "BR-02",
-    "title": "Wall A: north headboard wall",
+    "title": "North headboard wall: frames & rail",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
-     5,
-     6
+     4
+    ]
+   },
+   {
+    "sid": "BR-02a",
+    "title": "North headboard wall: frames & rail, continued",
+    "blocks": [
+     5
     ]
    }
   ],
   "BR-03": [
    {
     "sid": "BR-03",
-    "title": "Wall C: south wall opposite bed",
+    "title": "South wall: opposite bed",
     "blocks": [
      0,
      1,
@@ -399,7 +438,7 @@
   "BR-04": [
    {
     "sid": "BR-04",
-    "title": "Bedroom receptacles (Circuit 11)",
+    "title": "Bedroom receptacles (Circuit 9)",
     "blocks": [
      0,
      1,
@@ -413,24 +452,32 @@
   "BR-05": [
    {
     "sid": "BR-05",
-    "title": "Bedroom schedule & stick takeoff",
+    "title": "Frame schedule & stick takeoff",
     "blocks": [
      0,
      1,
      2,
-     3
+     3,
+     4,
+     5
     ]
    },
    {
     "sid": "BR-05a",
-    "title": "Bedroom stock & order of work",
+    "title": "Open profile candidates (store choice)",
     "blocks": [
-     4,
-     5,
      6,
-     7,
+     7
+    ]
+   },
+   {
+    "sid": "BR-05b",
+    "title": "Fastening schedule & site order of work",
+    "blocks": [
      8,
-     9
+     9,
+     10,
+     11
     ]
    }
   ]
@@ -439,7 +486,7 @@
   "H-00": [
    {
     "sid": "H-00",
-    "title": "Cover: locked rules & field checks",
+    "title": "Cover: settled rules & open choices",
     "blocks": [
      0,
      1,
@@ -467,7 +514,7 @@
   "H-01": [
    {
     "sid": "H-01",
-    "title": "Face E: entry face (32-9/16\" × 21\" panel)",
+    "title": "East entry wall & rail terminations",
     "blocks": [
      0,
      1,
@@ -488,7 +535,7 @@
   "H-02": [
    {
     "sid": "H-02",
-    "title": "Face L: north doorway wall (middle panel)",
+    "title": "North doorway wall: middle panel & rail",
     "blocks": [
      0,
      1,
@@ -501,13 +548,19 @@
   "H-03": [
    {
     "sid": "H-03",
-    "title": "Face R: south wall (3 panels & H1)",
+    "title": "South gallery wall: 3 panels & outlet",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
+     4
+    ]
+   },
+   {
+    "sid": "H-03a",
+    "title": "South gallery wall: 3 panels & outlet, continued",
+    "blocks": [
      5
     ]
    }
@@ -515,30 +568,46 @@
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Hallway band alignment & takeoff",
+    "title": "Gallery rail alignment across rooms",
     "blocks": [
-     0,
-     1
+     0
     ]
    },
    {
     "sid": "H-04a",
-    "title": "Hallway stock & fastening",
+    "title": "Vertical heights & electrical coordination",
     "blocks": [
+     1,
      2,
      3
     ]
    },
    {
     "sid": "H-04b",
-    "title": "Hallway stock, fastening & order",
+    "title": "Hallway panel schedule & stick takeoff",
     "blocks": [
      4,
      5,
      6,
-     7,
+     7
+    ]
+   },
+   {
+    "sid": "H-04c",
+    "title": "Open profile candidates (store choice)",
+    "blocks": [
      8,
      9
+    ]
+   },
+   {
+    "sid": "H-04d",
+    "title": "Fastening schedule & site order of work",
+    "blocks": [
+     10,
+     11,
+     12,
+     13
     ]
    }
   ]
@@ -547,7 +616,7 @@
   "LR-00": [
    {
     "sid": "LR-00",
-    "title": "Portada: reglas fijas y revisión en obra",
+    "title": "Portada: reglas fijas y opciones abiertas",
     "blocks": [
      0,
      1,
@@ -575,25 +644,27 @@
   "LR-01": [
    {
     "sid": "LR-01",
-    "title": "Alturas verticales y esquinas de marcos",
+    "title": "Alturas, márgenes y esquinas",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "LR-01a",
-    "title": "Esquina típica y orden con cinta",
+    "title": "Esquina de marco y orden con cinta",
     "blocks": [
-     3
+     4,
+     5
     ]
    }
   ],
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Sala norte (LN): 1:2:1 vs 3 tramos",
+    "title": "Muro norte: opciones y revisión apagador",
     "blocks": [
      0,
      1,
@@ -602,37 +673,46 @@
      4,
      5
     ]
+   },
+   {
+    "sid": "LR-02a",
+    "title": "Muro norte: opciones y apagador (cont.)",
+    "blocks": [
+     6
+    ]
    }
   ],
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Sala sur (LS): chimenea de 170\"",
+    "title": "Muro sur chimenea y Sobre repisa",
     "blocks": []
    },
    {
     "sid": "LR-03a",
-    "title": "Sala sur (LS): detalle sobre repisa",
+    "title": "Muro sur chimenea: reglas y revisiones",
     "blocks": [
      0,
      1,
      2,
      3,
-     4
+     4,
+     5,
+     6
     ]
    },
    {
     "sid": "LR-03b",
-    "title": "Sala sur (LS): chimenea de 170\" (cont.)",
+    "title": "Muro sur chimenea: detalle Sobre repisa",
     "blocks": [
-     5
+     7
     ]
    }
   ],
   "LR-04": [
    {
     "sid": "LR-04",
-    "title": "Sala oeste (LW): puerta corrediza",
+    "title": "Muro oeste puertas corredizas y corte",
     "blocks": [
      0,
      1,
@@ -642,7 +722,7 @@
    },
    {
     "sid": "LR-04a",
-    "title": "Sala oeste (LW): detalle corredizo",
+    "title": "Muro oeste corredizas: detalle tramo",
     "blocks": [
      4
     ]
@@ -651,18 +731,18 @@
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Contactos de Sala (Circuito 11)",
+    "title": "Contactos de Sala (Circuito 9)",
     "blocks": [
      0,
-     1,
-     2,
-     3
+     1
     ]
    },
    {
     "sid": "LR-05a",
     "title": "Ubicación de contactos en Sala",
     "blocks": [
+     2,
+     3,
      4,
      5
     ]
@@ -671,7 +751,7 @@
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Marcos y tiras Sala + Comedor",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,
@@ -681,10 +761,16 @@
    },
    {
     "sid": "LR-06a",
-    "title": "Perfiles, fijación y orden de trabajo",
+    "title": "Perfiles candidatos (selección tienda)",
     "blocks": [
      4,
-     5,
+     5
+    ]
+   },
+   {
+    "sid": "LR-06b",
+    "title": "Fijación y orden de trabajo en obra",
+    "blocks": [
      6,
      7,
      8,
@@ -697,7 +783,7 @@
   "DR-00": [
    {
     "sid": "DR-00",
-    "title": "Portada: reglas fijas y revisión en obra",
+    "title": "Portada: reglas fijas y opciones abiertas",
     "blocks": [
      0,
      1,
@@ -725,25 +811,27 @@
   "DR-01": [
    {
     "sid": "DR-01",
-    "title": "Alturas verticales y esquinas de marcos",
+    "title": "Alturas, márgenes y esquinas",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "DR-01a",
-    "title": "Esquina típica y orden con cinta",
+    "title": "Esquina de marco y orden con cinta",
     "blocks": [
-     3
+     4,
+     5
     ]
    }
   ],
   "DR-02": [
    {
     "sid": "DR-02",
-    "title": "Comedor norte (DN): 2 vs 3 tramos, O-1",
+    "title": "Muro norte: 2 vs 3 tramos y contacto",
     "blocks": [
      0,
      1,
@@ -751,23 +839,30 @@
      3,
      4
     ]
+   },
+   {
+    "sid": "DR-02a",
+    "title": "Muro norte: opciones de tramos",
+    "blocks": [
+     5
+    ]
    }
   ],
   "DR-03": [
    {
     "sid": "DR-03",
-    "title": "Comedor este (DE): puerta corrediza",
+    "title": "Muro este puertas corredizas y corte",
     "blocks": [
      0,
      1,
-     2,
-     3
+     2
     ]
    },
    {
     "sid": "DR-03a",
-    "title": "Comedor este (DE): detalle corredizo",
+    "title": "Muro este corredizas: detalle tramo",
     "blocks": [
+     3,
      4
     ]
    }
@@ -775,7 +870,7 @@
   "DR-04": [
    {
     "sid": "DR-04",
-    "title": "Comedor sur (DS): trinchador de 145-11/16\"",
+    "title": "Muro sur: aparador fijo 3 cuerpos",
     "blocks": [
      0,
      1,
@@ -785,7 +880,7 @@
    },
    {
     "sid": "DR-04a",
-    "title": "Comedor sur (DS): medidas con cinta",
+    "title": "Muro sur aparador: tabla verificación",
     "blocks": [
      4,
      5,
@@ -796,27 +891,7 @@
   "DR-05": [
    {
     "sid": "DR-05",
-    "title": "Comedor oeste (DW): ventana y Subtablero",
-    "blocks": [
-     0,
-     1,
-     2,
-     3,
-     4
-    ]
-   },
-   {
-    "sid": "DR-05a",
-    "title": "Comedor oeste (DW): detalle de Subtablero",
-    "blocks": [
-     5
-    ]
-   }
-  ],
-  "DR-06": [
-   {
-    "sid": "DR-06",
-    "title": "Contactos de Comedor (Circuito 12)",
+    "title": "Muro oeste ventana y Subtablero de Comedor",
     "blocks": [
      0,
      1,
@@ -825,9 +900,29 @@
     ]
    },
    {
+    "sid": "DR-05a",
+    "title": "Muro oeste: detalle Subtablero de Comedor",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "DR-06": [
+   {
+    "sid": "DR-06",
+    "title": "Contactos de Comedor (Circuito 10)",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
     "sid": "DR-06a",
     "title": "Ubicación de contactos en Comedor",
     "blocks": [
+     2,
+     3,
      4,
      5
     ]
@@ -836,7 +931,7 @@
   "DR-07": [
    {
     "sid": "DR-07",
-    "title": "Marcos y tiras Sala + Comedor",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,
@@ -846,10 +941,16 @@
    },
    {
     "sid": "DR-07a",
-    "title": "Perfiles, fijación y orden de trabajo",
+    "title": "Perfiles candidatos (selección tienda)",
     "blocks": [
      4,
-     5,
+     5
+    ]
+   },
+   {
+    "sid": "DR-07b",
+    "title": "Fijación y orden de trabajo en obra",
+    "blocks": [
      6,
      7,
      8,
@@ -862,7 +963,7 @@
   "BR-00": [
    {
     "sid": "BR-00",
-    "title": "Portada: reglas fijas y revisión en obra",
+    "title": "Portada: reglas fijas y opciones abiertas",
     "blocks": [
      0,
      1,
@@ -893,44 +994,51 @@
     "title": "Alturas, remates de riel y esquinas",
     "blocks": [
      0,
-     1
+     1,
+     2,
+     3
     ]
    },
    {
     "sid": "BR-01a",
     "title": "Remates de guardasilla y largos de tira",
     "blocks": [
-     2,
-     3
+     4,
+     5
     ]
    },
    {
     "sid": "BR-01b",
-    "title": "Esquina típica y orden con cinta",
+    "title": "Esquina de marco y orden con cinta",
     "blocks": [
-     4
+     6
     ]
    }
   ],
   "BR-02": [
    {
     "sid": "BR-02",
-    "title": "Muro A: muro norte de cabecera",
+    "title": "Muro norte cabecera: marcos y guardasilla",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
-     5,
-     6
+     4
+    ]
+   },
+   {
+    "sid": "BR-02a",
+    "title": "Muro norte cabecera: marcos y guardasilla (cont.)",
+    "blocks": [
+     5
     ]
    }
   ],
   "BR-03": [
    {
     "sid": "BR-03",
-    "title": "Muro C: muro sur frente a cama",
+    "title": "Muro sur: frente a cama",
     "blocks": [
      0,
      1,
@@ -943,7 +1051,7 @@
   "BR-04": [
    {
     "sid": "BR-04",
-    "title": "Contactos de Recámara (Circuito 11)",
+    "title": "Contactos de Recámara (Circuito 9)",
     "blocks": [
      0,
      1,
@@ -957,24 +1065,32 @@
   "BR-05": [
    {
     "sid": "BR-05",
-    "title": "Tabla de marcos y tiras de Recámara",
+    "title": "Tabla de marcos y cuantificación de tiras",
     "blocks": [
      0,
      1,
      2,
-     3
+     3,
+     4,
+     5
     ]
    },
    {
     "sid": "BR-05a",
-    "title": "Perfiles y orden de trabajo en Recámara",
+    "title": "Perfiles candidatos (selección tienda)",
     "blocks": [
-     4,
-     5,
      6,
-     7,
+     7
+    ]
+   },
+   {
+    "sid": "BR-05b",
+    "title": "Fijación y orden de trabajo en obra",
+    "blocks": [
      8,
-     9
+     9,
+     10,
+     11
     ]
    }
   ]
@@ -983,7 +1099,7 @@
   "H-00": [
    {
     "sid": "H-00",
-    "title": "Portada: reglas fijas y revisión en obra",
+    "title": "Portada: reglas fijas y opciones abiertas",
     "blocks": [
      0,
      1,
@@ -1011,7 +1127,7 @@
   "H-01": [
    {
     "sid": "H-01",
-    "title": "Cara E: entrada (marco 32-9/16\" × 21\")",
+    "title": "Muro este entrada y remates de riel",
     "blocks": [
      0,
      1,
@@ -1032,7 +1148,7 @@
   "H-02": [
    {
     "sid": "H-02",
-    "title": "Cara L: muro norte (marco central)",
+    "title": "Muro norte puertas: marco central y riel",
     "blocks": [
      0,
      1,
@@ -1045,13 +1161,19 @@
   "H-03": [
    {
     "sid": "H-03",
-    "title": "Cara R: muro sur (3 marcos y H1)",
+    "title": "Muro sur galería: 3 marcos y contacto",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
+     4
+    ]
+   },
+   {
+    "sid": "H-03a",
+    "title": "Muro sur galería: 3 marcos y contacto (cont.)",
+    "blocks": [
      5
     ]
    }
@@ -1059,30 +1181,46 @@
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Franjas y tiras de Pasillo",
+    "title": "Alineación del riel de galería entre cuartos",
     "blocks": [
-     0,
-     1
+     0
     ]
    },
    {
     "sid": "H-04a",
-    "title": "Cuantificación de molduras de Pasillo",
+    "title": "Alturas verticales y coord. eléctrica",
     "blocks": [
+     1,
      2,
      3
     ]
    },
    {
     "sid": "H-04b",
-    "title": "Perfiles, fijación y orden en Pasillo",
+    "title": "Tabla de marcos y tiras de Pasillo",
     "blocks": [
      4,
      5,
      6,
-     7,
+     7
+    ]
+   },
+   {
+    "sid": "H-04c",
+    "title": "Perfiles candidatos (selección tienda)",
+    "blocks": [
      8,
      9
+    ]
+   },
+   {
+    "sid": "H-04d",
+    "title": "Fijación y orden de trabajo en obra",
+    "blocks": [
+     10,
+     11,
+     12,
+     13
     ]
    }
   ]
