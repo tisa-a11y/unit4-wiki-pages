@@ -52,6 +52,45 @@
       "driveUrl": "./wiki-images/kitchen-magicplan-7bb82437fa09d031aa98d36ccdf6860e.jpg",
       "thumbUrl": "./wiki-images/kitchen-magicplan-7bb82437fa09d031aa98d36ccdf6860e.jpg",
       "deferred": false
+    },
+    {
+      "id": "2026-12-17_U4_kitchen_range-wall-ledge-concept-1",
+      "room": "kitchen",
+      "titleEn": "Range wall stone ledge, concept 1: one single high ledge",
+      "titleEs": "Repisa de piedra en la pared de la estufa, concepto 1: una sola repisa alta",
+      "titleRu": "Каменная полка на стене плиты, концепт 1: одна высокая полка",
+      "statusEn": "Concept only, not decided, do not build from it; estimated from the picture, not measured: top of ledge about 18 in above the counter, about 54 in above the floor.",
+      "statusEs": "Solo concepto, no decidido, no construir a partir de esta imagen; estimado de la imagen, sin medir: parte superior de la repisa a unas 18 pulg sobre la cubierta, unas 54 pulg sobre el piso.",
+      "statusRu": "Только концепт, не утверждено, по этому изображению не строить; оценка по изображению, не замер: верх полки примерно 18 дюймов над столешницей, примерно 54 дюйма от пола.",
+      "driveUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-1_single-high-ledge_height-labelled.jpg",
+      "thumbUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-1_single-high-ledge_height-labelled.jpg",
+      "deferred": false
+    },
+    {
+      "id": "2026-12-17_U4_kitchen_range-wall-ledge-concept-2",
+      "room": "kitchen",
+      "titleEn": "Range wall stone ledge, concept 2: two side pieces over the outlets",
+      "titleEs": "Repisa de piedra en la pared de la estufa, concepto 2: dos piezas laterales sobre los contactos",
+      "titleRu": "Каменная полка на стене плиты, концепт 2: две боковые полки над розетками",
+      "statusEn": "Idea picture only, nothing here is decided or for building; by estimate the tops of the side pieces sit about 10 in above the counter as drawn, about 46 in above the floor. This one draws the outlets about 4 in lower than the other two.",
+      "statusEs": "Imagen de idea solamente, nada aquí está decidido ni es para construir; por estimación, la parte superior de las piezas laterales queda a unas 10 pulg sobre la cubierta según el dibujo, unas 46 pulg sobre el piso. Esta dibuja los contactos unas 4 pulg más abajo que las otras dos.",
+      "statusRu": "Только идея, здесь ничего не утверждено и не для строительства; по оценке верх боковых полок примерно на 10 дюймов выше столешницы (как нарисовано), примерно 46 дюймов от пола. Здесь розетки нарисованы примерно на 4 дюйма ниже, чем на двух других изображениях.",
+      "driveUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-2_two-side-pieces_height-labelled.jpg",
+      "thumbUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-2_two-side-pieces_height-labelled.jpg",
+      "deferred": false
+    },
+    {
+      "id": "2026-12-17_U4_kitchen_range-wall-ledge-concept-3",
+      "room": "kitchen",
+      "titleEn": "Range wall stone ledge, concept 3: one long ledge right above the outlets",
+      "titleEs": "Repisa de piedra en la pared de la estufa, concepto 3: una repisa larga justo arriba de los contactos",
+      "titleRu": "Каменная полка на стене плиты, концепт 3: одна длинная полка прямо над розетками",
+      "statusEn": "Not decided and not for building: a rough estimate from the picture puts the top of this long ledge about 13 in above the counter, 49 to 50 in above the floor. Made by moving the ledge down in concept 1, nothing else changed.",
+      "statusEs": "Sin decidir y no es para construir: un cálculo aproximado de la imagen pone la parte superior de esta repisa larga a unas 13 pulg sobre la cubierta, de 49 a 50 pulg sobre el piso. Se hizo bajando la repisa del concepto 1, sin otro cambio.",
+      "statusRu": "Не утверждено и не для строительства: по грубой оценке верх этой длинной полки примерно на 13 дюймов выше столешницы, 49-50 дюймов от пола. Сделано опусканием полки из концепта 1, больше ничего не менялось.",
+      "driveUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-3_long-ledge-above-outlets_height-labelled.jpg",
+      "thumbUrl": "./wiki-images/2026-12-17_U4_kitchen_range-wall-ledge-concept-3_long-ledge-above-outlets_height-labelled.jpg",
+      "deferred": false
     }
   ],
   "bedroom": [
