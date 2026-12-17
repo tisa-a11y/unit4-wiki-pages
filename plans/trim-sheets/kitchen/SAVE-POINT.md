@@ -23,9 +23,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `05c62c56f85a17d3fba935e3bf0d470844d6221b4ad4f426cca0acb15f19e2f9` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `7e5d1388389182a607b49278f63c68602db6be705228f4b7f06d5fba36a722b0` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `df4d94e6e052f81c86228f69e8c6bd16de2a0be88112e9923ba93cb71057ecad` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `cdb7dac2dddca013dd553351204b37ec1b2be36782d28f81cba2513d7b962f12` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `2e94bda0ce81fe0c91b2c9f2e1def31844093a2000da3fb0814b45a7d6222cb7` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `70f98c67740d910a33cf89e2ca98b571da1e9cb27011738b417c4134922a524c` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -147,6 +147,26 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
   - A recommendation printed beside the owner's open items: they are Tisa's to decide.
 - Checks: generator audit 0 findings; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
 - Review round 3 follows on the same route.
+
+## Review (16 Dec 2026, round 3): Records PASS, a third fix pass is done
+
+- Same route and receipt file (round 3 section). Candidate `549b79f`.
+- Results:
+  - Records: PASS, Blocking: None.
+  - Reader: FAIL, Blocking: 3. All three were labels crossing drawing lines: the W1 and Subpanel labels on KW-02, the hood label on KW-06, and the hall dimension on KW-07.
+  - Build: FAIL, Blocking: 1. The ledge cleat and backer screws ("2\" max") could poke out the back of the 1-1/2" blocking toward the cables, and the cleat legs would hold the backer off the wall.
+- Third fix pass, commits `45ee301` (Reader and Records) and `331c9ce` (Build):
+  - Labels moved, with leaders, and checked on the rasterized pages.
+  - Cleats: #12 screws, 1-1/2" long at most. Backer: 1-1/4" cement-board screws. Both stop inside the blocking.
+  - The backer is notched around the cleat legs, which keeps the SPEC order (cleats before close-in).
+  - Small notes also fixed:
+    - approximate E1, E2, S1 and S2 stations;
+    - circuit 2A and 2B in the key;
+    - the rail and cap net length (15 ft 1-1/8 in);
+    - the KW-09 reveal and stile clearance;
+    - the cap nail length.
+- Checks: generator audit 0 findings; `check_print_sheets.py` 0; all 12 pages rasterized and looked at.
+- Review round 4 follows on the final candidate.
 
 ## Preview to Tisa
 
