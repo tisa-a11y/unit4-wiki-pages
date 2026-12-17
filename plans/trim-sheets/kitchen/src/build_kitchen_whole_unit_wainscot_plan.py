@@ -859,7 +859,7 @@ def svg_joinery_details() -> str:
     g.text(bx + 8, oy + 64, '4-3/8" from stone', size=12.5, weight=700, fill=C['stone'], halo=True)
     g.text(ox + 86, oy + 100, 'Right B18 Counter', size=12.5, fill=C['muted'], anchor='middle')
     rx_txt = ox + 190
-    g.text(rx_txt, oy + 2, 'W2-N centre (from the', size=12.5, weight=700)
+    g.text(rx_txt, oy + 2, 'W2-N center (from the', size=12.5, weight=700)
     g.text(rx_txt, oy + 18, 'bare west studs):', size=12.5, weight=700)
     g.text(rx_txt, oy + 36, '5-3/4" (5-1/2" to 6-1/2")', size=12.5, fill=C['lock'])
     g.text(rx_txt, oy + 54, 'From the stone face:', size=12.5)
@@ -970,7 +970,7 @@ def svg_electrical_clearances() -> str:
          'Centered in the drywall bays between battens',
          [('0"–9-1/2" Baseboard', 0, 22, C['retfill']),
           ('13-1/2" Horizontal Outlet', 38, 26, '#ffffff')],
-         '2-5/8" above base · 10-1/2"+ off stiles'),
+         '2-5/8" above base · 10"+ off stiles'),
     ]
     for y0, title, sub, bars, foot in zones:
         g.rect(10, y0 - 10, 460, 122, fill='#fafbfa', stroke=C['border'], sw=1.1, rx=5)
@@ -1441,7 +1441,7 @@ def build_sheets() -> str:
         '<tr><td><strong>Step Bay</strong></td><td class="num">25-3/4" × 22-1/4"</td><td>The nook wainscot runs through the inside corner; the step wainscot butts its 3/4" face. 31-1/2" − 3/4" − two 2-1/2" stiles = 25-3/4".</td></tr>'
         '<tr><td><strong>Step Outside End</strong></td><td class="num">45° mitered return</td><td>Rail and cap end in a 45° mitered return at the outside corner, flush to the left B18 cabinet side.</td></tr>'
         '<tr><td><strong>Crown C-5</strong></td><td class="num">31-1/2" + miter</td><td>Cope at NW nook corner; 45° outside miter onto West range C-6L.</td></tr>'
-        '<tr><td><strong>Nook, 2 Bays</strong></td><td class="num">2 × 25-3/4" × 22-1/4"</td><td>Stiles: south end 0" to 2-1/2", center 28-1/4" to 30-3/4" N. Deduct the SW rear-door casing if proud.</td></tr>'
+        '<tr><td><strong>Nook, 2 Bays</strong></td><td class="num">2 × 25-3/4" × 22-1/4"</td><td>Stiles: south end 0" to 2-1/2", center 28-1/4" to 30-3/4" N. At the SW rear-door casing, self-return the cap if it stands prouder.</td></tr>'
         '<tr><td><strong>Corner Stile</strong></td><td class="num">3-1/4" × 22-1/4"</td><td>Rip from 1×4; nook side, tight into the step corner, 56-1/2" to 59-3/4" N. The step stile butts its face, so both faces show 2-1/2".</td></tr>'
         '<tr><td><strong>W-NOOK</strong></td><td class="num">44" N · 13-1/2"</td><td>OPEN low outlet (20A GFCI, small-appliance circuit; electrician confirms). In the north bay, clear of the stiles.</td></tr>'
         '</tbody></table>'
@@ -1539,7 +1539,7 @@ def build_sheets() -> str:
         '<h2>Site Order of Work (8 Steps)</h2>'
         '<ol>'
         '<li>Walls and ceiling open: electrician finishes all kitchen rough-in per the kitchen electrical plan (low outlets once confirmed); add ceiling crown blocking, West ledge blocking and cleats; record tape checks; clear the close-in hold (inspection, old South-wall recess top gap sealed, South shelf blocking, Dining Subpanel side entry, Southeast cabinet tape check).</li>'
-        '<li>Hang, tape, and prime new 1/2" ceiling &amp; wall drywall (+ West 1/2" HardieBacker); re-tape finished ceiling AFF.</li>'
+        '<li>Hang, tape, and prime new 1/2" ceiling &amp; wall drywall (+ West 1/2" HardieBacker; wainscot bays Level 5); re-tape finished ceiling AFF.</li>'
         '<li>Set base cabinets, counters and the 9" West stone ledge; tile the range wall up to the last course below the crown.</li>'
         '<li>Pre-prime pine backs, ends and the ripped base edge; shellac-seal cut MDF crown ends.</li>'
         '<li>Verify hood height and upper shroud (KW-06). Mark the crown baseline from a scrap held at its spring angle; hang the crown (coped inside corners, 1/2"-clear hood returns); tile the top course tight under C-6L / C-6R, or before the crown if the tile would stand proud of its bottom edge.</li>'
