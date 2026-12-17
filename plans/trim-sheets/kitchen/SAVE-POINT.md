@@ -1,11 +1,11 @@
 # Kitchen Board-and-Batten Wainscot & 4" Primed MDF Ceiling Crown Builder Plan: Save Point
 
-English Builder Plan (`9` Letter-landscape sheets, `Sheet 1` to `Sheet 9`) + English Guided Plan (`6` responsive mobile / Letter-portrait parts, `Part 0` + `Parts 1 to 5`).
+English Builder Plan (`10` Letter-landscape sheets, `Sheet 1` to `Sheet 10`) + English Guided Plan (`6` responsive mobile / Letter-portrait parts, `Part 0` + `Parts 1 to 5`, with full-height `0"`–`121-1/2"` equal-scale full-wall renderings across all 6 Kitchen walls and real-life moulding reference photos in both plans).
 
-## Status (17 Dec 2026 — `2026-12-17T11:00:00Z`)
+## Status (17 Dec 2026 — `2026-12-17T22:07:00Z`)
 
 - **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Spanish (`_ES`) in this pass.
-- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/expanded 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–02:45 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **low wall outlets & entry dimmer switch marked approximate and not set**, **simple Kitchen-only material & stick takeoff**, and **6-part English Guided Plan** authorized by Tisa at `02:45:00 PT` (*"it looks good, move onto the guided plan next"*).
+- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/expanded 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–03:41 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **low wall outlets & entry dimmer switch marked approximate and not set**, **simple Kitchen-only material & stick takeoff**, **real-life moulding & finished look photos embedded in both plans**, and **6-part English Guided Plan led by full-height equal-scale renderings of all 6 Kitchen walls**.
 
 ## Owner decisions
 
@@ -51,12 +51,13 @@ Logged verbatim in `to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `ecc23a5bad0f62b1cf6df0955b5a5edd6d34451dbbf90f8f2cebe2b4646a28e8` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (9 pages, `792 × 612 pt`) | `735da6b547879ec49d89b156668617dbbe782325e2d14b96c532d623ccdf4cb0` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.html` | `c8824ac0ed82bb31b93e13061ffff1384dbb0cc5e9f3bd5411ce7d3ba6527bc4` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.pdf` (6 pages, `612 × 792 pt`) | `d6ab5f43a707a16475483ce4cea6a3b725c60753af473e9077238f10863735a0` |
-| `src/build_kitchen_wainscot_plan.py` | `bb97de9a0eeaf70423518c4f6e29c6785af83d5161bcf2bd4b94cbcb05621716` |
-| `src/build_kitchen_wainscot_guided_plan.py` | `9c0434e59ae629cd142082672effc1840eed99ea6ccd1ebef4a1e169c4c3f8c6` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `55e077ff8e26b736283f00b1117491d82bc880bc6cc80a904249a27a07367f67` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (10 pages, `792 × 612 pt`) | `0b735d25cc3674625bb8d5375f690e4bdaac9360d0545dd9c6dd2ebd1c94c20f` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.html` | `161da1e361ba097fba063a9499c9e7636fcec4a561ec24dd8fabc2c7d9aa6b76` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.pdf` (6 pages, `612 × 792 pt`) | `5923848863ac7edaddf2b323621be0cf84a6d028167d1887c708cb42ca4d23a3` |
+| `src/build_kitchen_wainscot_plan.py` | `fb7d11fb313906f9f9549b4ccd3780f6913e2743aca6bb78ce52148c70671f1c` |
+| `src/build_kitchen_wainscot_guided_plan.py` | `1413b4001e7637a1b6e21686b40aabab025ad68fec125e78dd5eaf94bbc80155` |
+| `src/data/moulding-photos-b64.json` | `6a6a0b65e321b35f268d23c69bcb8443997eb568b293afeda044e82557f51f9c` |
 
 As-authored (16 Dec to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -397,3 +398,22 @@ Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-w
     - `part-5` (*Part 5 · Build the West Nook & Step, Then Caulk & Paint*): `1.66 / 2.50` screens (`1,398 px`), `1 / 10` controls, `317 / 320` words -> **PASS**.
     - `tools/check_print_sheets.py` across both Builder (`9` sheets) and Guided (`6` sheets): `0` findings (**PASS**).
 - **Next action (`2026-12-17T11:00:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review of the Guided Plan (and Interactive Plan next if desired).
+
+
+## 17 Dec 2026 (`22:07Z`) Full-Wall Guided Renderings & Real-Life Moulding Photos in Both Plans (`ag-unit4-desktop-516c1cb5`)
+
+- **Owner requests carried (`2026-12-17 03:39:13–03:41:15 PT`):**
+  1. *"the guided plan doesn't have any full wall renderings"* -> Rebuilt every part of `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.{html,pdf}` so **100% of parts lead with a full-height (`0"` floor to `121-1/2"` ceiling), true equal-scale (`scaleX === scaleY`) full-wall or full-room rendering** covering all 6 Kitchen walls (`Part 0` full-height `121-1/2"` stack + Kitchen walk-in map; `Part 1` full Kitchen reflected ceiling & `2×4` crown blocking plan; `Part 2` full-height West Range Wall `66-1/4"` & South Sink/Window Wall `147"` crown renderings; `Part 3` full-height East Refrigerator Wall `126-1/4"` rendering; `Part 4` full-height North Wall `115-1/2"` 3-bay wainscot rendering; `Part 5` full-height Step Return `31-1/2"` & West Rear-Door Nook `59-3/4"` wainscot renderings), followed by 3 horizontal step-by-step cards (`1`-column on `390×844` mobile).
+  2. *"look up some real life photos to both plans to show the type of moulding and what it should look like."* -> Sourced, visually verified (`read_file`), and packaged 4 whole, upright, uncropped real-life photographs (`object-fit: contain`, inline `data:image/jpeg;base64,...` in `src/data/moulding-photos-b64.json`, `0` external network requests) into **both** the Builder Plan (`Sheet 2` of `10`: *Real-Life Moulding Profiles & Finished Look*) and the Guided Plan (`Part 0 · Start Here` 4-card photo strip):
+     - **Finished half-wall board-and-batten wainscot & flat `1×2` ledge cap** (showing flat base, vertical `1×3` battens, smooth painted bays with low outlets clear of battens, `1×4` top rail, and proud `1×2` flat cap).
+     - **Factory-primed white MDF S4S square-edge board stock** (showing smooth primed face and raw MDF cut core to double-seal with shellac primer).
+     - **`4"` factory-primed white MDF Colonial ceiling crown moulding & cross-section silhouette**.
+     - **Installed white Colonial ceiling crown `45°` mitered self-return end & coped `90°` inside corner** (illustrating the `45°` returns `1/2"` off the `8-5/8"` metal hood cover and coped room corners).
+- **Verification checks passed (`2026-12-17T22:07:00Z`):**
+  - `build_kitchen_wainscot_plan.py`: `10` sheets, min HTML `11.47px`, min SVG `10.9px`, `250` SVG labels, `4/4` photos decoded (`object-fit: contain`), `external=none`, `banned=none`, `DOM findings=0` -> **SHEET AUDIT: PASS**.
+  - `build_kitchen_wainscot_guided_plan.py`: `6` parts (`6` PDF pages), `4/4` photos decoded (`object-fit: contain`), `external=none`, `banned=none`, `findings=0` -> **GUIDED AUDIT: PASS**.
+  - True `390×844` Playwright mobile audit (`device_scale_factor=2`): `scrollWidth = 390` (`0` overflow), all 6 top-nav jump pills on 1 row (`>= 44.0 × 44.0 px`), `part-0` `1.23 / 1.50` screens (`1,038 px`, `200 / 250` words), `part-1..5` `1.49–1.60 / 2.50` screens (`121–149 / 300` words) -> **PASS**.
+  - `python3 tools/check_print_sheets.py plans/trim-sheets/kitchen/*.html`: `0` findings across all `16` sheets -> **PASS**.
+  - Visual PNG inspection (`read_file`) of all `10` Builder PDF pages (`1650 px`), all `6` Guided PDF pages (`1400 px`), and `390×844` mobile screenshots: **PASS**.
+  - `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42}` -> **PASS**.
+- **Next action (`2026-12-17T22:07:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review of both updated plans (and Interactive Plan next if desired; do not merge without Tisa's explicit publish go).

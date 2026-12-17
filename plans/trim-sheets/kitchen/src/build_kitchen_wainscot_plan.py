@@ -24,6 +24,8 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent          # plans/trim-sheets/kitchen/src
 UNIT_JSON = HERE.parents[1] / 'src' / 'data' / 'unit-plan.json'
 UNIT = json.loads(UNIT_JSON.read_text(encoding='utf-8'))
+PHOTOS_JSON = HERE / 'data' / 'moulding-photos-b64.json'
+PHOTOS = json.loads(PHOTOS_JSON.read_text(encoding='utf-8'))
 
 OUT_DIR = HERE.parent                                   # plans/trim-sheets/kitchen/
 STEM = 'Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN'
@@ -387,7 +389,7 @@ def svg_kitchen_floor_plan() -> str:
     g.text(X(147) + 8, Y(126.25) + 15, 'Southeast tape 0"', size=12.0, weight=700, fill=C['crimson'], anchor='end')
 
     # Clean exterior wall dimensions
-    g.hdim(X(31.5), X(147.0), Y(-17), '115-1/2" North wall (Sheet 4)', size=12.5)
+    g.hdim(X(31.5), X(147.0), Y(-17), '115-1/2" North wall (Sheet 5)', size=12.5)
     g.hdim(X(0.0), X(147.0), Y(144), '147" South sink & rear-door wall (4" ceiling crown)', size=12.5, below=True)
     g.vdim(X(159), Y(0), Y(126.25), '126-1/4" East', size=12.5, side='right')
     g.vdim(X(-13), Y(66.5), Y(126.25), '59-3/4"', size=12.5, side='left')
@@ -1101,6 +1103,60 @@ li {
   background: #ffffff;
   display: inline-block;
 }
+.photo-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-top: 6px;
+}
+.photo-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fbfcfa;
+  display: grid;
+  grid-template-columns: 206px 1fr;
+  gap: 11px;
+  align-items: center;
+}
+.photo-frame {
+  width: 206px;
+  height: 178px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.photo-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.photo-meta h3 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 5px;
+  line-height: 1.2;
+}
+.photo-meta p {
+  font-size: 9.8pt;
+  line-height: 1.3;
+  margin: 0 0 5px;
+  color: var(--fg);
+}
+.photo-meta .photo-src {
+  font-size: 8.6pt;
+  line-height: 1.22;
+  color: var(--muted);
+  margin: 0;
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -1164,6 +1220,9 @@ def build_sheets() -> str:
         ('Overview, Materials & Sheet Index',
          '3 open wainscot walls · fridge baseboard · 6 crown runs',
          'Pre-drywall crown blocking check', 'Overview and index', None),
+        ('Real-Life Moulding Profiles & Finished Look',
+         '4 in. primed MDF crown · S4S boards · finished wainscot',
+         'Real-life style reference photos', 'Whole uncropped photos', None),
         ('Kitchen Floor & Ceiling Crown Plan',
          'Southeast 0 in. origin · 3 wainscot walls · 6 crown runs',
          'New 1/2 in. ceiling drywall', 'Equal X and Y scale', None),
@@ -1206,10 +1265,10 @@ def build_sheets() -> str:
         '<p>Kitchen-only Builder Plan covering the <strong>3 open-wall wainscot sections</strong>, the <strong>verified baseboard behind the refrigerator</strong>, the <strong>4" ceiling crown</strong>, and transitions into the <strong>reused original Edwardian doorway casings</strong>.</p>'
         '<div class="box lock"><div class="box-t">Locked Kitchen Trim Scope &amp; Approved Primed MDF</div>'
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Only 3 Open Walls Get 36" Wainscot:</strong> cap top meets the installed countertop flush (36" AFF target) across the <strong>North wall (89-7/8")</strong>, <strong>Step return (31-1/2")</strong>, and <strong>West rear-door nook (59-3/4", 2 equal bays)</strong>.</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>Verified Area Behind &amp; Beside Fridge (Sheet 6):</strong> per the Haier QJS15HYRFS manual (2" rear condenser air clearance), install <strong>no 36" wainscot</strong> behind the 28" fridge or on the 14-1/2" pier. Run <strong>9-1/2" × 3/4" baseboard continuously (42-1/2")</strong> from the 18" cabinet side to the reused Hallway door casing.</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Verified Area Behind &amp; Beside Fridge (Sheet 7):</strong> per the Haier QJS15HYRFS manual (2" rear condenser air clearance), install <strong>no 36" wainscot</strong> behind the 28" fridge or on the 14-1/2" pier. Run <strong>9-1/2" × 3/4" baseboard continuously (42-1/2")</strong> from the 18" cabinet side to the reused Hallway door casing.</div>'
         f'<div class="note">{badge("lock", "LOCKED")} <strong>Factory-Primed MDF Approved:</strong> use factory-primed MDF S4S boards (1×3 battens, 1×4 top rail, 1×2 flat cap, 1×12 ripped to 9-1/2" base) and 4" primed MDF ceiling crown. Double-seal all cut and ripped MDF edges with shellac primer before nailing.</div>'
-        f'<div class="note">{badge("rec", "RECOMMENDED")} <strong>Board-and-Batten Stack Makeup:</strong> 9-1/2" base + 22-1/4" vertical 1×3 battens + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap (Sheet 3).</div>'
-        f'<div class="note">{badge("lock", "LOCKED")} <strong>Reused Original Edwardian Door Casings:</strong> Kitchen walls and ceiling were demoed so all wall/ceiling trim is new, meeting reused sculpted Edwardian doorway casings at the Southwest rear door and Northeast hallway opening (Details 1 &amp; 2 on Sheet 7).</div>'
+        f'<div class="note">{badge("rec", "RECOMMENDED")} <strong>Board-and-Batten Stack Makeup:</strong> 9-1/2" base + 22-1/4" vertical 1×3 battens + 3-1/2" (1×4) top rail + 3/4" × 1-1/2" (1×2) flat cap (Sheet 2 photos &amp; Sheet 4 sections).</div>'
+        f'<div class="note">{badge("lock", "LOCKED")} <strong>Reused Original Edwardian Door Casings:</strong> Kitchen walls and ceiling were demoed so all wall/ceiling trim is new, meeting reused sculpted Edwardian doorway casings at the Southwest rear door and Northeast hallway opening (Details 1 &amp; 2 on Sheet 8).</div>'
         '</div>'
         '</div>'
         '<div class="col">'
@@ -1221,6 +1280,42 @@ def build_sheets() -> str:
         '<h2>Sheets in This Kitchen Set</h2>'
         f'<table><thead><tr><th style="width:20%">Sheet</th><th>Contents</th></tr></thead><tbody>{idx_rows}</tbody></table>'
         '</div>'
+        '</div>'
+    )
+
+    # --- SHEET 2: REAL-LIFE MOULDING PROFILES & FINISHED LOOK ---
+    p_bb = PHOTOS['finished_board_and_batten']
+    p_s4s = PHOTOS['primed_mdf_s4s_board']
+    p_crn = PHOTOS['primed_mdf_4in_crown']
+    p_ret = PHOTOS['installed_crown_return']
+    bodies.append(
+        '<div class="body">'
+        '<h2>Real-Life Moulding Profiles &amp; Finished Look Reference</h2>'
+        '<p style="margin:0 0 6px">Real photographs showing the factory-primed MDF profiles and finished install look for the Kitchen\'s <strong>36" counter-height board-and-batten wainscot</strong> and <strong>4" Colonial ceiling crown</strong> (style and profile reference photos, not Unit 4 as-built camera photos).</p>'
+        '<div class="photo-grid-4">'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_bb["data_uri"]}" alt="Finished half-wall board-and-batten wainscot with flat ledge cap"></div>'
+        '<div class="photo-meta"><h3>1. Finished Board-and-Batten &amp; Flat Ledge Cap</h3>'
+        '<p>Shows the finished half-wall build: flat bottom baseboard, vertical <strong>1×3 battens</strong>, smooth painted drywall bays (with low outlets sitting clear inside a bay), horizontal <strong>1×4 top rail</strong>, and proud <strong>1×2 flat cap</strong> set flush with the installed Kitchen countertop.</p>'
+        '<p class="photo-src">Real-life finished board-and-batten wall reference photo.</p></div></div>'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_s4s["data_uri"]}" alt="Factory-primed white MDF square-edge S4S board stock"></div>'
+        '<div class="photo-meta"><h3>2. Primed MDF Square-Edge Boards (S4S)</h3>'
+        '<p>Crisp square-edge factory-primed white MDF stock used for the <strong>1×3 battens</strong> (2-1/2"), <strong>1×4 top rail</strong> (3-1/2"), <strong>1×2 flat cap</strong> (3/4" × 1-1/2"), and ripped <strong>1×12 baseboard</strong> (9-1/2"). Brush <strong>2 coats of shellac primer</strong> onto every raw cut or ripped MDF core edge.</p>'
+        '<p class="photo-src">Real product photo showing primed face and raw MDF cut core.</p></div></div>'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_crn["data_uri"]}" alt="4-inch factory-primed white MDF Colonial ceiling crown moulding and cross-section profile"></div>'
+        '<div class="photo-meta"><h3>3. 4" Primed MDF Colonial Ceiling Crown</h3>'
+        '<p>Sculpted <strong>4" factory-primed white MDF crown</strong> profile (117-1/2" to 121-1/2" AFF across all 6 Kitchen walls). Snap a 4" drop line on finished drywall and nail at 16" spacing into wall plates and flat 2×4 perimeter ceiling blocking.</p>'
+        '<p class="photo-src">Real product photo and true profile silhouette.</p></div></div>'
+        '<div class="photo-card">'
+        f'<div class="photo-frame"><img src="{p_ret["data_uri"]}" alt="Installed white Colonial ceiling crown showing a 45-degree mitered self-return end and coped inside corner"></div>'
+        '<div class="photo-meta"><h3>4. Installed Ceiling Crown: 45° Return &amp; Corner</h3>'
+        '<p>Shows how the white Colonial crown finishes at the ceiling line: a clean <strong>45° mitered self-return end</strong> (used <strong>1/2" clear on both sides of the 8-5/8" metal hood shroud</strong> on the West range wall) and a tight coped 90° inside corner.</p>'
+        '<p class="photo-src">Real-life installed ceiling crown photo (CC BY reference).</p></div></div>'
+        '</div>'
+        '<div class="box lock" style="margin-top:9px"><div class="box-t">How These Profiles Meet the Reused Original Edwardian Doorway Casings (Sheet 8)</div>'
+        '<p style="margin:0">All new primed MDF boards paint out in matching satin/semi-gloss trim enamel alongside the reused sculpted Edwardian casings at the Northeast hallway opening and Southwest rear door: square-butt 3/4" boards against a thicker plinth (7/8"+), ease a 45° bevel against a thinner moulded casing edge (5/8"–3/4"), and end the 1-1/2" proud wainscot cap in a 45° self-return 1/8" shy of the door casing.</p></div>'
         '</div>'
     )
 
@@ -1291,7 +1386,7 @@ def build_sheets() -> str:
         '<tr><td><strong>Step Outside End</strong></td><td class="num">45° return<br>at 31-1/2" east</td><td>End rail, cap, and baseboard in a 45° mitered return flush against the left 18" range-wall base cabinet side.</td></tr>'
         '<tr><td><strong>West Nook Bays</strong></td><td class="num">2 equal bays<br>22-1/4" tall</td><td>Two equal bays (~25-1/4" to 25-3/4" clear after deducting reused South door casing thickness) separated by one center batten.</td></tr>'
         '<tr><td><strong>Inside Corner Batten</strong></td><td class="num">3-1/4" wide<br>22-1/4" tall</td><td>Rip from Stick 3 of 1×4; install tight in nook corner so Step batten butts it and both walls show 2-1/2" faces.</td></tr>'
-        '<tr><td><strong>Reused SW Casing</strong></td><td class="num">0" south end<br>(Detail 2, Sheet 7)</td><td>Scribe south batten &amp; base to face of reused Edwardian rear-door casing; end 1-1/2" cap in a 45° self-return 1/8" shy.</td></tr>'
+        '<tr><td><strong>Reused SW Casing</strong></td><td class="num">0" south end<br>(Detail 2, Sheet 8)</td><td>Scribe south batten &amp; base to face of reused Edwardian rear-door casing; end 1-1/2" cap in a 45° self-return 1/8" shy.</td></tr>'
         '<tr><td><strong>Nook Low Outlet</strong></td><td class="num">Approx. spot<br>(not set)</td><td><strong>Approximate, not set:</strong> low outlet (~13-1/2" AFF); check actual box so battens clear plate.</td></tr>'
         '</tbody></table>'
         '<div class="box"><div class="box-t">Rear-Door Swing &amp; Casing Check</div>'
@@ -1316,7 +1411,7 @@ def build_sheets() -> str:
         '<tr><td><strong>Fridge Box</strong></td><td class="num">~78" north<br>12" AFF</td><td>Confirm 12" AFF off finished floor so plate clears 9-1/2" base.</td></tr>'
         '<tr><td><strong>East Uppers</strong></td><td class="num">0"–54" north<br>54"–97" AFF</td><td>Leaves 20-1/2" drywall below 117-1/2" East crown.</td></tr>'
         '<tr><td><strong>South Crown</strong></td><td class="num">147" wall<br>117-1/2"–121-1/2"</td><td>Clears 104-1/16" window head by 13-7/16" and pendant by ~7".</td></tr>'
-        '<tr><td><strong>Range Crown</strong></td><td class="num">2 × 28-5/16"<br>117-1/2"–121-1/2"</td><td>45° self-returns 1/2" off 8-5/8" hood shroud (Sheet 7).</td></tr>'
+        '<tr><td><strong>Range Crown</strong></td><td class="num">2 × 28-5/16"<br>117-1/2"–121-1/2"</td><td>45° self-returns 1/2" off 8-5/8" hood shroud (Sheet 8).</td></tr>'
         '</tbody></table>'
         '</div>'
         '</div>'
@@ -1376,7 +1471,7 @@ def build_sheets() -> str:
         '<li>Install base cabinets, countertops, finished flooring, and confirm reused Southwest and Northeast Edwardian doorway casings are set.</li>'
         '<li>Rip the three 1×12 baseboard sticks to 9-1/2" and one 22-1/4" corner batten to 3-1/4"; double-seal all ripped and cut MDF edges with shellac primer.</li>'
         '<li>Snap the 4" crown baseline on finished walls and install ceiling crown (coped inside corners; 45° self-returns 1/2" off 8-5/8" hood shroud; ceiling nails only over Subpanel).</li>'
-        '<li>Fit 9-1/2" baseboard across North wall, Step, West nook, and continuously across the 42-1/2" East fridge and pier zone, meeting reused Edwardian casings per Sheet 7.</li>'
+        '<li>Fit 9-1/2" baseboard across North wall, Step, West nook, and continuously across the 42-1/2" East fridge and pier zone, meeting reused Edwardian casings per Sheet 8.</li>'
         '<li>Laser-level from the installed countertop, install top rail, flat cap, and vertical battens, caulk floor and counter joints, fill nail holes, and apply trim enamel.</li>'
         '</ol>'
         '</div>'
@@ -1509,7 +1604,11 @@ DOM_CHECK_JS = r"""
         }
       }
     });
-    if (sheet.querySelector('img, a[href], script, iframe')) f.push('content: external tag present');
+    if (sheet.querySelector('img:not([src^="data:image/jpeg;base64,"]), a[href], script, iframe')) f.push('content: external tag present');
+    sheet.querySelectorAll('img').forEach((im, ii) => {
+      if (!im.complete || im.naturalWidth === 0) f.push('img ' + ii + ' failed to decode');
+      if (getComputedStyle(im).objectFit !== 'contain') f.push('img ' + ii + ' not object-fit:contain');
+    });
     out.push({page: i + 1, sid, minHtml: +minHtml.toFixed(2), minSvg: minSvg === 99 ? null : +minSvg.toFixed(2), labels: nText, findings: f});
   });
   return out;
@@ -1519,7 +1618,8 @@ DOM_CHECK_JS = r"""
 
 def run_checks(html_path: pathlib.Path) -> int:
     text = html_path.read_text(encoding='utf-8')
-    static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in text]
+    scrubbed_imgs = re.sub(r'<img\b[^>]*\bsrc="data:image/jpeg;base64,[A-Za-z0-9+/=]+"[^>]*>', '', text)
+    static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in scrubbed_imgs]
     plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<!--.*?-->', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S), flags=re.S))
     words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain, flags=re.I if 'adhesive' in pat or 'permit' in pat or 'inspection' in pat or 'inspector' in pat or 'diy' in pat.lower() or 'bite' in pat.lower() else 0)})
 
