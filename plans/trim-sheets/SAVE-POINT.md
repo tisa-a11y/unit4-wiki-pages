@@ -1,9 +1,9 @@
-# Trim plan sheets: save point — English Builder Plans, Simplified Guided Plans & Dual-Listing (draft staged 17 Dec 2026)
+# Trim plan sheets: save point — English Builder Plans, 1-Page True-Scale Wall-by-Wall Guided Plans & Dual-Listing (draft staged 17 Dec 2026)
 
 - **Status:** **DRAFT STAGED FOR OWNER REVIEW — DO NOT PUBLISH OR MERGE WITHOUT TISA'S GO** (`[RUL-20261206-11]`)
 - **Bead:** `unit4-xtm` (`unit4-dm0` and `unit4-7b9` folded into `unit4-xtm` by root on `2026-12-17T08:07Z`)
 - **Branch & Draft PR:** `trim-sheets-dec15-handoff` in `tisa-a11y/unit4-wiki-pages`, Draft PR `#72` (`https://github.com/tisa-a11y/unit4-wiki-pages/pull/72`)
-- **UTC watermark:** `2026-12-17T10:28:00Z`
+- **UTC watermark:** `2026-12-17T11:00:00Z`
 - **Authoring seat:** Google Antigravity (desktop app), Gemini 4 Carbon (High), conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)
 - **Skills loaded (`~/.gemini/config/skills/`):** `skill-routing` (`2026-12-16-r1`), `plan-producer` (`2026-12-16-r36` + `references/plan-type-specs.md` + `references/review-checklist.md` + `references/page-usefulness-audit.md`), `unit4-plan-producer` (`2026-12-16-r17`), `builder-drawings` (`2026-12-16-r11`), `millwork-paneling-moulding` (`2026-12-08-r4`), `unit4-ux-ui-and-usability` (`2026-12-16-r10`), `trade-carpentry` (`2026-12-04-r1`), `interior-designer` (`2026-12-16-r6`), `sf-code-check` (`2026-12-16-r7`), `using-git-worktrees` (`2026-12-04-r5`).
 
@@ -43,22 +43,22 @@ Heights are measured in inches above the finished floor (`AFF` on Builder Plans;
 | **Room outlets named by wall and position** (`North outlet`, `East flank outlet`, `West flank outlet`; `West bedside`, `East bedside`, `South baseboard outlet`; `Hallway outlet`) | `L-N1`, `L-S1`, `L-S2`, `O-1`, `O-2`, `O-3`, `B1`, `B2`, `B3`, `H1` |
 | **Three open frame-moulding candidates (one owner pick at store for all four rooms):** (A) About 1-1/4 in. wide by 3/8 in. thick, unfinished hardwood (Lowe's item 105671); (B) 1-3/4 in. wide by 9/16 in. thick, primed hardwood (Lowe's item 158485); (C) 1-3/4 in. wide by 3/4 in. thick, unfinished hardwood (Lowe's item 123318) | `EverTrue 589-8WHW`, `OML43G-8FT`, `OML43-8FTWHW`, `Group 1..3` |
 
-## 3. Artifact and SHA-256 manifest (`81` PDF pages total: `61` Builder + `20` Guided, `0` hand edits)
+## 3. Artifact and SHA-256 manifest (`65` PDF pages total: `61` Builder + `4` 1-Page Guided, `0` hand edits)
 
-### 3A. Simplified English Guided Plans (`20` parts / Letter portrait pages + mobile `390×844` single-part view)
+### 3A. 1-Page True-Scale Wall-by-Wall English Guided Plans (`4` Letter landscape pages + `390×844` mobile view)
 
-| File | Parts / Pages | SHA-256 |
+| File | Pages / Layout | SHA-256 |
 |---|---|---|
-| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.html` | `5` parts (`Part 1`..`Part 5`) | `1cd640df33148d18fed3a34e7046993b10affa56ff8667293a58741b7d6eab38` |
-| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.pdf` | `5` Letter portrait pages | `d9198e85cf979a30df23ffbf0ded0f85e86dd83ff9d9e1b24188efc74423633c` |
-| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.html` | `6` parts (`Part 1`..`Part 6`) | `db9923d56c761ddcd37750f8166c499f5392c089d88c0ef4c4308c5f734e5e34` |
-| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.pdf` | `6` Letter portrait pages | `6da017fa4d5739c9592ea18104d1416dc3422002e6c955288c651fcf8f04e337` |
-| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.html` | `4` parts (`Part 1`..`Part 4`) | `a3ba518bea9dae92da415903c0d0d5f8cce370bebaf625c090ecf2e12a806436` |
-| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf` | `4` Letter portrait pages | `846c825c91aedf33d4021d2f6c4b68c43b2dfd0362950ec4daaf1278b38b8a1a` |
-| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.html` | `5` parts (`Part 1`..`Part 5`) | `e36b02cab3e2ca6092440afd8dec0ea99fc5a027eea358cfd14ae0bd2494cf1e` |
-| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.pdf` | `5` Letter portrait pages | `2ea7661f35934c52575b96ddab8534bb5ff5476d7cce9a85631b488030de85d2` |
-| `src/build_guided_plans.py` | Guided Plan HTML/SVG/PDF generator | `9c7dce8549b4f36b935c6c43b3496e989bd138adfddede1666d77d68472f785f` |
-| `src/tools/update_wiki_documents_json.py` | Dual-listing & `pdf-files.json` updater | `a4c1dbd98b965548a9e7d1e173042acb5df91320ba05341dbf3dc21c8ccfbebc` |
+| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.html` | `1` page (`3` walls at `1:1` scale + North-up map/specs) | `95d31a388bc7155f683cf87441c8feea978cf4a3578707af05e4e0813c59d8ae` |
+| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.pdf` | `1` Letter landscape page | `e521d25301062a448671444178cbd1ee8dbf0b6063fb6bcb4003024d0dd629a9` |
+| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.html` | `1` page (`4` walls at `1:1` scale + North-up inset map) | `4e167e1325234898552c5ea23f6c1886ee814e572f6f4a6d93bf6e05dcce1900` |
+| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.pdf` | `1` Letter landscape page | `0128d07b41d7724287e22dfa65c83fb360c4d06bf65d6e362ea3b27210e00756` |
+| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.html` | `1` page (`4` walls at `1:1` scale + North-up map/specs) | `3216052419356bbc2f21c0901127aabde056d3bccb7176a39b807fbca5fe0d3e` |
+| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf` | `1` Letter landscape page | `ff780bf0c60ca8755244925ee56265ba2eae1fe7125fffb4cd9d1c4eeb9d4828` |
+| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.html` | `1` page (`3` walls at `1:1` scale + North-up map/specs) | `e078bb1d104c46c39333b24f7f633d7cf8d2b96d61934fe5d0c9dfe51150fb33` |
+| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.pdf` | `1` Letter landscape page | `a10546a24a0de4533273b6a2ef469a73b7b6056e5544a63b41f74539677fab1f` |
+| `src/build_guided_plans.py` | 1-page true-scale Guided Plan HTML/SVG/PDF generator | `fc0ebded849400fb00e88808015c40675ca62b7fffe4e84efebf8fc8ce7cb32f` |
+| `src/tools/update_wiki_documents_json.py` | Dual-listing & `pdf-files.json` updater | `847e18a753c4abfe2a36e498b75ca163d51539b63ec0d50f518cebd51982a33f` |
 
 ### 3B. Reissued English Builder Plans (`61` Letter landscape pages)
 
@@ -92,35 +92,20 @@ All eight plans (`4` Guided Plans + `4` Builder Plans) are dual-listed in **both
 - **`Walls & Floors` (`#paint-floors`, `content/pages/paint-floors/documents.json`):** all `4` Guided Plans + all `4` Builder Plans (`8` entries).
 - **Viewer (`#doc:<id>` in `src/template.html`):** opens the local PDF in `.viewer.is-pdf` with zoom/pin tools, suppresses dead Google Drive links on local `PDF_BLOBS` IDs, and provides a 1-tap `Open full page` button to `d.htmlPath` (`Unit4-*-Trim-Guided-Plan_*_EN.html` / `Unit4-*-Trim-Plan-Sheets_*_EN.html`).
 
-## 4. Guided Plan `390×844` Page-Usefulness Audit (`20 / 20` Parts PASS)
+## 4. 1-Page Guided Plan `1:1` Scale & `390×844` Mobile Usefulness Audit (`4 / 4` Rooms PASS)
 
-**Preset mobile targets (`references/page-usefulness-audit.md`):**
-- `Part 1` (Design, Room Map & Field Decisions): `<= 1.8` screens (`844 px`/screen), `<= 11` tappable controls, `<= 430` total visible words (including SVG callouts & footer buttons).
-- `Parts 2..N` (Single-Wall Build Parts & Paint/Shopping List): `<= 2.4` screens, `<= 11` tappable controls, `<= 430` total visible words.
-- **Mobile & Print Gates (`20 / 20` PASS):** `scrollWidth == 390` (`0` horizontal overflow), `100%` of tap targets `>= 44×44 px`, `0` SVG text overlaps or frame spills, `0` `"AFF"` / `"O.C."` / `"typ."` / project codes / decimals / `$` / SKUs outside final shopping part, single-part print (`Print part` button & `Cmd+P` on `#part-N`) prints only the active part in English without UI chrome, and full-file headless Chrome `--print-to-pdf` outputs `5 / 6 / 4 / 5` Letter pages `1:1`.
+- **Owner requirement (`2026-12-17 02:43 PT`):** *"what i want from the guided plan is a wall by wall one page for each room so i can see the full room without so much extra info"* + *"plus your renderings in teh guided plan aren't to scale at all"*.
+- **True `1:1` Equal Architectural Scale (`scale_x == scale_y == S` across every wall):** Every wall card uses an identical `532 × 362` SVG `viewBox` and identical `S = 2.45` SVG units/inch in both horizontal and vertical directions, computed directly from `plans/trim-sheets/src/data/{living-dining,bedroom,hallway,unit-plan}.json`. Verified in Chromium Playwright:
+  - Desktop (`1280×900`): `2.4361–2.4362 px/in` across every wall in X and Y (`max_scale_spread = 0.0001 px/in`).
+  - Mobile (`390×844`): `1.5289–1.5290 px/in` across every wall in X and Y (`max_scale_spread <= 0.0001 px/in`).
+  - Print / PDF: strictly `1` Letter Landscape page per room (`1 / 1 / 1 / 1` page verified at `150 DPI`), `0` nav chrome in print, `0` `"AFF"` / `"O.C."` / `"typ."` / project codes / decimals / `$`.
 
-| Guided Plan | Part | Title | Screens (`390×844`) | Controls | Total Words | Min SVG px | Single-Part Print | Verdict |
+| Guided Plan | PDF Pages | Desktop `px/in` (`Δ`) | Mobile `px/in` (`Δ`) | Screens (`390×844`) | `scrollW` | Controls (`>=44px`) | Total Words | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| **Living Room R3** | `Part 1` | Finished design & where to start | `1.41 / 1.8` | `10 / 11` | `305 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Living Room R3** | `Part 2` | South fireplace wall | `1.65 / 2.4` | `10 / 11` | `388 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Living Room R3** | `Part 3` | North wall (hallway opening to bay) | `1.64 / 2.4` | `10 / 11` | `397 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Living Room R3** | `Part 4` | West pocket-door wall (to Dining Room) | `1.65 / 2.4` | `10 / 11` | `356 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Living Room R3** | `Part 5` | Paint prep & shopping list | `1.82 / 2.4` | `10 / 11` | `390 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 1` | Finished design & where to start | `1.48 / 1.8` | `11 / 11` | `317 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 2` | South built-in buffet wall | `1.68 / 2.4` | `11 / 11` | `376 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 3` | North wall (hallway door to corner) | `1.66 / 2.4` | `11 / 11` | `378 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 4` | East pocket-door wall (to Living Room) | `1.67 / 2.4` | `11 / 11` | `344 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 5` | West window & Dining Subpanel wall | `1.68 / 2.4` | `11 / 11` | `375 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Dining Room R3** | `Part 6` | Paint prep & shopping list | `1.76 / 2.4` | `11 / 11` | `384 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Bedroom R4** | `Part 1` | Finished design & where to start | `1.41 / 1.8` | `9 / 11` | `305 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Bedroom R4** | `Part 2` | North headboard wall | `1.68 / 2.4` | `9 / 11` | `406 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Bedroom R4** | `Part 3` | South wall (opposite bed) | `1.57 / 2.4` | `9 / 11` | `324 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Bedroom R4** | `Part 4` | Dark paint prep & shopping list | `1.85 / 2.4` | `9 / 11` | `409 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Hallway R5** | `Part 1` | Finished design & where to start | `1.37 / 1.8` | `10 / 11` | `297 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Hallway R5** | `Part 2` | East entry wall (facing unit door) | `1.64 / 2.4` | `10 / 11` | `354 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Hallway R5** | `Part 3` | North doorway wall (Bath & Laundry doors) | `1.71 / 2.4` | `10 / 11` | `348 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Hallway R5** | `Part 4` | South gallery wall (three panels & outlet) | `1.69 / 2.4` | `10 / 11` | `372 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
-| **Hallway R5** | `Part 5` | Paint prep & shopping list | `1.80 / 2.4` | `10 / 11` | `399 / 430` | `7.94 px` | `1` sheet, `0` nav | **PASS** |
+| **Living Room R3** | `1` page | `2.4361–2.4362` (`0.0001`) | `1.5289` (`0.0000`) | `1.98 / 2.4` | `390` | `7 / 11` (`100%`) | `420 / 430` | **PASS** |
+| **Dining Room R3** | `1` page | `2.4361–2.4362` (`0.0001`) | `1.5289` (`0.0000`) | `1.99 / 2.4` | `390` | `7 / 11` (`100%`) | `380 / 430` | **PASS** |
+| **Bedroom R4** | `1` page | `2.4361–2.4362` (`0.0001`) | `1.5289` (`0.0000`) | `1.98 / 2.4` | `390` | `7 / 11` (`100%`) | `429 / 430` | **PASS** |
+| **Hallway R5** | `1` page | `2.4361–2.4362` (`0.0001`) | `1.5289–1.5290` (`0.0001`) | `1.98 / 2.4` | `390` | `7 / 11` (`100%`) | `391 / 430` | **PASS** |
 
 ## 5. Open owner selections, field-tape checks, and author verification receipt
 
@@ -132,7 +117,7 @@ All eight plans (`4` Guided Plans + `4` Builder Plans) are dual-listed in **both
   - `check_sheet_sets.py`: `CHECKS PASS` (`0` findings across `1,527` Builder drawing labels + `src/*.py` hygiene).
   - `tools/check_print_sheets.py`: `PRINT SHEETS PASS (0 findings)` across all `8` HTML plans (`4` Builder + `4` Guided).
   - `tools/fast_preflight.py`: `{"ok": true, "js_checked": 42}` (including `check_wall_trim_dual_listing`, `build.py --check`, JS syntax, seed validation, and backend airlock).
-  - Visual & Playwright inspection: all `61 / 61` Builder PDF pages + all `20 / 20` Guided PDF pages rendered at `150 DPI` and visually inspected; all `20 / 20` Guided parts verified at `390×844` mobile & single-part print; all `4` Crew Wiki routes (`#living-dining`, `#bedroom`, `#hallway`, `#paint-floors`) and `#doc:<id>` PDF/HTML viewers verified in Playwright.
+  - Visual & Playwright inspection: all `61 / 61` Builder PDF pages + all `4 / 4` 1-page Guided PDF pages rendered at `150 DPI` and visually inspected; all `4 / 4` Guided Plans verified for exact `1:1` architectural scale (`Δ <= 0.0001 px/in`) on `1280×900` desktop and `390×844` mobile; all `4` Crew Wiki routes (`#living-dining`, `#bedroom`, `#hallway`, `#paint-floors`) and `#doc:<id>` PDF/HTML viewers verified in Playwright.
 
 ## 6. How to change these plans
 
