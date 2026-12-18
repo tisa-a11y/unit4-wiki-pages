@@ -8,4 +8,4 @@ An airy Edwardian double parlor linked by original sliding pocket doors and unif
 - **Horizontal-only room receptacles:** Living Room (3, circuit 9 with Bedroom) and Dining Room (3, circuit 10 with Hallway) sit horizontally in the 4" band above the baseboard and splice in metal attic box JB-COMMON to the Dining Subpanel in one pass.
 - **`Dining Subpanel` wall (Dining West):** Close and frame the former Kitchen doorway on hold clearance; **zero receptacles on the `Dining Subpanel` wall**.
 - **Pocket-door walls (`LW` / `DE`):** No screws and no electrical boxes inside the ~33" sliding pocket cavities.
-- **Moulding stock & hold:** Ready-made off-the-shelf paint-grade stock (no on-site router milling); tape-verify clear wall spans and Dining South buffet edges before cutting sticks.
+- **Moulding & paint:** Ready-made paint-grade hardwood (no milling, zero adhesive—brads into studs, angled 23-ga pins in lath; 23-ga pins only at pocket-door/subpanel bays). Level 5 primed walls: Flat 120" ceilings, Eggshell walls/frames, Semi-Gloss 1906 woodwork, pocket doors, mantel, and Dining hutch.

@@ -22,7 +22,7 @@
   <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
     <span class="u4-plan-launch-kicker">4. Guía del Muro Oeste y Ducto</span>
     <strong class="u4-plan-launch-title">Plan del Muro de Estufa y Campana</strong>
-    <span class="u4-plan-launch-desc">Estufa de gas de 30&quot; con moldura baja, campana inoxidable con cajillo pintado a techo, salida vertical a azotea y azulejo a techo.</span>
+    <span class="u4-plan-launch-desc">Estufa de gas de 30&quot; con moldura baja, campana inoxidable con extensión metálica de chimenea, salida vertical a azotea y azulejo a techo.</span>
     <span class="u4-plan-launch-cta">Abrir Plan de Estufa y Campana &rarr;</span>
   </a>
 </div>
@@ -33,8 +33,9 @@ Una cocina eduardiana luminosa en L que combina gabinetes preacabados y herrajes
 ## Distribución, Gabinetes y Equipos
 - **Tren en L del muro Este al Sur:** Refrigerador inoxidable, cajonera de 18 pulgadas y alacena de 30 pulgadas al Este giran por el esquinero Sureste (con alacena esquinera y repisas abiertas al Sur) hacia basurero extraíble de 12 pulgadas, lavavajillas de 24 pulgadas con frente terminado y tarja de 30 pulgadas.
 - **Muro Oeste de estufa y campana:** Estufa de gas de 30 pulgadas con moldura trasera baja de 1 pulgada bajo campana tipo chimenea de acero inoxidable (sin alacenas laterales), con azulejo hasta el techo rematado en cerámica o madera pintada (cero perfiles metálicos).
-- **Cajillo pintado a techo y salida directa a azotea:** Un cajillo rectangular pintado cubre el remate superior de la campana y un ducto metálico rígido nuevo de 6 pulgadas sube recto por el ático hacia la azotea (dejando desconectado el ducto antiguo).
+- **Extensión metálica de chimenea y salida directa a azotea:** Una extensión superior de lámina metálica cierra el remate de la campana al techo (cajillo pintado retirado), y un ducto metálico rígido de 6 pulgadas sube recto por el ático hacia la azotea (ducto antiguo desconectado).
 - **Cierre de nicho antiguo y circuitos de cocina (Rev R14.2):** Sellar contra intemperie, aislar y cerrar al ras el antiguo nicho del muro Sur detrás de gabinetes; tender circuitos desde el Subtablero (amarillo 12/2 en 1–4, blanco 14/2 en 5–8, dejando rollos rotulados de 36 pulgadas en el hueco del subtablero) para contactos GFCI horizontales, aparatos, tubo vacío de 1 pulgada para futuro 240 V y dos atenuadores sencillos al entrar para las cuatro cajas de techo (luz central, dos plafones sur y colgante a 87 pulgadas sobre tarja).
+- **Lambrín y corona (tras gabinetes):** Lambrín tabla y listón a 36" en tres muros abiertos (Norte, escalón y rincón Oeste de dos paneles) hasta contramarcos eduardianos reusados, corona perimetral y solo zoclo detrás del refrigerador para dejar 2" libres de ventilación.
 
 ## Pausas Activas Antes de Cerrar
 - **Pausar gabinete de tarja, hueco del subtablero y tablaroca:** Mantener las hojas de tablaroca de 1/2 pulgada estibadas en seco fuera de la cocina y no fijar la tarja, no cerrar el hueco del subtablero ni cerrar muros hasta verificar trazos en L y fotos con flexómetro.

@@ -606,10 +606,10 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Circuit 9 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "5301883ca130",
+    "status_now_sha256_12": "5301883ca130",
+    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
@@ -646,25 +646,49 @@
       "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
     "active_holds_count": 2,
-    "pending_triage_count": 1,
+    "pending_triage_count": 3,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
+        "entry_kind": "google_doc",
         "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
+        "gate_decision": "review_google_doc",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
-        "mtime": "2026-12-08T02:16:02+00:00"
+        "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
+        "mtime": "2026-12-18T00:49:25+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Model:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)…",
+        "mtime": "2026-12-17T23:17:14+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0236_antigravity_Room-Trim-Guided-Plans-and-Dual-Listing-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "<!-- TriageEnvelope v1",
+        "mtime": "2026-12-17T10:35:35+00:00"
       }
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "28130598832b",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "5937c66756af",
+    "source_generation": "ead009286b43bec1"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -911,10 +935,10 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Circuit 9 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "5301883ca130",
+    "status_now_sha256_12": "5301883ca130",
+    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
@@ -951,25 +975,49 @@
       "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
     "active_holds_count": 2,
-    "pending_triage_count": 1,
+    "pending_triage_count": 3,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
+        "entry_kind": "google_doc",
         "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
+        "gate_decision": "review_google_doc",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
-        "mtime": "2026-12-08T02:16:02+00:00"
+        "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
+        "mtime": "2026-12-18T00:49:25+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Model:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)…",
+        "mtime": "2026-12-17T23:17:14+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0236_antigravity_Room-Trim-Guided-Plans-and-Dual-Listing-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "<!-- TriageEnvelope v1",
+        "mtime": "2026-12-17T10:35:35+00:00"
       }
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "28130598832b",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "5937c66756af",
+    "source_generation": "ead009286b43bec1"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

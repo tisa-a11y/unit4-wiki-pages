@@ -604,12 +604,16 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit 10 horizontal hallway outlet H1 via JB-COMMON",
-    "installed_on_site": [],
-    "reported_installed": [],
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "5301883ca130",
+    "status_now_sha256_12": "5301883ca130",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "installed_on_site": [
+      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+    ],
+    "reported_installed": [
+      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+    ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
@@ -636,7 +640,7 @@
         ]
       },
       {
-        "id": "hold:hallway:365443de",
+        "id": "hold:hallway:8c9c4d04",
         "text": "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 10 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "plan_top_level",
         "provenance": [
@@ -647,24 +651,16 @@
         ]
       },
       {
-        "id": "hold:hallway:f946e724",
-        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "id": "hold:hallway:a89df72f",
+        "text": "**Hallway Trim Takeoff (`HX-41` `38-1/2\"`–`41\"` Rail & `13-1/2\"`–`34-1/2\"` Lower Frames `[RUL-20261207-43]` — Hold Orders Until Profile & Casing Spans Lock):** At the decided `21\"` lower-frame height (`13-1/2\"`–`34-1/2\"` AFF), Hallway adds `19.66 LF` gross (`18.83 LF` after `2\"` casing symbols) of **`2-1/2\"`** chair rail plus model-proxy `1-1/4\"` picture-frame moulding of `43.90 LF` (`L-P2 only`, single-outline `E-1`), `40.75 LF` (`L-P3 only`, single-outline `E-1`), or `50.85 LF` (`both L-P2 + L-P3`, single-outline `E-1`; `+8.76 LF` if `E-1` uses double outline). Do **not** pool `2-1/2\"` Hallway chair rail with `2\"` Bedroom chair rail or order sticks until finished casing-to-casing spans are taped on site.",
         "source": "spec",
         "provenance": [
           "spec"
         ]
       },
       {
-        "id": "hold:hallway:2dc530ce",
-        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 10 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
-      },
-      {
-        "id": "hold:hallway:3293c4c4",
-        "text": "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 10 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
+        "id": "hold:hallway:08e3982e",
+        "text": "**Decided Hallway Gallery Chair Rail & Lower-Frame Band (`[RUL-20261207-42, -43]`, `2026-12-07 ~22:30–22:40 PT`, Owner Delegated / Designer Recommendation):** **`2-1/2\"` chair rail set at `38-1/2\"` to `41\"` AFF (`HX-41`)** so the rail top meets the `41\"` upper-frame line seen through the Living/Dining and Bedroom doorways; **lower frames run `13-1/2\"` to `34-1/2\"` AFF (`21\"` tall)**; wall above `41\"` stays an **empty upper gallery** up to the retained `104\"` rail (superseding the `39-1/2\"`–`42\"` study and retiring `HX-B` and `HX-37`). On south `Face R` (`H-03`), the switch-height open wire box (`44\"`–`52\"` AFF photo zone) clears the `41\"` rail top by `≈3\"`–`7\"` and stays on `HOLD` for electrician confirmation before patching or reusing.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -675,17 +671,16 @@
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
       "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 10 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 10 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
-      "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 10 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site)."
+      "**Hallway Trim Takeoff (`HX-41` `38-1/2\"`–`41\"` Rail & `13-1/2\"`–`34-1/2\"` Lower Frames `[RUL-20261207-43]` — Hold Orders Until Profile & Casing Spans Lock):** At the decided `21\"` lower-frame height (`13-1/2\"`–`34-1/2\"` AFF), Hallway adds `19.66 LF` gross (`18.83 LF` after `2\"` casing symbols) of **`2-1/2\"`** chair rail plus model-proxy `1-1/4\"` picture-frame moulding of `43.90 LF` (`L-P2 only`, single-outline `E-1`), `40.75 LF` (`L-P3 only`, single-outline `E-1`), or `50.85 LF` (`both L-P2 + L-P3`, single-outline `E-1`; `+8.76 LF` if `E-1` uses double outline). Do **not** pool `2-1/2\"` Hallway chair rail with `2\"` Bedroom chair rail or order sticks until finished casing-to-casing spans are taped on site.",
+      "**Decided Hallway Gallery Chair Rail & Lower-Frame Band (`[RUL-20261207-42, -43]`, `2026-12-07 ~22:30–22:40 PT`, Owner Delegated / Designer Recommendation):** **`2-1/2\"` chair rail set at `38-1/2\"` to `41\"` AFF (`HX-41`)** so the rail top meets the `41\"` upper-frame line seen through the Living/Dining and Bedroom doorways; **lower frames run `13-1/2\"` to `34-1/2\"` AFF (`21\"` tall)**; wall above `41\"` stays an **empty upper gallery** up to the retained `104\"` rail (superseding the `39-1/2\"`–`42\"` study and retiring `HX-B` and `HX-37`). On south `Face R` (`H-03`), the switch-height open wire box (`44\"`–`52\"` AFF photo zone) clears the `41\"` rail top by `≈3\"`–`7\"` and stays on `HOLD` for electrician confirmation before patching or reusing."
     ],
-    "active_holds_count": 6,
+    "active_holds_count": 5,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "a64d7aa6e403",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "8a0426bcada7",
+    "source_generation": "ead009286b43bec1"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
@@ -932,12 +927,16 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit 10 horizontal hallway outlet H1 via JB-COMMON",
-    "installed_on_site": [],
-    "reported_installed": [],
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "5301883ca130",
+    "status_now_sha256_12": "5301883ca130",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "installed_on_site": [
+      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+    ],
+    "reported_installed": [
+      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+    ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
@@ -964,7 +963,7 @@
         ]
       },
       {
-        "id": "hold:hallway:365443de",
+        "id": "hold:hallway:8c9c4d04",
         "text": "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 10 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "plan_top_level",
         "provenance": [
@@ -975,24 +974,16 @@
         ]
       },
       {
-        "id": "hold:hallway:f946e724",
-        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "id": "hold:hallway:a89df72f",
+        "text": "**Hallway Trim Takeoff (`HX-41` `38-1/2\"`–`41\"` Rail & `13-1/2\"`–`34-1/2\"` Lower Frames `[RUL-20261207-43]` — Hold Orders Until Profile & Casing Spans Lock):** At the decided `21\"` lower-frame height (`13-1/2\"`–`34-1/2\"` AFF), Hallway adds `19.66 LF` gross (`18.83 LF` after `2\"` casing symbols) of **`2-1/2\"`** chair rail plus model-proxy `1-1/4\"` picture-frame moulding of `43.90 LF` (`L-P2 only`, single-outline `E-1`), `40.75 LF` (`L-P3 only`, single-outline `E-1`), or `50.85 LF` (`both L-P2 + L-P3`, single-outline `E-1`; `+8.76 LF` if `E-1` uses double outline). Do **not** pool `2-1/2\"` Hallway chair rail with `2\"` Bedroom chair rail or order sticks until finished casing-to-casing spans are taped on site.",
         "source": "spec",
         "provenance": [
           "spec"
         ]
       },
       {
-        "id": "hold:hallway:2dc530ce",
-        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 10 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
-      },
-      {
-        "id": "hold:hallway:3293c4c4",
-        "text": "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 10 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
+        "id": "hold:hallway:08e3982e",
+        "text": "**Decided Hallway Gallery Chair Rail & Lower-Frame Band (`[RUL-20261207-42, -43]`, `2026-12-07 ~22:30–22:40 PT`, Owner Delegated / Designer Recommendation):** **`2-1/2\"` chair rail set at `38-1/2\"` to `41\"` AFF (`HX-41`)** so the rail top meets the `41\"` upper-frame line seen through the Living/Dining and Bedroom doorways; **lower frames run `13-1/2\"` to `34-1/2\"` AFF (`21\"` tall)**; wall above `41\"` stays an **empty upper gallery** up to the retained `104\"` rail (superseding the `39-1/2\"`–`42\"` study and retiring `HX-B` and `HX-37`). On south `Face R` (`H-03`), the switch-height open wire box (`44\"`–`52\"` AFF photo zone) clears the `41\"` rail top by `≈3\"`–`7\"` and stays on `HOLD` for electrician confirmation before patching or reusing.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1003,17 +994,16 @@
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
       "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 10 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 10 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
-      "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 10 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site)."
+      "**Hallway Trim Takeoff (`HX-41` `38-1/2\"`–`41\"` Rail & `13-1/2\"`–`34-1/2\"` Lower Frames `[RUL-20261207-43]` — Hold Orders Until Profile & Casing Spans Lock):** At the decided `21\"` lower-frame height (`13-1/2\"`–`34-1/2\"` AFF), Hallway adds `19.66 LF` gross (`18.83 LF` after `2\"` casing symbols) of **`2-1/2\"`** chair rail plus model-proxy `1-1/4\"` picture-frame moulding of `43.90 LF` (`L-P2 only`, single-outline `E-1`), `40.75 LF` (`L-P3 only`, single-outline `E-1`), or `50.85 LF` (`both L-P2 + L-P3`, single-outline `E-1`; `+8.76 LF` if `E-1` uses double outline). Do **not** pool `2-1/2\"` Hallway chair rail with `2\"` Bedroom chair rail or order sticks until finished casing-to-casing spans are taped on site.",
+      "**Decided Hallway Gallery Chair Rail & Lower-Frame Band (`[RUL-20261207-42, -43]`, `2026-12-07 ~22:30–22:40 PT`, Owner Delegated / Designer Recommendation):** **`2-1/2\"` chair rail set at `38-1/2\"` to `41\"` AFF (`HX-41`)** so the rail top meets the `41\"` upper-frame line seen through the Living/Dining and Bedroom doorways; **lower frames run `13-1/2\"` to `34-1/2\"` AFF (`21\"` tall)**; wall above `41\"` stays an **empty upper gallery** up to the retained `104\"` rail (superseding the `39-1/2\"`–`42\"` study and retiring `HX-B` and `HX-37`). On south `Face R` (`H-03`), the switch-height open wire box (`44\"`–`52\"` AFF photo zone) clears the `41\"` rail top by `≈3\"`–`7\"` and stays on `HOLD` for electrician confirmation before patching or reusing."
     ],
-    "active_holds_count": 6,
+    "active_holds_count": 5,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "a64d7aa6e403",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "8a0426bcada7",
+    "source_generation": "ead009286b43bec1"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",

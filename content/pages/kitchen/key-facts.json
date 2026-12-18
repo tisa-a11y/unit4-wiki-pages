@@ -19,16 +19,16 @@
     "kEn": "Range & Hood Wall",
     "kEs": "Muro de estufa y campana",
     "kRu": "Стена плиты и вытяжки",
-    "vEn": "Full-height statement tile to the ceiling (ceramic or wood edge finish, no metal trim) beneath a stainless chimney hood with a painted ceiling box venting straight through the roof.",
-    "vEs": "Azulejo protagónico hasta el techo (remate cerámico o de madera, sin metal) bajo campana de acero inoxidable con cajillo pintado a techo y ducto vertical directo hacia la azotea.",
-    "vRu": "Акцентная плитка на всю высоту до потолка (край из керамики или дерева, без металла) под стальной вытяжкой с крашеным потолочным коробом и прямым вертикальным выводом через крышу."
+    "vEn": "Full-height statement tile to the ceiling (ceramic or wood edge, no metal trim) beneath a stainless chimney hood with a sheet-metal extension venting straight through the roof.",
+    "vEs": "Azulejo protagónico hasta el techo (remate cerámico o de madera, sin metal) bajo campana de acero inoxidable con extensión metálica de chimenea y ducto vertical hacia la azotea.",
+    "vRu": "Акцентная плитка до потолка (край из керамики или дерева, без металла) под стальной вытяжкой с металлическим удлинителем кожуха и прямым вертикальным выводом через крышу."
   },
   {
     "kEn": "Lighting & Power",
     "kEs": "Iluminación y energía",
     "kRu": "Освещение и питание",
     "vEn": "Five 4-inch recessed downlights and the sink pendant on two plain entry dimmers (run after cabinets), horizontal counter GFCI outlets, and dedicated circuits from the Dining Subpanel.",
-    "vEs": "Cuatro luces de techo (luz central, dos plafones sur y colgante a 87\" sobre tarja) con dos atenuadores sencillos al entrar, contactos GFCI horizontales y circuitos propios desde el Subtablero.",
-    "vRu": "Четыре потолочных светильника (центральный свет, два южных плафона и подвес 87\" над мойкой) на двух простых диммерах у входа, горизонтальные розетки GFCI и отдельные линии от подщитка."
+    "vEs": "Cinco empotrados de 4 pulgadas y el colgante sobre la tarja con dos atenuadores sencillos al entrar (tras gabinetes), contactos GFCI horizontales en cubierta y circuitos propios desde el Dining Subpanel.",
+    "vRu": "Пять встраиваемых светильников 4 дюйма и подвес над мойкой на двух простых диммерах у входа (после шкафов), горизонтальные розетки GFCI у столешницы и отдельные линии от Dining Subpanel."
   }
 ]
