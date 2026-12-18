@@ -15,9 +15,9 @@
     },
     {
       "done": false,
-      "en": "Frame 28\" outward door (West hinges, East knob), replace frosted window with solid pine 1×6 casing, and wire all 7 #13 boxes",
-      "es": "Enmarcar puerta 28\" afuera (bisagras Oeste, perilla Este), cambiar ventana con pino 1×6 y cablear las 7 cajas #13",
-      "ru": "Собрать дверь 28\" наружу (петли Запад, ручка Восток), заменить окно с наличником 1×6 и развести все 7 точек #13"
+      "en": "Frame 28\" outward door (West hinges, East knob), replace frosted window with solid pine 1×6 casing, and wire all 7 #11 boxes",
+      "es": "Enmarcar puerta 28\" afuera (bisagras Oeste, perilla Este), cambiar ventana con pino 1×6 y cablear las 7 cajas #11",
+      "ru": "Собрать дверь 28\" наружу (петли Запад, ручка Восток), заменить окно с наличником 1×6 и развести все 7 точек #11"
     },
     {
       "done": false,
@@ -27,15 +27,15 @@
     },
     {
       "done": false,
-      "en": "Hang staged 1/2\" Mold Guard drywall, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
-      "es": "Colocar tablaroca Mold Guard 1/2\" en obra, sellar cortes 2 veces y armar lambrín 43\" sobre calzas 1/8\"",
-      "ru": "Зашить влагостойкий ГКЛ 1/2\", дважды загрунтовать спилы и собрать панели 43\" на клиньях 1/8\""
+      "en": "Hang Level 5 moisture-resistant drywall, install 43\" pine wainscot on 1×8 (7-1/4\") pine base plus cellular PVC crown (0 MDF, 0 adhesive)",
+      "es": "Colocar tablaroca resistente a humedad Nivel 5, armar lambrín 43\" sobre zoclo pino 1×8 (7-1/4\") y corona PVC celular (0 MDF, 0 adhesivo)",
+      "ru": "Зашить влагостойкий ГКЛ Level 5, смонтировать панели 43\" на сосновом плинтусе 1×8 (7-1/4\") и ПВХ-карниз (0 МДФ, 0 клея)"
     },
     {
       "done": false,
-      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface medicine cabinet, vanity sconces, and test GFCIs",
-      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín superficial, arbotantes y probar contactos GFCI",
-      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", навесной шкафчик, бра и протестировать розетки GFCI"
+      "en": "Paint 100% acrylic latex White Dove (bath Matte upper/ceiling, Satin wainscot/crown, Semi-Gloss door), then set fixtures and test GFCIs",
+      "es": "Pintar 100% acrílico látex White Dove (Matte de baño arriba, Satinado lambrín/corona, Semibrillante puerta), instalar muebles y probar GFCI",
+      "ru": "Покрасить 100% акрилом White Dove (влагостойкий Matte вверху, Satin панели/карниз, Semi-Gloss дверь), затем поставить сантехнику и проверить GFCI"
     }
   ]
 }

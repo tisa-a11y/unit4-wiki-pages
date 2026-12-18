@@ -717,8 +717,8 @@
   "pins": [],
   "site_state": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
@@ -840,8 +840,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "living-dining/SPEC.md",
-    "spec_sha256_12": "c709a4f78038",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "4a8822037c5f",
+    "source_generation": "6b8b37defd2a6585"
   },
   "cold_start_playbook": {
     "plan_id": "living-dining",
@@ -1089,8 +1089,8 @@
   },
   "status_sync": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
@@ -1212,8 +1212,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "living-dining/SPEC.md",
-    "spec_sha256_12": "c709a4f78038",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "4a8822037c5f",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",

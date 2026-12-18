@@ -869,9 +869,9 @@
     "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-14",
-    "status_now_sha256": "7ecae4882f08",
-    "status_now_sha256_12": "7ecae4882f08",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
       "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
@@ -958,8 +958,8 @@
         ]
       },
       {
-        "id": "hold:laundry:e6cc10f1",
-        "text": "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
+        "id": "hold:laundry:9ec2a793",
+        "text": "**Power (Circuit `#12`, promoted from `#14` on 2026-12-17 per `[RUL-20261217-85, -93]`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -981,7 +981,7 @@
       "**Two-week non-priority (`2026-12-14`–`2026-12-28`, `[RUL-20261214-02]`, `tisa_owner`):** Laundry Closet scope (including Murphy bookcase door build/cuts and replacing the `#laundry` Wiki overview hero photo) is **not a priority for the next two weeks**; all physical rough-in/nameplate checks and the WashTower-before-Murphy-door sequence hold below remain in force when work resumes.",
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
       "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
-      "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
+      "**Power (Circuit `#12`, promoted from `#14` on 2026-12-17 per `[RUL-20261217-85, -93]`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
       "On Thu, Jan 21, 2027 (`10:00 a.m.–2:00 p.m. PT`) rescheduled delivery (provider installation included with purchase): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and coordinate included provider hookups & leak-free test cycle (`6hvjQJjXmF3fMjc7`)."
     ],
     "active_holds_count": 8,
@@ -989,8 +989,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "laundry/SPEC.md",
-    "spec_sha256_12": "33c0593dd97a",
-    "source_generation": "914628c4ea7e1f38"
+    "spec_sha256_12": "6a6894c0e091",
+    "source_generation": "6b8b37defd2a6585"
   },
   "room_electrical": {
     "sheet": "E-05",
@@ -1038,9 +1038,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-14",
-    "status_now_sha256": "7ecae4882f08",
-    "status_now_sha256_12": "7ecae4882f08",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
       "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
@@ -1127,8 +1127,8 @@
         ]
       },
       {
-        "id": "hold:laundry:e6cc10f1",
-        "text": "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
+        "id": "hold:laundry:9ec2a793",
+        "text": "**Power (Circuit `#12`, promoted from `#14` on 2026-12-17 per `[RUL-20261217-85, -93]`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1150,7 +1150,7 @@
       "**Two-week non-priority (`2026-12-14`–`2026-12-28`, `[RUL-20261214-02]`, `tisa_owner`):** Laundry Closet scope (including Murphy bookcase door build/cuts and replacing the `#laundry` Wiki overview hero photo) is **not a priority for the next two weeks**; all physical rough-in/nameplate checks and the WashTower-before-Murphy-door sequence hold below remain in force when work resumes.",
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
       "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
-      "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
+      "**Power (Circuit `#12`, promoted from `#14` on 2026-12-17 per `[RUL-20261217-85, -93]`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Thu, Jan 21, 2027 delivery.",
       "On Thu, Jan 21, 2027 (`10:00 a.m.–2:00 p.m. PT`) rescheduled delivery (provider installation included with purchase): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and coordinate included provider hookups & leak-free test cycle (`6hvjQJjXmF3fMjc7`)."
     ],
     "active_holds_count": 8,
@@ -1158,8 +1158,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "laundry/SPEC.md",
-    "spec_sha256_12": "33c0593dd97a",
-    "source_generation": "914628c4ea7e1f38"
+    "spec_sha256_12": "6a6894c0e091",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",

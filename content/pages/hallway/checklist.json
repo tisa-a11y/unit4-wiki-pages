@@ -3,9 +3,9 @@
   "steps": [
     {
       "done": true,
-      "en": "Hatch size settled; laundry door handled on the Laundry page",
-      "es": "Tamaño de la escotilla definido; la puerta de lavandería se ve en Lavandería",
-      "ru": "Чистовой размер люка утверждён; конструкция двери прачечной ведётся в разделе «Прачечная»"
+      "en": "Hatch size settled; laundry bookcase door handled on the Laundry page",
+      "es": "Tamaño de escotilla definido; puerta librero de lavandería gestionada en Lavandería",
+      "ru": "Чистовой размер люка утверждён; дверь-стеллаж прачечной ведётся в разделе «Прачечная»"
     },
     {
       "done": false,
@@ -15,21 +15,21 @@
     },
     {
       "done": false,
-      "en": "Install horizontal hallway outlet box on circuit 10 opposite the bathroom and splice through metal attic box JB-COMMON to the Dining Subpanel in one pass",
-      "es": "DESACTUALIZADO, no hacer: Instalar caja horizontal del pasillo en circuito 12 (muro frente al baño, Romex tapado en JB-COMMON; Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.)",
-      "ru": "УСТАРЕЛО, не выполнять: Установить горизонтальную коробку коридора на линии 12 (напротив ванной, Romex до JB-COMMON; Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики.)"
+      "en": "Install horizontal hallway outlet on circuit 10 opposite the bathroom and splice in JB-COMMON to Dining Subpanel in one pass",
+      "es": "Instalar contacto horizontal del pasillo en circuito 10 frente al baño y empalmar en JB-COMMON al Dining Subpanel en una pasada",
+      "ru": "Установить горизонтальную розетку коридора линии 10 напротив ванной и соединить в JB-COMMON до Dining Subpanel за один проход"
     },
     {
       "done": false,
-      "en": "Prepare outlets, lights, moulding layout and trim around the laundry door",
-      "es": "Preparar contactos, luces, trazo de molduras y marco de la puerta de lavandería",
-      "ru": "Подготовить розетки, свет, разметку молдингов и наличник вокруг двери прачечной"
+      "en": "Lay out seamless 12-ft 2-5/8\" chair rail (38-3/8\"–41\" AFF) and 21\" lower boxes (zero adhesive) around laundry door and install",
+      "es": "Trazar con cinta guardasilla continuo de 12 pies (38-3/8\"–41\" NPT) y marcos de 21\" (cero adhesivo) junto a lavandería e instalar",
+      "ru": "Разметить лентой цельный 12-футовый молдинг (38-3/8\"–41\") и нижние рамки 21\" (без клея) у двери прачечной и смонтировать"
     },
     {
       "done": false,
-      "en": "Install trim, patch, primer and paint",
-      "es": "Instalar molduras, resanar, sellador y pintura",
-      "ru": "Смонтировать молдинги, зашпаклевать, загрунтовать и покрасить"
+      "en": "Confirm 2×2 ft White Dove sample board, then paint Level 5 walls (Ultra Flat/Eggshell/Satin, Semi-Gloss swing door slabs only)",
+      "es": "Confirmar muestra White Dove 2×2 pies y pintar muros Nivel 5 (Ultra Flat/Eggshell/Satinado y Semibrillante solo en hojas batientes)",
+      "ru": "Подтвердить выкрас White Dove 2×2 фута и покрасить стены Level 5 (Ultra Flat/Eggshell/Satin, Semi-Gloss только на полотнах дверей)"
     }
   ]
 }

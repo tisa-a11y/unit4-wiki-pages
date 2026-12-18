@@ -3,33 +3,33 @@
   "steps": [
     {
       "done": true,
-      "en": "Locked design: two-tier picture frames with NO chair rail, 100% horizontal outlets & white color drench",
-      "es": "Diseño aprobado: marcos en dos niveles SIN guardasilla, contactos 100% horizontales y blanco continuo",
-      "ru": "Утверждено: двухъярусные рамки БЕЗ среднего молдинга, горизонтальные розетки и единый белый цвет"
+      "en": "Locked design: Option A no-rail frames, 100% horizontal outlets, Level 5 walls, and 100% acrylic latex White Dove sheen split",
+      "es": "Diseño aprobado: marcos Opción A sin guardasilla, contactos horizontales, muros Nivel 5 y esquema 100% acrílico látex White Dove",
+      "ru": "Утверждено: рамки Вариант A без среднего молдинга, горизонтальные розетки, стены Level 5 и 100% акриловая схема White Dove"
     },
     {
       "done": false,
-      "en": "Complete Dining Subpanel south-side feeder clearance & collar check (zero outlets on Dining Subpanel wall)",
-      "es": "Completar revisión de entrada lateral y cierre del Dining Subpanel (cero contactos en ese muro)",
-      "ru": "Завершить проверку ввода и зашивки стены Dining Subpanel (ноль розеток на стене щитка)"
+      "en": "Complete Dining Subpanel south-side feeder clearance and collar check (zero outlets on Dining Subpanel wall)",
+      "es": "Completar revisión de entrada lateral sur y cierre del Dining Subpanel (cero contactos en ese muro)",
+      "ru": "Завершить проверку южного ввода и зашивки стены Dining Subpanel (ноль розеток на стене щитка)"
     },
     {
       "done": false,
-      "en": "Fish 12/2 Romex for horizontal receptacles on circuits 9 and 10 through attic box JB-COMMON in one pass, clear of ~33\" pocket-door cavities",
-      "es": "Tender cable 12/2 Romex para contactos horizontales en franja de 4\" fuera de cavidades corredizas",
-      "ru": "Протянуть 12/2 Romex для горизонтальных розеток в полосе 4\" вне карманов раздвижных дверей"
+      "en": "Fish 12/2 Romex for horizontal outlets on circuits 9 and 10 through JB-COMMON in one pass, clear of ~33\" pocket cavities",
+      "es": "Tender 12/2 Romex para contactos horizontales en circuitos 9 y 10 vía JB-COMMON en una pasada, fuera de cavidades corredizas",
+      "ru": "Протянуть 12/2 Romex для горизонтальных розеток линий 9 и 10 через JB-COMMON за один проход вне карманов дверей"
     },
     {
       "done": false,
-      "en": "Tape-measure all wall spans, fireplace mantel & centered 3-bay Dining South built-in buffet before cutting frames",
-      "es": "Medir con cinta todos los muros, chimenea y vitrina empotrada de 3 cuerpos antes de cortar marcos",
-      "ru": "Обмерить рулеткой все стены, камин и встроенный 3-секционный буфет до нарезки рамок"
+      "en": "Tape-measure wall spans, fireplace mantel, and 3-bay Dining South built-in buffet before cutting one-profile hardwood or MDF frames",
+      "es": "Medir muros, chimenea y vitrina empotrada de 3 cuerpos antes de cortar marcos de madera o MDF de un solo perfil",
+      "ru": "Обмерить стены, камин и 3-секционный буфет до нарезки рамок из дерева или МДФ единого профиля"
     },
     {
       "done": false,
-      "en": "Tape-fit off-the-shelf picture frames (no chair rail), prime & apply white color-drench finish coats",
-      "es": "Presentar con cinta los marcos prefabricados (sin guardasilla), sellar y aplicar acabado blanco continuo",
-      "ru": "Примерить лентой готовые рамки (без среднего молдинга), загрунтовать и нанести белую краску"
+      "en": "Confirm 2×2 ft White Dove sample board, install frames (zero adhesive), and paint Ultra Flat/Eggshell/Satin with Semi-Gloss pocket doors only",
+      "es": "Confirmar muestra White Dove 2×2 pies, instalar marcos (cero adhesivo) y pintar Ultra Flat/Eggshell/Satinado con Semibrillante solo en corredizas",
+      "ru": "Подтвердить выкрас White Dove 2×2 фута, смонтировать рамки (без клея) и окрасить в Ultra Flat/Eggshell/Satin, а кассетные двери в Semi-Gloss"
     }
   ]
 }

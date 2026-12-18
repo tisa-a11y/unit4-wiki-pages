@@ -607,16 +607,18 @@
   "pins": [],
   "site_state": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -631,22 +633,13 @@
         "plan_ids": [
           "bedroom/bedroom-plan-data.json"
         ]
-      },
-      {
-        "id": "hold:bedroom:dc0b999a",
-        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
       }
     ],
     "active_holds": [
-      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
-      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
     ],
-    "active_holds_count": 2,
-    "pending_triage_count": 3,
+    "active_holds_count": 1,
+    "pending_triage_count": 4,
     "pending_triage_notes": [
       {
         "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
@@ -658,7 +651,19 @@
         "photo_verified": false,
         "evidence_available": false,
         "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
-        "mtime": "2026-12-18T00:49:25+00:00"
+        "mtime": "2026-12-18T01:24:04+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff (https://docs.google.com/document/d/1tkE09gldWUa_Ib-vUuSX5WwGeHNz4-7CysPrGzQqcws/edit)",
+        "mtime": "2026-12-18T01:14:59+00:00"
       },
       {
         "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
@@ -687,8 +692,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "5937c66756af",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "fd9a5105b020",
+    "source_generation": "6b8b37defd2a6585"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -936,16 +941,18 @@
   },
   "status_sync": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -960,22 +967,13 @@
         "plan_ids": [
           "bedroom/bedroom-plan-data.json"
         ]
-      },
-      {
-        "id": "hold:bedroom:dc0b999a",
-        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
       }
     ],
     "active_holds": [
-      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
-      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
     ],
-    "active_holds_count": 2,
-    "pending_triage_count": 3,
+    "active_holds_count": 1,
+    "pending_triage_count": 4,
     "pending_triage_notes": [
       {
         "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
@@ -987,7 +985,19 @@
         "photo_verified": false,
         "evidence_available": false,
         "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
-        "mtime": "2026-12-18T00:49:25+00:00"
+        "mtime": "2026-12-18T01:24:04+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff (https://docs.google.com/document/d/1tkE09gldWUa_Ib-vUuSX5WwGeHNz4-7CysPrGzQqcws/edit)",
+        "mtime": "2026-12-18T01:14:59+00:00"
       },
       {
         "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
@@ -1016,8 +1026,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "5937c66756af",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "fd9a5105b020",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

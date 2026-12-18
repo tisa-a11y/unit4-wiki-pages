@@ -605,14 +605,14 @@
   "pins": [],
   "site_state": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [
-      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+      "Hallway `R5` Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published live (`PR #72` `955b3fb`), Level 5 primed walls verified, Shared Seamless `12-ft` Chair Rail…"
     ],
     "reported_installed": [
-      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+      "Hallway `R5` Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published live (`PR #72` `955b3fb`), Level 5 primed walls verified, Shared Seamless `12-ft` Chair Rail…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -679,8 +679,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "8a0426bcada7",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "2f2eb9ad6c42",
+    "source_generation": "6b8b37defd2a6585"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
@@ -928,14 +928,14 @@
   },
   "status_sync": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [
-      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+      "Hallway `R5` Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published live (`PR #72` `955b3fb`), Level 5 primed walls verified, Shared Seamless `12-ft` Chair Rail…"
     ],
     "reported_installed": [
-      "Hallway `R5` (`2-1/2\"` gallery chair rail at `38-1/2\"–41\"` AFF + `21\"` lower boxes `13-1/2\"–34-1/2\"` AFF) Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published…"
+      "Hallway `R5` Builder (`13` pp) & 1-Wall-Per-Page Guided (`3` pp) Plans published live (`PR #72` `955b3fb`), Level 5 primed walls verified, Shared Seamless `12-ft` Chair Rail…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -1002,8 +1002,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "8a0426bcada7",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "2f2eb9ad6c42",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",

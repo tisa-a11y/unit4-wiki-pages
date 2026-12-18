@@ -3562,10 +3562,12 @@
   },
   "site_state": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
       "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
       "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
       "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
@@ -3587,9 +3589,12 @@
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement",
-      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
     "reported_installed": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
       "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
       "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
       "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
@@ -3611,7 +3616,8 @@
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement",
-      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -3825,7 +3831,7 @@
       "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
     "active_holds_count": 18,
-    "pending_triage_count": 25,
+    "pending_triage_count": 24,
     "pending_triage_notes": [
       {
         "item_id": "2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles.gdoc",
@@ -3850,18 +3856,6 @@
         "evidence_available": false,
         "summary": "- **TriageEnvelope:** `v1`",
         "mtime": "2026-12-18T00:06:51+00:00"
-      },
-      {
-        "item_id": "2026-12-17_1536_agent_Kitchen-Electrical-PR78-Published-Seed-Sync-and-Held-Spanish",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "agent_finding",
-        "speaker_authority": "agent",
-        "gate_decision": "route_agent_proposal",
-        "photo_verified": false,
-        "evidence_available": false,
-        "summary": "Per Tisa's direct review and publish go (`[RUL-20261217-105]`, `[RUL-20261217-106]`, `2026-12-17 15:18:50–15:19:02 PT`), PR `#78` (`kitchen-electrical-west-wall-outlets-stay`)…",
-        "mtime": "2026-12-17T23:37:10+00:00"
       },
       {
         "item_id": "2026-12-17_1437_antigravity_Kitchen-Walnut-Shelf-Plans-Published-and-Subpanel-Master-Sheet-Report",
@@ -3922,19 +3916,33 @@
         "evidence_available": false,
         "summary": "kind: plan_handoff",
         "mtime": "2026-12-17T08:15:02+00:00"
+      },
+      {
+        "item_id": "2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_minutes",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_session_minutes",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (solo_tisa, Pending Triage): 2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass.md",
+        "mtime": "2026-12-17T07:49:31+00:00"
       }
     ],
     "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "67df0667e31b",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "6f0079e61fe3",
+    "source_generation": "6b8b37defd2a6585"
   },
   "status_sync": {
     "status_now_watermark": "2026-12-17",
-    "status_now_sha256": "5301883ca130",
-    "status_now_sha256_12": "5301883ca130",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
       "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
       "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
       "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
@@ -3956,9 +3964,12 @@
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement",
-      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
     "reported_installed": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
       "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
       "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
       "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
@@ -3980,7 +3991,8 @@
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement",
-      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -4194,7 +4206,7 @@
       "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
     "active_holds_count": 18,
-    "pending_triage_count": 25,
+    "pending_triage_count": 24,
     "pending_triage_notes": [
       {
         "item_id": "2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles.gdoc",
@@ -4219,18 +4231,6 @@
         "evidence_available": false,
         "summary": "- **TriageEnvelope:** `v1`",
         "mtime": "2026-12-18T00:06:51+00:00"
-      },
-      {
-        "item_id": "2026-12-17_1536_agent_Kitchen-Electrical-PR78-Published-Seed-Sync-and-Held-Spanish",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "agent_finding",
-        "speaker_authority": "agent",
-        "gate_decision": "route_agent_proposal",
-        "photo_verified": false,
-        "evidence_available": false,
-        "summary": "Per Tisa's direct review and publish go (`[RUL-20261217-105]`, `[RUL-20261217-106]`, `2026-12-17 15:18:50–15:19:02 PT`), PR `#78` (`kitchen-electrical-west-wall-outlets-stay`)…",
-        "mtime": "2026-12-17T23:37:10+00:00"
       },
       {
         "item_id": "2026-12-17_1437_antigravity_Kitchen-Walnut-Shelf-Plans-Published-and-Subpanel-Master-Sheet-Report",
@@ -4291,12 +4291,24 @@
         "evidence_available": false,
         "summary": "kind: plan_handoff",
         "mtime": "2026-12-17T08:15:02+00:00"
+      },
+      {
+        "item_id": "2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_minutes",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_session_minutes",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (solo_tisa, Pending Triage): 2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass.md",
+        "mtime": "2026-12-17T07:49:31+00:00"
       }
     ],
     "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "67df0667e31b",
-    "source_generation": "ead009286b43bec1"
+    "spec_sha256_12": "6f0079e61fe3",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",

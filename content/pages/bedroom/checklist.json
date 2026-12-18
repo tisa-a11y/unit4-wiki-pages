@@ -15,21 +15,21 @@
     },
     {
       "done": false,
-      "en": "Install horizontal outlet boxes on circuit 9 spliced through metal attic box JB-COMMON to the Dining Subpanel in one pass; patch the hardwood floor",
-      "es": "Cajas horizontales en circuito 11 (Romex a caja JB-COMMON en ático); reparar la duela",
-      "ru": "Горизонтальные подрозетники линии 11 (Romex до JB-COMMON на чердаке); отремонтировать паркет"
+      "en": "Install 3 horizontal Circuit 9 outlets (dark/painted plates) via JB-COMMON in one pass and patch missing hardwood floor",
+      "es": "Instalar 3 contactos horizontales del Circuito 9 (placas oscuras/pintadas) vía JB-COMMON en una pasada y reparar la duela",
+      "ru": "Установить 3 горизонтальные розетки линии 9 (тёмные/окрашенные рамки) через JB-COMMON за один проход и восстановить паркет"
     },
     {
       "done": false,
-      "en": "Lay out the moulding frames with tape and install",
-      "es": "Trazar los marcos de moldura con cinta e instalar",
-      "ru": "Разметить рамки молдингов малярной лентой на стенах и выполнить монтаж"
+      "en": "Lay out seamless 12-ft chair rail (34-11/16\"–37-5/16\" AFF) with 17-1/2\" lower and 59\" upper frames (zero adhesive) and install",
+      "es": "Trazar con cinta guardasilla continuo 12 pies (34-11/16\"–37-5/16\" NPT) con marcos de 17-1/2\" y 59\" (cero adhesivo) e instalar",
+      "ru": "Разметить лентой цельный 12-футовый молдинг (34-11/16\"–37-5/16\") с рамками 17-1/2\" и 59\" (без клея) и смонтировать"
     },
     {
       "done": false,
-      "en": "Close the closet ceiling after the hatch exists; rod, primer and paint",
-      "es": "Cerrar el techo del clóset cuando exista la escotilla; tubo, sellador y pintura",
-      "ru": "Зашить потолок шкафа после готовности чердачного люка; установить штангу, загрунтовать и покрасить"
+      "en": "Approve 2×2 ft warm dark sample board, close closet ceiling after hatch, and paint 100% acrylic latex (Matte ceiling, Eggshell walls, Satin trim)",
+      "es": "Aprobar muestra oscura cálida 2×2 pies, cerrar techo del clóset tras escotilla y pintar 100% acrílico látex (Matte plafón, Eggshell muros, Satinado madera)",
+      "ru": "Утвердить тёмный выкрас 2×2 фута, зашить потолок шкафа после люка и окрасить 100% акрилом (потолок Matte, стены Eggshell, декор Satin)"
     }
   ]
 }
