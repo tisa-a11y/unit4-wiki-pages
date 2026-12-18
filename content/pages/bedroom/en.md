@@ -9,4 +9,4 @@ A moody, dark color-drenched Edwardian bedroom wrapping walls, trim, and ceiling
 - **Trim lines & paint:** 9-1/2" retained baseboard, 2" middle chair rail (35"–37" AFF), upper frames to 99-1/2" below the retained 104" high picture rail, and dark color-drench across walls, trim, and ceiling.
 - **Closet ceiling:** keep it open.
 - **Floor:** patch the missing hardwood.
-- **Outlets:** three on circuit 11, shared with the living room. Romex goes up to the attic box and is capped there; it connects later. One reuses the existing opening opposite the bed. Out of date, being replaced: wiring is one pass. See the notice on the electrical page.
+- **Outlets:** three horizontal outlets on circuit 9, shared with the living room (one reuses the existing opening opposite the bed); Romex splices in metal attic box JB-COMMON to the circuit 9 home run into the Dining Subpanel in one pass.

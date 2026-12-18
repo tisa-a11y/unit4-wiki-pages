@@ -884,7 +884,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#D97706",
-      "bore_band_aff": "48 in AFF (48-3/4 in off bare subfloor) — strictly BELOW 53–121.5 in Dining Subpanel steel back",
+      "bore_band_aff": "34 in AFF suggested lower north-side run (24–34 in range) — strictly BELOW 53–77 in Dining Subpanel no-screw zone",
       "waypoints_in": [
         [
           147.0,
@@ -903,8 +903,8 @@
           189.25
         ]
       ],
-      "hold_active": true,
-      "en": "Bore horizontally along Kitchen East studs at 48 in AFF (48-3/4 in bare wood, 5 in below the 53–121.5 in Dining Subpanel red zone): coil 36 in tail beside panel bay -> East 1 (10 in N, LINE GFCI) -> LOAD to East 2 (45 in N) with 1/16 in nail plates.",
+      "hold_active": false,
+      "en": "Leave Dining Subpanel lower north side in listed NM connector -> bore horizontally along Kitchen East studs at ~34 in AFF (below the 53–77 in Dining Subpanel no-screw zone) -> rise to horizontal East 1 (10 in N, 42 in AFF, LINE-only GFCI) -> level run to horizontal East 2 (45 in N, 42 in AFF, LINE-only GFCI) with 1/16 in steel nail plates; landed in one pass.",
       "es": "Tender horizontalmente por postes Este a 48 pulg. AFF (48-3/4 pulg. desde subpiso, debajo de la zona roja 53–121.5 pulg. del Subtablero Comedor): rollo de 36 pulg. -> Este 1 (10 pulg. N, GFCI LINE) -> LOAD a Este 2 (45 pulg. N) con placas 1/16 pulg.",
       "ru": "Горизонтальная сверловка восточной стены кухни на 48\" AFF (ниже красной зоны 53–121.5\" щита столовой): запас 36\" у щита -> East 1 (10\" С, УЗО LINE) -> LOAD к East 2 (45\" С) со стальными пластинами 1/16\".",
       "waypoints": [
@@ -932,7 +932,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#B45309",
-      "bore_band_aff": "30 in AFF (30-3/4 in off bare subfloor) low cabinet-back bore band",
+      "bore_band_aff": "30 in AFF shared drilled row behind South base cabinets",
       "waypoints_in": [
         [
           147.0,
@@ -955,8 +955,8 @@
           231.5
         ]
       ],
-      "hold_active": true,
-      "en": "Route at 30 in AFF (30-3/4 in bare wood) behind base cabinets from lower Subpanel bay around SE corner (0 in) along South studs to South 1 (24 in W, LINE GFCI @ 44 in) -> LOAD to South 2 (62 in W*). Hold S2 fastening until South window centerline clears.",
+      "hold_active": false,
+      "en": "Circuit 2 Cable A (pigtailed to space 2 AFCI breaker at Dining Subpanel with range-wall Cable B): route at 30 in AFF shared drilled row around SE corner (0 in) behind South base cabinets to horizontal South 1 (~30 in W, 42 in AFF, LINE-only GFCI) and horizontal South 2 (~55 in W, 42 in AFF, LINE-only GFCI) on new pie-safe blocking; landed in one pass.",
       "es": "Tender a 30 pulg. AFF (30-3/4 pulg. desde subpiso) tras gabinetes bajos dando vuelta en esquina SE (0 pulg.) por muro Sur hacia Sur 1 (24 pulg. O, GFCI LINE @ 44 pulg.) -> LOAD a Sur 2 (62 pulg. O*). Pausar S2 hasta confirmar eje de ventana.",
       "ru": "Трасса на 30\" AFF за нижними тумбами от щита через угол ЮВ (0\") вдоль южной стены к South 1 (24\" З, УЗО LINE @ 44\") -> LOAD к South 2 (62\" З*). Не крепить S2 до проверки оси окна.",
       "waypoints": [
@@ -983,12 +983,12 @@
       ]
     },
     {
-      "sp": 3,
-      "id": "SA-C",
+      "sp": 2,
+      "id": "SA-B",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
       "color": "#CA8A04",
-      "bore_band_aff": "50 in AFF West wall + 66 in Attic joist-side spine (>=1-1/2 in below flat roof)",
+      "bore_band_aff": "West range wall horizontal counter outlets + 66 in Attic joist-side run (>=1-1/2 in below flat roof)",
       "waypoints_in": [
         [
           147.0,
@@ -1016,7 +1016,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Rise through East top plate at 33 in N (clear of Subpanel header) -> strap West along ceiling joists to Kitchen Attic J-Box -> drop to West 1 (9 in N, LINE GFCI) -> LOAD bore at 50 in AFF to West 2 (57 in N, 1 in rings).",
+      "en": "Circuit 2 Cable B (pigtailed to space 2 AFCI breaker at Dining Subpanel with sink-wall Cable A): rise from top north edge with circuits 6 and 7 -> cross attic unbroken (zero kitchen range-wall attic J-box) -> drop to horizontal west range-wall counter outlet W1 (left of range, kept in place, LINE-only GFCI) -> level stud bore behind range clear of ledge blocking to horizontal W2 (right of range, kept in place, LINE-only GFCI).",
       "es": "Subir por solera Este en 33 pulg. N (fuera del cabezal 13–27.5 pulg. del Subtablero) -> engrapar al Oeste por vigas hacia Caja Ático Cocina -> bajar por muro Oeste a Oeste 1 (9 pulg. N, GFCI LINE) -> LOAD a 50 pulg. AFF hacia Oeste 2 (57 pulg. N, aros 1 pulg.).",
       "ru": "Подъём через верхнюю обвязку востока на 33\" С -> по балкам в Kitchen JB -> спуск по западу к West 1 (9\" С, УЗО LINE) -> LOAD на 50\" AFF к West 2 (57\" С, рамки 1\" под плитку).",
       "waypoints": [
@@ -1047,12 +1047,12 @@
       ]
     },
     {
-      "sp": 4,
+      "sp": 3,
       "id": "REF",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#1D4ED8",
-      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) East low bore band",
+      "bore_band_aff": "24 in AFF East low bore band leaving Dining Subpanel lower north side -> 12 in AFF flush fridge outlet",
       "waypoints_in": [
         [
           147.0,
@@ -1068,7 +1068,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from REF-1 (68 in N, 15 in AFF recessed plain outlet on BRN120A1CS Panel DF) bores South along East studs at 24 in AFF (29 in below the 53–121.5 in Dining Subpanel red zone) with 36 in labeled coil.",
+      "en": "Circuit 3 (12/2 Yellow, Eaton BRN120A1CS dual-function AFCI/GFCI breaker) leaves Dining Subpanel lower north side and bores North along East studs at 24 in AFF (below the 53–77 in Dining Subpanel no-screw zone) to a single flush plastic box (not recessed) near the north edge of the fridge space (~78 in N, 12 in AFF); landed in one pass.",
       "es": "Línea dedicada 12/2 Amarillo desde REF-1 (68 pulg. N, 15 pulg. AFF contacto empotrado en BRN120A1CS) corre al Sur a 24 pulg. AFF (debajo de la zona roja 53–121.5 pulg. del Subtablero Comedor) con rollo de 36 pulg.",
       "ru": "Выделенный 12/2 жёлтый от REF-1 (68\" С, 15\" AFF утопленная розетка от АВДТ щита) идёт на юг на высоте 24\" AFF ниже красной зоны 53–121.5\" с бухтой 36\".",
       "waypoints": [
@@ -1087,12 +1087,12 @@
       ]
     },
     {
-      "sp": 5,
+      "sp": 4,
       "id": "DW",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#2563EB",
-      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) South low bore band",
+      "bore_band_aff": "30 in AFF shared South drilled row -> Under-Sink 2-Gang (78-1/2 to 80 in W, 15 in AFF)",
       "waypoints_in": [
         [
           147.0,
@@ -1111,8 +1111,8 @@
           234.25
         ]
       ],
-      "hold_active": true,
-      "en": "Dedicated 12/2 Yellow from Under-Sink 2-Gang LEFT yoke (76 in W*, 14 in AFF, 20A Slim GFCI LINE-only) bores East along South studs at 24 in AFF (clear of 48–72 in DW bay and plumbing) around SE corner to Dining Subpanel.",
+      "hold_active": false,
+      "en": "Circuit 4 Dishwasher (12/2 Yellow, Eaton BRN120AFCS 20A AFCI breaker; dishwasher model open) runs in the shared 30 in AFF drilled row around SE corner (clear of 51–75 in DW bay) into the under-sink plastic 2-gang box (78-1/2 to 80 in W, aim 79 in, 15 in AFF, 20A GFCI outlet wired on LINE only, separate neutral); landed in one pass.",
       "es": "Línea dedicada 12/2 Amarillo desde caja doble bajo tarja lado IZQ. (76 pulg. O*, 14 pulg. AFF, GFCI 20A solo LINE) corre al Este a 24 pulg. AFF (fuera del claro 48–72 pulg. de lavavajillas) hacia el Subtablero Comedor.",
       "ru": "Выделенный 12/2 жёлтый от двойной коробки под мойкой ЛЕВ. (76\" З*, 14\" AFF, УЗО 20А только LINE) идёт на восток на 24\" AFF мимо ниши ПММ через угол ЮВ к щиту.",
       "waypoints": [
@@ -1135,12 +1135,12 @@
       ]
     },
     {
-      "sp": 6,
+      "sp": 5,
       "id": "GD",
       "wire_spec": "14/2 NM-B White (15A)",
       "medium": "open_stud_bore",
       "color": "#3B82F6",
-      "bore_band_aff": "22 in AFF (22-3/4 in off bare subfloor) South low bore band — separate neutral",
+      "bore_band_aff": "30 in AFF shared South drilled row — separate neutral from Circuit 4",
       "waypoints_in": [
         [
           147.0,
@@ -1159,8 +1159,8 @@
           234.25
         ]
       ],
-      "hold_active": true,
-      "en": "Dedicated 14/2 White (100% separate neutral from #5!) from Under-Sink 2-Gang RIGHT yoke (76 in W*, 14 in AFF, 15A Slim GFCI LINE-only) bores East at 22 in AFF around SE corner to Dining Subpanel; air tube goes to 90 in W* counter button.",
+      "hold_active": false,
+      "en": "Circuit 5 Disposal outlet (14/2 White, Eaton BRN115AFCS 15A AFCI breaker; 100% separate neutral from Circuit 4!) runs in the shared 30 in AFF drilled row around SE corner into the under-sink plastic 2-gang box (78-1/2 to 80 in W, aim 79 in, 15 in AFF) feeding an active, unswitched 15A GFCI outlet wired on LINE only for a tenant's future disposal (no disposal and no air switch installed).",
       "es": "Línea dedicada 14/2 Blanco (neutro 100% separado de #5) desde caja doble lado DER. (76 pulg. O*, 14 pulg. AFF, GFCI 15A solo LINE) corre al Este a 22 pulg. AFF al Subtablero Comedor; manguera de aire sube al botón en 90 pulg. O*.",
       "ru": "Выделенный 14/2 белый (отдельная нейтраль от #5!) от двойной коробки ПРАВ. (76\" З*, 14\" AFF, УЗО 15А только LINE) идёт на 22\" AFF вдоль юга к щиту; пневмокнопка на 90\" З*.",
       "waypoints": [
@@ -1183,12 +1183,12 @@
       ]
     },
     {
-      "sp": 7,
+      "sp": 6,
       "id": "RG",
       "wire_spec": "14/2 NM-B White (15A)",
       "medium": "attic_and_open_stud",
       "color": "#DC2626",
-      "bore_band_aff": "West vertical stud bay -> 66 in Attic joist-side spine",
+      "bore_band_aff": "Right base cabinet (50–64 in N, 12–20 in AFF) -> West vertical stud bay -> unbroken Attic run",
       "waypoints_in": [
         [
           147.0,
@@ -1208,7 +1208,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Dining Subpanel.",
+      "en": "Circuit 6 Gas Range (14/2 White, Eaton BRN115AFCS 15A AFCI breaker) rises from Dining Subpanel top north edge with circuits 2B and 7, crosses the attic unbroken (>=6 in clear of 6 in hood duct; no kitchen range-wall attic J-box), and drops into a plastic box with a 15A GFCI outlet on LINE only inside the right base cabinet beside the Viking range (50–64 in N, 12–20 in AFF, 4 ft cord; no outlet behind range).",
       "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero Comedor.",
       "ru": "Выделенный 14/2 белый от RG-1 (33\" С, 3\" AFF в нижней нише плиты Viking) поднимается по западу (>=6\" от воздуховода 6\") -> Kitchen JB -> по балкам на восток -> к щиту.",
       "waypoints": [
@@ -1231,12 +1231,12 @@
       ]
     },
     {
-      "sp": 8,
+      "sp": 7,
       "id": "HD",
       "wire_spec": "14/2 NM-B White (15A)",
       "medium": "attic_and_open_stud",
       "color": "#B91C1C",
-      "bore_band_aff": "83–86 in AFF flush 1-gang direct hardwire -> 66 in Attic spine",
+      "bore_band_aff": "83–86 in AFF existing hood box direct hardwire -> unbroken Attic run",
       "waypoints_in": [
         [
           147.0,
@@ -1260,7 +1260,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "en": "Circuit 7 Range Hood (14/2 White, Eaton BRN115AFCS 15A AFCI breaker + BRLWCS handle lock-off) rises from Dining Subpanel top north edge with circuits 2B and 6, crosses the attic unbroken (keeping 8–10 in center duct bay clear; no kitchen range-wall attic J-box), and hardwires the existing hood box (33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney).",
       "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS).",
       "waypoints": [
@@ -1287,12 +1287,12 @@
       ]
     },
     {
-      "sp": 9,
+      "sp": 8,
       "id": "LT",
       "wire_spec": "14/2 NM-B White (15A)",
       "medium": "attic_and_open_stud",
       "color": "#A16207",
-      "bore_band_aff": "North Entry 48 in AFF -> orthogonal Attic ceiling drops",
+      "bore_band_aff": "Kitchen Light Box above Dining Subpanel -> North Entry 48 in AFF 2-gang -> ceiling lights after cabinets",
       "waypoints_in": [
         [
           147.0,
@@ -1328,7 +1328,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
+      "en": "Circuit 8 Lights (14/2 White, Eaton BRN115AFCS 15A AFCI breaker) rises from Dining Subpanel top north half into the 4-11/16 x 2-1/8 in bonded metal Kitchen Light Box above the panel (splicing Dining, Living, Bedroom, and Hallway room-light feeds live now + 1x2 guard strip within 72 in of Door 4 hatch) and drops to SW-ENTRY 2-gang (6 in W of NE, 48 in AFF) with two plain dimmers feeding five 4 in recessed downlights (Dimmer 1) and the 91-1/2 in W sink pendant (Dimmer 2), run after cabinets.",
       "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
       "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку.",
       "waypoints": [
@@ -1813,7 +1813,7 @@
       },
       {
         "id": "hold:kitchen:2806378d",
-        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
         "source": "plan_top_level",
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
@@ -1871,7 +1871,7 @@
       "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
       "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
       "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
@@ -2085,7 +2085,7 @@
       },
       {
         "id": "hold:kitchen:2806378d",
-        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
         "source": "plan_top_level",
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
@@ -2143,7 +2143,7 @@
       "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
       "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
       "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
@@ -2256,7 +2256,7 @@
   },
   "active_holds": [
     "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
-    "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+    "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
     "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
   ]
 }

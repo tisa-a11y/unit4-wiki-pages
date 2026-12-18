@@ -53,7 +53,7 @@
       "kind": "governing_record",
       "path": "electrical/SPEC.md",
       "drive_id": "1BBfkV0Pu0qd1J_aGVJaHW8WsMwb3ptGn",
-      "note": "Dining Subpanel (Eaton BRP20L125G, 125A 20-space, 65 in AFF center; 80A / #4 AWG Cu feeder in 1 in EMT locked) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — keep side-entry notches & wall closure held pending PG&E and breaker details."
+      "note": "Dining Subpanel (Eaton BRP20L125G, 125A 20-space, 65 in AFF center; south-side 80A / #4 AWG Cu feeder in 1 in EMT) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — keep Dining-side subpanel stud-bay collar open until the electrician lands the south-side feeder and sets the one or two top spare conduits."
     }
   },
   "points": {
@@ -623,7 +623,7 @@
         "source_id": "governing_spec"
       },
       "dining_subpanel_hold": {
-        "action": "Dining Subpanel feeder locked at 80A (#4 AWG Cu / 1 in EMT); hold side-entry notches & wall closure (6hvRcQ4XC9mr56g7) pending PG&E service and main/feeder breaker details",
+        "action": "Dining Subpanel 80A feeder (#4 AWG Cu / 1 in EMT) enters the south side knockout; keep Dining-side subpanel stud-bay collar open until the electrician lands the south-side feeder and sets the one or two top spare conduits",
         "status": "LOCKED_HOLD",
         "source_id": "dining_subpanel_spec"
       }
@@ -709,7 +709,7 @@
     {
       "id": "clash-dining-subpanel-hold",
       "severity": "HIGH",
-      "en": "Hold Dining Subpanel wall closure (6hvRcQ4XC9mr56g7) until NEXT confirms side-entry feeder route (never route through mudded rear wall behind kitchen cabinets).",
+      "en": "Keep the Dining-side Dining Subpanel stud-bay collar open until the electrician lands the south-side 80A feeder in 1 in EMT and sets the one or two 1-1/4 in top spare conduits (never route through the mudded rear wall behind kitchen cabinets; north side stays closed).",
       "es": "Mantener abierto el muro del Subtablero Comedor (6hvRcQ4XC9mr56g7) hasta confirmar entrada lateral con NEXT (jamás entrar por detrás hacia gabinetes de cocina)."
     }
   ],
@@ -755,7 +755,7 @@
       },
       {
         "id": "hold:living-dining:e3857ff7",
-        "text": "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
+        "text": "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3.",
         "source": "plan_top_level",
         "provenance": [
           "plan:living-dining/living-dining-plan-data.json"
@@ -790,7 +790,7 @@
       },
       {
         "id": "hold:living-dining:a487b50d",
-        "text": "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`).",
+        "text": "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`).",
         "source": "spec",
         "provenance": [
           "spec"
@@ -800,11 +800,11 @@
     "active_holds": [
       "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
+      "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3.",
       "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel** (`91-1/2\"` derived run; panel CL `23-7/8\"` from casing edge, `65\"` vertically AFF [cover `54\"–76\"`, keeping top breaker handle `<= 79\"` per `CEC 240.24(A)` and matching Kitchen `53\"–77\"` no-screw band; retires earlier `70\"` note]; feeder **sized for `80A`** per `[RUL-20261202-02]` `tisa_owner`, with **`#4 AWG Cu` in `1\"` EMT** per NEXT/electrical engineering spec, retiring `100A / #3 Cu`). Frame and block so panel sits cleanly inside the upper-left Option A picture-frame bay for a future hinged art cover; **keep side-entry notch & wall-closure hold (`6hvRcQ4XC9mr56g7`) active** until PG&E service and main/feeder breaker details clear.",
       "**`D02` South Dining Wall — built-in hutch (Tisa, 2026-12-05T03:10Z, root chat, transcript `5e5c842f`: Tisa answered “Yes, built-in” to “Is the dining hutch staying as a built-in on the south dining wall?”):** the dining hutch stays as a built-in on the south dining wall (`D02`); the earlier wording here (two equal lower bays behind a freestanding movable buffet; do not build fixed cabinetry) is superseded; adjacent picture-frame moulding is laid out from the cabinet's real outer edges. **Hold (still open):** the hutch edges are not field-measured — no frames are laid out or cut on `D02` until they are; the centered-position confirmation with Tisa, the anchoring and what John modified are not on record (John's Dec 3 report — cabinet modified to fit and installed permanently, a piece of south-wall baseboard salvaged — stays reported, not field-verified; the match to the hutch is inferred). Records still saying buffet or on hold, to be corrected by the trim R4 release: `living-dining/living-dining-plan-data.json` (`/room_model/decisions/stored_hutch` “ON HOLD”; crew playbook `/cold_start_playbook/tools_and_prep/en/1` and `/es/1` “freestanding buffet”) and the issued `living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html`.",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
+      "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
     ],
     "active_holds_count": 7,
     "pending_triage_count": 0,
@@ -824,7 +824,7 @@
       "ru"
     ],
     "subfloor_delta_in": 0.0,
-    "where_to_start_en": "Start at Dining West Wall infill (Eaton BRP20L125G Dining Subpanel @ 23-7/8 in from casing, 65 in AFF center; 80A feeder locked): protect L02/D03 pocket-door walls (zero boxes!) and run empty ENT for D2, D3, L2, L5.",
+    "where_to_start_en": "Start at Dining West Wall infill (Eaton BRP20L125G Dining Subpanel @ 23-7/8 in from casing, 65 in AFF center; south-side 80A feeder): protect L02/D03 pocket-door walls (zero boxes!) and wire horizontal room outlets in 12/2 Yellow NM-B on circuits 9 (Living 3) and 10 (Dining 3) via metal attic box JB-COMMON in one pass.",
     "where_to_start_es": "Iniciar en relleno Oeste de Comedor (Subtablero Comedor Eaton BRP20L125G @ 23-7/8 pulg. de chambrana, 65 pulg. AFF; alimentador 80A): proteger muros de puertas corredizas L02/D03 (cero cajas) y tender ENT vacío.",
     "cold_start_brief": {
       "already_done": {
@@ -833,19 +833,19 @@
         "ru": "Зашитый проём запада столовой вмещает щит Eaton BRP20L125G на 20 мест (розетка D5 отменена); старый свет и розетки на существующем щите; пеналы раздвижных дверей защищены."
       },
       "mission": {
-        "en": "Verify Dining Subpanel framing & future hinged art-cover bay (hold side notches pending PG&E/breaker details), fish empty 3/4 in ENT for D2, D3 (Trunk 10A -> Spare #17) & L2, L5 (Trunk 10B), and tape-verify clear wall spans before Option A (no chair rail) frame cuts.",
+        "en": "Verify Dining Subpanel framing & future hinged art-cover bay (keep Dining-side stud-bay collar open for the electrician's south-side 80A feeder and top spare conduits), fish 12/2 Yellow NM-B in one pass for Dining O-1..O-3 on circuit 10 (shared with Hallway H1) and Living LS-W, LS-E, LN-1 on circuit 9 (shared with Bedroom B1–B3) via metal attic box JB-COMMON, and tape-verify clear wall spans before Option A (no chair rail) frame cuts.",
         "es": "Verificar marco del Subtablero Comedor para futura cubierta artística (pausar muescas laterales hasta visita NEXT), tender ENT vacío 3/4 pulg. en D2, D3 y L2, L5, y medir paños con cinta.",
         "ru": "Проверить каркас щита столовой под откидную картину (не резать боковые вводы до NEXT), проложить пустую гофру ENT 3/4\" для D2, D3 и L2, L5 и промерить простенки."
       },
       "hard_stops": {
-        "en": "STOP: (1) ZERO electrical boxes (omit L6/D6!) or screws >1/2 in inside ~33 in L02/D03 pocket-door wall cavities; (2) Pull ZERO wire in #10 ENT before rough inspection; (3) Hold Option A moulding cuts until profile SKU & clear spans verify.",
+        "en": "STOP: (1) ZERO electrical boxes (omit L6/D6, and zero outlets on the Dining Subpanel wall!) or screws >1/2 in inside ~33 in L02/D03 pocket-door wall cavities; (2) Reuse ZERO old-panel circuits — wire circuits 9 and 10 in 12/2 Yellow NM-B via metal JB-COMMON in one pass (zero empty ENT); (3) Hold Option A moulding cuts until profile SKU & clear spans verify.",
         "es": "ALTO: (1) ¡CERO cajas eléctricas (omitir L6/D6) ni tornillos largos en los muros de ~33 pulg. de puertas corredizas L02/D03! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
         "ru": "СТОП: (1) НОЛЬ коробок (L6/D6 отменены!) и длинных саморезов в пеналах раздвижных дверей ~33\"; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги Варианта A (без среднего рельса) до выбора профиля."
       }
     },
     "tools_and_prep": {
       "en": [
-        "Tools & Materials: Eaton BRP20L125G 20-space flush can, 3/4 in blue ENT + pull string, 4x old-work boxes (D2, D3, L2, L5), blue painter's tape, and 25 ft tape.",
+        "Tools & Materials: Eaton BRP20L125G 20-space flush can, 12/2 Yellow NM-B cable, 6x plastic horizontal outlet boxes + snap-in connectors (Living LS-W, LS-E, LN-1 on circuit 9; Dining O-1, O-2, O-3 on circuit 10), Wago 221-413 lever connectors for metal JB-COMMON, blue painter's tape, and 25 ft tape.",
         "Pocket-Door & Buffet Rules: Mark both sides of the Living/Dining pocket-door wall with DO NOT DRILL tape; keep D02 Buffet Wall two equal lower bays behind freestanding buffet."
       ],
       "es": [
@@ -860,16 +860,16 @@
     "steps": [
       {
         "step_no": 1,
-        "owner": "Electrical + licensed C-20 HVAC crew",
+        "owner": "Electrical + carpentry crew",
         "jump_step": "subpanel",
         "photo_gate": true,
         "title": {
-          "en": "Step 1 — Verify Dining Subpanel Bay (70 in AFF) & Mark Pocket-Door No-Drill Zones",
+          "en": "Step 1 — Verify Dining Subpanel Bay (65 in AFF) & Mark Pocket-Door No-Drill Zones",
           "es": "Paso 1 — Verificar Bahía del Subtablero Comedor (70 pulg.) y Marcar Puertas Corredizas",
           "ru": "Шаг 1 — Проверка ниши щита столовой (70\" AFF) и защита пеналов раздвижных дверей"
         },
         "where": {
-          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Subpanel CL ~23-7/8 in from casing, 70 in AFF).",
+          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Dining Subpanel CL ~23-7/8 in from casing, 65 in AFF, zero outlets on panel wall).",
           "es": "En Comedor mirando al Oeste hacia el muro de Cocina (Izquierda = Sur, Derecha = vano al Pasillo; eje del Subtablero ~23-7/8 pulg. de chambrana, 70 pulg. AFF).",
           "ru": "В столовой лицом на Запад к перегородке кухни (слева = Юг, справа = проём коридора; ось щита ~23-7/8\" от наличника, 70\" AFF)."
         },
@@ -894,7 +894,7 @@
           {
             "id": "ld-s1-c1",
             "focus": "SUBPANEL",
-            "en": "Verify Eaton BRP20L125G flush mount at 70 in AFF inside upper-left art-cover bay (hold side feeder notches for NEXT).",
+            "en": "Verify Eaton BRP20L125G flush mount at 65 in AFF center (cover 54–76 in) inside upper-left art-cover bay; keep Dining-side stud-bay collar open for the electrician's south-side 80A feeder and top spare conduits.",
             "es": "Verificar montaje al ras del Eaton BRP20L125G a 70 pulg. AFF dentro del marco superior (pausar muescas laterales para NEXT).",
             "ru": "Проверить установку щита Eaton BRP20L125G заподлицо на 70\" AFF под картину (боковые вводы не резать до NEXT)."
           },
@@ -924,7 +924,7 @@
           "ru": "Зафиксированы фото ниши щита, разметка пеналов дверей и чистовые замеры простенков."
         },
         "instruction": {
-          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Subpanel CL ~23-7/8 in from casing, 70 in AFF).",
+          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Dining Subpanel CL ~23-7/8 in from casing, 65 in AFF, zero outlets on panel wall).",
           "es": "En Comedor mirando al Oeste hacia el muro de Cocina (Izquierda = Sur, Derecha = vano al Pasillo; eje del Subtablero ~23-7/8 pulg. de chambrana, 70 pulg. AFF).",
           "ru": "В столовой лицом на Запад к перегородке кухни (слева = Юг, справа = проём коридора; ось щита ~23-7/8\" от наличника, 70\" AFF)."
         },
@@ -937,7 +937,7 @@
           {
             "id": "ld-s1-c1",
             "focus": "SUBPANEL",
-            "en": "Verify Eaton BRP20L125G flush mount at 70 in AFF inside upper-left art-cover bay (hold side feeder notches for NEXT).",
+            "en": "Verify Eaton BRP20L125G flush mount at 65 in AFF center (cover 54–76 in) inside upper-left art-cover bay; keep Dining-side stud-bay collar open for the electrician's south-side 80A feeder and top spare conduits.",
             "es": "Verificar montaje al ras del Eaton BRP20L125G a 70 pulg. AFF dentro del marco superior (pausar muescas laterales para NEXT).",
             "ru": "Проверить установку щита Eaton BRP20L125G заподлицо на 70\" AFF под картину (боковые вводы не резать до NEXT)."
           },
@@ -963,19 +963,19 @@
         "jump_step": "ent",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Install D2, D3, L2, L5 Boxes & Empty 3/4 in ENT to Common J-Box (HOLD Wire)",
+          "en": "Step 2 — Rough In Horizontal Living (Circuit 9) & Dining (Circuit 10) Outlets via JB-COMMON (One Pass)",
           "es": "Paso 2 — Instalar Cajas D2, D3, L2, L5 y ENT Vacío a Caja Comunes (PAUSA Cable)",
           "ru": "Шаг 2 — Монтаж коробок D2, D3, L2, L5 и пустой гофры ENT к Common JB (ПАУЗА кабеля)"
         },
         "where": {
-          "en": "Cut in D2 & D3 in Dining and L2 & L5 in Living outside pocket-door walls; fish empty 3/4 in blue ENT up to Common Attic J-Box (352, 108).",
+          "en": "Mount horizontal outlet boxes in the 4 in band (9-1/2 to 13-1/2 in AFF) outside pocket-door walls: Dining O-1 (North D01) & O-2, O-3 (flanking South D02 built-in hutch; zero on Dining Subpanel wall) and Living LS-W, LS-E (flanking South L03 fireplace) & LN-1 (North LN); fish 12/2 Yellow NM-B to metal attic box JB-COMMON in one pass.",
           "es": "Instalar cajas D2 y D3 en Comedor y L2 y L5 en Sala fuera de muros corredizos; subir manguera ENT azul 3/4 pulg. vacía a Caja Comunes.",
           "ru": "Установить коробки D2, D3 в столовой и L2, L5 в гостиной вне пеналов дверей; вывести пустую гофру ENT 3/4\" к Common JB."
         },
         "grab": {
           "en": [
-            "4x old-work boxes + 3/4 in blue ENT + pull string",
-            "Sharpie tags for Trunk 10A (Dining -> Spare #17) vs Trunk 10B (Living -> Spare #11)",
+            "6x plastic horizontal outlet boxes + plastic snap-in connectors + 12/2 Yellow NM-B cable",
+            "Sharpie tags for Circuit 9 (Living 3 + Bedroom 3) and Circuit 10 (Dining 3 + Hallway H1) + Wago 221-413 blocks at metal JB-COMMON",
             "Fish tape + HEPA vacuum"
           ],
           "es": [
@@ -993,42 +993,42 @@
           {
             "id": "ld-s2-c1",
             "focus": "D2",
-            "en": "Install Dining D2 and D3 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10A (Spare #17).",
+            "en": "Wire Dining horizontal outlets O-1 (North D01) and O-2, O-3 (South D02 hutch flanks; zero outlets on Dining Subpanel wall) in 12/2 Yellow NM-B on circuit 10 and splice with Hallway H1 inside metal JB-COMMON to space 10 in one pass.",
             "es": "Instalar cajas D2 y D3 en Comedor con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10A (Reserva #17).",
             "ru": "Установить коробки столовой D2 и D3 с пустой гофрой ENT 3/4\" и протяжкой ветки 10A (резерв #17)."
           },
           {
             "id": "ld-s2-c2",
             "focus": "L2",
-            "en": "Install Living L2 and L5 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10B at Common J-Box.",
+            "en": "Wire Living horizontal outlets LS-W, LS-E (South L03 fireplace flanks) and LN-1 (North LN; East bay L5 dropped) in 12/2 Yellow NM-B on circuit 9 and splice with Bedroom B1–B3 inside metal JB-COMMON to space 9 in one pass.",
             "es": "Instalar cajas L2 y L5 en Sala con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10B en Caja Comunes.",
             "ru": "Установить коробки гостиной L2 и L5 с пустой гофрой ENT 3/4\" и протяжкой ветки 10B в Common JB."
           },
           {
             "id": "ld-s2-c3",
             "focus": "HOLD",
-            "en": "Confirm zero Romex wire inside closed-wall ENT raceways until SF DBI rough electrical inspection passes.",
+            "en": "Splice Dining and Living room-light 14/2 White feeds live onto circuit 8 in the Kitchen Light Box above the Dining Subpanel, patch unused legacy outlet holes, and record open-wall tape measurements.",
             "es": "Confirmar cero cable Romex dentro de mangueras ENT en muros cerrados hasta aprobar inspección eléctrica DBI.",
             "ru": "Убедиться в отсутствии кабеля внутри гофры ENT закрытых стен до прохождения черновой инспекции SF DBI."
           }
         ],
         "guard": {
-          "en": "Closed-Wall Inspection Trap: Pulling 12/2 inside closed-wall ENT before rough inspection triggers a mandatory pull-out fail!",
+          "en": "Trim-Band & Pocket-Wall Trap: Keep every horizontal outlet centered inside the 4 in gap (9-1/2 to 13-1/2 in AFF) below lower frames, and keep zero boxes or screws inside ~33 in L02/D03 pocket-door cavities or on the Dining Subpanel wall!",
           "es": "Trampa Inspección Muro Cerrado: Meter cable 12/2 en manguera ENT antes de inspección obliga a retirarlo.",
           "ru": "Правило инспекции скрытых стен: Протяжка кабеля в ENT до осмотра инспектором приведёт к отказу приёмки!"
         },
         "check": {
-          "en": "D2, D3 (Trunk 10A) and L2, L5 (Trunk 10B) boxes + empty ENT + pull strings are verified and photographed.",
+          "en": "Dining O-1..O-3 (circuit 10) and Living LS-W, LS-E, LN-1 (circuit 9) horizontal boxes and 12/2 Yellow NM-B splices in metal JB-COMMON to the Dining Subpanel are verified in one pass.",
           "es": "Cajas D2, D3 (10A) y L2, L5 (10B) con manguera ENT vacía y guía verificadas con foto.",
           "ru": "Коробки D2, D3 (10A) и L2, L5 (10B) с пустой гофрой ENT и протяжкой проверены и сфотографированы."
         },
         "instruction": {
-          "en": "Cut in D2 & D3 in Dining and L2 & L5 in Living outside pocket-door walls; fish empty 3/4 in blue ENT up to Common Attic J-Box (352, 108).",
+          "en": "Mount horizontal outlet boxes in the 4 in band (9-1/2 to 13-1/2 in AFF) outside pocket-door walls: Dining O-1 (North D01) & O-2, O-3 (flanking South D02 built-in hutch; zero on Dining Subpanel wall) and Living LS-W, LS-E (flanking South L03 fireplace) & LN-1 (North LN); fish 12/2 Yellow NM-B to metal attic box JB-COMMON in one pass.",
           "es": "Instalar cajas D2 y D3 en Comedor y L2 y L5 en Sala fuera de muros corredizos; subir manguera ENT azul 3/4 pulg. vacía a Caja Comunes.",
           "ru": "Установить коробки D2, D3 в столовой и L2, L5 в гостиной вне пеналов дверей; вывести пустую гофру ENT 3/4\" к Common JB."
         },
         "field_trap": {
-          "en": "Closed-Wall Inspection Trap: Pulling 12/2 inside closed-wall ENT before rough inspection triggers a mandatory pull-out fail!",
+          "en": "Trim-Band & Pocket-Wall Trap: Keep every horizontal outlet centered inside the 4 in gap (9-1/2 to 13-1/2 in AFF) below lower frames, and keep zero boxes or screws inside ~33 in L02/D03 pocket-door cavities or on the Dining Subpanel wall!",
           "es": "Trampa Inspección Muro Cerrado: Meter cable 12/2 en manguera ENT antes de inspección obliga a retirarlo.",
           "ru": "Правило инспекции скрытых стен: Протяжка кабеля в ENT до осмотра инспектором приведёт к отказу приёмки!"
         },
@@ -1036,21 +1036,21 @@
           {
             "id": "ld-s2-c1",
             "focus": "D2",
-            "en": "Install Dining D2 and D3 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10A (Spare #17).",
+            "en": "Wire Dining horizontal outlets O-1 (North D01) and O-2, O-3 (South D02 hutch flanks; zero outlets on Dining Subpanel wall) in 12/2 Yellow NM-B on circuit 10 and splice with Hallway H1 inside metal JB-COMMON to space 10 in one pass.",
             "es": "Instalar cajas D2 y D3 en Comedor con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10A (Reserva #17).",
             "ru": "Установить коробки столовой D2 и D3 с пустой гофрой ENT 3/4\" и протяжкой ветки 10A (резерв #17)."
           },
           {
             "id": "ld-s2-c2",
             "focus": "L2",
-            "en": "Install Living L2 and L5 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10B at Common J-Box.",
+            "en": "Wire Living horizontal outlets LS-W, LS-E (South L03 fireplace flanks) and LN-1 (North LN; East bay L5 dropped) in 12/2 Yellow NM-B on circuit 9 and splice with Bedroom B1–B3 inside metal JB-COMMON to space 9 in one pass.",
             "es": "Instalar cajas L2 y L5 en Sala con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10B en Caja Comunes.",
             "ru": "Установить коробки гостиной L2 и L5 с пустой гофрой ENT 3/4\" и протяжкой ветки 10B в Common JB."
           },
           {
             "id": "ld-s2-c3",
             "focus": "HOLD",
-            "en": "Confirm zero Romex wire inside closed-wall ENT raceways until SF DBI rough electrical inspection passes.",
+            "en": "Splice Dining and Living room-light 14/2 White feeds live onto circuit 8 in the Kitchen Light Box above the Dining Subpanel, patch unused legacy outlet holes, and record open-wall tape measurements.",
             "es": "Confirmar cero cable Romex dentro de mangueras ENT en muros cerrados hasta aprobar inspección eléctrica DBI.",
             "ru": "Убедиться в отсутствии кабеля внутри гофры ENT закрытых стен до прохождения черновой инспекции SF DBI."
           }
@@ -1098,7 +1098,7 @@
       },
       {
         "id": "hold:living-dining:e3857ff7",
-        "text": "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
+        "text": "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3.",
         "source": "plan_top_level",
         "provenance": [
           "plan:living-dining/living-dining-plan-data.json"
@@ -1133,7 +1133,7 @@
       },
       {
         "id": "hold:living-dining:a487b50d",
-        "text": "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`).",
+        "text": "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`).",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1143,11 +1143,11 @@
     "active_holds": [
       "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
+      "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3.",
       "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel** (`91-1/2\"` derived run; panel CL `23-7/8\"` from casing edge, `65\"` vertically AFF [cover `54\"–76\"`, keeping top breaker handle `<= 79\"` per `CEC 240.24(A)` and matching Kitchen `53\"–77\"` no-screw band; retires earlier `70\"` note]; feeder **sized for `80A`** per `[RUL-20261202-02]` `tisa_owner`, with **`#4 AWG Cu` in `1\"` EMT** per NEXT/electrical engineering spec, retiring `100A / #3 Cu`). Frame and block so panel sits cleanly inside the upper-left Option A picture-frame bay for a future hinged art cover; **keep side-entry notch & wall-closure hold (`6hvRcQ4XC9mr56g7`) active** until PG&E service and main/feeder breaker details clear.",
       "**`D02` South Dining Wall — built-in hutch (Tisa, 2026-12-05T03:10Z, root chat, transcript `5e5c842f`: Tisa answered “Yes, built-in” to “Is the dining hutch staying as a built-in on the south dining wall?”):** the dining hutch stays as a built-in on the south dining wall (`D02`); the earlier wording here (two equal lower bays behind a freestanding movable buffet; do not build fixed cabinetry) is superseded; adjacent picture-frame moulding is laid out from the cabinet's real outer edges. **Hold (still open):** the hutch edges are not field-measured — no frames are laid out or cut on `D02` until they are; the centered-position confirmation with Tisa, the anchoring and what John modified are not on record (John's Dec 3 report — cabinet modified to fit and installed permanently, a piece of south-wall baseboard salvaged — stays reported, not field-verified; the match to the hutch is inferred). Records still saying buffet or on hold, to be corrected by the trim R4 release: `living-dining/living-dining-plan-data.json` (`/room_model/decisions/stored_hutch` “ON HOLD”; crew playbook `/cold_start_playbook/tools_and_prep/en/1` and `/es/1` “freestanding buffet”) and the issued `living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html`.",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
+      "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
     ],
     "active_holds_count": 7,
     "pending_triage_count": 0,
@@ -1160,6 +1160,6 @@
   "active_holds": [
     "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
     "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-    "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
+    "**Phases:** 1. Recover clear wall spans & hold `Dining Subpanel` Dining-side collar for south-side 80A feeder → 2. Horizontal room outlets on circuits 9 & 10 via `JB-COMMON` in one pass (protecting `L02`/`D03` pockets) → 3."
   ]
 }

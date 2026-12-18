@@ -9,31 +9,31 @@
     },
     {
       "done": false,
-      "en": "Hold the side notches and wall closure (80A feeder, #4 copper) and keep 30\"×36\"×78\" clear in the Dining Room",
+      "en": "Hold the Dining Subpanel south-side feeder bore and Dining-side stud-bay collar open (80A feeder, #4 copper) and keep 30\"×36\"×78\" clear in front",
       "es": "Pausar las muescas laterales y el cierre del muro (alimentador de 80A, #4 de cobre) y dejar libres 30\"×36\"×78\" en el comedor",
       "ru": "Держать на паузе боковые вырезы и зашивку стены (ввод 80А, медь #4) и оставить 30\"×36\"×78\" свободными в столовой"
     },
     {
       "done": false,
-      "en": "OUT OF DATE, do not do: Set four EMT conduits to the attic, each to its own metal box above the panel: A 1 in out the south side; B, C, D from the top (Out of date, being replaced: wiring is one pass. See the notice on the electrical page.)",
+      "en": "Install one or two empty 1-1/4\" EMT spare conduits straight out the Dining Subpanel top into bonded 6\"×6\"×4\" metal attic boxes with pull strings",
       "es": "DESACTUALIZADO, no hacer: Instalar cuatro tubos EMT al ático, cada uno a su caja metálica arriba del subtablero: A de 1\" por el lado sur; B, C y D por arriba (Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.)",
       "ru": "УСТАРЕЛО, не выполнять: Поставить четыре трубы EMT на чердак, каждую в свою металлическую коробку над щитком: A 1\" с южной стороны; B, C, D сверху (Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики.)"
     },
     {
       "done": false,
-      "en": "Wire kitchen circuits 1 to 8 with Kitchen Electrical R14.2: fridge wall, sink wall, range wall, then lights",
+      "en": "Wire kitchen circuits 1 to 8 in one pass with the Kitchen Electrical Plan: fridge wall, sink wall, range wall, then lights",
       "es": "Tender los circuitos 1 a 8 de la cocina con el eléctrico de cocina R14.2: muro del refrigerador, de la tarja, de la estufa y luego luces",
       "ru": "Развести кухонные линии 1–8 по электроплану кухни R14: стена холодильника, мойки, плиты, затем свет"
     },
     {
       "done": false,
-      "en": "OUT OF DATE, do not do: Run Romex for 11 to 14 from the rooms up to their attic boxes and cap it there; it connects to the subpanel later (Out of date, being replaced: wiring is one pass. See the notice on the electrical page.)",
+      "en": "Pull and splice room circuits 9 to 12 through metal attic boxes into Dining Subpanel top clamps and join room-light feeds to circuit 8 now",
       "es": "DESACTUALIZADO, no hacer: Tender Romex para 11 a 14 desde los cuartos hasta sus cajas del ático y taparlo ahí; se conecta al subtablero después (Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.)",
       "ru": "УСТАРЕЛО, не выполнять: Протянуть Romex для 11–14 от комнат до их коробок на чердаке и заглушить там; к щитку подключат позже (Устарело, заменяется: проводка выполняется за один проход. См. уведомление на странице электрики.)"
     },
     {
       "done": false,
-      "en": "Screw 1×2 wood guard strips beside exposed attic cables, keep the existing smoke-alarm wiring, and photograph open walls",
+      "en": "Screw 1×2 wood guard strips to joists beside exposed attic cables, fire-caulk top-plate holes, keep existing smoke-alarm wiring, and record open-wall tape measurements",
       "es": "Atornillar listones de madera 1×2 junto a los cables expuestos del ático, dejar el cableado actual de la alarma de humo y fotografiar los muros abiertos",
       "ru": "Прикрутить бруски 1×2 вдоль открытых кабелей на чердаке, оставить существующую проводку датчика дыма и сфотографировать открытые стены"
     }

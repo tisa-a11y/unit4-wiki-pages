@@ -2,7 +2,7 @@
   {
     "id": "interactive-kitchen-electrical",
     "title": "kitchen-electrical.html",
-    "titleEn": "Interactive Kitchen Electrical Plan R14.2 (Parts 0–8 · Part 1 Subpanel Electrician Only)",
+    "titleEn": "Kitchen Electrical Plan (Parts 0–8 · Part 1 Dining Subpanel Electrician Only)",
     "titleEs": "Plan interactivo eléctrico de cocina R14.2 (Partes 0–8 · Parte 1 Subtablero solo electricista)",
     "titleRu": "Интерактивный электроплан кухни R14.2 (части 0–8 · часть 1 подщиток только для электрика)",
     "path": "./plans/kitchen-electrical/index.html",
@@ -17,14 +17,14 @@
     "menuTitleEn": "Kitchen electrical",
     "menuTitleEs": "Electricidad de cocina",
     "menuTitleRu": "Электрика кухни",
-    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEn": "Part 1 Dining Subpanel is electrician only",
     "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
     "menuNoteRu": "Подщит в части 1 предназначен только для электрика"
   },
   {
     "id": "interactive-bathroom-electrical",
     "title": "bathroom-electrical.html",
-    "titleEn": "Interactive Bathroom Electrical Plan (Circuit #13 · 100% Yellow 12/2 & Wago 221)",
+    "titleEn": "Interactive Bathroom Electrical Plan (Circuit 11 · 100% Yellow 12/2 & Wago 221; plan prints old #13)",
     "titleEs": "Plan Eléctrico Interactivo del Baño (Circuito #13 · 100% Amarillo 12/2 y Wago 221)",
     "titleRu": "Интерактивный электроплан ванной (Линия #13 · 100% жёлтый 12/2 и Wago 221)",
     "path": "./plans/bathroom-electrical/index.html",
@@ -38,13 +38,13 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "",
+    "menuNoteEn": "Circuit 11 & JB-BATH (plan prints old #13)",
     "menuNoteEs": "",
     "menuNoteRu": ""
   },
   {
     "title": "diy-en.pdf",
-    "titleEn": "Kitchen Electrical Guided Plan R14.2 — Full Plan (24 pages, Parts 0–8) · English",
+    "titleEn": "Kitchen Electrical Guided Plan — Full Plan (Parts 0–8) · English",
     "titleEs": "Plan guiado eléctrico de cocina R14.2 — Plan completo (24 hojas, Partes 0–8) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 — полный план (24 стр., части 0–8) · английский",
     "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN",
@@ -61,7 +61,7 @@
     "menuTitleEn": "Kitchen electrical",
     "menuTitleEs": "Electricidad de cocina",
     "menuTitleRu": "Электрика кухни",
-    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEn": "Part 1 Dining Subpanel is electrician only",
     "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
     "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
     "familyId": "kitchen-electrical-guided",
@@ -72,7 +72,7 @@
   },
   {
     "title": "diy-es.pdf",
-    "titleEn": "Kitchen Electrical Guided Plan R14.2 — Full Plan (24 pages, Parts 0–8) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan — Full Plan (Parts 0–8) · Spanish",
     "titleEs": "Plan guiado eléctrico de cocina R14.2 — Plan completo (24 hojas, Partes 0–8) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 — полный план (24 стр., части 0–8) · испанский",
     "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES",
@@ -89,7 +89,7 @@
     "menuTitleEn": "Kitchen electrical",
     "menuTitleEs": "Electricidad de cocina",
     "menuTitleRu": "Электрика кухни",
-    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEn": "Part 1 Dining Subpanel is electrician only",
     "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
     "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
     "familyId": "kitchen-electrical-guided",
@@ -100,7 +100,7 @@
   },
   {
     "title": "g-0-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 0: Before You Start (2 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 0: Before You Start (2 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 0: Antes de empezar (2 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 0: Перед началом (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-0_Before-You-Start_EN",
@@ -129,7 +129,7 @@
   },
   {
     "title": "g-0-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 0: Before You Start (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 0: Before You Start (2 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 0: Antes de empezar (2 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 0: Перед началом (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-0_Before-You-Start_ES",
@@ -158,7 +158,7 @@
   },
   {
     "title": "g-1-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 1: Subpanel (Electrician Only) (3 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 1: Dining Subpanel (Electrician Only) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 1: Subtablero (Solo electricista) (3 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 1: Подщиток (только для электрика) (3 стр.) · английский",
     "id": "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN",
@@ -172,7 +172,7 @@
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
     "groupRu": "Пошаговые планы",
-    "menuTitleEn": "Subpanel",
+    "menuTitleEn": "Dining Subpanel",
     "menuTitleEs": "Subtablero",
     "menuTitleRu": "Подщит",
     "menuNoteEn": "Electrician only",
@@ -187,7 +187,7 @@
   },
   {
     "title": "g-1-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 1: Subpanel (Electrician Only) (3 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 1: Dining Subpanel (Electrician Only) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 1: Subtablero (Solo electricista) (3 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 1: Подщиток (только для электрика) (3 стр.) · испанский",
     "id": "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES",
@@ -201,7 +201,7 @@
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
     "groupRu": "Пошаговые планы",
-    "menuTitleEn": "Subpanel",
+    "menuTitleEn": "Dining Subpanel",
     "menuTitleEs": "Subtablero",
     "menuTitleRu": "Подщит",
     "menuNoteEn": "Electrician only",
@@ -216,7 +216,7 @@
   },
   {
     "title": "g-2-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 2: Fridge Wall (2 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 2: Fridge Wall (2 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 2: Muro del refri (2 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 2: Стена холодильника (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-2_Fridge-Wall_EN",
@@ -245,7 +245,7 @@
   },
   {
     "title": "g-2-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 2: Fridge Wall (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 2: Fridge Wall (2 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 2: Muro del refri (2 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 2: Стена холодильника (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-2_Fridge-Wall_ES",
@@ -274,7 +274,7 @@
   },
   {
     "title": "g-3-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 3: Sink Wall (4 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 3: Sink Wall (4 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 3: Muro de la tarja (4 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 3: Стена мойки (4 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-3_Sink-Wall_EN",
@@ -303,7 +303,7 @@
   },
   {
     "title": "g-3-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 3: Sink Wall (4 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 3: Sink Wall (4 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 3: Muro de la tarja (4 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 3: Стена мойки (4 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-3_Sink-Wall_ES",
@@ -332,7 +332,7 @@
   },
   {
     "title": "g-4-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 4: Range Wall (4 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 4: Range Wall (4 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 4: Muro de la estufa (4 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 4: Стена плиты (4 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-4_Range-Wall_EN",
@@ -361,7 +361,7 @@
   },
   {
     "title": "g-4-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 4: Range Wall (4 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 4: Range Wall (4 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 4: Muro de la estufa (4 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 4: Стена плиты (4 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-4_Range-Wall_ES",
@@ -390,7 +390,7 @@
   },
   {
     "title": "g-5-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 5: Kitchen Lights (3 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 5: Kitchen Lights (3 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 5: Luces de cocina (3 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 5: Свет кухни (3 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-5_Kitchen-Lights_EN",
@@ -419,7 +419,7 @@
   },
   {
     "title": "g-5-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 5: Kitchen Lights (3 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 5: Kitchen Lights (3 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 5: Luces de cocina (3 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 5: Свет кухни (3 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-5_Kitchen-Lights_ES",
@@ -448,7 +448,7 @@
   },
   {
     "title": "g-6-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 6: Before Closing Walls (1 page) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 6: Before Closing Walls (1 page) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 6: Antes de cerrar muros (1 hoja) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 6: Перед зашивкой стен (1 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-6_Before-Closing-Walls_EN",
@@ -477,7 +477,7 @@
   },
   {
     "title": "g-6-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 6: Before Closing Walls (1 page) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 6: Before Closing Walls (1 page) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 6: Antes de cerrar muros (1 hoja) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 6: Перед зашивкой стен (1 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-6_Before-Closing-Walls_ES",
@@ -506,7 +506,7 @@
   },
   {
     "title": "g-7-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 7: Outlets, Switches & Lights (3 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 7: Outlets, Switches & Lights (3 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 7: Contactos, apagadores y luces (3 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 7: Розетки, диммеры и свет (3 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-7_Outlets-Switches-Lights_EN",
@@ -535,7 +535,7 @@
   },
   {
     "title": "g-7-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 7: Outlets, Switches & Lights (3 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 7: Outlets, Switches & Lights (3 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 7: Contactos, apagadores y luces (3 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 7: Розетки, диммеры и свет (3 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-7_Outlets-Switches-Lights_ES",
@@ -564,7 +564,7 @@
   },
   {
     "title": "g-8-en.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 8: Open Choices & Supplies (2 pages) · English",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 8: Open Choices & Supplies (2 pages) · English",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 8: Opciones abiertas y materiales (2 hojas) · inglés",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 8: Открытые решения и материалы (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-8_Open-Choices-Supplies_EN",
@@ -593,7 +593,7 @@
   },
   {
     "title": "g-8-es.pdf",
-    "titleEn": "Kitchen Electrical Guided R14.2 · Part 8: Open Choices & Supplies (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Guided Plan · Part 8: Open Choices & Supplies (2 pages) · Spanish",
     "titleEs": "Eléctrico de cocina guiado R14.2 · Parte 8: Opciones abiertas y materiales (2 hojas) · español",
     "titleRu": "Пошаговый электроплан кухни R14.2 · Часть 8: Открытые решения и материалы (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Guided_Part-8_Open-Choices-Supplies_ES",
@@ -692,7 +692,7 @@
   },
   {
     "title": "builder-en.pdf",
-    "titleEn": "Kitchen Electrical Builder Plan R14.2 — Full Plan (23 pages, Parts 0–8) · English",
+    "titleEn": "Kitchen Electrical Builder Plan — Full Plan (Parts 0–8) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 — Plan completo (23 hojas, Partes 0–8) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 — полный план (23 стр., части 0–8) · английский",
     "id": "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_EN",
@@ -709,7 +709,7 @@
     "menuTitleEn": "Kitchen electrical",
     "menuTitleEs": "Electricidad de cocina",
     "menuTitleRu": "Электрика кухни",
-    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEn": "Part 1 Dining Subpanel is electrician only",
     "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
     "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
     "familyId": "kitchen-electrical-builder",
@@ -720,7 +720,7 @@
   },
   {
     "title": "builder-es.pdf",
-    "titleEn": "Kitchen Electrical Builder Plan R14.2 — Full Plan (23 pages, Parts 0–8) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan — Full Plan (Parts 0–8) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 — Plan completo (23 hojas, Partes 0–8) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 — полный план (23 стр., части 0–8) · испанский",
     "id": "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_ES",
@@ -737,7 +737,7 @@
     "menuTitleEn": "Kitchen electrical",
     "menuTitleEs": "Electricidad de cocina",
     "menuTitleRu": "Электрика кухни",
-    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEn": "Part 1 Dining Subpanel is electrician only",
     "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
     "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
     "familyId": "kitchen-electrical-builder",
@@ -748,7 +748,7 @@
   },
   {
     "title": "k-0-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 0: Before You Start (2 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 0: Before You Start (2 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 0: Antes de empezar (2 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 0: Перед началом (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-0_Before-You-Start_EN",
@@ -777,7 +777,7 @@
   },
   {
     "title": "k-0-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 0: Before You Start (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 0: Before You Start (2 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 0: Antes de empezar (2 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 0: Перед началом (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-0_Before-You-Start_ES",
@@ -806,7 +806,7 @@
   },
   {
     "title": "k-1-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 1: Subpanel (Electrician Only) (4 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 1: Dining Subpanel (Electrician Only) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 1: Subtablero (Solo electricista) (4 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 1: Подщиток (только для электрика) (4 стр.) · английский",
     "id": "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_Builder_EN",
@@ -820,7 +820,7 @@
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
     "groupRu": "Рабочие планы",
-    "menuTitleEn": "Subpanel",
+    "menuTitleEn": "Dining Subpanel",
     "menuTitleEs": "Subtablero",
     "menuTitleRu": "Подщит",
     "menuNoteEn": "Electrician only",
@@ -835,7 +835,7 @@
   },
   {
     "title": "k-1-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 1: Subpanel (Electrician Only) (4 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 1: Dining Subpanel (Electrician Only) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 1: Subtablero (Solo electricista) (4 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 1: Подщиток (только для электрика) (4 стр.) · испанский",
     "id": "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_Builder_ES",
@@ -849,7 +849,7 @@
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
     "groupRu": "Рабочие планы",
-    "menuTitleEn": "Subpanel",
+    "menuTitleEn": "Dining Subpanel",
     "menuTitleEs": "Subtablero",
     "menuTitleRu": "Подщит",
     "menuNoteEn": "Electrician only",
@@ -864,7 +864,7 @@
   },
   {
     "title": "k-2-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 2: Fridge Wall (2 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 2: Fridge Wall (2 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 2: Muro del refri (2 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 2: Стена холодильника (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-2_Fridge-Wall_EN",
@@ -893,7 +893,7 @@
   },
   {
     "title": "k-2-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 2: Fridge Wall (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 2: Fridge Wall (2 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 2: Muro del refri (2 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 2: Стена холодильника (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-2_Fridge-Wall_ES",
@@ -922,7 +922,7 @@
   },
   {
     "title": "k-3-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 3: Sink Wall (3 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 3: Sink Wall (3 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 3: Muro de la tarja (3 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 3: Стена мойки (3 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-3_Sink-Wall_EN",
@@ -951,7 +951,7 @@
   },
   {
     "title": "k-3-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 3: Sink Wall (3 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 3: Sink Wall (3 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 3: Muro de la tarja (3 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 3: Стена мойки (3 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-3_Sink-Wall_ES",
@@ -980,7 +980,7 @@
   },
   {
     "title": "k-4-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 4: Range Wall (4 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 4: Range Wall (4 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 4: Muro de la estufa (4 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 4: Стена плиты (4 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-4_Range-Wall_EN",
@@ -1009,7 +1009,7 @@
   },
   {
     "title": "k-4-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 4: Range Wall (4 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 4: Range Wall (4 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 4: Muro de la estufa (4 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 4: Стена плиты (4 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-4_Range-Wall_ES",
@@ -1038,7 +1038,7 @@
   },
   {
     "title": "k-5-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 5: Kitchen Lights (4 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 5: Kitchen Lights (4 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 5: Luces de cocina (4 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 5: Свет кухни (4 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-5_Kitchen-Lights_EN",
@@ -1067,7 +1067,7 @@
   },
   {
     "title": "k-5-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 5: Kitchen Lights (4 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 5: Kitchen Lights (4 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 5: Luces de cocina (4 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 5: Свет кухни (4 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-5_Kitchen-Lights_ES",
@@ -1096,7 +1096,7 @@
   },
   {
     "title": "k-6-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 6: Before Closing Walls (1 page) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 6: Before Closing Walls (1 page) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 6: Antes de cerrar muros (1 hoja) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 6: Перед зашивкой стен (1 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-6_Before-Closing-Walls_EN",
@@ -1125,7 +1125,7 @@
   },
   {
     "title": "k-6-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 6: Before Closing Walls (1 page) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 6: Before Closing Walls (1 page) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 6: Antes de cerrar muros (1 hoja) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 6: Перед зашивкой стен (1 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-6_Before-Closing-Walls_ES",
@@ -1154,7 +1154,7 @@
   },
   {
     "title": "k-7-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 7: Outlets, Switches & Lights (1 page) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 7: Outlets, Switches & Lights (1 page) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 7: Contactos, apagadores y luces (1 hoja) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 7: Розетки, диммеры и свет (1 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-7_Outlets-Switches-Lights_EN",
@@ -1183,7 +1183,7 @@
   },
   {
     "title": "k-7-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 7: Outlets, Switches & Lights (1 page) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 7: Outlets, Switches & Lights (1 page) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 7: Contactos, apagadores y luces (1 hoja) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 7: Розетки, диммеры и свет (1 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-7_Outlets-Switches-Lights_ES",
@@ -1212,7 +1212,7 @@
   },
   {
     "title": "k-8-en.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 8: Decisions & Appliance Manuals (2 pages) · English",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 8: Decisions & Appliance Manuals (2 pages) · English",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 8: Decisiones y manuales (2 hojas) · inglés",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 8: Решения и инструкции (2 стр.) · английский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-8_Decisions-Manuals_EN",
@@ -1241,7 +1241,7 @@
   },
   {
     "title": "k-8-es.pdf",
-    "titleEn": "Kitchen Electrical Builder R14.2 · Part 8: Decisions & Appliance Manuals (2 pages) · Spanish",
+    "titleEn": "Kitchen Electrical Builder Plan · Part 8: Decisions & Appliance Manuals (2 pages) · Spanish",
     "titleEs": "Plan de obra eléctrico de cocina R14.2 · Parte 8: Decisiones y manuales (2 hojas) · español",
     "titleRu": "Рабочий электроплан кухни R14.2 · Часть 8: Решения и инструкции (2 стр.) · испанский",
     "id": "2026-12-10_U4_Kitchen-Electrical_Builder_Part-8_Decisions-Manuals_ES",
@@ -1318,7 +1318,7 @@
   },
   {
     "title": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf",
-    "titleEn": "Whole-Unit Electrical Master Sheets Builder Plan R14 (13 pages, notice + E-01 to E-12: Dining Subpanel 1–20, 4 EMT conduits, all rooms & manuals) · Spanish",
+    "titleEn": "Whole-Unit Electrical Builder Plan (13 pages, read-first one-pass notice + Dining Subpanel 1–20, all rooms & manuals) · Spanish",
     "titleEs": "Plan de obra eléctrico maestro de toda la unidad R14 (13 hojas, aviso + E-01 a E-12: subtablero 1–20, 4 tubos EMT, cuartos y manuales) · español",
     "titleRu": "Рабочий мастер-электроплан всей квартиры R14 (13 стр., уведомление + E-01–E-12: щиток 1–20, 4 трубы EMT, комнаты и инструкции) · испанский",
     "id": "2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES",
@@ -1335,7 +1335,7 @@
     "menuTitleEn": "Electrical master sheets",
     "menuTitleEs": "Planos maestros eléctricos",
     "menuTitleRu": "Основные электрические схемы",
-    "menuNoteEn": "Includes read-first notice",
+    "menuNoteEn": "Includes read-first one-pass notice",
     "menuNoteEs": "Incluye aviso de leer primero",
     "menuNoteRu": "Включает уведомление перед работой"
   },
@@ -1387,7 +1387,7 @@
   },
   {
     "title": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf",
-    "titleEn": "Superseded — Whole-unit electrical master sheets R9 (13 pages; replaced by R14 master sheets) · English",
+    "titleEn": "Superseded — Whole-unit electrical master sheets (13 pages; do not use) · English",
     "titleEs": "Reemplazado — Planos eléctricos maestros de la unidad R9 (13 hojas; use R14 del 10 dic.) · inglés",
     "titleRu": "Заменён — Электрические чертежи квартиры R9 (13 стр.; заменён на R14 от 10 дек.) · английский",
     "id": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN",
@@ -1411,7 +1411,7 @@
   },
   {
     "title": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf",
-    "titleEn": "Superseded — Whole-unit electrical master sheets R9 (13 pages; replaced by R14 master sheets) · Spanish",
+    "titleEn": "Superseded — Whole-unit electrical master sheets (13 pages; do not use) · Spanish",
     "titleEs": "Reemplazado — Planos eléctricos maestros de la unidad R9 (13 hojas; use R14 del 10 dic.) · español",
     "titleRu": "Заменён — Электрические чертежи квартиры R9 (13 стр.; заменён на R14 от 10 дек.) · испанский",
     "id": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES",
@@ -1435,7 +1435,7 @@
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
-    "titleEn": "Bathroom Electrical Plan — Circuit #13 & JB-BATH Sheet (Rev R4 PDF) · English",
+    "titleEn": "Bathroom Electrical Plan — Circuit 11 & JB-BATH Sheet (Rev R4 PDF; sheet prints old #13) · English",
     "titleEs": "Plan Eléctrico del Baño — Circuito #13 y Caja JB-BATH (PDF Rev R4) · inglés",
     "titleRu": "Электроплан ванной — Линия #13 и коробка JB-BATH (PDF Rev R4) · английский",
     "id": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN",
@@ -1452,13 +1452,13 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEn": "Circuit 11 & JB-BATH (sheet prints old #13)",
     "menuNoteEs": "Circuito 13 y JB-BATH",
     "menuNoteRu": "Цепь 13 и JB-BATH"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf",
-    "titleEn": "Bathroom Electrical Plan — Circuit #13 & JB-BATH Sheet (Rev R4 PDF) · Spanish",
+    "titleEn": "Bathroom Electrical Plan — Circuit 11 & JB-BATH Sheet (Rev R4 PDF; sheet prints old #13) · Spanish",
     "titleEs": "Plan Eléctrico del Baño — Circuito #13 y Caja JB-BATH (PDF Rev R4) · español",
     "titleRu": "Электроплан ванной — Линия #13 и коробка JB-BATH (PDF Rev R4) · испанский",
     "id": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES",
@@ -1475,7 +1475,7 @@
     "menuTitleEn": "Bathroom electrical",
     "menuTitleEs": "Electricidad del baño",
     "menuTitleRu": "Электрика ванной",
-    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEn": "Circuit 11 & JB-BATH (sheet prints old #13)",
     "menuNoteEs": "Circuito 13 y JB-BATH",
     "menuNoteRu": "Цепь 13 и JB-BATH"
   }
