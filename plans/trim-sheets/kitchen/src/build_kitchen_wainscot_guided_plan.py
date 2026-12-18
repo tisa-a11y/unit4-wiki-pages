@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generates the Unit 4 Kitchen Board-and-Batten Wainscot & 4-in. Ceiling Crown Guided Plan (EN).
+"""Generates the Unit 4 Kitchen 3-Part Easy-Install Wainscot & Waterproof PVC Ceiling Crown Guided Plan (EN).
 
 Every part is led by a dominant, true equal-scale (scaleX === scaleY) FULL-WALL or FULL-ROOM rendering
 (0 in. floor to 121-1/2 in. ceiling across all 6 Kitchen walls), followed by 3 visual step-by-step cards:
-  - Page 1 (Part 0 · Start Here): Full-height 121-1/2 in. Kitchen bay rendering + Equal-scale Kitchen room plan.
-  - Page 2 (Part 1 · Prep & Seal): Full-room equal-scale Reflected Ceiling & 2x4 Blocking Plan + 3 prep steps.
-  - Page 3 (Part 2 · Ceiling Crown): Full-height West Range Wall (66-1/4 in.) & South Window Wall (147 in.) crown renderings + 3 crown steps.
-  - Page 4 (Part 3 · Baseboard & Fridge): Full-height East Refrigerator Wall (126-1/4 in.) rendering + 3 baseboard/casing steps.
-  - Page 5 (Part 4 · North Wall): Full-height North Wall (115-1/2 in., 3-bay wainscot) rendering + 3 North-wall steps.
+  - Page 1 (Part 0 · Start Here): Full-height 121-1/2 in. 3-Part Kitchen bay rendering + Equal-scale Kitchen room plan.
+  - Page 2 (Part 1 · Prep & Seal): Full-room equal-scale Reflected Ceiling & 2x4 Blocking Plan + 3 easy-prep steps.
+  - Page 3 (Part 2 · Ceiling Crown): Full-height West Range Wall (66-1/4 in.) & South Window Wall (147 in.) PVC crown renderings + 3 crown steps.
+  - Page 4 (Part 3 · Baseboard & Fridge): Full-height East Refrigerator Wall (126-1/4 in.) 9-1/4 in. stock pine base rendering + 3 baseboard/casing steps.
+  - Page 5 (Part 4 · North Wall): Full-height North Wall (115-1/2 in., 3-bay wainscot + snip-fit PVC ornate trim) rendering + 3 North-wall steps.
   - Page 6 (Part 5 · Step & West Nook): Full-height Step Return (31-1/2 in.) & West Rear-Door Nook (59-3/4 in.) renderings + 3 finish steps.
 """
 from __future__ import annotations
@@ -130,42 +130,42 @@ def hero_p0_overview() -> str:
     YM = lambda y: my + y * sm
 
     body = f"""
-    <text x="20" y="21" font-size="15" fill="{C['primary']}">A. Finished Stack (0" to 121-1/2")</text>
+    <text x="20" y="21" font-size="15" fill="{C['primary']}">A. 3-Part Finished Stack (0" to 121-1/2")</text>
     <rect x="{ox}" y="{Y(121.5):.1f}" width="{bw:.1f}" height="{121.5 * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.6"/>
-    <rect x="{ox}" y="{Y(121.5):.1f}" width="{bw:.1f}" height="{4.0 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
-    <line x1="{ox}" y1="{Y(117.5) + 1.5:.1f}" x2="{ox + bw:.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <rect x="{ox}" y="{Y(121.5):.1f}" width="{bw:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
+    <line x1="{ox}" y1="{Y(118.875) + 1.5:.1f}" x2="{ox + bw:.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
     <rect x="{ox - 3}" y="{Y(36.0):.1f}" width="{bw + 6:.1f}" height="{0.75 * s + 1.5:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.5"/>
-    <rect x="{ox - 2}" y="{Y(35.25):.1f}" width="{bw + 4:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{ox - 2}" y="{Y(35.25):.1f}" width="{bw + 4:.1f}" height="{1.125 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3"/>
     <rect x="{ox}" y="{Y(35.25):.1f}" width="{bw:.1f}" height="{3.5 * s:.1f}" fill="none" stroke="{C['primary']}" stroke-width="1.4"/>
-    <rect x="{ox}" y="{Y(33.875):.1f}" width="{bw:.1f}" height="{2.125 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.2"/>
-    <rect x="{ox}" y="{Y(31.75):.1f}" width="{bw:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}" stroke="{C['primary']}" stroke-width="1"/>
-    <rect x="{ox}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
-    <rect x="{ox + bw - 2.5 * s:.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
-    <rect x="{ox + 3.3 * s:.1f}" y="{Y(30.95):.1f}" width="{bw - 6.6 * s:.1f}" height="{20.65 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.3" stroke-dasharray="4 2"/>
-    <rect x="{ox}" y="{Y(9.5):.1f}" width="{bw:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
+    <rect x="{ox}" y="{Y(34.125):.1f}" width="{bw:.1f}" height="{2.375 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.2"/>
+    <rect x="{ox}" y="{Y(31.75):.1f}" width="{bw:.1f}" height="{22.5 * s:.1f}" fill="{C['bay']}" stroke="{C['primary']}" stroke-width="1"/>
+    <rect x="{ox}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="{ox + bw - 2.5 * s:.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="{ox + 3.3 * s:.1f}" y="{Y(30.95):.1f}" width="{bw - 6.6 * s:.1f}" height="{20.9 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.3"/>
+    <rect x="{ox}" y="{Y(9.25):.1f}" width="{bw:.1f}" height="{9.25 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <line x1="{ox - 12}" y1="{Y(0):.1f}" x2="{ox + bw + 14:.1f}" y2="{Y(0):.1f}" stroke="{C['ink']}" stroke-width="2.2"/>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(119.5):.1f}" x2="146" y2="{Y(119.5):.1f}" stroke="{C['crown']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(119.5) + 5:.1f}" font-size="14" fill="{C['crown']}">4" ceiling crown (at 117-1/2")</text>
+    <line x1="{ox + bw + 4:.1f}" y1="{Y(120.2):.1f}" x2="146" y2="{Y(120.2):.1f}" stroke="{C['crown']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(120.2) + 5:.1f}" font-size="13.8" fill="{C['crown']}">3-5/8" white PVC crown (12-ft)</text>
 
     <text x="{ox + bw / 2:.1f}" y="{Y(78):.1f}" font-size="13.5" fill="{C['muted']}" text-anchor="middle">Painted</text>
     <text x="{ox + bw / 2:.1f}" y="{Y(69):.1f}" font-size="13.5" fill="{C['muted']}" text-anchor="middle">wall</text>
 
     <line x1="{ox + bw + 4:.1f}" y1="{Y(36.0):.1f}" x2="146" y2="{Y(50):.1f}" stroke="{C['lock']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(50) + 4:.1f}" font-size="13.8" fill="{C['lock']}">1×2 flat cap flush w/ 36" counter</text>
+    <text x="150" y="{Y(50) + 4:.1f}" font-size="13.8" fill="{C['lock']}">1×2 MDF cap flush w/ 36" counter</text>
 
-    <line x1="{ox + bw + 2:.1f}" y1="{Y(34.6):.1f}" x2="146" y2="{Y(37):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(37) + 4:.1f}" font-size="13.5" fill="{C['open']}">Add-on: base cap flush under cap</text>
+    <line x1="{ox + bw + 2:.1f}" y1="{Y(34.7):.1f}" x2="146" y2="{Y(37):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(37) + 4:.1f}" font-size="13.5" fill="{C['open']}">White PVC base cap flush under lip</text>
 
-    <line x1="{ox + bw - 3.3 * s:.1f}" y1="{Y(26.0):.1f}" x2="146" y2="{Y(24):.1f}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
-    <text x="150" y="{Y(24) + 4:.1f}" font-size="13.5" fill="{C['open']}">Add-on: cove-bead inside boxes</text>
+    <line x1="{ox + bw - 3.3 * s:.1f}" y1="{Y(26.0):.1f}" x2="146" y2="{Y(24):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(24) + 4:.1f}" font-size="13.5" fill="{C['open']}">Snip-fit PVC cove-bead in 6 boxes</text>
 
     <line x1="{ox + bw + 4:.1f}" y1="{Y(16.0):.1f}" x2="146" y2="{Y(13):.1f}" stroke="{C['primary']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(13) + 4:.1f}" font-size="13.5" fill="{C['primary']}">1×4 rail + 1×3 vertical battens</text>
+    <text x="150" y="{Y(13) + 4:.1f}" font-size="13.5" fill="{C['primary']}">1×4 rail + 22-1/2" 1×3 MDF battens</text>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(4.75):.1f}" x2="146" y2="{Y(2):.1f}" stroke="{C['base']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(2) + 4:.1f}" font-size="13.5" fill="{C['ink']}">9-1/2" ripped baseboard</text>
+    <line x1="{ox + bw + 4:.1f}" y1="{Y(4.6):.1f}" x2="146" y2="{Y(2):.1f}" stroke="{C['base']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(2) + 4:.1f}" font-size="13.5" fill="{C['ink']}">9-1/4" stock 1×10 pine baseboard</text>
 
     <line x1="392" y1="12" x2="392" y2="256" stroke="{C['line']}" stroke-width="1.4"/>
 
@@ -190,7 +190,7 @@ def hero_p0_overview() -> str:
     <text x="{XM(98):.1f}" y="{YM(16):.1f}" font-size="13" fill="{C['lock']}" text-anchor="middle" stroke="{C['wall']}" stroke-width="3.2" paint-order="stroke">Part 4: North (3 bays)</text>
     <text x="{XM(8):.1f}" y="{YM(92):.1f}" font-size="13" fill="{C['lock']}" stroke="{C['wall']}" stroke-width="3.2" paint-order="stroke">Part 5: Nook</text>
     <text x="{XM(90):.1f}" y="{YM(54):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle" stroke="{C['wall']}" stroke-width="3.2" paint-order="stroke">Part 3: Fridge base</text>
-    <text x="{XM(90):.1f}" y="{YM(76):.1f}" font-size="13" fill="{C['crown']}" text-anchor="middle" stroke="{C['wall']}" stroke-width="3.2" paint-order="stroke">Part 2: 4" crown</text>
+    <text x="{XM(90):.1f}" y="{YM(76):.1f}" font-size="13" fill="{C['crown']}" text-anchor="middle" stroke="{C['wall']}" stroke-width="3.2" paint-order="stroke">Part 2: PVC crown</text>
 
     <line x1="726" y1="80" x2="726" y2="48" stroke="{C['ink']}" stroke-width="1.8"/>
     <polygon points="726,38 720,50 732,50" fill="{C['ink']}"/>
@@ -236,7 +236,7 @@ def hero_p1_ceiling_plan() -> str:
     <line x1="{X(37):.1f}" y1="{Y(38.5):.1f}" x2="{X(37):.1f}" y2="{Y(71):.1f}" stroke="{C['crown']}" stroke-width="2.2" stroke-dasharray="6 3"/>
 
     <text x="{X(90):.1f}" y="{Y(17):.1f}" font-size="13.5" fill="{C['crown']}" text-anchor="middle">North crown: 115-1/2"</text>
-    <text x="{X(74):.1f}" y="{Y(114):.1f}" font-size="13.5" fill="{C['crown']}" text-anchor="middle">South crown: 147" (Stick 1)</text>
+    <text x="{X(74):.1f}" y="{Y(114):.1f}" font-size="13.5" fill="{C['crown']}" text-anchor="middle">South crown: 147" (1 scarf)</text>
     <text x="{X(136):.1f}" y="{Y(58):.1f}" font-size="13.5" fill="{C['crown']}" text-anchor="end">East: 126-1/4"</text>
     <text x="{X(10):.1f}" y="{Y(97):.1f}" font-size="13" fill="{C['crown']}">Nook: 59-3/4"</text>
     <text x="{X(15):.1f}" y="{Y(58):.1f}" font-size="13" fill="{C['crown']}" text-anchor="middle" stroke="#f7faf9" stroke-width="3" paint-order="stroke">Step: 31-1/2"</text>
@@ -249,17 +249,17 @@ def hero_p1_ceiling_plan() -> str:
 
     <!-- Right Legend & Stick Summary Box -->
     <rect x="382" y="44" width="358" height="240" rx="6" fill="#ffffff" stroke="{C['line']}" stroke-width="1.4"/>
-    <text x="398" y="66" font-size="14.8" fill="{C['primary']}">16 Core Sticks (+11 Edwardian Add-On)</text>
-    <text x="398" y="89" font-size="13.3" fill="{C['crown']}">• 4 × 16-ft sticks: 4" primed MDF crown</text>
-    <text x="412" y="106" font-size="12.8" font-weight="500" fill="{C['muted']}">Stick 1: South + Step · Stick 2: East + Nook</text>
-    <text x="412" y="122" font-size="12.8" font-weight="500" fill="{C['muted']}">Stick 3: North + Range · Stick 4: return tips</text>
+    <text x="398" y="66" font-size="14.6" fill="{C['primary']}">3-Part Lowe’s System (29 Sticks Total)</text>
+    <text x="398" y="89" font-size="13.2" fill="{C['open']}">• Part 1: 11 × 8-ft white PVC ornate trim</text>
+    <text x="412" y="106" font-size="12.7" font-weight="500" fill="{C['muted']}">3 base cap + 8 box cove-bead (45° miter snips)</text>
+    <text x="398" y="128" font-size="13.2" fill="{C['crown']}">• Part 2: 6 × 12-ft white PVC ceiling crown</text>
+    <text x="412" y="145" font-size="12.7" font-weight="500" fill="{C['muted']}">Waterproof 3-5/8" crown (1 scarf on 147" South)</text>
 
-    <text x="398" y="145" font-size="13.3" fill="{C['primary']}">• 12 × 8-ft sticks: primed MDF S4S boards</text>
-    <text x="412" y="162" font-size="12.8" font-weight="500" fill="{C['ink']}">3 × 1×3 battens · 3 × 1×4 rail · 3 × 1×2 cap</text>
-    <text x="412" y="178" font-size="12.8" font-weight="500" fill="{C['ink']}">3 × 1×12 base (rip to 9-1/2")</text>
+    <text x="398" y="168" font-size="13.2" fill="{C['primary']}">• Part 3: 12 × 8-ft off-the-shelf S4S boards</text>
+    <text x="412" y="185" font-size="12.7" font-weight="500" fill="{C['ink']}">3 × 1×10 pine base (9-1/4" stock, skip ripping)</text>
+    <text x="412" y="201" font-size="12.7" font-weight="500" fill="{C['ink']}">3 × 1×3 · 3 × 1×4 · 3 × 1×2 primed MDF boards</text>
 
-    <text x="398" y="201" font-size="13.2" fill="{C['open']}">• Add-on choice: +3 × 8-ft base cap &amp; +8 × 8-ft</text>
-    <text x="412" y="217" font-size="12.8" font-weight="500" fill="{C['open']}">box cove-bead (flush under cap &amp; 6 boxes)</text>
+    <text x="398" y="219" font-size="12.7" fill="{C['lock']}">• Waterproof PVC skips shellac; seal MDF cut ends</text>
 
     <rect x="398" y="229" width="16" height="9" fill="{C['woodsoft']}" stroke="#8a5e24" stroke-width="1.3"/>
     <text x="420" y="238" font-size="12.8" fill="#684312">Flat 2×4 crown blocking before ceiling drywall</text>
@@ -297,8 +297,8 @@ def hero_p2_crown_walls() -> str:
     <rect x="{X1(0):.1f}" y="{Y(H):.1f}" width="{L1 * s:.1f}" height="{H * s:.1f}" fill="url(#g2-hero-tile)" stroke="{C['ink']}" stroke-width="1.7"/>
 
     <!-- Range wall 2 crown runs + 8-5/8" hood cover -->
-    <rect x="{X1(0):.1f}" y="{Y(121.5):.1f}" width="{cl_end * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <rect x="{X1(cr_start):.1f}" y="{Y(121.5):.1f}" width="{(L1 - cr_start) * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <rect x="{X1(0):.1f}" y="{Y(121.5):.1f}" width="{cl_end * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <rect x="{X1(cr_start):.1f}" y="{Y(121.5):.1f}" width="{(L1 - cr_start) * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
     <rect x="{X1(hcl - sh / 2):.1f}" y="{Y(121.5):.1f}" width="{sh * s:.1f}" height="{40 * s:.1f}" fill="#dfe5e8" stroke="{C['ink']}" stroke-width="1.5"/>
     <polygon points="{X1(hcl - 15):.1f},{Y(67):.1f} {X1(hcl + 15):.1f},{Y(67):.1f} {X1(hcl + 15):.1f},{Y(70.5):.1f} {X1(hcl + sh / 2):.1f},{Y(81.5):.1f} {X1(hcl - sh / 2):.1f},{Y(81.5):.1f} {X1(hcl - 15):.1f},{Y(70.5):.1f}" fill="#cfd8dc" stroke="{C['ink']}" stroke-width="1.5"/>
 
@@ -320,10 +320,10 @@ def hero_p2_crown_walls() -> str:
     <text x="{ox2}" y="35" font-size="13" font-weight="500" fill="{C['muted']}">Left: Southeast 0" corner · Right: Southwest rear door</text>
     <rect x="{X2(0):.1f}" y="{Y(H):.1f}" width="{L2 * s:.1f}" height="{H * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.7"/>
 
-    <!-- Unbroken 147" 4" ceiling crown -->
-    <rect x="{X2(0):.1f}" y="{Y(121.5):.1f}" width="{L2 * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="{X2(0):.1f}" y1="{Y(117.5) + 1.5:.1f}" x2="{X2(L2):.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
-    <text x="{X2(73.5):.1f}" y="{Y(111):.1f}" font-size="13" fill="{C['crown']}" text-anchor="middle">Unbroken 147" crown (13-7/16" above window)</text>
+    <!-- 147" white PVC ceiling crown (1 scarf joint over ceiling blocking) -->
+    <rect x="{X2(0):.1f}" y="{Y(121.5):.1f}" width="{L2 * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="{X2(0):.1f}" y1="{Y(118.875) + 1.5:.1f}" x2="{X2(L2):.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <text x="{X2(73.5):.1f}" y="{Y(111):.1f}" font-size="13" fill="{C['crown']}" text-anchor="middle">147" white PVC crown (14-13/16" above window)</text>
 
     <!-- SE Corner Upper (0..24", 54..97") + 3 Walnut Shelves (26.5..66", 54 / 68.25 / 82.5") -->
     <rect x="{X2(0):.1f}" y="{Y(94):.1f}" width="{24 * s:.1f}" height="{40 * s:.1f}" fill="{C['cabfill']}" stroke="{C['cab']}" stroke-width="1.4"/>
@@ -380,8 +380,8 @@ def hero_p3_east_wall() -> str:
     <text x="24" y="35" font-size="13" font-weight="500" fill="{C['muted']}">Left: Northeast Hallway corner · Right: Southeast 0" corner</text>
 
     <rect x="{X(0):.1f}" y="{Y(H):.1f}" width="{L * s:.1f}" height="{H * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.8"/>
-    <rect x="{X(0):.1f}" y="{Y(121.5):.1f}" width="{L * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="{X(0):.1f}" y1="{Y(117.5) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <rect x="{X(0):.1f}" y="{Y(121.5):.1f}" width="{L * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="{X(0):.1f}" y1="{Y(118.875) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
     <!-- Northeast Hallway Opening (29-1/2" x 79") + Reused Original Edwardian Doorway Casing -->
     <rect x="{X(0.25):.1f}" y="{Y(83):.1f}" width="{33.5 * s:.1f}" height="{83 * s:.1f}" fill="url(#g3-hero-edw)" stroke="{C['edw']}" stroke-width="1.6"/>
@@ -389,12 +389,12 @@ def hero_p3_east_wall() -> str:
     <text x="{X(15):.1f}" y="{Y(46):.1f}" font-size="13" text-anchor="middle">Hallway</text>
     <text x="{X(15):.1f}" y="{Y(39):.1f}" font-size="12.5" font-weight="500" fill="{C['muted']}" text-anchor="middle">29-1/2"</text>
 
-    <!-- Continuous 9-1/2" x 3/4" baseboard across 14-1/2" pier AND 28" Haier fridge bay -->
-    <rect x="{X(33.75):.1f}" y="{Y(9.5):.1f}" width="{(72.25 - 33.75) * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['primary']}" stroke-width="1.7"/>
+    <!-- Continuous 9-1/4" x 3/4" 1x10 pine baseboard across 14-1/2" pier AND 28" Haier fridge bay -->
+    <rect x="{X(33.75):.1f}" y="{Y(9.25):.1f}" width="{(72.25 - 33.75) * s:.1f}" height="{9.25 * s:.1f}" fill="{C['basefill']}" stroke="{C['primary']}" stroke-width="1.7"/>
 
-    <!-- 28" Haier QJS15HYRFS Refrigerator (semi-transparent showing continuous 9-1/2" baseboard behind it) -->
+    <!-- 28" Haier QJS15HYRFS Refrigerator (semi-transparent showing continuous 9-1/4" baseboard behind it) -->
     <rect x="{X(44.25):.1f}" y="{Y(69.875):.1f}" width="{28 * s:.1f}" height="{69.875 * s:.1f}" fill="#dfe5e8" stroke="{C['ink']}" stroke-width="1.6" opacity="0.74"/>
-    <rect x="{X(44.25):.1f}" y="{Y(9.5):.1f}" width="{28 * s:.1f}" height="{9.5 * s:.1f}" fill="none" stroke="{C['primary']}" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <rect x="{X(44.25):.1f}" y="{Y(9.25):.1f}" width="{28 * s:.1f}" height="{9.25 * s:.1f}" fill="none" stroke="{C['primary']}" stroke-width="1.8" stroke-dasharray="5 3"/>
     <rect x="{X(47.2):.1f}" y="{Y(14.2):.1f}" width="7" height="10" fill="#ffffff" stroke="{C['open']}" stroke-width="1.4" stroke-dasharray="3 2"/>
     <text x="{X(58.25):.1f}" y="{Y(50):.1f}" font-size="13.5" text-anchor="middle">28" Haier</text>
     <text x="{X(58.25):.1f}" y="{Y(43):.1f}" font-size="13.5" text-anchor="middle">Fridge</text>
@@ -419,8 +419,8 @@ def hero_p3_east_wall() -> str:
     <text x="200" y="{Y(73):.1f}" font-size="14" fill="{C['edw']}" text-anchor="end">hallway casing</text>
 
     <line x1="{X(40):.1f}" y1="{Y(5):.1f}" x2="204" y2="{Y(26):.1f}" stroke="{C['primary']}" stroke-width="1.3"/>
-    <text x="200" y="{Y(31):.1f}" font-size="14" fill="{C['primary']}" text-anchor="end">Continuous 9-1/2" base</text>
-    <text x="200" y="{Y(24):.1f}" font-size="13.5" font-weight="500" fill="{C['primary']}" text-anchor="end">(42-1/2" fridge + pier;</text>
+    <text x="200" y="{Y(31):.1f}" font-size="14" fill="{C['primary']}" text-anchor="end">Continuous 9-1/4" base</text>
+    <text x="200" y="{Y(24):.1f}" font-size="13.5" font-weight="500" fill="{C['primary']}" text-anchor="end">(1×10 pine, fridge + pier;</text>
     <text x="200" y="{Y(17):.1f}" font-size="13.5" font-weight="500" fill="{C['lock']}" text-anchor="end">no 36" wainscot here)</text>
 
     <!-- Right Margin Callouts -->
@@ -453,11 +453,11 @@ def hero_p4_north_wall() -> str:
     bays_html = []
     cur = 25.625
     for idx in range(4):
-        bays_html.append(f'<rect x="{X(cur):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C["newfill"]}" stroke="{C["primary"]}" stroke-width="1.5"/>')
+        bays_html.append(f'<rect x="{X(cur):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C["newfill"]}" stroke="{C["primary"]}" stroke-width="1.5"/>')
         if idx < 3:
             bx0 = X(cur + 2.5 + 0.75)
             by0 = Y(31.0)
-            bays_html.append(f'<rect x="{bx0:.1f}" y="{by0:.1f}" width="{25.125 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C["open"]}" stroke-width="1.2" stroke-dasharray="4 2"/>')
+            bays_html.append(f'<rect x="{bx0:.1f}" y="{by0:.1f}" width="{25.125 * s:.1f}" height="{21.0 * s:.1f}" fill="none" stroke="{C["open"]}" stroke-width="1.25"/>')
             cx = cur + 2.5 + 26.625 / 2
             bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(23.5):.1f}" font-size="13" fill="{C["primary"]}" text-anchor="middle">Bay {idx + 1}</text>')
             bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(17):.1f}" font-size="12.5" font-weight="500" fill="{C["ink"]}" text-anchor="middle">26-5/8"</text>')
@@ -468,19 +468,19 @@ def hero_p4_north_wall() -> str:
     <text x="24" y="35" font-size="13" font-weight="500" fill="{C['muted']}">Left: West range corner (0") · Right: Northeast hallway corner (115-1/2")</text>
 
     <rect x="{X(0):.1f}" y="{Y(H):.1f}" width="{L * s:.1f}" height="{H * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.8"/>
-    <rect x="{X(0):.1f}" y="{Y(121.5):.1f}" width="{L * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="{X(0):.1f}" y1="{Y(117.5) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <rect x="{X(0):.1f}" y="{Y(121.5):.1f}" width="{L * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="{X(0):.1f}" y1="{Y(118.875) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
     <!-- Range-right 18" base cabinet (24" carcass + 25-1/2" stone counter) -->
     <rect x="{X(0):.1f}" y="{Y(34.75):.1f}" width="{24 * s:.1f}" height="{34.75 * s:.1f}" fill="{C['cabfill']}" stroke="{C['cab']}" stroke-width="1.5"/>
     <rect x="{X(0):.1f}" y="{Y(36):.1f}" width="{25.5 * s:.1f}" height="{1.25 * s:.1f}" fill="{C['stonefill']}" stroke="{C['ink']}" stroke-width="1.6"/>
     <text x="{X(12):.1f}" y="{Y(21):.1f}" font-size="13" text-anchor="middle">24" Base</text>
 
-    <!-- 3-Bay Board-and-Batten Wainscot (89-7/8" cap/rail; 91-1/2" baseboard to cabinet side) -->
-    <rect x="{X(25.625):.1f}" y="{Y(31.75):.1f}" width="{89.875 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
-    <rect x="{X(24):.1f}" y="{Y(9.5):.1f}" width="{91.5 * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
+    <!-- 3-Bay 3-Part Wainscot (89-7/8" cap/rail; 91-1/2" 1x10 pine baseboard to cabinet side) -->
+    <rect x="{X(25.625):.1f}" y="{Y(31.75):.1f}" width="{89.875 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['bay']}"/>
+    <rect x="{X(24):.1f}" y="{Y(9.25):.1f}" width="{91.5 * s:.1f}" height="{9.25 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X(25.625):.1f}" y="{Y(35.25):.1f}" width="{89.875 * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X(25.625):.1f}" y="{Y(35.25):.1f}" width="{89.875 * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X(25.625):.1f}" y="{Y(35.25):.1f}" width="{89.875 * s:.1f}" height="{1.125 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3"/>
     <rect x="{X(25.625):.1f}" y="{Y(36):.1f}" width="{89.875 * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
     <line x1="{X(25.625):.1f}" y1="{Y(35.25) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(35.25) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
     {''.join(bays_html)}
@@ -489,24 +489,24 @@ def hero_p4_north_wall() -> str:
     <rect x="{X(68.25):.1f}" y="{Y(14.9):.1f}" width="{4.5 * s:.1f}" height="{2.8 * s:.1f}" rx="1.5" fill="#ffffff" stroke="{C['open']}" stroke-width="1.6" stroke-dasharray="3 2"/>
     <rect x="{X(107.25):.1f}" y="{Y(50.25):.1f}" width="{4.5 * s:.1f}" height="{4.5 * s:.1f}" rx="1.5" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.6" stroke-dasharray="3 2"/>
 
-    <text x="{X(58):.1f}" y="{Y(82):.1f}" font-size="14" font-weight="500" fill="{C['muted']}" text-anchor="middle">81-1/2" smooth painted upper wall</text>
+    <text x="{X(58):.1f}" y="{Y(82):.1f}" font-size="14" font-weight="500" fill="{C['muted']}" text-anchor="middle">82-7/8" smooth painted upper wall</text>
 
     <!-- Left Margin Callouts -->
     <line x1="{X(25.5):.1f}" y1="{Y(36):.1f}" x2="214" y2="{Y(58):.1f}" stroke="{C['lock']}" stroke-width="1.3"/>
     <text x="210" y="{Y(60):.1f}" font-size="13.8" fill="{C['lock']}" text-anchor="end">Cap flush w/ counter</text>
     <text x="210" y="{Y(53):.1f}" font-size="13.2" font-weight="500" fill="{C['lock']}" text-anchor="end">(1/8" caulk gap at nose)</text>
 
-    <line x1="{X(28.5):.1f}" y1="{Y(31.2):.1f}" x2="214" y2="{Y(35):.1f}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
-    <text x="210" y="{Y(37):.1f}" font-size="13.5" fill="{C['open']}" text-anchor="end">Add-on: flush base cap</text>
-    <text x="210" y="{Y(30):.1f}" font-size="13.2" font-weight="500" fill="{C['open']}" text-anchor="end">&amp; 45° box cove-bead</text>
+    <line x1="{X(28.5):.1f}" y1="{Y(31.2):.1f}" x2="214" y2="{Y(35):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
+    <text x="210" y="{Y(37):.1f}" font-size="13.5" fill="{C['open']}" text-anchor="end">White PVC base cap</text>
+    <text x="210" y="{Y(30):.1f}" font-size="13.2" font-weight="500" fill="{C['open']}" text-anchor="end">&amp; 45° snip cove-bead</text>
 
     <line x1="{X(24):.1f}" y1="{Y(5):.1f}" x2="214" y2="{Y(12):.1f}" stroke="{C['primary']}" stroke-width="1.3"/>
-    <text x="210" y="{Y(16):.1f}" font-size="13.8" fill="{C['primary']}" text-anchor="end">91-1/2" baseboard</text>
+    <text x="210" y="{Y(16):.1f}" font-size="13.8" fill="{C['primary']}" text-anchor="end">91-1/2" 1×10 pine base</text>
     <text x="210" y="{Y(9):.1f}" font-size="13.2" font-weight="500" fill="{C['muted']}" text-anchor="end">butts 24" cabinet side</text>
 
     <!-- Right Margin Callouts -->
-    <line x1="{X(L):.1f}" y1="{Y(119.5):.1f}" x2="532" y2="{Y(119.5):.1f}" stroke="{C['crown']}" stroke-width="1.2"/>
-    <text x="536" y="{Y(119.5) + 4:.1f}" font-size="14" fill="{C['crown']}">115-1/2" ceiling crown</text>
+    <line x1="{X(L):.1f}" y1="{Y(120.2):.1f}" x2="532" y2="{Y(120.2):.1f}" stroke="{C['crown']}" stroke-width="1.2"/>
+    <text x="536" y="{Y(120.2) + 4:.1f}" font-size="14" fill="{C['crown']}">115-1/2" PVC crown</text>
 
     <line x1="{X(111.75):.1f}" y1="{Y(48):.1f}" x2="532" y2="{Y(56):.1f}" stroke="{C['open']}" stroke-width="1.3"/>
     <text x="536" y="{Y(58):.1f}" font-size="14" fill="{C['open']}">Entry dimmer switch</text>
@@ -546,17 +546,17 @@ def hero_p5_step_and_nook() -> str:
     <text x="{ox1 - 24}" y="20" font-size="15" fill="{C['primary']}">Step Return (31-1/2")</text>
     <text x="{ox1 - 24}" y="35" font-size="13" font-weight="500" fill="{C['muted']}">Facing North</text>
     <rect x="{X1(0):.1f}" y="{Y(H):.1f}" width="{L1 * s:.1f}" height="{H * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.8"/>
-    <rect x="{X1(0):.1f}" y="{Y(121.5):.1f}" width="{L1 * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="{X1(0):.1f}" y1="{Y(117.5) + 1.5:.1f}" x2="{X1(L1):.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <rect x="{X1(0):.1f}" y="{Y(121.5):.1f}" width="{L1 * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="{X1(0):.1f}" y1="{Y(118.875) + 1.5:.1f}" x2="{X1(L1):.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
-    <rect x="{X1(0):.1f}" y="{Y(31.75):.1f}" width="{L1 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
-    <rect x="{X1(0):.1f}" y="{Y(9.5):.1f}" width="{L1 * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
+    <rect x="{X1(0):.1f}" y="{Y(31.75):.1f}" width="{L1 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['bay']}"/>
+    <rect x="{X1(0):.1f}" y="{Y(9.25):.1f}" width="{L1 * s:.1f}" height="{9.25 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X1(0):.1f}" y="{Y(35.25):.1f}" width="{L1 * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X1(0):.1f}" y="{Y(35.25):.1f}" width="{(L1 + 0.68) * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X1(0):.1f}" y="{Y(35.25):.1f}" width="{(L1 + 0.68) * s:.1f}" height="{1.125 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3"/>
     <rect x="{X1(0):.1f}" y="{Y(36):.1f}" width="{(L1 + 0.75) * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
-    <rect x="{X1(0.75):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X1(L1 - 2.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X1(4.0):.1f}" y="{Y(31.0):.1f}" width="{24.25 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X1(0.75):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X1(L1 - 2.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X1(4.0):.1f}" y="{Y(31.0):.1f}" width="{24.25 * s:.1f}" height="{21.0 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.25"/>
     <text x="{X1(L1 / 2):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">1 Bay</text>
     <text x="{X1(L1 / 2):.1f}" y="{Y(15):.1f}" font-size="12.5" font-weight="500" fill="{C['ink']}" text-anchor="middle">25-3/4"</text>
 
@@ -570,8 +570,8 @@ def hero_p5_step_and_nook() -> str:
     <text x="{ox2}" y="20" font-size="15.5" fill="{C['primary']}">West Rear-Door Nook (59-3/4" · Facing West)</text>
     <text x="{ox2}" y="35" font-size="13" font-weight="500" fill="{C['muted']}">Left: Reused South door casing · Right: Step corner</text>
     <rect x="{X2(0):.1f}" y="{Y(H):.1f}" width="{L2 * s:.1f}" height="{H * s:.1f}" fill="{C['wall']}" stroke="{C['ink']}" stroke-width="1.8"/>
-    <rect x="{X2(0):.1f}" y="{Y(121.5):.1f}" width="{L2 * s:.1f}" height="{4 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="{X2(0):.1f}" y1="{Y(117.5) + 1.5:.1f}" x2="{X2(L2):.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
+    <rect x="{X2(0):.1f}" y="{Y(121.5):.1f}" width="{L2 * s:.1f}" height="{2.625 * s:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="{X2(0):.1f}" y1="{Y(118.875) + 1.5:.1f}" x2="{X2(L2):.1f}" y2="{Y(118.875) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
     <!-- Reused South-wall Edwardian rear-door casing at 0" left + inward door swing -->
     <rect x="{X2(0):.1f}" y="{Y(82.5):.1f}" width="{1.1 * s:.1f}" height="{82.5 * s:.1f}" fill="url(#g5-hero-edw)" stroke="{C['edw']}" stroke-width="1.6"/>
@@ -579,17 +579,17 @@ def hero_p5_step_and_nook() -> str:
     <text x="{X2(14):.1f}" y="{Y(64):.1f}" font-size="13" fill="{C['open']}" text-anchor="middle">Inward</text>
     <text x="{X2(14):.1f}" y="{Y(57):.1f}" font-size="13" fill="{C['open']}" text-anchor="middle">door</text>
 
-    <!-- 2 Equal Nook Bays + 3-1/4" Corner Batten -->
-    <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
-    <rect x="{X2(1.1):.1f}" y="{Y(9.5):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
+    <!-- 2 Equal Nook Bays + Full 1x4 Corner Batten -->
+    <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{22.5 * s:.1f}" fill="{C['bay']}"/>
+    <rect x="{X2(1.1):.1f}" y="{Y(9.25):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{9.25 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X2(1.1):.1f}" y="{Y(35.25):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X2(1.25):.1f}" y="{Y(35.25):.1f}" width="{(L2 - 1.25) * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X2(1.25):.1f}" y="{Y(35.25):.1f}" width="{(L2 - 1.25) * s:.1f}" height="{1.125 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3"/>
     <rect x="{X2(1.25):.1f}" y="{Y(36):.1f}" width="{(L2 - 1.25) * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
-    <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X2(28.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X2(L2 - 3.25):.1f}" y="{Y(31.75):.1f}" width="{3.25 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
-    <rect x="{X2(4.35):.1f}" y="{Y(31.0):.1f}" width="{23.4 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
-    <rect x="{X2(31.75):.1f}" y="{Y(31.0):.1f}" width="{24.0 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X2(28.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X2(L2 - 3.5):.1f}" y="{Y(31.75):.1f}" width="{3.5 * s:.1f}" height="{22.5 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X2(4.35):.1f}" y="{Y(31.0):.1f}" width="{23.4 * s:.1f}" height="{21.0 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.25"/>
+    <rect x="{X2(31.75):.1f}" y="{Y(31.0):.1f}" width="{23.75 * s:.1f}" height="{21.0 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.25"/>
     <text x="{X2(16):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">Bay 1</text>
     <text x="{X2(43.5):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">Bay 2</text>
 
@@ -603,8 +603,8 @@ def hero_p5_step_and_nook() -> str:
     <text x="330" y="{Y(78):.1f}" font-size="13.5" fill="{C['edw']}" text-anchor="end">cap return)</text>
 
     <line x1="{X2(L2):.1f}" y1="{Y(26):.1f}" x2="510" y2="{Y(48):.1f}" stroke="{C['primary']}" stroke-width="1.3"/>
-    <text x="514" y="{Y(52):.1f}" font-size="14" fill="{C['primary']}">3-1/4" corner batten</text>
-    <text x="514" y="{Y(44):.1f}" font-size="13.5" font-weight="500" fill="{C['muted']}">(both walls show 2-1/2")</text>
+    <text x="514" y="{Y(52):.1f}" font-size="14" fill="{C['primary']}">1×4 corner batten</text>
+    <text x="514" y="{Y(44):.1f}" font-size="13.5" font-weight="500" fill="{C['muted']}">(full 3-1/2" or rip 3-1/4")</text>
 
     <line x1="{X2(46):.1f}" y1="{Y(13.5):.1f}" x2="510" y2="{Y(24):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
     <text x="514" y="{Y(28):.1f}" font-size="14" fill="{C['open']}">Low outlet (approx.,</text>
@@ -633,36 +633,37 @@ def fig_p1_s1() -> str:
 
 
 def fig_p1_s2() -> str:
-    return svg_box(300, 134, 'g1-s2', 'Ripping 3 baseboard sticks to 9-1/2 inches and 1 corner batten to 3-1/4 inches.', f"""
+    return svg_box(300, 134, 'g1-s2', 'Off-the-shelf 9-1/4 inch 1x10 pine baseboard and handheld 45 degree miter snips for white PVC trim.', f"""
     <rect x="18" y="16" width="264" height="38" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.4"/>
-    <line x1="18" y1="45" x2="282" y2="45" stroke="{C['crimson']}" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="150" y="36" font-size="14" text-anchor="middle">1×12 MDF (3): rip 9-1/2"</text>
-    <rect x="18" y="72" width="152" height="32" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
-    <line x1="18" y1="96" x2="170" y2="96" stroke="{C['crimson']}" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="94" y="90" font-size="13.5" fill="{C['primary']}" text-anchor="middle">Corner: 3-1/4"</text>
-    <text x="228" y="92" font-size="13.5" fill="{C['muted']}" text-anchor="middle">22-1/4" long</text>
+    <text x="150" y="34" font-size="14" text-anchor="middle">1×10 Pine Base: 9-1/4"</text>
+    <text x="150" y="49" font-size="12.5" font-weight="500" fill="{C['lock']}" text-anchor="middle">(stock width · skip ripping)</text>
+    <rect x="18" y="72" width="160" height="34" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.5"/>
+    <line x1="158" y1="72" x2="178" y2="106" stroke="{C['crimson']}" stroke-width="2.2"/>
+    <text x="90" y="94" font-size="13.5" fill="{C['open']}" text-anchor="middle">White PVC trim</text>
+    <text x="234" y="88" font-size="13.5" fill="{C['open']}" text-anchor="middle">45° miter</text>
+    <text x="234" y="104" font-size="13.5" fill="{C['open']}" text-anchor="middle">snips</text>
     """)
 
 
 def fig_p1_s3() -> str:
-    return svg_box(300, 134, 'g1-s3', 'Sealing cut and ripped MDF edges with two coats of shellac.', f"""
-    <rect x="28" y="28" width="170" height="54" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.4"/>
-    <rect x="28" y="76" width="170" height="7" fill="#f3c677" stroke="{C['open']}" stroke-width="1.3"/>
-    <rect x="192" y="28" width="7" height="55" fill="#f3c677" stroke="{C['open']}" stroke-width="1.3"/>
+    return svg_box(300, 134, 'g1-s3', 'Sealing crosscut ends of 1x2, 1x3, and 1x4 MDF boards; waterproof PVC skips shellac.', f"""
+    <rect x="28" y="26" width="170" height="50" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="192" y="26" width="7" height="50" fill="#f3c677" stroke="{C['open']}" stroke-width="1.3"/>
     <rect x="218" y="38" width="36" height="13" rx="3" fill="{C['primary']}"/>
     <rect x="200" y="40" width="18" height="9" fill="#d9a45b"/>
-    <text x="113" y="58" font-size="14" text-anchor="middle">Primed face</text>
-    <text x="150" y="112" font-size="14" fill="{C['open']}" text-anchor="middle">2 coats shellac on cut edges</text>
+    <text x="110" y="56" font-size="14" text-anchor="middle">1×2 / 1×3 / 1×4 MDF</text>
+    <text x="150" y="100" font-size="13.5" fill="{C['open']}" text-anchor="middle">2 coats shellac on MDF cut ends</text>
+    <text x="150" y="118" font-size="13" fill="{C['lock']}" text-anchor="middle">(waterproof PVC skips shellac)</text>
     """)
 
 
 def fig_p2_s1() -> str:
-    return svg_box(300, 134, 'g2-s1', 'Snapping 4 inch ceiling crown chalk baseline.', f"""
+    return svg_box(300, 134, 'g2-s1', 'Snapping ~2-5/8 inch PVC ceiling crown chalk baseline.', f"""
     <rect x="28" y="16" width="244" height="12" fill="#dce6ec" stroke="{C['primary']}" stroke-width="1.3"/>
     <rect x="28" y="28" width="12" height="90" fill="#e5e9e7" stroke="{C['muted']}" stroke-width="1.2"/>
-    <polygon points="40,28 96,28 96,37 72,56 54,80 40,94" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
-    <line x1="40" y1="94" x2="268" y2="94" stroke="{C['crimson']}" stroke-width="1.8" stroke-dasharray="6 4"/>
-    <text x="176" y="66" font-size="14.5" fill="{C['crown']}" text-anchor="middle">4" drop baseline</text>
+    <polygon points="40,28 92,28 92,37 70,54 54,76 40,88" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.7"/>
+    <line x1="40" y1="88" x2="268" y2="88" stroke="{C['crimson']}" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="176" y="64" font-size="14" fill="{C['crown']}" text-anchor="middle">~2-5/8" PVC drop</text>
     <text x="164" y="116" font-size="13.5" fill="{C['crimson']}" text-anchor="middle">Snap chalk line all around</text>
     """)
 
@@ -747,7 +748,7 @@ def fig_p4_s2() -> str:
     <rect x="100" y="49" width="182" height="13" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3" stroke-dasharray="4 2"/>
     <text x="191" y="79" font-size="13.5" fill="{C['primary']}" text-anchor="middle">89-7/8" rail &amp; cap</text>
     <text x="150" y="24" font-size="13.5" fill="{C['crimson']}" text-anchor="middle">1/8" caulk gap at counter</text>
-    <text x="150" y="112" font-size="13.2" fill="{C['open']}" text-anchor="middle">Add-on: base cap flush under cap</text>
+    <text x="150" y="112" font-size="13.2" fill="{C['open']}" text-anchor="middle">White PVC base cap flush under cap</text>
     """)
 
 
@@ -783,13 +784,13 @@ def fig_p5_s1() -> str:
 
 
 def fig_p5_s2() -> str:
-    return svg_box(300, 134, 'g5-s2', '3-1/4 inch ripped inside-corner batten so both walls show 2-1/2 inch faces.', f"""
+    return svg_box(300, 134, 'g5-s2', 'Full 1x4 inside-corner batten (or ripped 3-1/4 inch) at Step corner.', f"""
     <rect x="20" y="18" width="14" height="94" fill="#e5e9e7" stroke="{C['muted']}" stroke-width="1.1"/>
     <rect x="20" y="18" width="244" height="14" fill="#e5e9e7" stroke="{C['muted']}" stroke-width="1.1"/>
     <rect x="34" y="32" width="14" height="58" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.6"/>
     <rect x="48" y="32" width="50" height="14" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.6"/>
-    <text x="174" y="54" font-size="14" fill="{C['primary']}" text-anchor="middle">3-1/4" corner piece</text>
-    <text x="174" y="74" font-size="13.5" fill="{C['lock']}" text-anchor="middle">Both show 2-1/2" faces</text>
+    <text x="174" y="54" font-size="14" fill="{C['primary']}" text-anchor="middle">1×4 corner batten</text>
+    <text x="174" y="74" font-size="13.5" fill="{C['lock']}" text-anchor="middle">Full 3-1/2" (skip rip)</text>
     <text x="174" y="102" font-size="13.5" fill="{C['muted']}" text-anchor="middle">45° return at range end</text>
     """)
 
@@ -1185,124 +1186,124 @@ def build_guided_html() -> str:
     p_ret = PHOTOS['installed_crown_return']
     pages.append(
         '<section class="sheet" id="part-0" data-part="Part 0 · Start Here">'
-        '<header>Kitchen Guided Plan · Page 1 of 6 <em>Kitchen Only · Primed MDF</em></header>'
+        '<header>Kitchen Guided Plan · Page 1 of 6 <em>3-Part Lowe’s System · Easy Install</em></header>'
         '<h1>What We Are Building &amp; Where to Start</h1>'
-        '<p class="where">Three open walls get <strong>wainscot flush with the countertop</strong>, the fridge wall gets <strong>9-1/2" baseboard only</strong>, and all six walls get <strong>4" ceiling crown</strong>.</p>'
+        '<p class="where">Three open walls get <strong>3-part wainscot flush with the counter</strong>, the fridge wall gets <strong>9-1/4" 1×10 pine base only</strong>, and all six walls get <strong>white PVC ceiling crown</strong>.</p>'
         f'<figure class="hero-wall">{hero_p0_overview()}</figure>'
         '<div class="photo-strip" aria-label="Real-life moulding profiles and finished look">'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_bb["data_uri"]}" alt="Finished half-wall board-and-batten wainscot with flat ledge cap"></div>'
-        '<div class="photo-cap"><strong>1. Base Flat Wainscot</strong>Base, battens, rail &amp; 1×2 cap</div></div>'
+        '<div class="photo-cap"><strong>1. Flat Board Frame</strong>1×10 base, 1×3, 1×4 &amp; 1×2 cap</div></div>'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_edw["data_uri"]}" alt="Finished white wainscoting with 45-degree mitered cove-bead trim inside the boxes"></div>'
-        '<div class="photo-cap"><strong>2. Edwardian Cove Boxes</strong>Add-on 45° cove inside boxes</div></div>'
+        '<div class="photo-cap"><strong>2. Snip-Fit PVC Boxes</strong>45° white PVC cove inside boxes</div></div>'
         '<div class="photo-item">'
-        f'<div class="photo-thumb"><img src="{p_bc["data_uri"]}" alt="Primed white Edwardian base-cap and cove-bead moulding profile"></div>'
-        '<div class="photo-cap"><strong>3. Base-Cap &amp; Cove</strong>Flush under cap &amp; box trim</div></div>'
+        f'<div class="photo-thumb"><img src="{p_bc["data_uri"]}" alt="White Edwardian PVC base-cap and cove-bead moulding profile"></div>'
+        '<div class="photo-cap"><strong>3. PVC Base-Cap &amp; Cove</strong>Snips by hand; waterproof PVC</div></div>'
         '<div class="photo-item">'
-        f'<div class="photo-thumb"><img src="{p_s4s["data_uri"]}" alt="Factory-primed white MDF square-edge S4S board"></div>'
-        '<div class="photo-cap"><strong>4. Primed MDF S4S</strong>Square-edge 1×2, 1×3, 1×4, 1×12</div></div>'
+        f'<div class="photo-thumb"><img src="{p_s4s["data_uri"]}" alt="Factory-primed white square-edge S4S board"></div>'
+        '<div class="photo-cap"><strong>4. Stock S4S Boards</strong>9-1/4" pine base + MDF boards</div></div>'
         '<div class="photo-item">'
-        f'<div class="photo-thumb"><img src="{p_crn["data_uri"]}" alt="4-inch primed white MDF Colonial ceiling crown profile"></div>'
-        '<div class="photo-cap"><strong>5. 4" MDF Crown</strong>Colonial ceiling crown (6 walls)</div></div>'
+        f'<div class="photo-thumb"><img src="{p_crn["data_uri"]}" alt="White PVC Colonial ceiling crown profile"></div>'
+        '<div class="photo-cap"><strong>5. 12-ft White PVC Crown</strong>Light 3-5/8" waterproof crown</div></div>'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_ret["data_uri"]}" alt="Installed white ceiling crown 45-degree return and inside corner"></div>'
         '<div class="photo-cap"><strong>6. Crown 45° Return</strong>1/2" off hood &amp; coped corner</div></div>'
         '</div>'
         '<div class="walk-grid">'
-        '<div class="walk-pill"><strong>1 · Prep &amp; Seal</strong>2×4 blocks, rip base, seal MDF</div>'
-        '<div class="walk-pill"><strong>2 · Ceiling Crown</strong>West range &amp; South crown</div>'
-        '<div class="walk-pill"><strong>3 · East Wall</strong>Fridge base &amp; door casings</div>'
-        '<div class="walk-pill"><strong>4 · North Wall</strong>Counter match + 3 bays</div>'
+        '<div class="walk-pill"><strong>1 · Prep &amp; Seal</strong>2×4 blocks, snips &amp; MDF ends</div>'
+        '<div class="walk-pill"><strong>2 · PVC Crown</strong>Light 12-ft crown (6 walls)</div>'
+        '<div class="walk-pill"><strong>3 · East Wall</strong>9-1/4" pine base &amp; casings</div>'
+        '<div class="walk-pill"><strong>4 · North Wall</strong>Counter match + 3 PVC boxes</div>'
         '<div class="walk-pill"><strong>5 · Step &amp; Nook</strong>2 nook bays, step &amp; caulk</div>'
         '</div>'
-        '<div class="decisions-box"><h2>Site &amp; Style Checks Before Cutting</h2><ul>'
-        '<li><strong>Match counter &amp; Edwardian add-ons:</strong> set battens so the 1×2 cap meets the stone counter flush. For an ornate Edwardian look, tuck <strong>11/16"×1-3/8" base cap</strong> flush under the 1×2 cap (+3 sticks) and miter <strong>1/2"×3/4" cove-bead</strong> inside all 6 boxes (+8 sticks).</li>'
-        '<li><strong>Meet reused Edwardian casings:</strong> square-butt 3/4" base into a thicker plinth (7/8"+) or cut a 45° bevel into a thinner edge; end the 1-1/2" cap (and base cap) in a 45° return 1/8" shy.</li>'
-        '<li><strong>Check approximate boxes:</strong> low outlets and the entry switch are not set — check actual boxes so battens and box trim clear plates.</li>'
+        '<div class="decisions-box"><h2>3-Part Easy-Install Rules Before Cutting</h2><ul>'
+        '<li><strong>3-Part Lowe’s System:</strong> stock <strong>9-1/4" 1×10 pine base</strong> skips ripping; <strong>11/16"×1-1/8" white PVC base cap</strong> tucks flush under the 1×2 cap and <strong>5/16"×3/4" white PVC cove-bead</strong> snips at 45° with miter snips inside all 6 boxes (see Lowe’s Takeoff Sheet).</li>'
+        '<li><strong>Meet reused Edwardian casings:</strong> square-butt 3/4" base into a thicker plinth (7/8"+) or cut a 45° bevel into a thinner edge; end the 1-1/2" cap &amp; PVC base cap in a 45° return 1/8" shy.</li>'
+        '<li><strong>Check approximate boxes:</strong> low outlets and the entry switch are not set — check boxes so battens and PVC cove clear plates.</li>'
         '</ul></div>'
         '<footer><span>1231 11th Ave, Unit 4 · Kitchen Trim Guided Plan · Page 1 of 6</span><a class="screen" href="#part-1">Next · Part 1 Prep &amp; Seal ›</a></footer>'
         '</section>'
     )
 
-    # --- PART 1: FULL REFLECTED CEILING PLAN + BLOCKING, RIPPING & SEALING ---
+    # --- PART 1: FULL REFLECTED CEILING PLAN + BLOCKING & FAST PREP ---
     p1_steps = ''.join([
         step_card(
             1, 'Add 2×4 crown blocking', fig_p1_s1(),
             '<p>Screw flat <strong>2×4 blocks</strong> flush with joist bottoms along parallel walls, East <strong>13"–27-1/2" north</strong> (Subpanel), and both hood returns.</p>'
-            '<p class="check-line"><strong>Check:</strong> Solid backing everywhere 4" crown lands; drywall bays smooth.</p>'
+            '<p class="check-line"><strong>Check:</strong> Solid backing everywhere ceiling crown lands; drywall bays smooth.</p>'
         ),
         step_card(
-            2, 'Rip base & 1 corner piece', fig_p1_s2(),
-            '<p>Rip the <strong>three 8-ft 1×12 primed MDF boards to 9-1/2"</strong>. Cut one 22-1/4" piece from 1×4 Stick 3 and rip to <strong>3-1/4"</strong> for the Nook corner.</p>'
+            2, 'Stock 1×10 base & miter snips', fig_p1_s2(),
+            '<p>Stock <strong>1×10 primed pine baseboard comes 9-1/4" tall off the rack</strong> (skip table-saw ripping). Set handheld <strong>45° miter snips</strong> to 45° for all white PVC ornate trim.</p>'
         ),
         step_card(
-            3, 'Seal all cut MDF edges', fig_p1_s3(),
-            '<p>Brush <strong>two coats of shellac or urethane primer</strong> on every crosscut, miter, bevel, and ripped bottom baseboard edge; sand smooth with 220-grit.</p>'
+            3, 'Seal only MDF crosscut ends', fig_p1_s3(),
+            '<p>Waterproof white PVC crown, base cap, and cove-bead <strong>skip shellac</strong>. Brush <strong>two coats of shellac primer</strong> only onto the quick crosscut ends of 1×2, 1×3, and 1×4 MDF boards.</p>'
         ),
     ])
     pages.append(
         '<section class="sheet" id="part-1" data-part="Part 1 · Ceiling Plan &amp; Prep">'
-        '<header>Part 1 of 5 · Page 2 of 6 <em>Full Ceiling Blocking Map &amp; MDF Prep</em></header>'
-        '<h1>Add Crown Blocking, Rip Base &amp; Seal Cut MDF</h1>'
-        '<p class="where"><strong>Where:</strong> Open ceiling joists before 1/2" ceiling drywall, then at the saw once drywall, cabinets, counters, and flooring are in.</p>'
-        '<div class="kit-strip"><strong>Bring:</strong> 2×4 blocks &amp; 3" screws · table &amp; miter saws · 4 × 16-ft crown + 12 × 8-ft primed MDF boards · shellac primer, brush &amp; 220-grit sponge.</div>'
+        '<header>Part 1 of 5 · Page 2 of 6 <em>Full Ceiling Blocking Map &amp; Easy Prep</em></header>'
+        '<h1>Add Crown Blocking &amp; Prep 3-Part Stock</h1>'
+        '<p class="where"><strong>Where:</strong> Open ceiling joists before 1/2" ceiling drywall, then quick crosscuts once drywall, cabinets, counters, and flooring are in.</p>'
+        '<div class="kit-strip"><strong>Bring:</strong> 2×4 blocks &amp; 3" screws · miter saw &amp; handheld 45° miter snips · 6 × 12-ft PVC crown + 12 × 8-ft flat boards + 11 × 8-ft PVC trim · shellac primer.</div>'
         f'<figure class="hero-wall">{hero_p1_ceiling_plan()}</figure>'
         f'<div class="steps">{p1_steps}</div>'
         '<footer><span>Kitchen Trim Guided Plan · Page 2 of 6</span><a class="screen" href="#part-2">Next · Part 2 Ceiling Crown ›</a></footer>'
         '</section>'
     )
 
-    # --- PART 2: FULL WEST RANGE & SOUTH WINDOW WALL RENDERINGS + 4" CEILING CROWN ---
+    # --- PART 2: FULL WEST RANGE & SOUTH WINDOW WALL RENDERINGS + WHITE PVC CEILING CROWN ---
     p2_steps = ''.join([
         step_card(
-            1, 'Snap 4" drop & cut 16-ft sticks', fig_p2_s1(),
-            '<p>Mark <strong>4" down from ceiling</strong> using a crown scrap and snap a chalk line. Stick 1: South (147") + Step (31-1/2"); Stick 2: East (126-1/4") + Nook (59-3/4"); Stick 3: North (115-1/2") + Range runs.</p>'
+            1, 'Snap PVC drop & cut 12-ft sticks', fig_p2_s1(),
+            '<p>Hold a <strong>3-5/8" white PVC crown scrap</strong> at its natural ceiling angle (~2-5/8" wall drop) and snap a chalk line. Stick 1: North; Stick 2: East; Stick 3: Nook + Step + Range Left; Sticks 4 &amp; 5: South (1 scarf) + Range Right.</p>'
         ),
         step_card(
             2, 'Cope corners & guard Subpanel', fig_p2_s2(),
-            '<p>Cope inside 90° corners, miter 45° at the Step outside corner, and nail every 16" with 2-1/2" finish nails.</p>'
+            '<p>Cope inside 90° corners, miter 45° at the Step outside corner, and nail every 16" with 2-1/2" finish nails (12-ft PVC hangs easily solo).</p>'
             '<p class="watch"><strong>Watch out (East 13"–27-1/2" north):</strong> Nail <strong>upward into ceiling blocking ONLY</strong>.</p>'
         ),
         step_card(
             3, '45° returns 1/2" off hood cover', fig_p2_s3(),
-            '<p>End both 28-5/16" West range runs <strong>1/2" shy of the 8-5/8" metal hood cover</strong> with 45° returned ends. Double-seal cut MDF with shellac and pre-drill tips.</p>'
+            '<p>End both 28-5/16" West range runs <strong>1/2" shy of the 8-5/8" metal hood cover</strong> with 45° returned ends. Waterproof cellular PVC resists cooking steam right out of the box.</p>'
         ),
     ])
     pages.append(
         '<section class="sheet" id="part-2" data-part="Part 2 · Ceiling Crown Walls">'
         '<header>Part 2 of 5 · Page 3 of 6 <em>Full West Range &amp; South Window Walls</em></header>'
-        '<h1>Hang the 4" Primed MDF Ceiling Crown (All 6 Walls)</h1>'
-        '<p class="where"><strong>Where:</strong> Around all six Kitchen walls after new 1/2" ceiling drywall is primed — clears South window head by 13-7/16" and stops 1/2" off the hood cover.</p>'
-        '<div class="kit-strip"><strong>Bring:</strong> 4 × 16-ft sticks of 4" primed MDF crown · miter &amp; coping saws · chalk line · 15-gauge nailer (2-1/2" nails) · drill with 1/16" bit · shellac primer.</div>'
+        '<h1>Hang the 3-5/8" White PVC Ceiling Crown (All 6 Walls)</h1>'
+        '<p class="where"><strong>Where:</strong> Around all six Kitchen walls after new 1/2" ceiling drywall is primed — clears South window head by 14-13/16" and stops 1/2" off the hood cover.</p>'
+        '<div class="kit-strip"><strong>Bring:</strong> 6 × 12-ft sticks of 3-5/8" white cellular PVC crown · miter &amp; coping saws · chalk line · 15-gauge or 16-gauge nailer (2-1/2" finish nails).</div>'
         f'<figure class="hero-wall">{hero_p2_crown_walls()}</figure>'
         f'<div class="steps">{p2_steps}</div>'
         '<footer><span>Kitchen Trim Guided Plan · Page 3 of 6</span><a class="screen" href="#part-3">Next · Part 3 East Fridge Wall ›</a></footer>'
         '</section>'
     )
 
-    # --- PART 3: FULL EAST REFRIGERATOR WALL RENDERING + BASEBOARD & REUSED CASINGS ---
+    # --- PART 3: FULL EAST REFRIGERATOR WALL RENDERING + 9-1/4" PINE BASEBOARD & REUSED CASINGS ---
     p3_steps = ''.join([
         step_card(
-            1, 'Run base behind fridge (42-1/2")', fig_p3_s1(),
-            '<p>Put <strong>no 36" wainscot</strong> behind the fridge or pier. Run 9-1/2" base from the <strong>18" cabinet side to the Hallway casing</strong> (~38-1/2" net, Stick 3) inside the 2" rear air gap.</p>'
-            '<p class="check-line"><strong>Check:</strong> Confirm ~12" fridge outlet (approx.) clears the 9-1/2" base.</p>'
+            1, 'Run pine base behind fridge', fig_p3_s1(),
+            '<p>Put <strong>no 36" wainscot</strong> behind the fridge or pier. Run stock <strong>9-1/4" 1×10 primed pine base</strong> from the 18" cabinet side to the Hallway casing (~38-1/2" net, Stick 3) inside the 2" rear air gap.</p>'
+            '<p class="check-line"><strong>Check:</strong> Confirm ~12" fridge outlet (approx.) clears the 9-1/4" pine base.</p>'
         ),
         step_card(
             2, 'Meet reused Hallway casing', fig_p3_s2(),
-            '<p>Measure historic casing edge: <strong>square-butt</strong> 3/4" base if the plinth is thicker (7/8"+), or cut a <strong>45° eased bevel</strong> (sealed with shellac) if thinner (5/8"–3/4").</p>'
+            '<p>Measure historic casing edge: <strong>square-butt</strong> 3/4" pine base if the plinth is thicker (7/8"+), or cut a <strong>45° eased bevel</strong> (prime fresh wood end) if thinner (5/8"–3/4").</p>'
         ),
         step_card(
             3, 'Fit North, Nook & Step base', fig_p3_s3(),
-            '<p>Slide North base (~91-1/2", Stick 1) under overhang to 24" cabinet side. Scribe Nook base (~59", Stick 2) to South door casing; butt Step base (31-1/2") with a 45° range return.</p>'
+            '<p>Slide North 1×10 pine base (~91-1/2", Stick 1) under overhang to 24" cabinet side. Scribe Nook base (~59", Stick 2) to South door casing; butt Step base (31-1/2") with a 45° range return.</p>'
         ),
     ])
     pages.append(
         '<section class="sheet" id="part-3" data-part="Part 3 · Full East Fridge Wall">'
         '<header>Part 3 of 5 · Page 4 of 6 <em>Full East Refrigerator Wall Rendering</em></header>'
-        '<h1>East Fridge Wall Baseboard &amp; Reused Door Casings</h1>'
+        '<h1>East Fridge Wall 9-1/4" Pine Baseboard &amp; Door Casings</h1>'
         '<p class="where"><strong>Where:</strong> Facing East (Hallway opening on your left, 54" cabinets and Southeast 0" corner on your right), then along the floor on North, Nook, and Step.</p>'
-        '<div class="kit-strip"><strong>Bring:</strong> 3 ripped 9-1/2" baseboard sticks · tape &amp; level · miter saw &amp; block plane · 15-gauge nailer (2-1/2" finish nails) · shellac primer.</div>'
+        '<div class="kit-strip"><strong>Bring:</strong> 3 × 8-ft stock 1×10 (9-1/4") primed pine baseboard sticks · tape &amp; level · miter saw &amp; block plane · 2-1/2" finish nailer · wood primer.</div>'
         f'<figure class="hero-wall">{hero_p3_east_wall()}</figure>'
         f'<div class="steps">{p3_steps}</div>'
         '<footer><span>Kitchen Trim Guided Plan · Page 4 of 6</span><a class="screen" href="#part-4">Next · Part 4 Full North Wall ›</a></footer>'
@@ -1313,16 +1314,16 @@ def build_guided_html() -> str:
     p4_steps = ''.join([
         step_card(
             1, 'Laser counter & cut battens', fig_p4_s1(),
-            '<p>Shine a laser off the installed counter (36" target). Measure from 9-1/2" base to laser, subtract <strong>3/4" cap and 3-1/2" rail</strong>, and cut 1×3 battens to fit (22-1/4" target).</p>'
+            '<p>Shine a laser off the installed counter (36" target). Measure from <strong>9-1/4" pine base</strong> to laser, subtract <strong>3/4" cap and 3-1/2" rail</strong>, and cut 1×3 MDF battens (<strong>22-1/2" target</strong>; seal cut ends).</p>'
         ),
         step_card(
-            2, 'Nail rail, cap & base cap', fig_p4_s2(),
-            '<p>Cut rail and cap from <strong>1/8" right of the 25-1/2" counter nose</strong> to the corner (89-7/8"). Nail rail and cap; if adding the Edwardian upgrade, nail <strong>11/16"×1-3/8" base cap</strong> flush under the 1×2 cap lip.</p>'
+            2, 'Nail rail, cap & PVC base cap', fig_p4_s2(),
+            '<p>Cut 1×4 rail and 1×2 cap from <strong>1/8" right of the 25-1/2" counter nose</strong> to corner (89-7/8"). Nail rail and cap, then pin <strong>11/16"×1-1/8" white PVC base cap</strong> flush under the 1×2 cap lip.</p>'
         ),
         step_card(
-            3, '3 bays (+ box cove-bead)', fig_p4_s3(),
-            '<p>Set end battens 1/8" off counter and in corner; divide into <strong>3 equal bays</strong> (~26-5/8"). If adding the Edwardian upgrade, pin <strong>45°-mitered 1/2"×3/4" cove-bead</strong> inside each box (23-ga 1-1/4" pins).</p>'
-            '<p class="check-line"><strong>Check:</strong> Verify actual low outlet spot (approx., not set) clears battens &amp; box trim.</p>'
+            3, '3 bays + snip-fit PVC cove', fig_p4_s3(),
+            '<p>Set end battens 1/8" off counter and in corner; divide into <strong>3 equal bays</strong> (~26-5/8"). Snip <strong>5/16"×3/4" white PVC cove-bead at 45° with handheld miter snips</strong> and pin inside all 3 boxes (23-ga 1-1/4" pins).</p>'
+            '<p class="check-line"><strong>Check:</strong> Verify actual low outlet spot (approx., not set) clears battens &amp; PVC cove.</p>'
         ),
     ])
     pages.append(
@@ -1330,7 +1331,7 @@ def build_guided_html() -> str:
         '<header>Part 4 of 5 · Page 5 of 6 <em>Open Wall 1 · Full North Wall Rendering</em></header>'
         '<h1>Build the North Wall 3-Bay Wainscot (89-7/8")</h1>'
         '<p class="where"><strong>Where:</strong> Facing North — the 25-1/2" range-right counter is on your <strong>left (0")</strong> and the northeast hallway corner is on your <strong>right (115-1/2")</strong>.</p>'
-        '<div class="kit-strip"><strong>Bring:</strong> Laser &amp; 4-ft level · 1×4 rail (Stick 1) · 1×2 cap (Stick 1) · four 1×3 battens · 15-gauge (2-1/2"), 18-gauge (2"), and 23-gauge (1-3/8" max) nailers.</div>'
+        '<div class="kit-strip"><strong>Bring:</strong> Laser &amp; 4-ft level · 1×4 rail &amp; 1×2 cap (Stick 1) · four 1×3 battens · white PVC base cap &amp; box cove-bead · handheld 45° miter snips · 15/16-ga, 18-ga &amp; 23-ga nailers.</div>'
         f'<figure class="hero-wall">{hero_p4_north_wall()}</figure>'
         f'<div class="steps">{p4_steps}</div>'
         '<footer><span>Kitchen Trim Guided Plan · Page 5 of 6</span><a class="screen" href="#part-5">Next · Part 5 Step &amp; West Nook ›</a></footer>'
@@ -1341,15 +1342,15 @@ def build_guided_html() -> str:
     p5_steps = ''.join([
         step_card(
             1, '45° cap return at South casing', fig_p5_s1(),
-            '<p>Confirm reused South door casing is set, then tape clear Nook span (~58-3/4"). End the <strong>1-1/2" cap (and any under-cap base cap) in a 45° return 1/8" shy of the casing</strong>; test door swing.</p>'
+            '<p>Confirm reused South door casing is set, then tape clear Nook span (~58-3/4"). End the <strong>1-1/2" cap and white PVC base cap in a 45° return 1/8" shy of the casing</strong>; test door swing.</p>'
         ),
         step_card(
-            2, '3-1/4" corner, Nook & Step boxes', fig_p5_s2(),
-            '<p>Scribe south batten to casing, set <strong>3-1/4" corner batten</strong>, and center one Nook batten. Butt Step trim (25-3/4" bay, <strong>45° range return</strong>); pin <strong>45° box cove-bead</strong> inside all 3 boxes if chosen.</p>'
+            2, 'Corner, Nook & Step PVC boxes', fig_p5_s2(),
+            '<p>Scribe south batten to casing, set <strong>full 1×4 corner batten</strong> (or rip 3-1/4"), and center one Nook batten. Butt Step trim (25-3/4" bay, <strong>45° range return</strong>); snip &amp; pin <strong>45° white PVC cove-bead</strong> inside all 3 boxes.</p>'
         ),
         step_card(
             3, 'Caulk floor joint & apply enamel', fig_p5_s3(),
-            '<p>Fill nail holes, run a <strong>1/8" flexible bead</strong> at the counter, and seal the <strong>baseboard-to-floor joint with elastomeric paintable caulk</strong> against mop water; sand and paint 2 enamel coats.</p>'
+            '<p>Fill nail holes, run a <strong>1/8" flexible bead</strong> at the counter, and seal the <strong>pine baseboard-to-floor joint with elastomeric paintable caulk</strong>; sand 220-grit and paint 2 enamel coats across boards &amp; PVC.</p>'
         ),
     ])
     pages.append(
@@ -1357,14 +1358,14 @@ def build_guided_html() -> str:
         '<header>Part 5 of 5 · Page 6 of 6 <em>Open Walls 2 &amp; 3 · Full Wall Renderings</em></header>'
         '<h1>Build the Step Return &amp; West Nook, Then Caulk &amp; Paint</h1>'
         '<p class="where"><strong>Where:</strong> Facing North at the 31-1/2" Step return, and facing West in the 59-3/4" rear-door nook (reused South door casing on your left, Step corner on your right).</p>'
-        '<div class="kit-strip"><strong>Bring:</strong> 1×4 rail &amp; 1×2 cap (Stick 2) · 3-1/4" corner batten · four 1×3 battens · paintable elastomeric caulk · wood filler, 220-grit sponge &amp; trim enamel.</div>'
+        '<div class="kit-strip"><strong>Bring:</strong> 1×4 rail &amp; 1×2 cap (Stick 2) · 1×4 corner batten · four 1×3 battens · white PVC base cap &amp; cove-bead · 45° miter snips · elastomeric caulk &amp; trim enamel.</div>'
         f'<figure class="hero-wall">{hero_p5_step_and_nook()}</figure>'
         f'<div class="steps">{p5_steps}</div>'
         '<footer><span>Kitchen Trim Guided Plan · Page 6 of 6</span><a class="screen" href="#part-0">Back to Start ↑</a></footer>'
         '</section>'
     )
 
-    doc_title = 'Unit 4 — Kitchen Board-and-Batten Wainscot & 4 in. Ceiling Crown Guided Plan (English)'
+    doc_title = 'Unit 4 — Kitchen 3-Part Easy-Install Wainscot & White PVC Ceiling Crown Guided Plan (English)'
     return (
         '<!DOCTYPE html>\n'
         '<html lang="en">\n'

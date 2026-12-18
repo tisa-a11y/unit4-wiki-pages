@@ -1,11 +1,11 @@
-# Kitchen Board-and-Batten Wainscot & 4" Primed MDF Ceiling Crown Builder Plan: Save Point
+# Kitchen 3-Part Easy-Install Wainscot & White PVC Ceiling Crown Builder Plan, Guided Plan & Lowe’s Takeoff: Save Point
 
-English Builder Plan (`10` Letter-landscape sheets, `Sheet 1` to `Sheet 10`) + English Guided Plan (`6` responsive mobile / Letter-portrait parts, `Part 0` + `Parts 1 to 5`, with full-height `0"`–`121-1/2"` equal-scale full-wall renderings across all 6 Kitchen walls and real-life moulding reference photos in both plans).
+English Builder Plan (`10` Letter-landscape sheets, `Sheet 1` to `Sheet 10`) + English Guided Plan (`6` responsive mobile / Letter-portrait parts, `Part 0` + `Parts 1 to 5`, with full-height `0"`–`121-1/2"` equal-scale full-wall renderings across all 6 Kitchen walls) + 1-Page Printable SF Lowe’s `#3095` Bulk Quote & Store Takeoff Sheet (`Unit4-Kitchen-Wainscot-and-Crown-Lowes-Takeoff_EN.{html,pdf}`).
 
-## Status (17 Dec 2026 — `2026-12-17T22:37:00Z`)
+## Status (17 Dec 2026 — `2026-12-18T00:30:00Z`)
 
 - **Staged working draft for Tisa's review on branch `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`, Bead `unit4-61d.1`). Not published.** Not linked from any wiki page, not merged to `main`, no Spanish (`_ES`) in this pass.
-- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/expanded 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–14:15 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/2" × 3/4"` baseboard behind the Haier refrigerator**, **factory-primed MDF S4S boards & crown approved**, **reused original Edwardian doorway casing transition details**, **low wall outlets & entry dimmer switch marked approximate and not set**, **simple Kitchen-only material & stick takeoff**, **modular Ornate Edwardian Trim Add-On Choices (`11/16" × 1-3/8"` base cap tucked flush under the `1×2` flat cap + `1/2" × 3/4"` cove-bead mitered at `45°` inside all `6` panel boxes)**, **6 real-life moulding & finished look photos embedded in both plans**, and **6-part English Guided Plan led by full-height equal-scale renderings of all 6 Kitchen walls**.
+- Authored 16 Dec by a Gemini seat, ported to git 16 Dec by Claude Code (Anthropic, Claude Opus 5.5), and redesigned/expanded 17 Dec by Google Antigravity desktop (Gemini 4 Carbon High, conversation `516c1cb5-5dd8-45b1-94d7-0574e92e9154`) directly from Tisa's `2026-12-17 01:26–15:54 PT` directions (`to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings.md`): **100% Kitchen-only scope**, **3 open-wall wainscot sections + verified continuous `9-1/4" × 3/4"` stock `1×10` primed pine baseboard behind the Haier refrigerator**, **3-Part Easy-Install Lowe’s System (`SF Lowe’s #3095`: Part 1 snip-to-fit waterproof white cellular PVC `11/16"×1-1/8"` base cap `#209629` + `5/16"×3/4"` box cove-bead `#999424` cut with handheld `45°` miter snips `#5300902`; Part 2 lightweight `12-ft` `3-5/8"` waterproof white cellular PVC ceiling crown `#443055`; Part 3 off-the-shelf no-rip `1×10` `9-1/4"` primed pine baseboard `#6841438` + primed MDF S4S `1×3` `#5949`, `1×4` `#6093`, `1×2` `#5733`)**, **reused original Edwardian doorway casing transition details**, **low wall outlets & entry dimmer switch marked approximate and not set**, **6 real-life moulding & finished look photos embedded in all deliverables**, and **standalone 1-page printable SF Lowe’s `#3095` Pro-Desk Bulk Quote & Store Takeoff Sheet**.
 
 ## Owner decisions
 
@@ -51,23 +51,27 @@ Logged verbatim in `to-triage/2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `25586ae56475f1a39e3f68804100edf2ff369a70d95a65af170da2414a6b3edc` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (10 pages, `792 × 612 pt`) | `8522bb18e8d80af8c3929fae3ba472b3c8443c025daca45dd7e96b09ec08dbca` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.html` | `de6c1623263ec39209070b4bf33c4b81debbb91c25ecb296cb876f80c2e3b0b9` |
-| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.pdf` (6 pages, `612 × 792 pt`) | `0dd2f16a56016c18369d9e6228bf78e04b1f6771397e729593a4c3d0f3dc3c11` |
-| `src/build_kitchen_wainscot_plan.py` | `939f71bc57c24124b85cd40fcc2788768572b40b7e76debbdea7f5ff3185e403` |
-| `src/build_kitchen_wainscot_guided_plan.py` | `ff64ddb2305cb375217a230ba23bcc7b95ecc20d94692e04a3a5da511c19ceda` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.html` | `555e9d3b19879e0fa7b15a9bb685bb50c01aedc7c881a4d44a614fad0fe0b4e1` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Builder-Plan_EN.pdf` (10 pages, `792 × 612 pt`) | `96e9a17b55b63411ed5de8b04ec369f07079d63c5434b644482328c26b9fce44` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.html` | `81302ad80ff9667738b16f53e2d1a81c4a8947238cc78f8b1cd8b63f09eee77c` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Guided-Plan_EN.pdf` (6 pages, `612 × 792 pt`) | `28ec176926331e07fbb11e60a5f0e1431126500eda21861b31ec35802439807a` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Lowes-Takeoff_EN.html` | `bd978b40c4caec8bf2ad08facfc3b1f36f5e9909c04308e3940056b0849762ed` |
+| `Unit4-Kitchen-Wainscot-and-Crown-Lowes-Takeoff_EN.pdf` (1 page, `612 × 792 pt`) | `336e6eea085c26beb46d094b50c5b2d9e4a30d919f25fca3972b2b6f6210a6a7` |
+| `src/build_kitchen_wainscot_plan.py` | `c74cd490f7bca69667d4057a53e4acc3eee61b37d426e16513150272d2c1349b` |
+| `src/build_kitchen_wainscot_guided_plan.py` | `b69ae3d13ed174db26e01388765ac8dc56c19e0a61d8f4595cbd8d41cf3f8700` |
+| `src/build_kitchen_lowes_takeoff.py` | `97b1c50d9f6473267b694f267d30b8a7cf861208e22277c12f08fb18893a843f` |
 | `src/data/moulding-photos-b64.json` | `4b2878d091dc873e0884e5ae617aacdbd28d2c3f19273f35ea3ad6e2d40a00db` |
 
 As-authored (16 Dec to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
 ## How to change this plan
 
-Edit `src/build_kitchen_wainscot_plan.py` (Builder Plan) or `src/build_kitchen_wainscot_guided_plan.py` (Guided Plan), then from the repo root:
+Edit `src/build_kitchen_wainscot_plan.py` (Builder Plan), `src/build_kitchen_wainscot_guided_plan.py` (Guided Plan), or `src/build_kitchen_lowes_takeoff.py` (1-Page Lowe's Takeoff Sheet), then from the repo root:
 
 ```
 PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_wainscot_plan.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_wainscot_guided_plan.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B plans/trim-sheets/kitchen/src/build_kitchen_lowes_takeoff.py
 python3 tools/check_print_sheets.py plans/trim-sheets/kitchen/*.html
 ```
 
@@ -434,3 +438,33 @@ Updated from `49e08f7` in dedicated clone `/Users/tisavo/Code/unit4-wiki-pages-w
   - Visual PNG inspection (`read_file`) of all updated Builder & Guided PDF sheets + `390×844` mobile screenshots: **PASS**.
   - `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42}` -> **PASS**.
 - **Next action (`2026-12-17T22:37:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's review. Do not merge without Tisa's explicit publish go.
+
+
+## 17 Dec 2026 (`2026-12-18T00:30Z`) 3-Part Easy-Install SF Lowe’s `#3095` System & 1-Page Printable Pro-Desk Bulk Quote Takeoff (`ag-unit4-desktop-516c1cb5`)
+
+- **Owner requests carried (`2026-12-17 15:48–15:54 PT`):**
+  - *"it looks good, but is their a cheaper version that can be used"* · *"i mean maybe a different material, something easier to cut and install"*
+  - *"i like the 3 part easy install system. but make sure these are available at lowe's"* · *"i'm putting in a bulk quote order"* · *"and takeoff sheet to bring to lowe's"*
+- **Verified Active Lowe’s Item & Model Numbers (`SF Lowe’s #3095 · 491 Bayshore Blvd, San Francisco, CA 94124`) & Updated Across All 3 Deliverables (`29` Sticks Total: `6 × 12-ft` + `23 × 8-ft`):**
+  1. **Part 1 — Ornate Edwardian Trim in Waterproof White Cellular PVC (`11 × 8-ft` sticks, snips by hand with `45°` miter snips, skips shellac):**
+     - **Under-cap base cap (`3 × 8-ft` sticks):** *Royal Building Products `11/16" × 1-1/8" × 8-ft` Colonial White PVC Base Cap* — **Lowe’s Item `#209629`**, Model `02450` (tucks `1/16"` shy/flush under the `3/4"` overhang of the `1×2` flat cap; store pine alt: `Reliabilt 8167`).
+     - **Interior box cove-bead (`8 × 8-ft` sticks / `24` `45°`-mitered pieces across `6` boxes):** *Royal Building Products `5/16" × 3/4" × 8-ft` Sculpted White PVC Cove-Bead* — **Lowe’s Item `#999424`**, Model `5073276` (PVC cove alt: **Item `#1125349`**).
+     - **Handheld `45°` PVC Miter Snips (`1` tool):** *Kobalt Stainless Steel Miter Snips* — **Lowe’s Item `#5300902`**, Model `54361` (store alt: *Craftsman* **Item `#2496263`**).
+  2. **Part 2 — Lightweight Waterproof `12-ft` White Cellular PVC Ceiling Crown (`6 × 12-ft` sticks across all `6` Kitchen walls, 1-person overhead hang, steam-proof near hood):**
+     - *Royal Building Products `9/16" × 3-5/8" × 12-ft` White Cellular PVC Crown Moulding* — **Lowe’s Item `#443055`**, Model `02435` (`~2-5/8"` wall drop, `118-7/8"`–`121-1/2"` AFF, `1` clean `45°` scarf over ceiling blocking on `147"` South wall; wider/longer alts: **Item `#165767`** `4-5/8" × 12-ft` MDF or **Item `#229867`** `4 × 16-ft` pine).
+  3. **Part 3 — Off-the-Shelf Square-Edge Flat Structural Boards (`12 × 8-ft` sticks, zero table-saw ripping required):**
+     - **Stock `9-1/4"` floor baseboard (`3 × 8-ft` sticks):** *Reliabilt `1×10 × 8-ft` (`3/4" × 9-1/4"` actual) Primed S4S Finger-Joint Pine Board* — **Lowe’s Item `#6841438`**, Model `FJPMD1X10 8` (skips table-saw ripping and resists Kitchen mop water / fridge drips; alts `#2280064` or `1×12` `#333370`). Vertical `1×3` battens adjust `1/4"` to **`22-1/2"` target** (`9-1/4" + 22-1/2" + 3-1/2" + 3/4" = 36"` flush with installed counter).
+     - **`1×3 × 8-ft` vertical battens (`3` sticks):** *Reliabilt Primed S4S MDF* — **Lowe’s Item `#5949`**, Model `MDFP1X3OU08` (pine alt **Item `#1320683`**).
+     - **`1×4 × 8-ft` top rail + Nook corner batten (`3` sticks):** *Reliabilt Primed S4S MDF* — **Lowe’s Item `#6093`**, Model `MDFP1X4OU08` (pine alt **Item `#333346`**; corner batten installs full `3-1/2"` width or rips `1/4"` to `3-1/4"`).
+     - **`1×2 × 8-ft` flat counter-height cap (`3` sticks):** *Reliabilt Primed S4S MDF* — **Lowe’s Item `#5733`**, Model `L5262128` (alts **Item `#240599`** MDF or **Item `#811231`** pine).
+     - **Elastomeric trim caulk (`2` `10-oz` white tubes):** *DAP Dynaflex 230* — **Lowe’s Item `#553856`**, Model `18300`.
+  4. **Standalone 1-Page Printable Lowe’s Takeoff Sheet (`Unit4-Kitchen-Wainscot-and-Crown-Lowes-Takeoff_EN.{html,pdf}` from `src/build_kitchen_lowes_takeoff.py`):** 1-page Letter-portrait Pro-Desk sheet with embedded base64 photos, primary Lowe’s Item `#` & Model `#`, store alternates, stick counts, and `Shelf ___ / Order ___` write-in blanks (`0` `$` prices in repo HTML/PDF).
+- **Verification checks passed (`2026-12-18T00:30:00Z`):**
+  - `build_kitchen_wainscot_plan.py`: `10` sheets, min HTML `11.87px`, min SVG `10.9px`, `272` SVG labels, `6/6` photos `object-fit: contain`, `external=none`, `banned=none`, `DOM findings=0` -> **SHEET AUDIT: PASS**.
+  - `build_kitchen_wainscot_guided_plan.py`: `6` parts (`6` PDF pages), `6/6` photos `object-fit: contain`, `external=none`, `banned=none`, `findings=0` -> **GUIDED AUDIT: PASS**.
+  - `build_kitchen_lowes_takeoff.py`: `1` page (`scrollHeight=1054/1054px`), `6/6` photos `object-fit: contain`, `0` `$` prices, `findings=0` -> **LOWES TAKEOFF AUDIT: PASS**.
+  - True `390×844` Playwright mobile audit: `scrollWidth = 390` (`0` overflow), `part-0` `1.24 / 1.50` screens (`248 / 250` words), `part-1..5` `1.53–1.64 / 2.50` screens (`126–163 / 300` words) -> **PASS**.
+  - `python3 tools/check_print_sheets.py plans/trim-sheets/kitchen/*.html`: `0` findings across all `17` printed pages -> **PASS**.
+  - Visual PNG inspection (`read_file`) of all `10` Builder pages, all `6` Guided pages, `1` Lowe’s Takeoff page, and `390×844` mobile screenshots: **PASS**.
+  - `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42}` -> **PASS**.
+- **Next action (`2026-12-18T00:30:00Z`):** Staged on `feat/kitchen-wainscot-and-crown-20261216` (draft PR `#68`) for Tisa's Lowe's bulk quote order and publish review. Do not merge without Tisa's explicit publish go.
