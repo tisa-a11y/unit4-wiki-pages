@@ -309,21 +309,16 @@
   },
   "interactive_option_toggles": {
     "counter_outlet_height_mode": {
-      "default": "44_aff_ke_revi",
+      "default": "42_aff_east_south_west_in_place",
       "options": {
-        "44_aff_ke_revi": {
-          "aff_in": 44.0,
-          "above_counter_in": 8.0,
-          "label_en": "44 in above floor (8 in above counter — KE Rev I)",
-          "label_es": "44 pulg. sobre piso (8 pulg. sobre cubierta)"
-        },
-        "41_aff_ks7_r8": {
-          "aff_in": 41.0,
-          "above_counter_in": 5.0,
-          "label_en": "41 in above floor (5 in above counter — K-S7 proposal)",
-          "label_es": "41 pulg. sobre piso (5 pulg. sobre cubierta)"
+        "42_aff_east_south_west_in_place": {
+          "east_south_aff_in": 42.0,
+          "east_south_above_counter_in": 6.0,
+          "west_aff_in": null,
+          "label_en": "East (E1, E2) and South (S1, S2) counter outlets at 42 in AFF +t (6 in above 36 in counter, 2 in above 40 in upstand), horizontal; West range wall counter outlets (W1, W2) stay in place on the west wall (do not lower, do not move to north wall) and change to horizontal (measure on site; no height printed)"
         }
-      }
+      },
+      "decided": "DECIDED 2026-12-16 / 2026-12-17 (owner; electrical/SPEC.md counter outlet height): East E1, E2 and South S1, S2 centre 42 in AFF +t, horizontal; West W1 and W2 stay about where they are on the west range wall and are made horizontal (neither lowered to 39-1/2 in nor moved to the north wall; field measurement to take, no height carried). Code maximum 20 in above the counter."
     },
     "sink_control_mode": {
       "default": "none_no_disposal",
@@ -413,7 +408,7 @@
     "planning_gates_project_planning_only": [
       "80A / #4 Cu feeder selected. Side-entry cuts, blocking, service/breaker coordination and closure remain held. No rear entry.",
       "Reconcile full L, window casing, plumbing and measured finish buildup before fixing held positions.",
-      "Non-kitchen room outlets (#11, #12): old-work boxes with 12/2 Romex fished to JB-COMMON, spliced there and landed now (one pass, changed 2026-12-16); no empty tube in any wall. Open-wall measurements required. Verification photos optional."
+      "Non-kitchen room outlets (#9, #10): old-work boxes with 12/2 Romex fished to JB-COMMON, spliced there and landed now (one pass, changed 2026-12-16; promoted from #11/#12 on 2026-12-17); no empty tube in any wall. Open-wall measurements required. Verification photos optional."
     ],
     "slots_1_to_20": [
       {
@@ -521,59 +516,31 @@
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN115AFCS",
         "cable": "14/2 Cu White",
-        "serves_en": "Kitchen lights: straight up to the lighting attic box above the panel, then the entry dimmers (north wall, 6 in west of the NE corner, 48 in up), the main light and the pendant on the sink center.",
+        "serves_en": "Lights, all but bathroom and laundry closet: Kitchen Light Box (4-11/16 x 2-1/8 in metal) above the panel — where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15, no conduit) — then entry 2-gang (north wall, 6 in west of NE corner, 48 in up, two plain dimmers) -> five 4 in recessed downlights R1–R5 (Dimmer 1, draft) and the sink pendant P1 (Dimmer 2, 91-1/2 in W on sink-base center, draft).",
         "serves_es": "Luces de cocina: directo a la caja de alumbrado del ático sobre el tablero, luego los atenuadores de la entrada (muro norte, 6 pulg. al oeste de la esquina NE, a 48 pulg.), la luz principal y el colgante en el eje del fregadero."
       },
       {
         "space": 9,
-        "id": "HVAC",
+        "id": "ROOMS-A",
         "group": "unit",
-        "status": "HVAC SCOPE",
-        "amps": 20,
-        "poles": 1,
-        "breaker_type": "15A/20A per Nameplate (HVAC contractor scope)",
-        "eaton_cat": "By HVAC contractor",
-        "cable": "12/2 Cu Yellow",
-        "serves_en": "Attic Furnace F1 + Local Disconnect @ (174\", 258\") — HVAC contractor supplies & terminates",
-        "serves_es": "Calefactor Ático F1 + Desconectador Local @ (174\", 258\") — Alcance del contratista HVAC",
-        "serves_ru": "Печь на чердаке F1 + рубильник @ (174\", 258\") — зона подрядчика HVAC"
-      },
-      {
-        "space": 10,
-        "id": "ATTIC-SVC",
-        "group": "unit",
-        "status": "HVAC SCOPE",
-        "amps": 15,
-        "poles": 1,
-        "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (HVAC contractor scope)",
-        "eaton_cat": "By HVAC contractor",
-        "cable": "14/2 Cu White",
-        "serves_en": "Attic Service LINE GFCI <=25 ft only (LOAD taped; attic lights/switch on #8 [RUL-20261204-14])",
-        "serves_es": "Solo contacto GFCI de servicio en ático <=25 pies (LOAD encintado; luces de ático en #8 [RUL-20261204-14])",
-        "serves_ru": "Только сервисная розетка GFCI чердака <=25 футов (свет чердака на #8 [RUL-20261204-14])"
-      },
-      {
-        "space": 11,
-        "id": "COMMON-R",
-        "group": "unit",
-        "status": "NEW ONLY",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "New Bedroom & Living Outlets ONLY (L2, L5 Plain White TR @ 18\" AFF + Bed B1-B5 Plain Black TR @ 11-1/2\" AFF; 12/2 Romex fished from old-work boxes to JB-COMMON, spliced there and landed now; no empty tube in any wall). Dining and Hallway outlets are on #12.",
+        "serves_en": "Living Room 3 + Bedroom 3 outlets, daisy-chained, horizontal; wired and connected now (Rev R15, one pass): spliced in JB-COMMON to the circuit 9 12/2 home run, straight into space 9. Dining Room 3 outlets and the Hallway outlet are on #10.",
         "serves_es": "SOLO Contactos Nuevos de Recámara y Sala (L2, L5 Blancos @ 18\" AFF + Rec B1-B5 Negros @ 11-1/2\" AFF; Romex 12/2 pasado desde cajas de remodelación a JB-COMMON, empalmado ahí y conectado ahora; sin tubo vacío en ningún muro). Los contactos del comedor y del pasillo van en #12.",
         "serves_ru": "ТОЛЬКО новые розетки спальни и гостиной (L2, L5 белые @ 18\" AFF + спальня B1-B5 чёрные @ 11-1/2\" AFF; Romex 12/2 протянут от коробок для готовых стен до JB-COMMON, соединён там и подключён сейчас; без пустых труб в стенах). Розетки столовой и коридора — на #12."
       },
       {
-        "space": 12,
+        "space": 10,
         "id": "DINING-R",
         "group": "unit",
         "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "AFCI-Only (same as #11)",
+        "breaker_type": "AFCI-Only (same as #9)",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
         "serves_en": "Dining Room 3 outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom); 12/2 Romex fished from old-work boxes to JB-COMMON, spliced there and landed now; no empty tube in any wall",
@@ -581,7 +548,7 @@
         "serves_ru": "3 розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной); Romex 12/2 протянут от коробок для готовых стен до JB-COMMON, соединён там и подключён сейчас; без пустых труб в стенах"
       },
       {
-        "space": 13,
+        "space": 11,
         "id": "BATH",
         "group": "unit",
         "status": "NEW",
@@ -595,7 +562,7 @@
         "serves_ru": "Ванная (V1 48\" Запад и T1 12\"-13\" Восток УЗО LINE + бра, свет, вытяжка; отд. спуск T1 до плитки)"
       },
       {
-        "space": 14,
+        "space": 12,
         "id": "LAUN",
         "group": "unit",
         "status": "NEW",
@@ -607,6 +574,34 @@
         "serves_en": "Laundry LG WKG101HVA WashTower (1x Plain White TR Duplex East Wall @ 18\" AFF in back [RUL-20261207-08])",
         "serves_es": "Lavandería LG WKG101HVA WashTower (1x Contacto Doble Blanco TR Muro Este @ 18\" AFF al fondo [RUL-20261207-08])",
         "serves_ru": "Прачечная LG WKG101HVA WashTower (1x белая двойная TR Восток @ 18\" AFF у задней стены [RUL-20261207-08])"
+      },
+      {
+        "space": 13,
+        "id": "SPARE-13",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
+        "poles": 1,
+        "breaker_type": "Open Spare Space",
+        "eaton_cat": "Blank",
+        "cable": "None",
+        "serves_en": "Open spare space (no breaker, no cable).",
+        "serves_es": "Espacio de reserva vacío (sin interruptor ni cable).",
+        "serves_ru": "Свободное резервное место (без автомата и кабеля)."
+      },
+      {
+        "space": 14,
+        "id": "SPARE-14",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
+        "poles": 1,
+        "breaker_type": "Open Spare Space",
+        "eaton_cat": "Blank",
+        "cable": "None",
+        "serves_en": "Open spare space (no breaker, no cable).",
+        "serves_es": "Espacio de reserva vacío (sin interruptor ni cable).",
+        "serves_ru": "Свободное резервное место (без автомата и кабеля)."
       },
       {
         "space": 15,
@@ -674,7 +669,7 @@
         "breaker_type": "Open Spare",
         "eaton_cat": "Open Spare",
         "cable": "-",
-        "serves_en": "Open Spare (Future Toilet Bidet Split from Bath J-Box)",
+        "serves_en": "Open spare space (no breaker, no cable).",
         "serves_es": "Reserva Libre (Futuro Bidet Inodoro desde Caja Baño)",
         "serves_ru": "Свободный резерв (будущее биде от коробки ванной)"
       },
@@ -693,9 +688,11 @@
         "serves_ru": "Свободный резерв (дальнейшее расширение)"
       }
     ],
-    "active_new_subpanel_circuits": 14,
-    "open_spares": 6,
+    "active_new_subpanel_circuits": 12,
+    "open_spares": 8,
     "open_spare_spaces": [
+      13,
+      14,
       15,
       16,
       17,
@@ -703,21 +700,18 @@
       19,
       20
     ],
-    "reused_existing_panel_rule": "Laundry-closet light: stays on its own existing circuit and is not on the one lighting circuit (owner direction 2026-12-04). Which existing circuit feeds it is unknown until traced; trace its feed and breaker before any disconnection. New subpanel circuit #14 supplies the WashTower. Other old circuits are planned for retirement; physical retirement is unverified.",
+    "reused_existing_panel_rule": "Laundry-closet light: stays on its own existing circuit and is not on the one lighting circuit (owner direction 2026-12-04). Which existing circuit feeds it is unknown until traced; trace its feed and breaker before any disconnection. New subpanel circuit #12 supplies the WashTower. Other old circuits are planned for retirement; physical retirement is unverified.",
     "unit_model_coords_in": {
       "x": 147.0,
       "y": 213.75
     },
     "protection_architecture": "Option 2 Wall-Reset Hybrid AFCI/GFCI (Zero Double-GFCI)",
     "trade_scope_split": {
-      "owner_supplied_breakers": 13,
+      "owner_supplied_breakers": 12,
       "owner_supplied_handle_locks": "1x BRLWCS (confirm vs BRLW1)",
       "owner_supplied_tr_receptacles": 23,
-      "hvac_contractor_scope_circuits": [
-        15,
-        16
-      ],
-      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen) and #11 to #14 (other rooms; wired and connected in the same pass, changed 2026-12-16): 12 owner-scope circuits. Spaces #9 and #10 are the heating contractor's (attic furnace and attic service outlet). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
+      "hvac_contractor_scope_circuits": [],
+      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen, plus the four room-light 14/2 feeds spliced on #8 in the Kitchen Light Box) and #9 to #12 (other rooms; wired and connected in the same pass, Rev R15; promoted from #11 to #14 on 2026-12-17 when the attic furnace and attic service outlet were removed from the plan entirely): 12 owner-scope circuits. Spaces #13 to #20 are eight open spares. No smoke-alarm or low-voltage breakers."
     }
   },
   "kitchen_devices": [
@@ -853,42 +847,31 @@
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 9.0,
-      "aff_in": 39.5,
-      "box_type": "1-gang adjustable box (or a tile ring), not a 4 in square box, mounted horizontal; box front flush with the 3/4 in stone over 1/2 in backer; the only cutout in the 9 in stone strip; 20A TR GFCI on LINE only",
+      "aff_in": null,
+      "box_type": "Counter outlet box on the west range wall, left in place (do not lower), changed to horizontal orientation; set out flush with the finished tile (a tile ring, if used, must suit a horizontal box); 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
-      "provenance": "owner-locked",
-      "crew_note_en": "9 in north of the south step, center 39-1/2 in up, under the stone ledge. In this stud bay only the 2x6 ledge blocking starts at 41 in so the box top clears it.",
+      "provenance": "owner-locked (2026-12-17): west wall counter outlets stay in place and change to horizontal; kitchen/SPEC.md & electrical/SPEC.md",
+      "crew_note_en": "About 9 in north of the south step (4 to 14 in), over the left 18 in base cabinet: leave the box in place, do not lower it, and change it to horizontal orientation. Measure where the box is on site; no height is printed here. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan.",
       "crew_note_es": "A 9 pulg. al norte del quiebre sur, centro a 39-1/2 pulg., bajo la repisa de piedra. Solo en este espacio el bloque de 2x6 empieza a 41 pulg. para que libre la caja.",
-      "orientation": "horizontal",
-      "height_source": "Owner record 2026-12-16 (Kitchen 9-in stone ledge; counter outlets lowered), CURRENT-DECISIONS 2026-12-16, electrical/SPEC.md circuits 1-2"
+      "orientation": "horizontal"
     },
     {
       "id": "W2",
       "circuit": "SA-B",
       "space": 2,
-      "wall": "north",
-      "datum_ref": "east_from_bare_west_stud_face",
-      "station_in": 5.75,
-      "aff_in": 39.5,
-      "box_type": "1-gang deep new-work box mounted horizontal, flush in the 1/2 in drywall of the North partition wall, on new 2x horizontal blocking between the north-wall corner post and the next north-wall stud (blocking faces flush with the studs, blocking top at the box bottom, about 38-3/8 in AFF +t); never fastened to the corner post; cable B enters the box's west end level from the centred corner-post hole; 20A TR GFCI on LINE only",
+      "wall": "west",
+      "datum_ref": "north_from_south_step_corner",
+      "station_in": 57.0,
+      "aff_in": null,
+      "box_type": "Counter outlet box on the west range wall, left in place (do not lower; do not move to the north wall), changed to horizontal orientation; set out flush with the finished tile (a tile ring, if used, must suit a horizontal box); 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
-      "provenance": "owner-locked move (2026-12-16); window corrected to the bare west studs by the root seat (reach arithmetic), electrical/SPEC.md",
-      "crew_note_en": "Moved off the west wall (2026-12-16): north wall, centre 5-3/4 in east of the BARE west wall stud face (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in east of the finished stone face), centre 39-1/2 in up. Reach check: 18-1/4 in (range-side counter end to the finished north wall, as drawn) plus the finished stone face to the West 2 centre is about 22-5/8 in at the aim and must be 23-1/2 in or less (code maximum 24 in). Before close-in the electrician tapes both legs from the framing, allows for the finishes (north wall 1/2 in drywall; west wall about 1-3/8 in of backer, bed and stone) and records the finished sum. The corner post's east face must be no more than about 4-1/2 in from the bare west studs (a 1-1/2 or 3 in post is fine; a 4 in post fits with the centre at 6 in or more). Corner post more than 4-1/2 in: stop and ask before cutting.",
+      "provenance": "owner-locked (2026-12-17): west wall counter outlets stay in place on the west wall and change to horizontal; W2-N withdrawn; kitchen/SPEC.md & electrical/SPEC.md",
+      "crew_note_en": "About 57 in north of the south step (52 to 62 in), over the right 18 in base cabinet on the west range wall: leave the box in place, do not lower it, do not move it to the north wall, and change it to horizontal orientation. Measure where the box is on site; no height is printed here. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan.",
       "crew_note_es": "Sale del muro oeste (16 dic 2026): muro norte, centro a 5-3/4 pulg. al este de la cara de los postes SIN FORRAR del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. al este de la cara terminada de la piedra), centro a 39-1/2 pulg. Revisión de alcance: 18-1/4 pulg. (fin de la cubierta del lado de la estufa al muro norte terminado) más la cara terminada de la piedra al centro de Oeste 2 da unas 22-5/8 pulg. y debe ser 23-1/2 pulg. o menos (máximo del código 24 pulg.). Antes de cerrar, el electricista mide ambos tramos desde la estructura, suma los acabados y anota la suma terminada. La cara este del poste de la esquina debe quedar a no más de unas 4-1/2 pulg. de los postes sin forrar. Poste de esquina a más de 4-1/2 pulg.: detente y pregunta antes de cortar.",
       "orientation": "horizontal",
       "station_range_in": [
-        5.5,
-        6.5
-      ],
-      "height_source": "Owner record 2026-12-16 (Kitchen 9-in stone ledge; counter outlets lowered), CURRENT-DECISIONS 2026-12-16, electrical/SPEC.md circuits 1-2",
-      "finished_face_equivalent_in": [
-        4.125,
-        5.125
-      ],
-      "field_open": [
-        "West wall length 66-1/4 in is wall to wall, not taped",
-        "Stone thickness and setting bed on the west wall",
-        "Where the north-wall corner post's east face is"
+        52.0,
+        62.0
       ]
     },
     {
@@ -1100,8 +1083,8 @@
       "note": "One drilled row at 30 in carries circuit 2 cable A and circuits 4 and 5, hidden behind the base cabinets, above the estimated 22 in pipe run and under the pie-safe recess."
     },
     "west_wall": {
-      "sa_c_band_in": 39.5,
-      "note": "Cable B runs level at 39-1/2 in from West 1 round the northwest corner to West 2 (north wall), below the 2x6 stone-ledge blocking (40-1/4 to 45-3/4 in; 41 in in the West 1 bay). Keep clear of 68-86 in and 104-121.5 in hood solid blocking bands and 8-10 in center 6 in duct chase"
+      "sa_c_band_in": null,
+      "note": "Cable B runs level through centered mid-stud holes across the range wall behind the range from W1 to W2, staying below any ledge blocking (a drop into a box either passes behind the blocking >= 1-1/4 in from the stud faces or comes down the next bay and enters from the side; 1/16 in steel nail plates where hole edge < 1-1/4 in from stud face). Keep clear of 68-86 in and 104-121.5 in hood solid blocking bands, the brass gas stub, and the 8-10 in center 6 in duct chase"
     }
   },
   "material_takeoff_baseline_zero_prices": {
@@ -1162,11 +1145,10 @@
         "GD-R"
       ],
       "plain_tr_20a_ref_flush_box": 1,
-      "one_gang_deep_plastic_new_work_wall_boxes": 7,
-      "one_gang_adjustable_box_or_tile_ring_w1": 1,
-      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W2, REF-1 (flush) and the range outlet box RG-CAB (deep, in the right base); W1 is a 1-gang adjustable box (or tile ring), flush with the 3/4 in stone",
+      "one_gang_deep_plastic_new_work_wall_boxes": 8,
+      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2 (W1 and W2 stay in place on the west range wall, changed to horizontal), REF-1 (flush) and the range outlet box RG-CAB (deep, in the right base)",
       "hood_box_hd1": "0 to buy: already installed; stays as it is",
-      "west_wall_tile_rings_w1_w2": "W1 only: a 1-gang adjustable box or a tile ring, not a 4 in square box, box front flush with the 3/4 in stone over 1/2 in backer. W2 is on the north wall, flush in 1/2 in drywall.",
+      "west_wall_tile_rings_w1_w2": "Optional, 2 if used (W1, W2 on the west range wall); must suit a horizontal box. Both boxes stay in place and are changed to horizontal; this wall is not closed with board until told.",
       "two_gang_deep_plastic_new_work_sink_box_dw_gd": 1,
       "pneumatic_sink_deck_air_switch_kit_gd": "0 or 1: owner choice, open (1 only with option A, a disposal)",
       "two_gang_deep_plastic_new_work_entry_dimmer_box": 1,
@@ -1190,12 +1172,12 @@
       "unit_wide_owner_attic_deep_plastic_jboxes_blank_cover": 4,
       "wago_221_lever_connectors_kitchen_est": "~11x 221-412 (2-port), ~8x 221-413 (3-port), ~10x 221-415 (5-port: three in the lighting attic box above the panel for hot, neutral and ground; SW-ENTRY 2-gang uses one for 5 grounds and one for neutrals; one for the sink box grounds). No metal-box bonds. Estimate; recount against the actual boxes and devices.",
       "attic_wooden_cable_guard_strips_1x2_furring_8ft": 4,
-      "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
+      "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
       "box_policy": "Every wall box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device. Every attic junction box is a metal 4 in square box, bonded with the ground pigtail to its green screw (owner ruling 2026-12-09). Also metal: the future 240 V range box (for the conduit ground). The hood box is already installed and stays as it is.",
-      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row and the 39-1/2 in cable B run from W1 round the northwest corner to W2; count on site.",
+      "steel_nail_plates_note": "1/16 in steel nail plates on every stud where a hole edge is within 1-1/4 in of a stud face on the 30 in sink-wall row and the level cable B run across the range wall from W1 to W2; count on site.",
       "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) one plain 15A TR outlet. The range plugs in here.",
-      "plastic_snap_in_cable_connectors_panel": "7, one per knockout: lower north side 1 and 3; lower south side 2 cable A, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. 11 to 14: four 12/2 cables in two listed 2-cable NM clamps at the top, north half, two per top-plate hole. Plus insulated-throat EMT connectors: 1 or 2 at the panel (B, and C if run, 1-1/4 in) and the same at the boxes.",
+      "plastic_snap_in_cable_connectors_panel": "7, one per knockout: lower north side 1 and 3; lower south side 2 cable A, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. 9 to 12: four 12/2 cables in two listed 2-cable NM clamps at the top, north half, two per top-plate hole. Plus insulated-throat EMT connectors: 1 or 2 at the panel (B, and C if run, 1-1/4 in) and the same at the boxes.",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
     }
   },
@@ -1226,7 +1208,7 @@
   },
   "pins": [],
   "updated_at": "2026-12-07",
-  "revision_label": "2026-12-16 R15 — whole unit wired and connected in one pass (electrical/SPEC.md Rev R15). Earlier: 2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 Counter #1, east counter; 2 Counter #2, south and west counters; 3 refrigerator; 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Changed 2026-12-16 (Rev R15): the whole unit is wired and connected in one pass; no Stage 2 hold.",
+  "revision_label": "2026-12-17 R15 — attic furnace and attic service outlet removed from plan entirely; circuits 11 to 14 promoted to breaker spaces 9 to 12, spaces 13 to 20 eight open spares; west range wall counter outlets W1 & W2 stay in place horizontal (electrical/SPEC.md Rev R15). Earlier: 2026-12-16 R15 — whole unit wired and connected in one pass (electrical/SPEC.md Rev R15). Earlier: 2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 Counter #1, east counter; 2 Counter #2, south and west counters; 3 refrigerator; 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Changed 2026-12-16 (Rev R15): the whole unit is wired and connected in one pass; no Stage 2 hold.",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-LIGHT",
@@ -1249,10 +1231,9 @@
       "local_bath_y_in": 44.0,
       "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 22-1/2) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Bathroom joist above insulation with green flag",
       "circuits_served": [
-        "BATH (#13)",
-        "Future Bidet Split (#19)"
+        "BATH (#11)"
       ],
-      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S) splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19 using 3x Wago 221-415 + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S, metal 4-11/16 x 2-1/8 in, bonded) splices the circuit #11 12/2 home run (straight from space 11, wired and connected now, Rev R15) to the bathroom 12/2 legs — V1 (48 in West GFCI, feeding BFAN), BSW (48 in South switch box for BLT and B20 sconces), and T1 (13 in East GFCI, pre-tile leg on circuit #11) — using 3x Wago 221-415 (hots, neutrals, grounds) + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Baño (@ 36 pulg. E x 44 pulg. S) divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19 con 3x Wago 221-415 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
       "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19 клеммами Wago 221-415 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
@@ -1262,9 +1243,9 @@
       "y_in": 102.0,
       "mount": "Metal 4 in square, 2-1/8 in deep, owner stock (planned fill 13.5 of 30.3) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking above Hall Laundry closet",
       "circuits_served": [
-        "LAUNDRY (#14)"
+        "LAUNDRY (#12)"
       ],
-      "en": "Hall Laundry Attic J-Box handles #14 20A 12/2 Yellow drop/transition above Laundry closet + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "en": "Hall Laundry Attic J-Box handles #12 20A 12/2 Yellow drop/transition above Laundry closet + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Lavandería recibe la transición y bajada #14 20A 12/2 Amarillo sobre el clóset de lavandería + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
       "ru": "Чердачная коробка прачечной принимает переход и спуск #14 20А 12/2 жёлтый над нишей прачечной + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
@@ -1274,10 +1255,10 @@
       "y_in": 108.0,
       "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 32 5/8) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
-        "Bedroom and Living outlets (#11)",
-        "Dining Room 3 outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and Hallway outlet H1 (opposite the bathroom) (#12)"
+        "Bedroom and Living outlets (#9)",
+        "Dining Room 3 outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and Hallway outlet H1 (opposite the bathroom) (#10)"
       ],
-      "en": "Common receptacle junction on the spine: #11 (Bedroom, Living) and #12 (Dining Room 3 outlets O-1, O-2, O-3, none on the Dining Subpanel wall, plus Hallway outlet H1 on the hallway wall opposite the bathroom) each splice to their own home run; check fill.",
+      "en": "Common receptacle junction on the spine: #9 (Bedroom, Living) and #10 (Dining Room 3 outlets O-1, O-2, O-3, none on the Dining Subpanel wall, plus Hallway outlet H1 on the hallway wall opposite the bathroom) each splice to their own home run; check fill.",
       "es": "Caja común en la troncal: #11 (recámara, sala) y #12 (3 contactos del comedor O-1, O-2, O-3, ninguno en el muro del Subtablero Comedor, más el contacto del pasillo H1 en el muro del pasillo frente al baño), cada uno empalmado a su propia línea; revisa el llenado.",
       "ru": "Общая коробка на магистрали: #11 (спальня, гостиная) и #12 (3 розетки столовой O-1, O-2, O-3, без розеток на стене щитка столовой, плюс розетка коридора H1 на стене коридора напротив ванной), каждая на свою линию; проверьте заполнение."
     }
@@ -1309,7 +1290,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (42 in AFF +t suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
@@ -1385,7 +1366,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. W1 is 9 in north of the step, center 39-1/2 in AFF. A second 12/2 runs level at 39-1/2 in from W1 through holes drilled in the middle of each stud, round the northwest corner (corner posts drilled centered) to W2 on the north wall, centre 5-3/4 in east of the bare west wall studs (5-1/2 to 6-1/2 in from the bare studs, never more; about 4-1/8 to 5-1/8 in from the finished stone face), center 39-1/2 in AFF, entering the box's west end level from the centred corner-post hole. It stays below the 2x6 stone-ledge blocking and passes behind it at least 1-1/4 in from the stud faces where it must; a steel nail plate wherever a hole edge is under 1-1/4 in from a face, kept below the blocking. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west range wall) goes straight up out of the top of the panel into the attic with circuits 6 and 7, directly across to the point above W1 (no attic splices), and straight down into W1 (left of the range, about 9 in north of the step). A second 12/2 runs level through centered mid-stud holes across the wall behind the range to W2 (right of the range, about 57 in north of the step). Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation (measure where they are on site; no height is printed here). The level run stays below any ledge blocking, and a drop into a box either passes behind the blocking at least 1-1/4 in from the stud faces or comes down the next bay and enters from the side; fit a 1/16 in steel nail plate wherever a hole edge is within 1-1/4 in of a stud face. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Dos cables 12/2 salen del Subtablero en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. W1 va a 9 pulg. del quiebre, centro a 39-1/2 pulg. Un segundo 12/2 va a nivel a 39-1/2 pulg. desde W1 por orificios a la mitad de cada montante, da vuelta en la esquina noroeste (postes de la esquina barrenados al centro) hasta W2 en el muro norte, centro a 5-3/4 pulg. al este de los postes sin forrar del muro oeste (5-1/2 a 6-1/2 pulg. desde los postes, nunca más; unas 4-1/8 a 5-1/8 pulg. desde la cara terminada de la piedra), centro a 39-1/2 pulg., entrando a nivel por el extremo oeste de la caja desde el barreno centrado del poste de la esquina. Queda debajo del bloque de 2x6 de la repisa de piedra y pasa detrás de él al menos a 1-1/4 pulg. de la cara de los montantes donde haga falta; placa de acero donde la orilla del barreno quede a menos de 1-1/4 pulg., abajo del bloque. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
@@ -1430,14 +1411,14 @@
       "breaker_amps": 20,
       "cut_length_ft": 53.0,
       "box_type": "Deep 1-gang 22 cu in",
-      "mud_ring_in": "1/2\" drywall (S1, S2, W2) & 3/4\" stone (W1: 1-gang adjustable box or tile ring)",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & tile over 1/2\" backer (W1, W2 left in place, horizontal; wall stays open until told)",
       "from_node": "Dining Subpanel (#2)",
-      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at 39-1/2 in round the northwest corner to W2 on the north wall.",
+      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level through mid-stud holes behind the range to W2 on the west wall.",
       "wall_id": "south",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
-      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: about 57 in level to the northwest corner plus 6 in along the north wall, plus makeup (8 ft). Measure on site.",
-      "w1_w2_cut_length_ft": 8.0
+      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs behind the range plus makeup (6 ft). Measure on site.",
+      "w1_w2_cut_length_ft": 6.0
     },
     {
       "sp": 3,
@@ -1752,7 +1733,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 8, kitchen lights: one 14/2 from breaker 8 straight up to the kitchen lighting attic box directly above the Dining Subpanel. From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1. The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
+      "en": "Circuit 8, lights (all but bathroom and laundry closet): one 14/2 from breaker 8 straight up to the Kitchen Light Box (4-11/16 x 2-1/8 in metal) directly above the Dining Subpanel, where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15; no conduit). From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1 (91-1/2 in W on the sink-base center). The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
       "es": "Circuito 8, luces de cocina: un 14/2 del interruptor 8 sube directo a la caja de alumbrado del ático, justo sobre el Subtablero. De esa caja un 14/2 cruza el ático y baja por el muro norte a la caja doble de la entrada (6 pulg. al oeste de la esquina NE, 48 pulg. de alto), con dos atenuadores sencillos. Antes de cerrar el muro norte solo van la caja de la entrada y sus tres cables (la alimentación y una pierna al ático por cada atenuador), subidos por la solera superior. BORRADOR, posiciones no fijas: el Atenuador 1 alimenta cinco luces empotradas de 4 pulg., R1 a R5 (caja de entrada a R2, R2 a R3, R2 a R1, R1 a R4, R4 a R5); el Atenuador 2 alimenta el colgante del fregadero P1. La dueña decide el acomodo de las luces cuando los gabinetes estén puestos y finales; ningún hueco en el techo hasta entonces. Después de la tablaroca del techo y de los gabinetes: marca cada lugar desde abajo y barrena los huecos, pon cada caja desde el ático sobre su hueco y luego tiende los cables del ático.",
       "waypoints": [
         [
@@ -1772,11 +1753,11 @@
       "jacket_color": "White",
       "breaker_amps": 15,
       "cut_length_ft": 24.0,
-      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the lighting attic box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
+      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
       "box_type": "Deep 2-gang plastic new-work box, two dimmers, feed plus two legs: 22.0 of 24 cu in (electrical SPEC circuit 8)",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Dining Subpanel",
-      "to_node": "Lighting attic box above the panel, entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
+      "to_node": "Kitchen Light Box above the panel (splices Dining, Living, Bedroom & Hallway room-light feeds live now), entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
       "wall_id": "north",
       "leg_cut_lengths_ft": {
         "panel_to_attic_box": 7,
@@ -1811,7 +1792,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (42 in AFF +t suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
@@ -1882,7 +1863,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west range wall) goes straight up out of the top of the panel into the attic with circuits 6 and 7, directly across to the point above W1 (no attic splices), and straight down into W1 (left of the range, about 9 in north of the step). A second 12/2 runs level through centered mid-stud holes across the wall behind the range to W2 (right of the range, about 57 in north of the step). Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation (measure where they are on site; no height is printed here). The level run stays below any ledge blocking, and a drop into a box either passes behind the blocking at least 1-1/4 in from the stud faces or comes down the next bay and enters from the side; fit a 1/16 in steel nail plate wherever a hole edge is within 1-1/4 in of a stud face. The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan. Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Dos cables 12/2 salen del Subtablero en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
@@ -1923,12 +1904,12 @@
         ]
       ],
       "cut_length_ft": 53.0,
-      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at 39-1/2 in round the northwest corner to W2 on the north wall.",
-      "mud_ring_in": "1/2\" drywall (S1, S2, W2) & 3/4\" stone (W1: 1-gang adjustable box or tile ring)",
+      "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level through mid-stud holes behind the range to W2 on the west wall.",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & tile over 1/2\" backer (W1, W2 left in place, horizontal; wall stays open until told)",
       "from_node": "Dining Subpanel (#2)",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
-      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs plus makeup (6 ft).",
+      "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs behind the range plus makeup (6 ft). Measure on site.",
       "box_type": "Deep 1-gang 22 cu in",
       "w1_w2_cut_length_ft": 6.0
     },
@@ -2220,7 +2201,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 8, kitchen lights: one 14/2 from breaker 8 straight up to the kitchen lighting attic box directly above the Dining Subpanel. From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1. The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
+      "en": "Circuit 8, lights (all but bathroom and laundry closet): one 14/2 from breaker 8 straight up to the Kitchen Light Box (4-11/16 x 2-1/8 in metal) directly above the Dining Subpanel, where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15; no conduit). From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1 (91-1/2 in W on the sink-base center). The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
       "es": "Circuito 8, luces de cocina: un 14/2 del interruptor 8 sube directo a la caja de alumbrado del ático, justo sobre el Subtablero. De esa caja un 14/2 cruza el ático y baja por el muro norte a la caja doble de la entrada (6 pulg. al oeste de la esquina NE, 48 pulg. de alto), con dos atenuadores sencillos. Antes de cerrar el muro norte solo van la caja de la entrada y sus tres cables (la alimentación y una pierna al ático por cada atenuador), subidos por la solera superior. BORRADOR, posiciones no fijas: el Atenuador 1 alimenta cinco luces empotradas de 4 pulg., R1 a R5 (caja de entrada a R2, R2 a R3, R2 a R1, R1 a R4, R4 a R5); el Atenuador 2 alimenta el colgante del fregadero P1. La dueña decide el acomodo de las luces cuando los gabinetes estén puestos y finales; ningún hueco en el techo hasta entonces. Después de la tablaroca del techo y de los gabinetes: marca cada lugar desde abajo y barrena los huecos, pon cada caja desde el ático sobre su hueco y luego tiende los cables del ático.",
       "waypoints": [
         [
@@ -2236,133 +2217,19 @@
           108.0
         ]
       ],
-      "cut_length_ft": 66.0,
-      "cut_length_basis": "Plan estimate, square to the walls: panel to the lighting attic box 7 ft; box to the entry dimmer box 17 ft; dimmer box to the main light 17 ft and to the pendant 25 ft. Each includes 12 in of makeup at both ends. A diagonal through drilled joists is shorter. Measure on site before cutting.",
+      "cut_length_ft": 24.0,
+      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
       "leg_cut_lengths_ft": {
         "panel_to_attic_box": 7,
-        "attic_box_to_entry_dimmers": 17,
-        "dimmers_to_main_light": 17,
-        "dimmers_to_pendant": 25
+        "attic_box_to_entry_dimmers": 17
       },
-      "box_type": "Deep 2-gang plastic new-work box; 24.0 cu in required by the project box-fill checker (three 14/2 cables, two dimmers, grounds, clamps); verify actual box, devices, wiring and fill",
-      "to_node": "Lighting attic box above the panel, entry dimmers, main light and pendant",
+      "box_type": "Deep 2-gang plastic new-work box, two dimmers, feed plus two legs: 22.0 of 24 cu in (electrical SPEC circuit 8)",
+      "to_node": "Kitchen Light Box above the panel (splices Dining, Living, Bedroom & Hallway room-light feeds live now), entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
       "from_node": "Dining Subpanel"
     },
     {
       "sp": 9,
-      "id": "HVAC",
-      "wire_spec": "12/2 NM-B Yellow (HVAC contractor scope)",
-      "medium": "hvac_contractor_attic",
-      "color": "#1E293B",
-      "bore_band_aff": "Orthogonal Attic joist-side run to SW Dining F1 Disconnect",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          258.0
-        ],
-        [
-          174.0,
-          258.0
-        ]
-      ],
-      "hold_active": true,
-      "en": "HVAC contractor licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
-      "es": "Alcance contratado del contratista HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
-      "ru": "Зона ответственности подрядчика HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю).",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          258.0
-        ],
-        [
-          174.0,
-          258.0
-        ]
-      ]
-    },
-    {
-      "sp": 10,
-      "id": "ATTIC-SVC",
-      "wire_spec": "14/2 NM-B White (HVAC contractor scope)",
-      "medium": "hvac_contractor_attic",
-      "color": "#0F766E",
-      "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          174.0,
-          213.75
-        ],
-        [
-          174.0,
-          200.0
-        ],
-        [
-          142.0,
-          200.0
-        ],
-        [
-          142.0,
-          118.0
-        ],
-        [
-          138.0,
-          118.0
-        ],
-        [
-          138.0,
-          74.0
-        ]
-      ],
-      "hold_active": true,
-      "en": "HVAC contractor scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
-      "es": "Alcance del contratista HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
-      "ru": "Зона подрядчика HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          174.0,
-          213.75
-        ],
-        [
-          174.0,
-          200.0
-        ],
-        [
-          142.0,
-          200.0
-        ],
-        [
-          142.0,
-          118.0
-        ],
-        [
-          138.0,
-          118.0
-        ],
-        [
-          138.0,
-          74.0
-        ]
-      ]
-    },
-    {
-      "sp": 11,
-      "id": "COMMON-R",
+      "id": "ROOMS-A",
       "wire_spec": "12/2 NM-B Yellow fished from old-work boxes to JB-COMMON; spliced and landed now (no empty tube in any wall)",
       "medium": "closed_wall_fished_romex",
       "color": "#0284C7",
@@ -2390,7 +2257,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom and Living outlets only (L2/L5, Bed B1–B5 @ 11-1/2 in black horizontal). The three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom) are on breaker #12 (DINING-R), also fished to JB-COMMON. One pass (changed 2026-12-16): 12/2 Romex fished from each old-work box to JB-COMMON, spliced there to the circuit home run and landed on its breaker now; no empty tube in any wall.",
+      "en": "Living Room 3 + Bedroom 3 outlets (B3 reusing existing opening opposite bed), daisy-chained, horizontal; wired and connected now (Rev R15, one pass): 12/2 Romex fished to JB-COMMON, spliced there to the circuit 9 12/2 home run, straight into space 9 (no empty tube in any wall). Dining Room 3 outlets (zero on the Dining Subpanel wall) and the Hallway outlet (opposite the bathroom) are on space 10.",
       "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara y Sala (L2/L5, Recámara B1–B5 @ 11-1/2 pulg.). Los tres contactos del comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del pasillo H1 (en el muro del pasillo frente al baño) van en el interruptor #12 (DINING-R), también pasados a JB-COMMON. Una sola pasada (cambio del 2026-12-16): Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON, empalmado ahí a la línea del circuito y conectado ahora a su interruptor; sin tubo vacío en ningún muro.",
       "ru": "Ортогональная магистраль чердака к JB-COMMON. #11 питает только розетки спальни и гостиной (L2/L5, спальня B1–B5 @ 11-1/2\"). Три розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной) — на автомате #12 (DINING-R), тоже протянуты к JB-COMMON. Один проход (изменено 2026-12-16): Romex 12/2 соединён в JB-COMMON и подключён к автомату сейчас; без пустых труб в стенах.",
       "waypoints": [
@@ -2417,7 +2284,7 @@
       ]
     },
     {
-      "sp": 12,
+      "sp": 10,
       "id": "DINING-R",
       "wire_spec": "12/2 NM-B Yellow fished from old-work boxes to JB-COMMON; spliced and landed now (no empty tube in any wall)",
       "medium": "closed_wall_fished_romex",
@@ -2446,7 +2313,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 12 (DINING-R): three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom), fished from old-work boxes to JB-COMMON, spliced there to the circuit 12 home run and landed on breaker 12 now (one pass, Rev R15). The home run follows the circuit 11 attic spine to the panel.",
+      "en": "Circuit 10 (DINING-R): three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom), fished from old-work boxes to JB-COMMON, spliced there to the circuit 10 home run and landed on breaker 10 now (one pass, Rev R15). The home run follows the circuit 9 attic spine to the panel.",
       "es": "Circuito 12 (DINING-R): tres contactos del comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del pasillo H1 (en el muro del pasillo frente al baño), pasados desde cajas de remodelación a JB-COMMON, empalmados ahí a la línea del circuito 12 y conectados ahora al interruptor 12 (una sola pasada, Rev R15). La línea sigue la troncal del circuito 11 en el ático hasta el tablero.",
       "ru": "Цепь 12 (DINING-R): три розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной), протянуты к JB-COMMON, соединены там с линией цепи 12 и подключены к автомату 12 сейчас (один проход, Rev R15). Линия идёт по чердачной магистрали цепи 11 до щита.",
       "waypoints": [
@@ -2473,7 +2340,7 @@
       ]
     },
     {
-      "sp": 13,
+      "sp": 11,
       "id": "BATH",
       "wire_spec": "100% 12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
@@ -2524,7 +2391,7 @@
           ]
         },
         {
-          "leg": "T1-BIDET-SPARE19",
+          "leg": "T1-EAST",
           "waypoints_in": [
             [
               243.0,
@@ -2589,7 +2456,7 @@
         }
       ],
       "hold_active": false,
-      "en": "Run 100% 12/2 Yellow from BR120 via Attic joists to Bath J-Box, splitting into 4 orthogonal drops: V1 West 48 in LINE GFCI, pre-tile T1 East 13 in LINE GFCI (tagged for Spare #19), BSW South 48 in, and BLT/B20/BFAN.",
+      "en": "Run 100% 12/2 Yellow from space 11 (BR120) via Attic joists to JB-BATH, splicing on circuit #11 to the bathroom drops: V1 West 48 in GFCI (feeding BFAN), pre-tile T1 East 13 in LINE GFCI (on circuit #11), and BSW South 48 in (feeding BLT and B20 sconces).",
       "es": "Tender 100% 12/2 Amarillo desde BR120 por ático a Caja Baño con 4 bajadas ortogonales: V1 Oeste 48 pulg. GFCI LINE, T1 Este 13 pulg. pre-azulejo (etiquetado Reserva #19), BSW Sur 48 pulg. y BLT/B20/BFAN.",
       "ru": "Трасса 100% 12/2 жёлтый от BR120 через чердак в Bath JB с делением на 4 ортогональных спуска: (1) V1 Запад 48\" УЗО только LINE, (2) T1 Восток 13\" УЗО только LINE (отдельный спуск до плитки под биде #19!), (3) BSW Юг 48\", (4) BLT, 2 бра B20 (65\") и BFAN.",
       "waypoints": [
@@ -2620,7 +2487,7 @@
       ]
     },
     {
-      "sp": 14,
+      "sp": 12,
       "id": "LAUN",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
@@ -2645,7 +2512,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Dining Subpanel #14 BRN120A1CS (Panel DF) via JB-LAUNDRY to the roughed-in WashTower duplex receptacle LAUN-1 at 18 in AFF all the way in the back of the laundry closet [RUL-20261207-08].",
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel #12 BRN120A1CS (Panel DF) via JB-LAUNDRY to the roughed-in WashTower duplex receptacle LAUN-1 at 18 in AFF all the way in the back of the laundry closet [RUL-20261207-08].",
       "es": "Línea dedicada 12/2 Amarillo desde Subtablero #14 BRN120A1CS (DF en tablero) vía JB-LAUNDRY al contacto doble LAUN-1 de la WashTower a 18 pulg. AFF al fondo del clóset de lavandería [RUL-20261207-08].",
       "ru": "Выделенный 12/2 жёлтый от автомата #14 BRN120A1CS через JB-LAUNDRY к розетке LAUN-1 WashTower на 18\" AFF у задней стены прачечной [RUL-20261207-08].",
       "waypoints": [
@@ -2686,7 +2553,7 @@
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 53,
-      "mud_ring_or_box": "1/2 in drywall (S1, S2, W2) + W1 1-gang adjustable box or tile ring in the 3/4 in stone",
+      "mud_ring_or_box": "1/2 in drywall (S1, S2) + W1 & W2 left in place on the west range wall, changed to horizontal (wall stays open until told)",
       "yoke_termination": "Two cables joined in the panel with a pigtail to the 20 A breaker and neutral. Every counter outlet a 20A GFCI on LINE only; pigtails carry power on.",
       "sharpie_tag_en": "#2 COUNTER #2 SOUTH + WEST (CABLE A: S1/S2 · CABLE B: W1/W2)",
       "sharpie_tag_es": "#2 CUBIERTA #2 SUR + OESTE (CABLE A: S1/S2 · CABLE B: W1/W2)"
@@ -2719,9 +2586,9 @@
       "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 16,
-      "mud_ring_or_box": "Deep 2-gang under-sink RIGHT @ 14 in AFF",
-      "yoke_termination": "15A Slim GFCI LINE-ONLY (tape LOAD) + Air Switch",
-      "sharpie_tag_en": "#5 SPARE RIGHT YOKE, NO DISPOSAL (SEP NEUTRAL)",
+      "mud_ring_or_box": "Deep 2-gang under-sink RIGHT @ 15 in AFF (78-1/2 to 80 in W, aim 79 in)",
+      "yoke_termination": "15A Slim GFCI LINE-ONLY (tape LOAD); active disposal outlet for a tenant (no disposal, no air switch installed)",
+      "sharpie_tag_en": "#5 GD DISPOSAL OUTLET RIGHT YOKE (ACTIVE, NO DISPOSAL INSTALLED, SEP NEUTRAL)",
       "sharpie_tag_es": "#5 GD TRITURADOR DER (NEUTRO SEPARADO)"
     },
     {
@@ -2751,79 +2618,57 @@
       "id": "LT",
       "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
-      "est_cut_length_ft": 66,
-      "est_cut_length_basis": "Plan estimate: Dining Subpanel straight up to the lighting attic box above the panel, 7 ft; box across the attic and down the north wall to the entry dimmer box, 17 ft; dimmer box back up and on a diagonal through the joists to the main light, 15 ft, and to the pendant, 20 ft. Each includes 12 in of makeup at both ends. Measure on site before cutting.",
-      "mud_ring_or_box": "Deep 2-gang plastic new-work box; 24.0 cu in required by the project box-fill checker; confirm marked volume and actual fill.",
-      "yoke_termination": "2x Dimmers -> Main Light, Sink Pendant",
-      "sharpie_tag_en": "#8 LT KITCHEN 2 DIMMERS & CEILING LIGHTS",
+      "est_cut_length_ft": 24,
+      "est_cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
+      "mud_ring_or_box": "Kitchen Light Box 4-11/16 x 2-1/8 in metal above panel + Deep 2-gang plastic entry box (22.0 of 24 cu in)",
+      "yoke_termination": "Kitchen Light Box splices Dining, Living, Bedroom & Hallway 14/2 light feeds live now; Entry 2-gang: Dimmer 1 -> R1–R5 (draft), Dimmer 2 -> Sink Pendant P1 (draft)",
+      "sharpie_tag_en": "#8 LT LIGHTS (ALL BUT BATH & LAUNDRY): ROOMS + KITCHEN 2 DIMMERS",
       "sharpie_tag_es": "#8 LT 2 ATENUADORES Y LUCES COCINA"
     },
     {
       "sp": 9,
-      "id": "HVAC",
-      "breaker_sku": "Eaton BR115/BR120 per F1 Nameplate (HVAC CONTRACTOR)",
-      "wire_gauge_color": "12/2 NM-B Yellow (HVAC contractor scope)",
-      "est_cut_length_ft": 28,
-      "mud_ring_or_box": "Service Disconnect Switch in sight of F1",
-      "yoke_termination": "Dedicated F1 Furnace Feed via Disconnect",
-      "sharpie_tag_en": "#9 HVAC HORIZONTAL FURNACE F1 (HVAC CONTRACTOR)",
-      "sharpie_tag_es": "#9 HVAC CALEFACTOR F1 (CONTRATISTA HVAC)"
-    },
-    {
-      "sp": 10,
-      "id": "ATTIC-SVC",
-      "breaker_sku": "Eaton BR115 (15A Standard, HVAC contractor scope)",
-      "wire_gauge_color": "14/2 NM-B White (HVAC contractor scope)",
-      "est_cut_length_ft": 46,
-      "mud_ring_or_box": "GFCI <=25 ft of F1 + 2x Enclosed LEDs + Hatch SW",
-      "yoke_termination": "15A TR GFCI LINE-ONLY (stays live w/ F1 off)",
-      "sharpie_tag_en": "#10 ATTIC SERVICE GFCI + 2 LEDS (HVAC CONTRACTOR)",
-      "sharpie_tag_es": "#10 SERVICIO ÁTICO GFCI + 2 LEDS (CONTRATISTA HVAC)"
-    },
-    {
-      "sp": 11,
-      "id": "COMMON-R",
+      "id": "ROOMS-A",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
       "est_cut_length_ft": 85,
-      "mud_ring_or_box": "Old-work boxes, 20 cu in or more (L2/L5, B1–B5 11.5 in); Hallway H1 is on #12",
-      "yoke_termination": "SPLICE AT JB-COMMON AND LAND NOW (one pass, changed 2026-12-16)",
-      "sharpie_tag_en": "#11 COMMON-R BED / LIVING",
+      "mud_ring_or_box": "Living Room 3 + Bedroom 3 outlets, daisy-chained, horizontal (Hallway outlet is on #10)",
+      "yoke_termination": "Spliced in JB-COMMON to the circuit 9 12/2 home run, straight into space 9 (wired and connected now, Rev R15)",
+      "sharpie_tag_en": "#9 ROOMS-A LIVING (3) + BEDROOM (3) OUTLETS",
       "sharpie_tag_es": "#11 COMUNES RECÁMARA / SALA",
       "est_post_inspection_full_cut_ft": 338
     },
     {
-      "sp": 12,
+      "sp": 10,
       "id": "DINING-R",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
       "mud_ring_or_box": "Old-work boxes, 20 cu in or more (Dining Room 3 outlets: O-1, O-2, O-3, none on Dining Subpanel wall; Hallway outlet H1 on hallway wall opposite bathroom)",
       "yoke_termination": "SPLICE AT JB-COMMON AND LAND NOW (one pass, changed 2026-12-16)",
-      "sharpie_tag_en": "#12 DINING-R DINING / HALL",
+      "sharpie_tag_en": "#10 DINING-R DINING / HALL",
       "sharpie_tag_es": "#12 COMEDOR / PASILLO"
     },
     {
-      "sp": 13,
+      "sp": 11,
       "id": "BATH",
       "breaker_sku": "Eaton BR120 (20A Standard Thermal-Mag)",
       "wire_gauge_color": "100% 12/2 NM-B Yellow",
       "est_cut_length_ft": 157,
       "mud_ring_or_box": "7 Bath boxes via JB-BATH, metal 4-11/16 x 2-1/8 in (42 cu in, 22-1/2 cu in fill)",
-      "yoke_termination": "T1=20A GFCI LINE-ONLY (tagged #19); V1=20A GFCI LINE->BFAN LOAD; BSW East Pier (Sw1=BLT, Sw2=B20)",
-      "sharpie_tag_en": "#13 BATH 20A (TAG T1 LEG IN JB-BATH FOR #19)",
+      "yoke_termination": "T1=20A GFCI LINE-ONLY (on #11); V1=20A GFCI LINE->BFAN LOAD; BSW East Pier (Sw1=BLT, Sw2=B20)",
+      "sharpie_tag_en": "#11 BATH 20A (V1, T1, BSW, SCONCES, BLT, BFAN VIA JB-BATH)",
       "sharpie_tag_es": "#13 BAÑO 20A (ETIQUETAR T1 EN CAJA PARA #19)",
       "est_net_ft": 135.9,
       "pre_jb_homerun_leg_ft": 92
     },
     {
-      "sp": 14,
+      "sp": 12,
       "id": "LAUN",
       "breaker_sku": "Eaton BRN120A1CS (20A Dual-Function)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 54,
       "mud_ring_or_box": "1-gang East wall @ 18 in AFF all the way in the back [RUL-20261207-08]",
       "yoke_termination": "Plain 20A White TR Duplex (both LG 120V plugs)",
-      "sharpie_tag_en": "#14 LAUNDRY LG WASHTOWER DUPLEX (PANEL DF)",
+      "sharpie_tag_en": "#12 LAUNDRY LG WASHTOWER DUPLEX (PANEL DF)",
       "sharpie_tag_es": "#14 LAVANDERÍA TORRE LG DOBLE (DF TABLERO)"
     }
   ],
@@ -3416,7 +3261,7 @@
           "ru": ""
         },
         "instruction": {
-          "en": "Cable B (circuit 2) drops into West 1, the left counter outlet, then a level run at 39-1/2″ through the stud centres, round the northwest corner, goes on to West 2 on the north wall. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range outlet box, low in the right base cabinet; the range plugs in there, and there is no outlet behind the range. Use a 15 A GFCI outlet on LINE only, LOAD covered, with a standard 15 A AFCI breaker. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
+          "en": "Cable B (circuit 2) drops into West 1, the left counter outlet, then runs level through centered mid-stud holes across the wall behind the range (staying below any ledge blocking) to West 2, the right counter outlet on the west wall. Leave both west wall counter outlet boxes in place, do not lower them, do not move the right-hand one to the north wall, and change both to horizontal orientation. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range outlet box, low in the right base cabinet; the range plugs in there, and there is no outlet behind the range. Use a 15 A GFCI outlet on LINE only, LOAD covered, with a standard 15 A AFCI breaker. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
           "es": "El cable B (circuito 2) baja a Oeste 1, el contacto izquierdo, y un tramo a nivel a 39-1/2″ por el centro de los postes, por la esquina noroeste, sigue a Oeste 2 en el muro norte. Los dos son contactos GFCI en LINE con puentes, como en Este 1 y Este 2. El circuito 6 baja a la caja del contacto de la estufa, abajo en el gabinete derecho; la estufa se conecta ahí y no hay contacto detrás de la estufa. Usa un contacto GFCI de 15 A solo en LINE, LOAD cubierto, con pastilla AFCI estándar de 15 A. El circuito 7 baja por su propio hueco a la caja de la campana: fase a negro, neutro a blanco, tierra a verde, con abrazadera.",
           "ru": ""
         },
@@ -3668,12 +3513,12 @@
         "guard": {
           "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
           "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-          "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+          "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "check": {
           "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
           "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-          "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+          "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "instruction": {
           "en": "Before the walls close, start at the Dining Subpanel and follow every cable to where it ends. Tick each row; write down anything that differs.",
@@ -3691,7 +3536,7 @@
             "focus": "kitchen",
             "en": "Write down each open-wall measurement and each item still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
             "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
-            "ru": "Сохраните отдельно замеры, результат осмотра и открытые пункты. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
+            "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
           }
         ]
       }

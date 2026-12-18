@@ -3293,7 +3293,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "85-1/2\" W of SE (83\"–86\"), 93\" N of S (88\"–98\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 61.5,
           "y_in": 141.0,
           "aff_in": 121.5,
@@ -3313,7 +3313,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "30\" W of SE (28\"–33\"), 93\" N of S (88\"–98\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 117.0,
           "y_in": 141.0,
           "aff_in": 121.5,
@@ -3333,7 +3333,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "30\" W of SE (28\"–33\"), 36\" N of S (33\"–40\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 117.0,
           "y_in": 198.0,
           "aff_in": 121.5,
@@ -3353,7 +3353,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "85-1/2\" W of SE (78\"–86\"), 36\" N of S (36\"–40\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 61.5,
           "y_in": 198.0,
           "aff_in": 121.5,
@@ -3373,7 +3373,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "130\" W of SE (128\"–132\"), 36\" N of S (30\"–38\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 17.0,
           "y_in": 198.0,
           "aff_in": 121.5,
@@ -3393,7 +3393,7 @@
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "91-1/2\" W of SE (90\"–93\", on 33\" SB33 sink base center), 13\" N of S (12\"–15\")",
-          "measure_boundary": "finished_face",
+          "measure_boundary": "wall_to_wall",
           "x_in": 55.5,
           "y_in": 221.0,
           "aff_in": 121.5,
@@ -4256,27 +4256,27 @@
         },
         {
           "id": "H1",
-          "circuit": 12,
-          "panel": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
-          "room": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
-          "wall": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "circuit": 10,
+          "panel": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "room": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "wall": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
           "plot_on_e01": true,
-          "orientation": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
-          "datum": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
-          "measure_boundary": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "orientation": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "datum": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "measure_boundary": "wall_to_wall",
           "station_in": null,
           "local_bath_x_in": 52.0,
           "local_bath_y_in": 86.625,
           "aff_in": 4.75,
           "x_in": 259.0,
           "y_in": 88.0,
-          "provenance": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom.",
+          "provenance": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom.",
           "label": {
-            "en": "Moved to Circuit #12 (JB-COMMON) on hallway wall opposite Bathroom.",
-            "es": "Moved to Circuit #12 (JB-COMMON) on hallway wall opposite Bathroom.",
-            "ru": "Moved to Circuit #12 (JB-COMMON) on hallway wall opposite Bathroom."
+            "en": "Moved to Circuit #10 (JB-COMMON) on hallway wall opposite Bathroom.",
+            "es": "Moved to Circuit #10 (JB-COMMON) on hallway wall opposite Bathroom.",
+            "ru": "Moved to Circuit #10 (JB-COMMON) on hallway wall opposite Bathroom."
           },
-          "jbox_id": "Moved off Bathroom Circuit #13 to Circuit #12 (JB-COMMON) on the hallway wall opposite the bathroom."
+          "jbox_id": "Moved off Bathroom Circuit #13 to Circuit #10 (JB-COMMON) on the hallway wall opposite the bathroom."
         }
       ]
     },
@@ -6318,86 +6318,234 @@
     "where_to_start_es": "Iniciar en la bahía del Subtablero del Comedor (13 a 27-1/2 pulg N): marcar la zona sin tornillos en Cocina Este 53–77 pulg AFF, confirmar barreno sur para alimentador y salidas superiores, y tender circuitos 1–12."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-17 PT",
-    "status_now_sha256": "c5557be6d566",
-    "status_now_sha256_12": "c5557be6d566",
-    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–12 + room lights on 8; south-side 80 A feeder; Dining collar open)",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "2eeb6c65c3a0",
+    "status_now_sha256_12": "2eeb6c65c3a0",
+    "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
-      "Eaton BRP20L125G 20-space main-lug Dining Subpanel & BRPX2A20L1F flush cover on site",
-      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 9–12 rooms & laundry, 13–20 eight open spares",
-      "South-side 80 A feeder (3x #4 + 1x #8 Cu in 1 in EMT) & 1 or 2 top 1-1/4 in EMT spares (Conduit B, optional C; Conduits A & D retired)"
+      "Eaton 20-space panel selected",
+      "Dining-side panel location selected",
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R12` (Dec 7, 2026):** **`14` Active `Dining Subpanel` Circuits (`#1, #2, #4–#10, #13–#17`) + `6` Open Spares (`#3, #11, #12, #18–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "reported_installed": [
-      "Eaton BRP20L125G 20-space main-lug Dining Subpanel on site",
-      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 12)"
+      "Eaton 20-space panel selected",
+      "Dining-side panel location selected",
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R12` (Dec 7, 2026):** **`14` Active `Dining Subpanel` Circuits (`#1, #2, #4–#10, #13–#17`) + `6` Open Spares (`#3, #11, #12, #18–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
-        "id": "hold:electrical:r15-dining-collar",
+        "id": "hold:electrical:3f4f6818",
         "text": "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
-        "source": "spec",
+        "source": "plan_top_level",
         "provenance": [
-          "electrical/SPEC.md",
-          "kitchen/SPEC.md"
+          "plan:electrical/whole-unit-electrical-master-data.json"
         ],
         "plan_ids": [
           "electrical/whole-unit-electrical-master-data.json"
         ]
+      },
+      {
+        "id": "hold:electrical:500ad51f",
+        "text": "**Retired:** the Stage 2 hold; Conduit A (the 1\" side EMT) and `JB-CONDUIT-A` (71-1/2 cu in); the nine 10 ft `#12` THHN transition wires and their eight cable-to-THHN splices; Conduit D (the 1\" top EMT) and `JB-CONDUIT-D`.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:6ec091a9",
+        "text": "**Label, coil & photo:** leave `>= 18\"` box tails, label every cable at box and panel ends with its circuit number, bring the kitchen cables to the `Dining Subpanel` to be landed and connected in this pass (Rev R15, 2026-12-16; the side-entry hold is retired, the feeder enters the south side knockout), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:459f794b",
+        "text": "**Cables leaving the panel (`[RUL-20261208-13]`, `[RUL-20261208-22]`):** circuits on the same path leave through one opening and run together. Sink wall (2 cable A, 4, 5): level through one drilled row. Range wall (2 cable B, 6, 7): up together, across the attic, down together. Lights (8): up to the light box above the panel. **Panel top (Tisa, 2026-12-09: \"any romex run that goes up to the attic should be on the outer edges of the subpanel since the studs flank the box. the conduits should be centered\"):** every Romex run that goes up to the attic (2 cable B, 6 and 7; 8) leaves the top of the panel at its outer edges and runs up beside the stud that flanks the box on that side: the north end for 2 cable B, 6, 7 and 8 (south-end top `1/2–3/4\"` knockouts stay closed; former 9 and 10 attic HVAC removed 2026-12-17, `[RUL-20261217-85]`). The conduits follow the panel's own knockouts, grouped to leave the spares as much room as possible (Tisa, 2026-12-09: \"look at the specs for the actual panel i have, the dimensions, and the spacing at the top and the sides\"; \"we should group the existing ones together and leave as much room as possible in the spare conduit spaces\", \"in case larger cables need to run\"). The box is 14.30 in wide, 21.10 in high and 3.80 in deep (cover `BRPX2A20L1F`); knockout positions are scaled from the catalog drawing for this box (Eaton CA08100002E p.33), about ±0.1 in, and tape-checked on site. Panel top, from the south end, seen from the dining room: **south end** `1/2–3/4\"` knockouts closed/unused (attic furnace & attic service outlet removed 2026-12-17, `[RUL-20261217-85]`); **conduit C** (optional, Rev R15), 1-1/4 in EMT, at the 5-ring knockout about 2.6 in from the south end; **conduit B**, 1-1/4 in EMT, at the center tangential knockout; conduit D (1 in EMT, about 1.2 in from the north end) is retired (Rev R15, 2026-12-16): the north half, `1\"` to `4\"` from the north end, carries the direct cable home runs of the Rev R15 knockout map, including circuits **9 to 12** (four `12/2` through two listed 2-cable NM clamps, promoted from 11 to 14); **north end** the range-wall bundle (2 cable B, 6, 7) at the north-end 1/2–3/4 in knockout (one connector listed for three cables); 8 at the 1/2–3/4 in knockout about 2.5 in from the north end. **Sides (Rev R15, 2026-12-16):** standing in the Dining Room facing WEST toward the shared panel wall, north is RIGHT. Standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. The 80A feeder (1 in EMT) enters the **south side knockout** through a centred 1-3/8 in bore in the south panel stud (`13\"` N), with a plastic insulating bushing. The north side stays closed: factory knockout intact, no bore in the north stud. Conduit A and `JB-CONDUIT-A` are retired. No rear entry. **Top plate:** one hole per conduit, about 1-3/4 in for each 1-1/4 in EMT, with a steel strap over the 1-1/4 in holes as good practice (not code-required at exactly 50%; CBC governs, section to confirm); Romex holes hold at most three cables each (2 cable B, 6 and 7 in one; 8 in another); circuits **9 to 12** rise through **two** more fire-caulked top-plate holes, two cables per hole (Rev R15, 2026-12-16; promoted from 11 to 14 on 2026-12-17; they no longer come down conduit A as THHN).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:c4346dda",
+        "text": "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress. **Rev R15, 2026-12-16:** the feeder enters the **south side knockout** through a centred 1-3/8\" bore in the south panel stud; the unit main goes from 40A to 100A insofar as the existing service-entrance conductors allow, by the licensed C-10 electrician; all walls close once the rough-in tape measurements and pre-close photos are captured, and only the Dining-side subpanel stud-bay collar stays open, until the C-10 lands the south-side feeder and sets the one or two top spares.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:5424dd3f",
+        "text": "**Not changed by this report:** circuit count, breaker spaces, cable types/sizes, neutrals, cut lengths/takeoff, J-box count and the modeled `X/Y` positions (plan-derived, not field-verified), the Door-4 hatch/temporary closet hold, and the attic `1×2` guard-strip rule. This report does not reroute kitchen circuits 1 to 8 (the kitchen has one attic box, the light box above the panel, `[RUL-20261208-22]`) (kitchen work `unit4-d34.3` owns the kitchen side; the only interface is supply from the `Dining Subpanel`); it does not establish whether kitchen cables share any attic pathway.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
       }
     ],
     "active_holds": [
-      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
+      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
+      "**Retired:** the Stage 2 hold; Conduit A (the 1\" side EMT) and `JB-CONDUIT-A` (71-1/2 cu in); the nine 10 ft `#12` THHN transition wires and their eight cable-to-THHN splices; Conduit D (the 1\" top EMT) and `JB-CONDUIT-D`.",
+      "**Label, coil & photo:** leave `>= 18\"` box tails, label every cable at box and panel ends with its circuit number, bring the kitchen cables to the `Dining Subpanel` to be landed and connected in this pass (Rev R15, 2026-12-16; the side-entry hold is retired, the feeder enters the south side knockout), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+      "**Cables leaving the panel (`[RUL-20261208-13]`, `[RUL-20261208-22]`):** circuits on the same path leave through one opening and run together. Sink wall (2 cable A, 4, 5): level through one drilled row. Range wall (2 cable B, 6, 7): up together, across the attic, down together. Lights (8): up to the light box above the panel. **Panel top (Tisa, 2026-12-09: \"any romex run that goes up to the attic should be on the outer edges of the subpanel since the studs flank the box. the conduits should be centered\"):** every Romex run that goes up to the attic (2 cable B, 6 and 7; 8) leaves the top of the panel at its outer edges and runs up beside the stud that flanks the box on that side: the north end for 2 cable B, 6, 7 and 8 (south-end top `1/2–3/4\"` knockouts stay closed; former 9 and 10 attic HVAC removed 2026-12-17, `[RUL-20261217-85]`). The conduits follow the panel's own knockouts, grouped to leave the spares as much room as possible (Tisa, 2026-12-09: \"look at the specs for the actual panel i have, the dimensions, and the spacing at the top and the sides\"; \"we should group the existing ones together and leave as much room as possible in the spare conduit spaces\", \"in case larger cables need to run\"). The box is 14.30 in wide, 21.10 in high and 3.80 in deep (cover `BRPX2A20L1F`); knockout positions are scaled from the catalog drawing for this box (Eaton CA08100002E p.33), about ±0.1 in, and tape-checked on site. Panel top, from the south end, seen from the dining room: **south end** `1/2–3/4\"` knockouts closed/unused (attic furnace & attic service outlet removed 2026-12-17, `[RUL-20261217-85]`); **conduit C** (optional, Rev R15), 1-1/4 in EMT, at the 5-ring knockout about 2.6 in from the south end; **conduit B**, 1-1/4 in EMT, at the center tangential knockout; conduit D (1 in EMT, about 1.2 in from the north end) is retired (Rev R15, 2026-12-16): the north half, `1\"` to `4\"` from the north end, carries the direct cable home runs of the Rev R15 knockout map, including circuits **9 to 12** (four `12/2` through two listed 2-cable NM clamps, promoted from 11 to 14); **north end** the range-wall bundle (2 cable B, 6, 7) at the north-end 1/2–3/4 in knockout (one connector listed for three cables); 8 at the 1/2–3/4 in knockout about 2.5 in from the north end. **Sides (Rev R15, 2026-12-16):** standing in the Dining Room facing WEST toward the shared panel wall, north is RIGHT. Standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. The 80A feeder (1 in EMT) enters the **south side knockout** through a centred 1-3/8 in bore in the south panel stud (`13\"` N), with a plastic insulating bushing. The north side stays closed: factory knockout intact, no bore in the north stud. Conduit A and `JB-CONDUIT-A` are retired. No rear entry. **Top plate:** one hole per conduit, about 1-3/4 in for each 1-1/4 in EMT, with a steel strap over the 1-1/4 in holes as good practice (not code-required at exactly 50%; CBC governs, section to confirm); Romex holes hold at most three cables each (2 cable B, 6 and 7 in one; 8 in another); circuits **9 to 12** rise through **two** more fire-caulked top-plate holes, two cables per hole (Rev R15, 2026-12-16; promoted from 11 to 14 on 2026-12-17; they no longer come down conduit A as THHN).",
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress. **Rev R15, 2026-12-16:** the feeder enters the **south side knockout** through a centred 1-3/8\" bore in the south panel stud; the unit main goes from 40A to 100A insofar as the existing service-entrance conductors allow, by the licensed C-10 electrician; all walls close once the rough-in tape measurements and pre-close photos are captured, and only the Dining-side subpanel stud-bay collar stays open, until the C-10 lands the south-side feeder and sets the one or two top spares.",
+      "**Not changed by this report:** circuit count, breaker spaces, cable types/sizes, neutrals, cut lengths/takeoff, J-box count and the modeled `X/Y` positions (plan-derived, not field-verified), the Door-4 hatch/temporary closet hold, and the attic `1×2` guard-strip rule. This report does not reroute kitchen circuits 1 to 8 (the kitchen has one attic box, the light box above the panel, `[RUL-20261208-22]`) (kitchen work `unit4-d34.3` owns the kitchen side; the only interface is supply from the `Dining Subpanel`); it does not establish whether kitchen cables share any attic pathway."
     ],
-    "active_holds_count": 1,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 6,
+    "pending_triage_count": 2,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-17_0309_antigravity_Room-Trim-1Page-True-Scale-Guided-Plans-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Authoring seat:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)",
+        "mtime": "2026-12-17T11:26:47+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0148_claude-root_Electrical-One-Pass-Handoff-Open-Choices",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **From:** Unit 4 root seat (Claude Code, Claude Fable 5.2, session 5e5c842f), 2026-12-17 01:48 PT. Owner of this handoff: root.",
+        "mtime": "2026-12-17T09:48:59+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "3e7998619fe3",
-    "source_generation": "r15-20261217"
+    "spec_sha256_12": "ec458acb909f",
+    "source_generation": "68428b1181da4119"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-17 PT",
-    "status_now_sha256": "c5557be6d566",
-    "status_now_sha256_12": "c5557be6d566",
-    "this_week_crew_owner": "One-pass whole-unit rough-in (spaces 1–12 + room lights on 8; south-side 80 A feeder; Dining collar open)",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "2eeb6c65c3a0",
+    "status_now_sha256_12": "2eeb6c65c3a0",
+    "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
-      "Eaton BRP20L125G 20-space main-lug Dining Subpanel & BRPX2A20L1F flush cover on site",
-      "Reconciled 1-to-20 one-pass Dining Subpanel schedule: 1–8 kitchen & unit lights, 9–10 HVAC contractor (10 open), 9–12 rooms & laundry, 13–20 eight open spares",
-      "South-side 80 A feeder (3x #4 + 1x #8 Cu in 1 in EMT) & 1 or 2 top 1-1/4 in EMT spares (Conduit B, optional C; Conduits A & D retired)"
+      "Eaton 20-space panel selected",
+      "Dining-side panel location selected",
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R12` (Dec 7, 2026):** **`14` Active `Dining Subpanel` Circuits (`#1, #2, #4–#10, #13–#17`) + `6` Open Spares (`#3, #11, #12, #18–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "reported_installed": [
-      "Eaton BRP20L125G 20-space main-lug Dining Subpanel on site",
-      "Laundry closet LG WKG101HVA 20 A duplex roughed in at 18 in AFF back wall (Space 12)"
+      "Eaton 20-space panel selected",
+      "Dining-side panel location selected",
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R12` (Dec 7, 2026):** **`14` Active `Dining Subpanel` Circuits (`#1, #2, #4–#10, #13–#17`) + `6` Open Spares (`#3, #11, #12, #18–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
-        "id": "hold:electrical:r15-dining-collar",
+        "id": "hold:electrical:3f4f6818",
         "text": "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
-        "source": "spec",
+        "source": "plan_top_level",
         "provenance": [
-          "electrical/SPEC.md",
-          "kitchen/SPEC.md"
+          "plan:electrical/whole-unit-electrical-master-data.json"
         ],
         "plan_ids": [
           "electrical/whole-unit-electrical-master-data.json"
         ]
+      },
+      {
+        "id": "hold:electrical:500ad51f",
+        "text": "**Retired:** the Stage 2 hold; Conduit A (the 1\" side EMT) and `JB-CONDUIT-A` (71-1/2 cu in); the nine 10 ft `#12` THHN transition wires and their eight cable-to-THHN splices; Conduit D (the 1\" top EMT) and `JB-CONDUIT-D`.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:6ec091a9",
+        "text": "**Label, coil & photo:** leave `>= 18\"` box tails, label every cable at box and panel ends with its circuit number, bring the kitchen cables to the `Dining Subpanel` to be landed and connected in this pass (Rev R15, 2026-12-16; the side-entry hold is retired, the feeder enters the south side knockout), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:459f794b",
+        "text": "**Cables leaving the panel (`[RUL-20261208-13]`, `[RUL-20261208-22]`):** circuits on the same path leave through one opening and run together. Sink wall (2 cable A, 4, 5): level through one drilled row. Range wall (2 cable B, 6, 7): up together, across the attic, down together. Lights (8): up to the light box above the panel. **Panel top (Tisa, 2026-12-09: \"any romex run that goes up to the attic should be on the outer edges of the subpanel since the studs flank the box. the conduits should be centered\"):** every Romex run that goes up to the attic (2 cable B, 6 and 7; 8) leaves the top of the panel at its outer edges and runs up beside the stud that flanks the box on that side: the north end for 2 cable B, 6, 7 and 8 (south-end top `1/2–3/4\"` knockouts stay closed; former 9 and 10 attic HVAC removed 2026-12-17, `[RUL-20261217-85]`). The conduits follow the panel's own knockouts, grouped to leave the spares as much room as possible (Tisa, 2026-12-09: \"look at the specs for the actual panel i have, the dimensions, and the spacing at the top and the sides\"; \"we should group the existing ones together and leave as much room as possible in the spare conduit spaces\", \"in case larger cables need to run\"). The box is 14.30 in wide, 21.10 in high and 3.80 in deep (cover `BRPX2A20L1F`); knockout positions are scaled from the catalog drawing for this box (Eaton CA08100002E p.33), about ±0.1 in, and tape-checked on site. Panel top, from the south end, seen from the dining room: **south end** `1/2–3/4\"` knockouts closed/unused (attic furnace & attic service outlet removed 2026-12-17, `[RUL-20261217-85]`); **conduit C** (optional, Rev R15), 1-1/4 in EMT, at the 5-ring knockout about 2.6 in from the south end; **conduit B**, 1-1/4 in EMT, at the center tangential knockout; conduit D (1 in EMT, about 1.2 in from the north end) is retired (Rev R15, 2026-12-16): the north half, `1\"` to `4\"` from the north end, carries the direct cable home runs of the Rev R15 knockout map, including circuits **9 to 12** (four `12/2` through two listed 2-cable NM clamps, promoted from 11 to 14); **north end** the range-wall bundle (2 cable B, 6, 7) at the north-end 1/2–3/4 in knockout (one connector listed for three cables); 8 at the 1/2–3/4 in knockout about 2.5 in from the north end. **Sides (Rev R15, 2026-12-16):** standing in the Dining Room facing WEST toward the shared panel wall, north is RIGHT. Standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. The 80A feeder (1 in EMT) enters the **south side knockout** through a centred 1-3/8 in bore in the south panel stud (`13\"` N), with a plastic insulating bushing. The north side stays closed: factory knockout intact, no bore in the north stud. Conduit A and `JB-CONDUIT-A` are retired. No rear entry. **Top plate:** one hole per conduit, about 1-3/4 in for each 1-1/4 in EMT, with a steel strap over the 1-1/4 in holes as good practice (not code-required at exactly 50%; CBC governs, section to confirm); Romex holes hold at most three cables each (2 cable B, 6 and 7 in one; 8 in another); circuits **9 to 12** rise through **two** more fire-caulked top-plate holes, two cables per hole (Rev R15, 2026-12-16; promoted from 11 to 14 on 2026-12-17; they no longer come down conduit A as THHN).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:c4346dda",
+        "text": "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress. **Rev R15, 2026-12-16:** the feeder enters the **south side knockout** through a centred 1-3/8\" bore in the south panel stud; the unit main goes from 40A to 100A insofar as the existing service-entrance conductors allow, by the licensed C-10 electrician; all walls close once the rough-in tape measurements and pre-close photos are captured, and only the Dining-side subpanel stud-bay collar stays open, until the C-10 lands the south-side feeder and sets the one or two top spares.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:5424dd3f",
+        "text": "**Not changed by this report:** circuit count, breaker spaces, cable types/sizes, neutrals, cut lengths/takeoff, J-box count and the modeled `X/Y` positions (plan-derived, not field-verified), the Door-4 hatch/temporary closet hold, and the attic `1×2` guard-strip rule. This report does not reroute kitchen circuits 1 to 8 (the kitchen has one attic box, the light box above the panel, `[RUL-20261208-22]`) (kitchen work `unit4-d34.3` owns the kitchen side; the only interface is supply from the `Dining Subpanel`); it does not establish whether kitchen cables share any attic pathway.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
       }
     ],
     "active_holds": [
-      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
+      "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet).",
+      "**Retired:** the Stage 2 hold; Conduit A (the 1\" side EMT) and `JB-CONDUIT-A` (71-1/2 cu in); the nine 10 ft `#12` THHN transition wires and their eight cable-to-THHN splices; Conduit D (the 1\" top EMT) and `JB-CONDUIT-D`.",
+      "**Label, coil & photo:** leave `>= 18\"` box tails, label every cable at box and panel ends with its circuit number, bring the kitchen cables to the `Dining Subpanel` to be landed and connected in this pass (Rev R15, 2026-12-16; the side-entry hold is retired, the feeder enters the south side knockout), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+      "**Cables leaving the panel (`[RUL-20261208-13]`, `[RUL-20261208-22]`):** circuits on the same path leave through one opening and run together. Sink wall (2 cable A, 4, 5): level through one drilled row. Range wall (2 cable B, 6, 7): up together, across the attic, down together. Lights (8): up to the light box above the panel. **Panel top (Tisa, 2026-12-09: \"any romex run that goes up to the attic should be on the outer edges of the subpanel since the studs flank the box. the conduits should be centered\"):** every Romex run that goes up to the attic (2 cable B, 6 and 7; 8) leaves the top of the panel at its outer edges and runs up beside the stud that flanks the box on that side: the north end for 2 cable B, 6, 7 and 8 (south-end top `1/2–3/4\"` knockouts stay closed; former 9 and 10 attic HVAC removed 2026-12-17, `[RUL-20261217-85]`). The conduits follow the panel's own knockouts, grouped to leave the spares as much room as possible (Tisa, 2026-12-09: \"look at the specs for the actual panel i have, the dimensions, and the spacing at the top and the sides\"; \"we should group the existing ones together and leave as much room as possible in the spare conduit spaces\", \"in case larger cables need to run\"). The box is 14.30 in wide, 21.10 in high and 3.80 in deep (cover `BRPX2A20L1F`); knockout positions are scaled from the catalog drawing for this box (Eaton CA08100002E p.33), about ±0.1 in, and tape-checked on site. Panel top, from the south end, seen from the dining room: **south end** `1/2–3/4\"` knockouts closed/unused (attic furnace & attic service outlet removed 2026-12-17, `[RUL-20261217-85]`); **conduit C** (optional, Rev R15), 1-1/4 in EMT, at the 5-ring knockout about 2.6 in from the south end; **conduit B**, 1-1/4 in EMT, at the center tangential knockout; conduit D (1 in EMT, about 1.2 in from the north end) is retired (Rev R15, 2026-12-16): the north half, `1\"` to `4\"` from the north end, carries the direct cable home runs of the Rev R15 knockout map, including circuits **9 to 12** (four `12/2` through two listed 2-cable NM clamps, promoted from 11 to 14); **north end** the range-wall bundle (2 cable B, 6, 7) at the north-end 1/2–3/4 in knockout (one connector listed for three cables); 8 at the 1/2–3/4 in knockout about 2.5 in from the north end. **Sides (Rev R15, 2026-12-16):** standing in the Dining Room facing WEST toward the shared panel wall, north is RIGHT. Standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. The 80A feeder (1 in EMT) enters the **south side knockout** through a centred 1-3/8 in bore in the south panel stud (`13\"` N), with a plastic insulating bushing. The north side stays closed: factory knockout intact, no bore in the north stud. Conduit A and `JB-CONDUIT-A` are retired. No rear entry. **Top plate:** one hole per conduit, about 1-3/4 in for each 1-1/4 in EMT, with a steel strap over the 1-1/4 in holes as good practice (not code-required at exactly 50%; CBC governs, section to confirm); Romex holes hold at most three cables each (2 cable B, 6 and 7 in one; 8 in another); circuits **9 to 12** rise through **two** more fire-caulked top-plate holes, two cables per hole (Rev R15, 2026-12-16; promoted from 11 to 14 on 2026-12-17; they no longer come down conduit A as THHN).",
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress. **Rev R15, 2026-12-16:** the feeder enters the **south side knockout** through a centred 1-3/8\" bore in the south panel stud; the unit main goes from 40A to 100A insofar as the existing service-entrance conductors allow, by the licensed C-10 electrician; all walls close once the rough-in tape measurements and pre-close photos are captured, and only the Dining-side subpanel stud-bay collar stays open, until the C-10 lands the south-side feeder and sets the one or two top spares.",
+      "**Not changed by this report:** circuit count, breaker spaces, cable types/sizes, neutrals, cut lengths/takeoff, J-box count and the modeled `X/Y` positions (plan-derived, not field-verified), the Door-4 hatch/temporary closet hold, and the attic `1×2` guard-strip rule. This report does not reroute kitchen circuits 1 to 8 (the kitchen has one attic box, the light box above the panel, `[RUL-20261208-22]`) (kitchen work `unit4-d34.3` owns the kitchen side; the only interface is supply from the `Dining Subpanel`); it does not establish whether kitchen cables share any attic pathway."
     ],
-    "active_holds_count": 1,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 6,
+    "pending_triage_count": 2,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-17_0309_antigravity_Room-Trim-1Page-True-Scale-Guided-Plans-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Authoring seat:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)",
+        "mtime": "2026-12-17T11:26:47+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0148_claude-root_Electrical-One-Pass-Handoff-Open-Choices",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **From:** Unit 4 root seat (Claude Code, Claude Fable 5.2, session 5e5c842f), 2026-12-17 01:48 PT. Owner of this handoff: root.",
+        "mtime": "2026-12-17T09:48:59+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "3e7998619fe3",
-    "source_generation": "r15-20261217"
+    "spec_sha256_12": "ec458acb909f",
+    "source_generation": "68428b1181da4119"
   },
   "active_holds": [
     "All branch circuits (1–12, with room lights on 8) wire and land in one pass. Keep only the Dining-side subpanel stud-bay collar open until the licensed electrician lands the south-side 80 A feeder (1 in EMT) and sets 1 or 2 top 1-1/4 in EMT spares; hold West range-wall board closure until ledge form & blocking set; mark out Door 4 hatch only (no joist cut yet)."
