@@ -18,7 +18,7 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 27,
+        "en": 23,
         "es": 29
       }
     },
@@ -29,7 +29,7 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 28,
+        "en": 24,
         "es": 28
       }
     }
@@ -48,7 +48,7 @@
         "go0-corner"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 5
       }
     },
@@ -66,7 +66,7 @@
         "go1-check"
       ],
       "pages": {
-        "en": 7,
+        "en": 4,
         "es": 7
       }
     },
@@ -82,7 +82,7 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 6
       }
     },
@@ -99,7 +99,7 @@
         "go3-cables"
       ],
       "pages": {
-        "en": 6,
+        "en": 3,
         "es": 6
       }
     },
@@ -112,13 +112,12 @@
       "noteEs": "Plan de obra · Parte 4: Muro de la estufa.",
       "sheets": [
         "go4-boxes",
-        "go4-north",
         "go4-bundle",
         "go4-cables",
         "go4-check"
       ],
       "pages": {
-        "en": 8,
+        "en": 4,
         "es": 8
       }
     },
@@ -136,7 +135,7 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 7,
+        "en": 4,
         "es": 7
       }
     },
@@ -151,7 +150,7 @@
         "go6-check"
       ],
       "pages": {
-        "en": 4,
+        "en": 1,
         "es": 4
       }
     },
@@ -166,7 +165,7 @@
         "go7-devices"
       ],
       "pages": {
-        "en": 4,
+        "en": 1,
         "es": 5
       }
     },
@@ -182,7 +181,7 @@
         "go8-takeoff"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 5
       }
     },
@@ -198,7 +197,7 @@
         "g-go0-floor"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 5
       }
     },
@@ -215,7 +214,7 @@
         "g-go1-stage2"
       ],
       "pages": {
-        "en": 6,
+        "en": 3,
         "es": 6
       }
     },
@@ -231,7 +230,7 @@
         "g-go2-holes"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 5
       }
     },
@@ -249,7 +248,7 @@
         "g-go3-pull"
       ],
       "pages": {
-        "en": 7,
+        "en": 4,
         "es": 7
       }
     },
@@ -263,12 +262,11 @@
       "sheets": [
         "g-go4-plan",
         "g-go4-counter",
-        "g-go4-north",
         "g-go4-boxes",
         "g-go4-runs"
       ],
       "pages": {
-        "en": 8,
+        "en": 4,
         "es": 8
       }
     },
@@ -285,7 +283,7 @@
         "g-go5-pull"
       ],
       "pages": {
-        "en": 6,
+        "en": 3,
         "es": 6
       }
     },
@@ -300,7 +298,7 @@
         "g-go6-check"
       ],
       "pages": {
-        "en": 4,
+        "en": 1,
         "es": 4
       }
     },
@@ -317,7 +315,7 @@
         "g-go7-lights"
       ],
       "pages": {
-        "en": 6,
+        "en": 3,
         "es": 6
       }
     },
@@ -333,13 +331,13 @@
         "g-go8-supplies"
       ],
       "pages": {
-        "en": 5,
+        "en": 2,
         "es": 5
       }
     }
   ],
   "indexPages": {
-    "en": 4,
+    "en": 1,
     "es": 4
   },
   "coverPage": {
