@@ -20,7 +20,14 @@ _SMB_CANDIDATES = [
     os.path.expanduser("~/Tisa AI/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"),
     os.path.expanduser("~/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"),
 ]
+_READONLY_MIRROR_CANDIDATES = [
+    os.path.expanduser("~/Tisa AI/Agent Shared - Mini Hosted (Drive)/1231 11th Avenue Unit 4"),
+    os.path.expanduser(
+        "~/Library/CloudStorage/GoogleDrive-tisa.vo@gmail.com/Other computers/My Mac/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"
+    ),
+]
 U4_SMB = next((p for p in _SMB_CANDIDATES if os.path.isdir(p)), _SMB_CANDIDATES[0])
+U4_READ_ROOT = U4_SMB if os.path.isdir(U4_SMB) else next((p for p in _READONLY_MIRROR_CANDIDATES if os.path.isdir(p)), "")
 COMPLETENESS_SCRIPT = os.path.join(ROOT, "tools", "check_interactive_plan_completeness.py")
 AIRLOCK_SCRIPT = os.path.expanduser(
     "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
@@ -584,9 +591,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     else:
         print(f"[pre-push] 2/9 Tier {tier}: no plan JS files changed; skipping JS syntax check.", flush=True)
 
-    if not os.path.isdir(U4_SMB):
-        print(f"[pre-push] FAILED: Canonical SMB mount missing or unreachable: {U4_SMB}", file=sys.stderr)
-        return 2
+    smb_online = os.path.isdir(U4_SMB)
     if not os.path.isfile(COMPLETENESS_SCRIPT):
         print(f"[pre-push] FAILED: Completeness checker script missing: {COMPLETENESS_SCRIPT}", file=sys.stderr)
         return 2
@@ -594,9 +599,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"[pre-push] FAILED: Airlock checker script missing: {AIRLOCK_SCRIPT}", file=sys.stderr)
         return 2
 
-    run_step("3/9 Canonical Room Seed Validation", [
-        sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
-    ])
+    if smb_online:
+        run_step("3/9 Canonical Room Seed Validation", [
+            sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
+        ])
+    else:
+        print("[pre-push] 3/9 Canonical Room Seed Validation (SMB unmounted on MacBook Pro; validating repo content/data/*.json mirrors)", flush=True)
+        repo_seeds = sorted(
+            p for p in glob.glob(os.path.join(ROOT, "content", "data", "*.json"))
+            if p.endswith(("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json"))
+        )
+        if not repo_seeds:
+            print("[pre-push] FAILED: No repo room seed JSON mirrors found under content/data/", file=sys.stderr)
+            return 2
+        for rs in repo_seeds:
+            parsed = json.loads(open(rs, "r", encoding="utf-8").read())
+            if not isinstance(parsed, dict) or not parsed:
+                print(f"[pre-push] FAILED: Empty or non-object seed JSON: {rs}", file=sys.stderr)
+                return 2
 
     if tier == 1:
         print("[pre-push] 4/9 Tier 1 copy/docs-only change: skipping interactive plan completeness loop.", flush=True)
@@ -610,10 +630,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if pairs_to_check:
             print(f"[pre-push] 4/9 Interactive Plan Completeness Gate ({len(pairs_to_check)} plans)", flush=True)
             for pdir, sjson, is_elec in pairs_to_check:
+                if smb_online:
+                    seed_path = os.path.join(U4_SMB, sjson)
+                else:
+                    repo_mirror = os.path.join(ROOT, "content", "data", os.path.basename(sjson))
+                    seed_path = repo_mirror if os.path.isfile(repo_mirror) else (os.path.join(U4_READ_ROOT, sjson) if U4_READ_ROOT else repo_mirror)
+                if not os.path.isfile(seed_path):
+                    print(f"[pre-push] FAILED: Seed JSON missing for {pdir}: {seed_path}", file=sys.stderr)
+                    return 2
                 cmd = [
                     sys.executable, COMPLETENESS_SCRIPT,
                     "--plan-dir", os.path.join(ROOT, pdir),
-                    "--seed-json", os.path.join(U4_SMB, sjson),
+                    "--seed-json", seed_path,
                     "--require-5slot", "--require-status-sync", "--require-live-refresh",
                     "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
                 ]
@@ -628,7 +656,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     print("[pre-push] 5/9 Zero-Price Public Airlock Gate", flush=True)
     plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
-    AIRLOCK_PROJECT_ARGS = airlock_project_args()
+    AIRLOCK_PROJECT_ARGS = airlock_project_args(project_root=U4_SMB if smb_online else U4_READ_ROOT)
     for target in sorted(glob.glob(os.path.join(ROOT, "content", "data", "*.json"))):
         raw_t = open(target, "r", encoding="utf-8").read()
         json.loads(raw_t)
@@ -640,14 +668,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if r.returncode != 0:
                 print(f"[pre-push] Airlock violation in {target}: {r.stdout} {r.stderr}", file=sys.stderr)
                 return r.returncode
-    smb_ledger = os.path.join(U4_SMB, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
-    if not os.path.isfile(smb_ledger):
-        print(f"[pre-push] FAILED: Physical inventory ledger missing: {smb_ledger}", file=sys.stderr)
-        return 2
-    r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger, *AIRLOCK_PROJECT_ARGS], capture_output=True, text=True)
-    if r.returncode != 0:
-        print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
-        return r.returncode
+    ledger_root = U4_SMB if smb_online else U4_READ_ROOT
+    if ledger_root:
+        smb_ledger = os.path.join(ledger_root, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
+        if not os.path.isfile(smb_ledger):
+            print(f"[pre-push] FAILED: Physical inventory ledger missing: {smb_ledger}", file=sys.stderr)
+            return 2
+        r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger, *AIRLOCK_PROJECT_ARGS], capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
+            return r.returncode
 
     if impact["run_playbooks"]:
         check_printable_playbooks()

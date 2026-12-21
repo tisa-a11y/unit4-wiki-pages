@@ -5,6 +5,12 @@
 
 ## Планы и схемы электропроводки
 <div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-17_U4_Dining-Subpanel_Builder-Plan_R1_EN">
+    <span class="u4-plan-launch-kicker">Щиток столовой &middot; Печатный рабочий план (7 стр., EN)</span>
+    <strong class="u4-plan-launch-title">Мастер-лист и рабочий план щитка столовой (DS-01–DS-07)</strong>
+    <span class="u4-plan-launch-desc">Линии 1–12 подключаются за один проход, позиции 13–20 резерв, южный ввод 80 А и схема вводов кабелей.</span>
+    <span class="u4-plan-launch-cta">Открыть PDF щитка столовой &rarr;</span>
+  </a>
   <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">1. Интерактивный план &middot; Части 0&ndash;8</span>
     <strong class="u4-plan-launch-title">Интерактивный электроплан кухни</strong>

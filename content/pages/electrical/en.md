@@ -5,6 +5,12 @@ All apartment branch circuits retire off the old building wiring into a flush 20
 
 ## Plans & Circuit Guides
 <div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-17_U4_Dining-Subpanel_Builder-Plan_R1_EN">
+    <span class="u4-plan-launch-kicker">Dining Subpanel &middot; 7-Page Printable Builder Plan</span>
+    <strong class="u4-plan-launch-title">Dining Subpanel Master Sheet &amp; Builder Plan (DS-01 to DS-07)</strong>
+    <span class="u4-plan-launch-desc">Spaces 1 to 12 wired and connected in one pass, spaces 13 to 20 open spares, south-side 80 A feeder, and cable entry map.</span>
+    <span class="u4-plan-launch-cta">Open Dining Subpanel PDF &rarr;</span>
+  </a>
   <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">1. Interactive Plan &middot; Parts 0 to 8</span>
     <strong class="u4-plan-launch-title">Kitchen Electrical Interactive Plan</strong>

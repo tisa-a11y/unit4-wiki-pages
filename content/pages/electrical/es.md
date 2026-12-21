@@ -5,6 +5,12 @@ Todos los circuitos derivados se retiran del cableado antiguo hacia un Dining Su
 
 ## Planos y guías eléctricas
 <div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-17_U4_Dining-Subpanel_Builder-Plan_R1_EN">
+    <span class="u4-plan-launch-kicker">Dining Subpanel &middot; Plano de obra imprimible (7 hojas, EN)</span>
+    <strong class="u4-plan-launch-title">Hoja maestra y plano de obra del Dining Subpanel (DS-01 a DS-07)</strong>
+    <span class="u4-plan-launch-desc">Espacios 1 a 12 conectados en una sola pasada, espacios 13 a 20 de reserva, alimentador sur de 80 A y entradas de cable.</span>
+    <span class="u4-plan-launch-cta">Abrir PDF del Dining Subpanel &rarr;</span>
+  </a>
   <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">1. Plan interactivo &middot; Partes 0 a 8</span>
     <strong class="u4-plan-launch-title">Plan interactivo eléctrico de cocina</strong>

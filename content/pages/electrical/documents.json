@@ -1,5 +1,26 @@
 [
   {
+    "title": "index.html",
+    "titleEn": "Dining Subpanel Interactive Plan (Spaces 1–12 Active · 13–20 Spares · Steps 1–3)",
+    "titleEs": "Plan interactivo del Subtablero del Comedor (Espacios 1–12 activos · 13–20 reservas)",
+    "titleRu": "Интерактивный план щитка столовой (линии 1–12 активные · 13–20 резерв)",
+    "id": "interactive-dining-subpanel",
+    "path": "./plans/dining-subpanel/index.html",
+    "date": "2026-12-17",
+    "rev": "R15",
+    "lang": "bilingual",
+    "pin": true,
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planes interactivos",
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Dining Subpanel",
+    "menuTitleEs": "Subtablero del Comedor",
+    "menuTitleRu": "Щиток столовой",
+    "menuNoteEn": "3-step interactive guide · spaces 1–12 active, 13–20 spares",
+    "menuNoteEs": "Guía interactiva de 3 pasos · espacios 1–12 activos, 13–20 reservas",
+    "menuNoteRu": "Пошаговый план из 3 шагов · линии 1–12 активные, 13–20 резерв"
+  },
+  {
     "id": "interactive-kitchen-electrical",
     "title": "kitchen-electrical.html",
     "titleEn": "Kitchen Electrical Plan (Parts 0–8 · Part 1 Dining Subpanel Electrician Only)",
