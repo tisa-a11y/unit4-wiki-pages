@@ -281,10 +281,29 @@ if errors:
         print("  -", x)
     sys.exit(1)
 target = os.path.join(ROOT, "index.html")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import build_search_index
+
 if "--check" in sys.argv:
-    same = os.path.exists(target) and read("index.html", ROOT) == out
-    print("index.html is up to date" if same else "index.html is OUT OF DATE: run python3 tools/build.py")
-    sys.exit(0 if same else 1)
+    same_idx = os.path.exists(target) and read("index.html", ROOT) == out
+    same_search, _, _ = build_search_index.write_or_check_search_index(
+        snap_stamp=SNAP_INFO["stamp"], check_only=True
+    )
+    if not same_idx:
+        print("index.html is OUT OF DATE: run python3 tools/build.py")
+    if not same_search:
+        print("content/data/search-index.json is OUT OF DATE: run python3 tools/build.py")
+    if same_idx and same_search:
+        print("index.html and content/data/search-index.json are up to date")
+        sys.exit(0)
+    sys.exit(1)
+
+_, search_path, search_bytes = build_search_index.write_or_check_search_index(
+    snap_stamp=SNAP_INFO["stamp"], check_only=False
+)
 with open(target, "w", encoding="utf-8") as out_fh:
     out_fh.write(out)
-print("built index.html (" + format(len(out), ",") + " bytes) from " + str(len(keys)) + " pages and " + str(len(HTML)) + " html blocks")
+print(
+    "built index.html (" + format(len(out), ",") + " bytes) and content/data/search-index.json ("
+    + format(search_bytes, ",") + " bytes) from " + str(len(keys)) + " pages and " + str(len(HTML)) + " html blocks"
+)

@@ -285,7 +285,7 @@ def run_static_privacy_and_nav_checks(root: Path, scope: Optional[Dict[str, Any]
     for p in scan_paths:
         if not p.is_file():
             continue
-        if any(skip in str(p) for skip in ("jspdf.umd", "svg2pdf.umd", "unit4-backend-knowledge")):
+        if any(skip in str(p) for skip in ("jspdf.umd", "svg2pdf.umd")):
             continue
         raw = p.read_text(encoding="utf-8", errors="replace")
         cleaned = strip_firewall_exclusions(raw)

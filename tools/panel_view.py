@@ -899,7 +899,7 @@ def tracked_text_files():
 NOT_SCANNED = {
     'tools/generate_official_electrical_modules_r5.py': 'legacy r5 generator, not run by tools/build.py; superseded',
     'tools/generate_static_plan_pdfs.py': 'legacy static generator script',
-    'wiki-assets/unit4-backend-knowledge.json': 'search bundle rebuilt by tools/build.py from the files that are scanned',
+    'content/data/search-index.json': 'search index rebuilt by tools/build.py from the files that are scanned',
     'index.html': 'compiled shell rebuilt by tools/build.py in Step 2',
     'documents/electrical/SAVE-POINT.md': 'save-point ledger carrying before-and-after reconciliation history',
     'plans/whole-unit-electrical/SAVE-POINT.md': 'save-point ledger carrying before-and-after reconciliation history',
