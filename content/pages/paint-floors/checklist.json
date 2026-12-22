@@ -3,33 +3,33 @@
   "steps": [
     {
       "done": true,
-      "en": "Bathroom floor tile laid; Warm Gray grout chosen",
-      "es": "Azulejo del piso del baño colocado; boquilla Warm Gray elegida",
-      "ru": "Напольная плитка в ванной уложена; выбрана затирка Warm Gray"
+      "en": "Bathroom floor tile laid; Warm Gray grout and 12×24 matte bone limestone-look kitchen floor tile selected",
+      "es": "Piso del baño colocado; boquilla Warm Gray y porcelanato mate 12×24 hueso tipo caliza de cocina elegidos",
+      "ru": "Напольная плитка в ванной уложена; выбраны затирка Warm Gray и матовый керамогранит 12×24 для кухни"
     },
     {
       "done": false,
-      "en": "Confirm kitchen floor thickness; patch the bedroom hardwood",
-      "es": "Confirmar espesor del piso de la cocina; reparar la duela de la recámara",
-      "ru": "Подтвердить толщину пирога пола кухни; восстановить паркет в спальне"
+      "en": "Complete 3 pre-tile kitchen floor checks (subfloor, oak threshold, rear door for 3/4\" vs 7/8\" +t) and patch bedroom hardwood",
+      "es": "Completar 3 revisiones previas del piso de cocina (subpiso, umbral y puerta para +t 3/4\" vs 7/8\") y reparar duela de recámara",
+      "ru": "Выполнить 3 проверки пола кухни (черновой пол, дубовый порог, задняя дверь для +t 3/4\" или 7/8\") и восстановить паркет спальни"
     },
     {
       "done": false,
-      "en": "Place the moulding order; lay out frames with tape",
-      "es": "Hacer el pedido de molduras; trazar marcos con cinta",
-      "ru": "Оформить заказ на молдинги; выполнить разметку рамок лентой на стенах"
+      "en": "Confirm separated room trim groups (non-wet MDF/hardwood; Bathroom 100% pine + PVC) and tape-fit frames with seamless 12-ft chair rail",
+      "es": "Confirmar grupos separados de molduras (MDF/madera en secos; Baño 100% pino + PVC) y trazar marcos con guardasilla continuo de 12 pies",
+      "ru": "Подтвердить раздельные группы молдингов (МДФ/дерево в сухих, 100% сосна + ПВХ в ванной) и разметить рамки с цельным 12-футовым молдингом"
     },
     {
       "done": false,
-      "en": "Install kitchen floor tile, door transitions and floor protection",
-      "es": "Instalar azulejo del piso de la cocina, transiciones en puertas y protección",
-      "ru": "Уложить напольную плитку на кухне, дверные порожки и укрыть чистовые полы защитой"
+      "en": "Install 12×24 kitchen porcelain tile (1/3 max offset, 1/8\" joint, 100% silicone perimeter) with appliance shims and protect floors",
+      "es": "Instalar porcelanato 12×24 en cocina (traslape máx. 1/3, junta 1/8\", silicón 100% perimetral) con calzas bajo aparatos y proteger pisos",
+      "ru": "Уложить керамогранит 12×24 на кухне (разбежка до 1/3, шов 1/8\", силикон по периметру) с подкладками под технику и укрыть полы"
     },
     {
       "done": false,
-      "en": "Prime and paint rooms and trim",
-      "es": "Sellar y pintar cuartos y molduras",
-      "ru": "Загрунтовать и покрасить жилые комнаты и столярный декор"
+      "en": "Approve 2×2 ft daylight sample boards (White Dove and warm dark Bedroom), then paint Level 5 walls on the 100% acrylic latex sheen ladder",
+      "es": "Aprobar muestras diurnas 2×2 pies (White Dove y recámara oscura cálida) y pintar muros Nivel 5 con el sistema 100% acrílico látex",
+      "ru": "Утвердить дневные выкрасы 2×2 фута (White Dove и тёмная спальня) и покрасить стены Level 5 по 100% акриловой схеме блеска"
     }
   ]
 }

@@ -513,7 +513,7 @@
     "materials": {
       "drywall_patch_stock": {
         "thickness_in": 0.5,
-        "note": "Unit 4 purchased 1/2 in drywall only; hold non-kitchen ENT wire pulls until inspection"
+        "note": "Unit 4 purchased 1/2 in drywall only; Bedroom horizontal outlets B1–B3 on circuit 9 wire in 12/2 Yellow NM-B through metal attic box JB-COMMON in one pass"
       },
       "original_trim": {
         "preserve_edwardian_casings_and_baseboards": true
@@ -584,7 +584,7 @@
     }
   },
   "options": {
-    "non_kitchen_ent_wire_pull_hold": true,
+    "non_kitchen_ent_wire_pull_hold": false,
     "moulding_option_locked": "OPTION_B_WITH_2IN_CHAIR_RAIL",
     "frames_net_lf": 143.17,
     "chair_rail_net_lf": 20.23
@@ -599,24 +599,26 @@
     {
       "id": "clash-bedroom-ent-no-wire-pull",
       "severity": "HIGH",
-      "en": "Non-kitchen electrical hold (6hvRcQ7Gmh3fG5m7): boxes and empty ENT conduit only; zero conductors pulled before rough electrical inspection.",
+      "en": "Bedroom horizontal outlets B1, B2 (North Wall A), and B3 (South Wall C reused opening) run in 12/2 Yellow NM-B on circuit 9 (shared with Living Room) and splice in bonded metal attic box JB-COMMON to the Dining Subpanel in one pass (zero empty ENT).",
       "es": "Pausa eléctrica fuera de cocina (6hvRcQ7Gmh3fG5m7): solo cajas y tubo ENT vacío; cero cables jalados antes de inspección."
     }
   ],
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -631,40 +633,67 @@
         "plan_ids": [
           "bedroom/bedroom-plan-data.json"
         ]
-      },
-      {
-        "id": "hold:bedroom:dc0b999a",
-        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
       }
     ],
     "active_holds": [
-      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
-      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
     ],
-    "active_holds_count": 2,
-    "pending_triage_count": 1,
+    "active_holds_count": 1,
+    "pending_triage_count": 4,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
+        "entry_kind": "google_doc",
         "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
+        "gate_decision": "review_google_doc",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
-        "mtime": "2026-12-08T02:16:02+00:00"
+        "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
+        "mtime": "2026-12-18T01:24:04+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff (https://docs.google.com/document/d/1tkE09gldWUa_Ib-vUuSX5WwGeHNz4-7CysPrGzQqcws/edit)",
+        "mtime": "2026-12-18T01:14:59+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Model:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)…",
+        "mtime": "2026-12-17T23:17:14+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0236_antigravity_Room-Trim-Guided-Plans-and-Dual-Listing-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "<!-- TriageEnvelope v1",
+        "mtime": "2026-12-17T10:35:35+00:00"
       }
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "28130598832b",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "fd9a5105b020",
+    "source_generation": "6b8b37defd2a6585"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -685,19 +714,19 @@
         "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
       },
       "mission": {
-        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and empty 3/4 in blue ENT for horizontal black outlets B1–B5 (11-1/2 in AFF); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
+        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and fishing 12/2 Yellow NM-B on circuit 9 (via metal attic box JB-COMMON in one pass) for 3 horizontal Bedroom outlets (B1, B2 on North Wall A at 11-1/2 in AFF; B3 reusing the South Wall C opening opposite the bed); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
         "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura Opción B (con riel de 2 pulg.) hasta definir perfil y medir extremos A/C.",
         "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги Варианта B (с молдингом 2\") до выбора профиля и проверки стен A/C."
       },
       "hard_stops": {
-        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND NEXT furnace passage all finish; (2) Pull ZERO wire inside #10 ENT before rough inspection; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
+        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND attic furnace passage all finish; (2) Reuse ZERO old-panel circuits — wire B1–B3 horizontal in one pass on circuit 9 via JB-COMMON and patch unused old outlet holes; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
         "es": "ALTO: (1) ¡JAMÁS cerrar techo del clóset NO antes de subir BED-CL-LV, terminar escotilla 24x36 en Puerta 4 y pasar el calefactor NEXT! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
         "ru": "СТОП: (1) НЕ ЗАШИВАТЬ потолок шкафа СЗ до вывода BED-CL-LV, люка 24x36\" у Двери 4 и заноса печи NEXT; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги до утверждения."
       }
     },
     "tools_and_prep": {
       "en": [
-        "Electrical & Closet Kit: 3/4 in blue ENT + pull string, 5x horizontal old-work boxes + black TR receptacles (B1–B5 @ 11-1/2 in AFF), and low-voltage BED-CL-LV switch cable.",
+        "Electrical & Closet Kit: 12/2 Yellow NM-B cable, plastic horizontal outlet boxes + tamper-resistant receptacles for B1, B2 (North Wall A, 11-1/2 in AFF in 9-1/2 to 13-1/2 in band) and B3 (South Wall C reused opening), Wago 221-413 lever connectors for metal attic box JB-COMMON, and low-voltage BED-CL-LV switch cable.",
         "Tape-Fit Moulding Rule: Align all future frames parallel to existing confirmed 9-1/2 in baseboard and 104 in upper picture rail (94-1/2 in clear wall space; use level only to check; ask Tisa if out of parallel)."
       ],
       "es": [
@@ -815,18 +844,18 @@
         "jump_step": "outlets",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Cut In B1–B5 Horizontal Boxes (11-1/2 in AFF) & Empty 3/4 in ENT (HOLD Wire)",
+          "en": "Step 2 — Rough In Horizontal B1–B3 Outlets on Circuit 9 via Attic JB-COMMON (One Pass)",
           "es": "Paso 2 — Instalar Cajas Horizontales B1–B5 (11-1/2 pulg.) y ENT Vacío (PAUSA Cable)",
           "ru": "Шаг 2 — Горизонтальные коробки B1–B5 (11-1/2\" AFF) и пустая гофра ENT (ПАУЗА кабеля)"
         },
         "where": {
-          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "en": "Face North Headboard Wall A (122-1/8 in from closet niche: 2 horizontal bedside outlets B1 and B2 in the 9-1/2 to 13-1/2 in band; tape exact stations on site) and South Wall C (120-5/8 in: 1 horizontal outlet B3 reusing the existing opening opposite the bed; zero outlets on East Bay B).",
           "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
           "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
         },
         "grab": {
           "en": [
-            "5x horizontal old-work boxes + 3/4 in blue ENT + pull string (ZERO 12/2 wire in ENT yet!)",
+            "Plastic horizontal boxes + plastic snap-in connectors + 12/2 Yellow NM-B cable + Wago 221-413 lever connectors (spliced in metal attic box JB-COMMON in one pass)",
             "Blue painter's tape + 25 ft tape measure",
             "Oscillating plaster cutter w/ HEPA vacuum"
           ],
@@ -845,21 +874,21 @@
           {
             "id": "bd-s2-c1",
             "focus": "B1",
-            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "en": "Tape and mark bedside outlets B1 and B2 on North Wall A at 11-1/2 in AFF inside the 4 in band (9-1/2 to 13-1/2 in AFF), and verify reused opening B3 on South Wall C (patch unused old openings).",
             "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
             "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
           },
           {
             "id": "bd-s2-c2",
             "focus": "B3",
-            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "en": "Fish 12/2 Yellow NM-B for horizontal outlets B1, B2, and B3 below the 13-1/2 in lower frame line up to 4-11/16 in bonded metal attic box JB-COMMON (zero empty ENT, zero reused old-panel wiring).",
             "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
             "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
           },
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "en": "Splice Bedroom 9A with Living Room 9B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 9 12/2 Yellow home run into space 9 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -870,12 +899,12 @@
           "ru": "Пересечение с молдингом: Вертикальные коробки или высота выше 12-1/2\" попадут в нижнюю планку рамки на 13-1/2\"!"
         },
         "check": {
-          "en": "All 5 horizontal boxes sit cleanly below 13-1/2 in with empty ENT + pull strings landed at Common Attic J-Box.",
+          "en": "All 3 horizontal Bedroom boxes (B1, B2 on North Wall A; B3 on South Wall C) sit cleanly below 13-1/2 in and splice in metal attic box JB-COMMON to circuit 9 at the Dining Subpanel in one pass.",
           "es": "Las 5 cajas horizontales quedan bajo 13-1/2 pulg. con manguera ENT vacía y guía en Caja Ático Comunes.",
           "ru": "Все 5 горизонтальных коробок стоят ниже 13-1/2\" с пустой гофрой ENT и протяжкой в Common JB."
         },
         "instruction": {
-          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "en": "Face North Headboard Wall A (122-1/8 in from closet niche: 2 horizontal bedside outlets B1 and B2 in the 9-1/2 to 13-1/2 in band; tape exact stations on site) and South Wall C (120-5/8 in: 1 horizontal outlet B3 reusing the existing opening opposite the bed; zero outlets on East Bay B).",
           "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
           "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
         },
@@ -888,21 +917,21 @@
           {
             "id": "bd-s2-c1",
             "focus": "B1",
-            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "en": "Tape and mark bedside outlets B1 and B2 on North Wall A at 11-1/2 in AFF inside the 4 in band (9-1/2 to 13-1/2 in AFF), and verify reused opening B3 on South Wall C (patch unused old openings).",
             "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
             "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
           },
           {
             "id": "bd-s2-c2",
             "focus": "B3",
-            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "en": "Fish 12/2 Yellow NM-B for horizontal outlets B1, B2, and B3 below the 13-1/2 in lower frame line up to 4-11/16 in bonded metal attic box JB-COMMON (zero empty ENT, zero reused old-panel wiring).",
             "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
             "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
           },
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "en": "Splice Bedroom 9A with Living Room 9B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 9 12/2 Yellow home run into space 9 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -911,17 +940,19 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
+      "Bedroom `R4` Trim Builder (`13` pp) & 1-Wall-Per-Page Guided (`4` pp) Plans published live (`2026-12-17`, PR `#72` `955b3fb`), `4\"` top reveal `T6` (`41\"–100\"` / `55\"–100\"`…",
+      "Level 5 walls verified & 3-Step 100% Waterborne Acrylic Latex Dark Color-Drench Sheen Schedule (0 alkyd) locked (2026-12-17 16:57–17:17 PT, …"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -936,40 +967,67 @@
         "plan_ids": [
           "bedroom/bedroom-plan-data.json"
         ]
-      },
-      {
-        "id": "hold:bedroom:dc0b999a",
-        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
       }
     ],
     "active_holds": [
-      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
-      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
     ],
-    "active_holds_count": 2,
-    "pending_triage_count": 1,
+    "active_holds_count": 1,
+    "pending_triage_count": 4,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "item_id": "2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock.gdoc",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
+        "entry_kind": "google_doc",
         "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
+        "gate_decision": "review_google_doc",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
-        "mtime": "2026-12-08T02:16:02+00:00"
+        "summary": "Google Doc: 2026-12-17_1646_tisa_owner_Bedroom-Dark-Color-Drench-Sheen-Sample-Trio-and-Shared-Hallway-Bedroom-Chair-Rail-Lock…",
+        "mtime": "2026-12-18T01:24:04+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1714_agent_Bedroom-chair-rail-profile-fit-check-for-Lowes-takeoff (https://docs.google.com/document/d/1tkE09gldWUa_Ib-vUuSX5WwGeHNz4-7CysPrGzQqcws/edit)",
+        "mtime": "2026-12-18T01:14:59+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1516_antigravity_Room-Trim-Builder-and-Guided-Plans-EN-ES-Published-Live-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Model:** Google Antigravity (desktop app), **Gemini 4 Carbon (High)**, conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)…",
+        "mtime": "2026-12-17T23:17:14+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0236_antigravity_Room-Trim-Guided-Plans-and-Dual-Listing-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "<!-- TriageEnvelope v1",
+        "mtime": "2026-12-17T10:35:35+00:00"
       }
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "28130598832b",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "fd9a5105b020",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

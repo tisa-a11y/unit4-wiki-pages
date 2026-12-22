@@ -3,32 +3,32 @@
     "kEn": "Unbroken Gallery Ceiling",
     "kEs": "Plafón continuo de galería",
     "kRu": "Цельный потолок галереи",
-    "vEn": "Relocating the permanent attic hatch outside Front Door 4 keeps the interior hallway ceiling smooth and continuous from entry to living spaces.",
-    "vEs": "Reubicar la escotilla permanente afuera de la Puerta 4 mantiene el plafón interior del pasillo liso y continuo de punta a punta.",
-    "vRu": "Вынос постоянного чердачного люка наружу за дверь №4 сохраняет потолок коридора гладким и непрерывным по всей длине."
+    "vEn": "Relocating the permanent attic hatch outside Front Door 4 keeps the Ultra Flat 120-inch hallway ceiling smooth and continuous from entry to living spaces.",
+    "vEs": "Reubicar la escotilla permanente afuera de la Puerta 4 mantiene el plafón interior Ultra Flat de 120 pulgadas liso y continuo de punta a punta.",
+    "vRu": "Вынос чердачного люка наружу за дверь №4 сохраняет потолок коридора 120 дюймов (Ultra Flat) гладким и непрерывным по всей длине."
   },
   {
-    "kEn": "Elevated Rail & Art Wall",
-    "kEs": "Riel alto y zona de arte",
-    "kRu": "Высокий молдинг и картины",
-    "vEn": "A 2-1/2-inch gallery rail tops out at 41 inches to align with neighboring room frames, pairing lower wainscoting panels with open art walls above.",
-    "vEs": "Un riel de galería de 2-1/2 pulgadas sube a 41 pulgadas para alinearse con los cuartos vecinos, dejando libre la franja alta para cuadros.",
-    "vRu": "Галерейный молдинг на высоте 41 дюйм выровнен с рамками соседних комнат: внизу — филёнки, вверху — открытая стена для искусства."
+    "kEn": "Seamless 12-ft Rail & Art Wall",
+    "kEs": "Guardasilla continuo y arte",
+    "kRu": "Цельный молдинг и картины",
+    "vEn": "A seamless 12-ft 2-5/8-inch chair rail (38-3/8\"–41\" AFF, zero mid-wall joints) tops 21-inch lower boxes (13-1/2\"–34-1/2\" AFF), leaving an Eggshell 41\"–120\" art wall above.",
+    "vEs": "Un guardasilla continuo de 12 pies y 2-5/8\" (38-3/8\"–41\" NPT, cero empalmes) corona marcos bajos de 21\" (13-1/2\"–34-1/2\" NPT) bajo la franja Eggshell 41\"–120\" para arte.",
+    "vRu": "Цельный 12-футовый молдинг 2-5/8\" (38-3/8\"–41\", без стыков) завершает нижние рамки 21\" (13-1/2\"–34-1/2\") под открытой зоной для картин 41\"–120\" в Eggshell."
   },
   {
-    "kEn": "Concealed Bookcase & Doors",
-    "kEs": "Puerta librero y accesos",
-    "kRu": "Потайной стеллаж и проёмы",
-    "vEn": "Original cased doorways frame sightlines into the white double parlor and bedroom while hiding the laundry closet behind a built-in bookcase door.",
-    "vEs": "Los marcos originales abren visuales hacia sala, comedor y recámara mientras ocultan la lavandería detrás de una puerta librero.",
-    "vRu": "Исторические наличники открывают виды в жилые комнаты, а прачечная скрыта за потайной дверью-книжным стеллажом."
+    "kEn": "Satin Woodwork & Gloss Doors",
+    "kEs": "Madera Satinado y puertas",
+    "kRu": "Дерево Satin и двери",
+    "vEn": "100% acrylic latex White Dove pairs Satin on fixed casings, 104-inch rail, lower wainscot, and the laundry bookcase door with Semi-Gloss strictly on swing door slabs.",
+    "vEs": "El 100% acrílico látex White Dove combina Satinado en contramarcos, riel 104\", zona baja y puerta librero con Semibrillante solo en hojas batientes.",
+    "vRu": "100% акриловый латекс White Dove сочетает Satin на наличниках, карнизе 104\", нижних панелях и двери-стеллаже с Semi-Gloss строго на полотнах распашных дверей."
   },
   {
     "kEn": "Clean Corridor Power",
     "kEs": "Iluminación y contacto limpio",
     "kRu": "Свет и скрытая розетка",
-    "vEn": "Overhead gallery lighting pairs with one low-profile horizontal outlet opposite the bathroom for a vacuum or nightlight, with old boxes patched flush.",
-    "vEs": "Iluminación superior de galería con un contacto horizontal discreto frente al baño para aspiradora o luz nocturna y cajas antiguas resanadas.",
-    "vRu": "Верхний свет дополнен одной горизонтальной розеткой напротив ванной для пылесоса или ночника; старые коробки заделаны заподлицо."
+    "vEn": "Overhead gallery lighting pairs with one horizontal circuit 10 outlet opposite the bathroom for a vacuum or nightlight, spliced via JB-COMMON in one pass.",
+    "vEs": "Iluminación superior de galería con un contacto horizontal del circuito 10 frente al baño para aspiradora o luz nocturna, empalmado vía JB-COMMON en una pasada.",
+    "vRu": "Верхний свет дополнен одной горизонтальной розеткой линии 10 напротив ванной для пылесоса или ночника с соединением в JB-COMMON за один проход."
   }
 ]

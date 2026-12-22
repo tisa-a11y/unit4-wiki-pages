@@ -1,33 +1,27 @@
 # Electrical & Subpanel
 
-## READ FIRST: the whole-unit electrical sheets are being replaced
-<ol>
-  <li>Wire and connect everything in one pass. Every circuit, spaces 1 to 8 and 11 to 14, and each room-light 14/2 feed, is pulled, landed and connected now in NM-B cable, before the walls close.</li>
-  <li>Do not build these. They are retired: the Stage 2 hold (cap in the attic and connect later); Conduit A and its box JB-CONDUIT-A; the THHN transition wires and their splices; Conduit D and its box JB-CONDUIT-D.</li>
-  <li><p>Circuits 11 to 14: each room's cable runs up to its attic junction box as drawn (JB-COMMON for 11 and 12, JB-BATH for 13, JB-LAUNDRY for 14).</p><p>There it is spliced to that circuit's 12/2 home run, and the home run goes straight to its breaker space in the Dining Subpanel. The room-light 14/2 feeds join circuit 8 in the Kitchen Light Box above the panel.</p></li>
-  <li><p>The feeder enters the Dining Subpanel through the south side knockout. No feeder and no conduit enters the north side.</p><p>Circuits 1 and 3 still leave the north side as cable. Top of the panel: one or two empty spare conduits only (Conduit B, and Conduit C if a second one is run). If only one is run, seal the Conduit C knockout.</p></li>
-  <li>Kitchen circuits: follow the Kitchen Electrical plan. Where a sheet here and that plan differ, the Kitchen Electrical plan governs.</li>
-</ol>
-<p>The Whole-Unit Electrical Builder Plan and the Dining Subpanel plan print old breaker numbers. Read the first sheet of each before using them. The current breaker list is in the Kitchen Electrical Builder Plan, Part 1A.</p>
-
 ## Concept
-A modernized whole-unit electrical backbone retiring fragile legacy circuits into a flush 20-space Subpanel in the Dining Room, framed to sit behind a future hinged picture-frame art cover. Dedicated kitchen circuits, low-profile horizontal room outlets, and four attic conduits support clean living today and expansion tomorrow.
-
-Out of date, being replaced: wiring is one pass. See the notice on the electrical page.
+All apartment branch circuits retire off the old building wiring into a flush 20-space Dining Subpanel wired and connected in one pass before walls close. Dedicated kitchen circuits, horizontal room outlets, and one or two empty top spare conduits support daily use now and future expansion.
 
 ## Plans & Circuit Guides
 <div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-17_U4_Dining-Subpanel_Builder-Plan_R1_EN">
+    <span class="u4-plan-launch-kicker">Dining Subpanel &middot; 7-Page Printable Builder Plan</span>
+    <strong class="u4-plan-launch-title">Dining Subpanel Master Sheet &amp; Builder Plan (DS-01 to DS-07)</strong>
+    <span class="u4-plan-launch-desc">Spaces 1 to 12 wired and connected in one pass, spaces 13 to 20 open spares, south-side 80 A feeder, and cable entry map.</span>
+    <span class="u4-plan-launch-cta">Open Dining Subpanel PDF &rarr;</span>
+  </a>
   <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
-    <span class="u4-plan-launch-kicker">1. Interactive Guide &middot; Rev R14.2 (10 Dec 2026)</span>
-    <strong class="u4-plan-launch-title">Interactive Kitchen Electrical Plan R14.2 (Parts 0&ndash;8)</strong>
-    <span class="u4-plan-launch-desc">Live wall elevations, box sliders, real framing photos &amp; standalone Part 0&ndash;8 PDFs (Part 1 Subpanel is electrician only).</span>
-    <span class="u4-plan-launch-cta">Open Interactive Plan &rarr;</span>
+    <span class="u4-plan-launch-kicker">1. Interactive Plan &middot; Parts 0 to 8</span>
+    <strong class="u4-plan-launch-title">Kitchen Electrical Interactive Plan</strong>
+    <span class="u4-plan-launch-desc">Wall-by-wall drawings, outlet placement controls, framing photos, and Part 1 Dining Subpanel layout (Part 1 is electrician only).</span>
+    <span class="u4-plan-launch-cta">Open Kitchen Electrical Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN">
-    <span class="u4-plan-launch-kicker">2. Printable Guided &amp; Builder PDFs &middot; R14.2</span>
-    <strong class="u4-plan-launch-title">Kitchen Electrical Guided Plan R14.2 (24 Pages + Parts 0&ndash;8)</strong>
-    <span class="u4-plan-launch-desc">Full 24-page Guided Plan, 23-page Builder Plan, and coverless standalone Part 0&ndash;8 packets are all listed below in Plans &amp; Docs.</span>
-    <span class="u4-plan-launch-cta">Open Full Guided PDF &rarr;</span>
+    <span class="u4-plan-launch-kicker">2. Guided &amp; Builder Plans &middot; Printable PDFs</span>
+    <strong class="u4-plan-launch-title">Kitchen Electrical Guided Plan (Parts 0 to 8)</strong>
+    <span class="u4-plan-launch-desc">Full Kitchen Electrical Guided Plan, Kitchen Electrical Builder Plan, and standalone Part 0 to 8 packets listed below in Plans &amp; Docs.</span>
+    <span class="u4-plan-launch-cta">Open Guided Plan PDF &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#doc:2026-12-10_U4_Drilling-Corner-Studs-Romex-Manual_EN">
     <span class="u4-plan-launch-kicker">3. Framing Reference &middot; 3-Page Visual Manual</span>
@@ -36,27 +30,28 @@ Out of date, being replaced: wiring is one pass. See the notice on the electrica
     <span class="u4-plan-launch-cta">Open Corner-Stud Manual &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">
-    <span class="u4-plan-launch-kicker">4. Bathroom &middot; Circuit 13</span>
+    <span class="u4-plan-launch-kicker">4. Bathroom &middot; Circuit 11</span>
     <strong class="u4-plan-launch-title">Bathroom Electrical Plan (all yellow 12/2)</strong>
-    <span class="u4-plan-launch-desc">Circuit 13 feeds the bathroom only: fan, lights, switches and GFCI outlets. The hallway outlet is now on circuit 12.</span>
+    <span class="u4-plan-launch-desc">Circuit 11 feeds the bathroom only: fan, lights, switches and GFCI outlets (plan prints old #13). The hallway outlet is on circuit 10.</span>
     <span class="u4-plan-launch-cta">Open Bathroom Electrical Plan &rarr;</span>
   </a>
 </div>
 
-## Subpanel (1–20) & Room Circuit Directory
-- **Panel and clear space (Electrician Only — Part 1):** Eaton BRP20L125G (125A, 20 spaces) in the Kitchen East / Dining West wall, 84" N of the SW corner, centered 65" AFF, opening into the Dining Room. Crew skips Part 1 and leaves 36" labeled coils at the Subpanel bay; keep 30" × 36" × 78" clear in front.
-- **Side & top knockouts (bottom closed for feeder):** Kitchen Romex enters side and top knockouts with snap-on plastic connectors (circuits 1, 2A, 4, 5 out lower south-side knockouts; circuit 3 out lower north-side knockout; circuits 2B, 6, 7, 8 out top north knockouts; circuits 9, 10 out top south knockouts; see Kitchen Electrical R14, Part 1). The entire bottom of the Subpanel stays closed and reserved for the 80 A feeder conduit (on hold).
-- **No-screw zone, kitchen side:** 13"–27-1/2" N of the SE corner, 53"–77" AFF, behind the Subpanel. Hammer 1/16" pronged steel nail plates onto studs over every 1" hole and above the panel.
-- **Kitchen, circuits 1 to 8 (Stage 1):** 1 Counter #1 (east). 2 Counter #2, split inside the Subpanel into cable A (sink wall) and cable B (range wall). 3 refrigerator. 4 dishwasher. 5 disposal. 6 gas range (14/2 on 15 A, outlet inside right base cabinet, plus empty 1" conduit behind range for future 240 V). 7 hood (14/2 on 15 A). 8 lights (metal attic light box, size TBD, branching lights for both the kitchen and the entire apartment; 4 kitchen ceiling light boxes: main light, 2 south flush mounts, and 87" sink pendant on 2 plain entry dimmers).
-- **Cable and boxes:** yellow 12/2 on circuits 1 to 4, white 14/2 on circuits 5 to 8. Wall outlet and switch boxes are deep plastic new-work boxes. Each counter outlet is its own 20 A tamper-resistant GFCI on LINE only, mounted horizontal.
-- **HVAC contractor, 9 and 10:** 9 is the attic furnace; 10 is the attic service outlet.
-- **Rooms, 11 to 14 (Stage 2):** 11 living room (3 outlets) and bedroom (3). 12 dining room (3, none on the Subpanel wall) and hallway outlet. 13 bathroom only. 14 laundry-closet outlet, 18" AFF at the back.
-- **Stage 2 now & later:** Room Romex for 11 to 14 runs up to metal attic ceiling boxes and stays capped there for now; later THHN runs up Conduit A to join them above the Subpanel.
-- **Empty EMT conduits A–D & attic boxes (electrician only):** Four EMT conduits with pull strings rise from the Subpanel to metal attic boxes (all 4 conduit box sizes and the metal attic light box size are TBD by the electrician): A (1" out south side for circuits 11–14), B & C (1-1/4" top spares), and D (1" top spare).
-- **Spares & smoke alarms:** Breakers 15 to 20 stay open spares at the bottom; smoke alarms use 10-year sealed battery units (no Subpanel breaker).
+## Dining Subpanel & Panel Entries
+- **Panel and working space (electrician lands panel wires):** Main-lug-only 20-space Eaton Dining Subpanel (125 A) sits flush in the Dining West / Kitchen East wall (`13 in` to `27-1/2 in` north of the kitchen SE corner), centered `65 in` above the finished floor, with `30 in × 36 in × 78 in` clear in front and zero outlets on that wall.
+- **South and north side entries:** The 80 A feeder (`#4` copper in `1 in` EMT with an insulating bushing) enters the **south side knockout** through a centered `1-3/8 in` hole in the south panel stud. No feeder or conduit enters the north side; circuits **1** (east counter) and **3** (refrigerator) leave the **lower north side** as cable, while circuits **2** (cable A), **4**, and **5** leave toward the south sink wall.
+- **Top cable entries and one or two spare conduits:** Top south-edge `1/2–3/4 in` knockouts stay closed and unused (attic furnace and attic service outlet removed from the plan). Top north half carries the range bundle (**2** cable B, **6**, **7**), circuit **8** (`14/2` to the Kitchen Light Box), and circuits **9 to 12** (four yellow `12/2` home runs through two two-cable clamps and two fire-caulked top-plate holes). **Conduit B** (`1-1/4 in` top center, future 240 V range) and optional **Conduit C** (`1-1/4 in` top south-center; seal knockout if omitted) end in bonded `6 × 6 × 4 in` metal attic boxes with pull strings.
+- **No-screw zone, kitchen side:** Keep `13 in` to `27-1/2 in` north of the SE corner, `53 in` to `77 in` above the finished floor, completely free of screws, boxes, and rear cable entries behind the Dining Subpanel, and install `1/16 in` steel nail plates on stud faces above the panel where cables rise behind the upper-cabinet rail.
 
-## Active Holds Before Fastening or Pulling Wire
-- **Stage 2 stops in the attic:** Room Romex for 11 to 14 ends capped in its attic box. Connect nothing to the Subpanel; the electrician lands all Subpanel wires.
-- **Subpanel feeder hold:** The 80 A feeder (#4 AWG copper) and bottom entry stay on hold until PG&E service and main breaker details are final. Never bring a cable out the back or bottom of the Subpanel.
-- **Landing hatch hold:** Mark out the hatch only; do not cut the landing ceiling yet.
-- **Attic guard strips & photos:** Screw 1×2 wood guard strips to joists beside exposed attic cables within 6 ft of the hatch (no screws into roof deck), and photograph each open wall with a tape measure before drywall.
+## Circuit Directory (1 to 20)
+- **Circuits 1 to 3 (yellow 12/2, 20 A):** **1** Counter #1, east counter (`42 in` above the finished floor). **2** Counter #2, split at the Dining Subpanel: cable A feeds the south sink-wall counter outlets (`42 in` above the finished floor); cable B crosses the attic unbroken to the two west range-wall counter outlets (kept in place and turned horizontal). **3** refrigerator (`12 in` above the finished floor, flush plastic box near the north edge, dual-function AFCI/GFCI breaker).
+- **Circuits 4 to 7:** **4** dishwasher (yellow `12/2`, `20 A` AFCI) and **5** active unswitched disposal outlet (white `14/2`, `15 A` AFCI; no disposal or air switch installed) share the under-sink 2-gang plastic box (`15 in` above the finished floor) on separate neutrals. **6** gas range (white `14/2`, `15 A` AFCI breaker feeding a GFCI outlet inside the right base cabinet, plus an empty `1 in` conduit behind the range for a future 240 V range). **7** range hood (white `14/2`, `15 A` AFCI with breaker lock-off, hardwired).
+- **Circuit 8 (white 14/2, 15 A AFCI — lights):** Rises to the `4-11/16 × 2-1/8 in` bonded metal Kitchen Light Box above the Dining Subpanel (the only kitchen attic box), feeding the kitchen entry 2-gang box (two plain dimmers: five `4 in` recessed downlights and the sink pendant, run after cabinets) plus the Dining, Living, Bedroom, and Hallway room-light `14/2` feeds spliced live now.
+- **Circuits 9 to 12 (yellow 12/2, 20 A — wired in one pass):** **9** Living Room (3 outlets) and Bedroom (3 outlets, reusing the south baseboard opening), spliced in `4-11/16 in` metal attic box `JB-COMMON`. **10** Dining Room (3 outlets, none on the Dining Subpanel wall) and the Hallway outlet on the wall opposite the bathroom, spliced in `JB-COMMON`. **11** Bathroom devices only (`BR120` breaker with wall GFCI outlets, via `4-11/16 in` metal `JB-BATH`). **12** Laundry closet outlet at `18 in` above the finished floor at the back (dual-function breaker, via `4 in` metal `JB-LAUNDRY` or unbroken).
+- **Spaces 13 to 20, boxes, and alarms:** Spaces **13 to 20** stay eight open spares together at the bottom (attic furnace, attic service outlet, and attic light removed from the plan); smoke alarms take zero breaker spaces (one 10-year battery-backup unit on existing alarm wiring and one battery unit). New wall boxes are plastic (plastic old-work boxes in closed plaster walls); all attic junction boxes are bonded metal; every counter outlet is a horizontal GFCI wired on LINE only.
+
+## Active Holds & Close-In Rules
+- **One-pass wiring before drywall:** Pull, splice, and land circuits 1 to 12 (with `18 in` tails at the Dining Subpanel and `8 in` tails at wall boxes) before closing walls; leave only the Dining-side Dining Subpanel stud-bay collar open until the electrician lands the south-side 80 A feeder and sets the top spare conduit(s).
+- **Dining Subpanel south-side feeder hold:** Keep the south-stud feeder bore and Dining-side collar held for the licensed electrician's 80 A south-side feeder connection, keep the north side knockout closed, and never enter through the back of the Dining Subpanel.
+- **Landing attic hatch hold:** Mark out the `24 in × 36 in` stair-landing hatch only; do not cut ceiling joists or plaster until joist-bay width, obstructions, and carry route are confirmed.
+- **Attic guard strips, fire caulk, and wall checks:** Fasten `1×2` untreated wood guard strips at least as tall as the cable along both sides of exposed attic cables within `6 ft` of the hatch, temporary closet opening, walkway, and attic boxes (`0` roof-deck screws), fire-caulk all top-plate holes, and record open-wall tape measurements before drywall (photos requested, not required).

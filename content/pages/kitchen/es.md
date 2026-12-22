@@ -22,19 +22,23 @@
   <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
     <span class="u4-plan-launch-kicker">4. Guía del Muro Oeste y Ducto</span>
     <strong class="u4-plan-launch-title">Plan del Muro de Estufa y Campana</strong>
-    <span class="u4-plan-launch-desc">Estufa de gas de 30&quot; con moldura baja, campana inoxidable con cajillo pintado a techo, salida vertical a azotea y azulejo a techo.</span>
+    <span class="u4-plan-launch-desc">Estufa de gas de 30&quot; con moldura baja, campana inoxidable con extensión metálica de chimenea, salida vertical a azotea y azulejo a techo.</span>
     <span class="u4-plan-launch-cta">Abrir Plan de Estufa y Campana &rarr;</span>
   </a>
 </div>
 
 ## Concepto
-Una cocina eduardiana luminosa en L que combina gabinetes preacabados y herrajes de latón con cubiertas claras y azulejo hasta el techo detrás de la estufa. Al entrar desde el pasillo, el refrigerador inicia el tramo Este hacia la tarja bajo la ventana Sur, con estufa de gas y campana al Oeste.
+Una cocina eduardiana luminosa en L que combina gabinetes preacabados y herrajes de latón con cubiertas claras, piso de porcelanato hueso cálido y azulejo hasta el techo detrás de la estufa. Al entrar desde el pasillo, el refrigerador inicia el tramo Este hacia la tarja Sur, con estufa y campana al Oeste.
 
 ## Distribución, Gabinetes y Equipos
-- **Tren en L del muro Este al Sur:** Refrigerador inoxidable, cajonera de 18 pulgadas y alacena de 30 pulgadas al Este giran por el esquinero Sureste (con alacena esquinera y repisas abiertas al Sur) hacia basurero extraíble de 12 pulgadas, lavavajillas de 24 pulgadas con frente terminado y tarja de 30 pulgadas.
-- **Muro Oeste de estufa y campana:** Estufa de gas de 30 pulgadas con moldura trasera baja de 1 pulgada bajo campana tipo chimenea de acero inoxidable (sin alacenas laterales), con azulejo hasta el techo rematado en cerámica o madera pintada (cero perfiles metálicos).
-- **Cajillo pintado a techo y salida directa a azotea:** Un cajillo rectangular pintado cubre el remate superior de la campana y un ducto metálico rígido nuevo de 6 pulgadas sube recto por el ático hacia la azotea (dejando desconectado el ducto antiguo).
-- **Cierre de nicho antiguo y circuitos de cocina (Rev R14.2):** Sellar contra intemperie, aislar y cerrar al ras el antiguo nicho del muro Sur detrás de gabinetes; tender circuitos desde el Subtablero (amarillo 12/2 en 1–4, blanco 14/2 en 5–8, dejando rollos rotulados de 36 pulgadas en el hueco del subtablero) para contactos GFCI horizontales, aparatos, tubo vacío de 1 pulgada para futuro 240 V y dos atenuadores sencillos al entrar para las cuatro cajas de techo (luz central, dos plafones sur y colgante a 87 pulgadas sobre tarja).
+- **Tren en L (Este a Sur):** Refrigerador, cajonera de 18" y alacena de 30" al Este giran por el esquinero Sureste de 36" (con repisas abiertas) hacia basurero de 12", lavavajillas de 24" y tarja de 30".
+- **Muro Oeste de estufa y campana:** Estufa de gas de 30" con moldura baja de 1" bajo campana inoxidable de 30" (sin alacenas laterales), con azulejo hasta el techo rematado en cerámica o madera pintada (cero perfiles metálicos).
+- **Extensión metálica de chimenea y salida a azotea:** Una extensión superior de lámina cierra la campana al techo (cajillo pintado retirado), y un ducto metálico rígido de 6" sube recto por el ático a la azotea (ducto antiguo desconectado).
+- **Cierre de nicho y circuitos (Rev R14.2):** Sellar, aislar y cerrar al ras el antiguo nicho Sur tras gabinetes. Tender circuitos del Dining Subpanel (amarillo 12/2 en 1–4, blanco 14/2 en 5–8) y tubo vacío `1"` para 240 V.
+- **Piso (`12×24` porcelanato mate hueso caliza):** Traslape máx. `1/3`, junta `1/8"`, silicón `100%` perimetral y piso continuo o calzas bajo lavavajillas, estufa y refrigerador. Completar 3 revisiones de subpiso, umbral de roble y puerta (`3/4"` vs `7/8"` `+t`).
+- **Lambrín y corona PVC celular (tras gabinetes):** Instalar lambrín `36"` en tres muros abiertos (`0` tras refrigerador para `2"` de aire) y corona perimetral impermeable de PVC celular.
+- **Pintura Nivel 5 (`100%` acrílico látex `White Dove`):** Aplicar `Eggshell` en plafón `121-1/2"` y muros expuestos, `Satinado` en lambrín `36"`, contramarcos y corona de PVC celular, y `Semibrillante` solo en la puerta trasera.
 
 ## Pausas Activas Antes de Cerrar
-- **Pausar gabinete de tarja, hueco del subtablero y tablaroca:** Mantener las hojas de tablaroca de 1/2 pulgada estibadas en seco fuera de la cocina y no fijar la tarja, no cerrar el hueco del subtablero ni cerrar muros hasta verificar trazos en L y fotos con flexómetro.
+- **Pausar tarja, subtablero y tablaroca:** Mantener las hojas de tablaroca de 1/2" en seco fuera de la cocina; no fijar la tarja, cerrar el hueco del Dining Subpanel ni cerrar muros hasta verificar trazos en L y fotos con flexómetro.
+- **Seguridad en lavavajillas usado:** Verificar el estatus de alertas de retiro por incendio antes de energizar cualquier lavavajillas de segunda mano durante las pruebas.

@@ -604,7 +604,7 @@
     if (!host) return;
     var steps = getSteps();
     var idx = Math.max(0, Math.min(steps.length - 1, state.stepIdx));
-    var pdfHref = "../whole-unit-electrical/builder-en.pdf";
+    var pdfHref = "./builder-en.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
       '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 spaces) · Top handle max 79" high', 'Eaton BRP20L125G (20 espacios) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест) · Верхний рычаг макс. 79"')) + '</span>' +

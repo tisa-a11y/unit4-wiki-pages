@@ -8,27 +8,27 @@
     "vRu": "Восточный ряд с холодильником и ящиками поворачивает через юго-восточный угол к южному окну (выдвижное ведро, посудомойка с готовым фасадом и мойка), газовая плита — на Западе."
   },
   {
-    "kEn": "Cabinetry & Surfaces",
-    "kEs": "Gabinetes y cubiertas",
-    "kRu": "Шкафы и поверхности",
-    "vEn": "Prefinished cabinets with brass hardware, a built Southeast corner upper with adjacent open shelving on the South wall, light countertops, and the old pie-safe recess closed flush.",
-    "vEs": "Gabinetes preacabados con herrajes de latón, alacena esquinera Sureste con repisas abiertas contiguas en el muro Sur, cubiertas claras y el antiguo nicho cerrado al ras.",
-    "vRu": "Шкафы заводской отделки с латунной фурнитурой, угловой верхний шкаф на юго-востоке с открытыми полками рядом на южной стене, светлые столешницы и зашитая заподлицо старая ниша."
+    "kEn": "Cabinetry, Floor & Paint",
+    "kEs": "Gabinetes, piso y pintura",
+    "kRu": "Шкафы, пол и покраска",
+    "vEn": "Prefinished cabinetry over selected 12×24 matte warm bone limestone-look porcelain tile (1/3 max offset, 1/8\" joints); Level 5 walls and 121-1/2\" ceiling in 100% acrylic latex White Dove (Eggshell walls/ceiling, Satin wainscot/PVC crown, Semi-Gloss rear door).",
+    "vEs": "Gabinetes preacabados sobre porcelanato mate 12×24 hueso cálido tipo caliza (traslape máx. 1/3, junta 1/8\"); muros Nivel 5 y plafón 121-1/2\" en 100% acrílico látex White Dove (Eggshell muros/techo, Satinado lambrín/corona PVC, Semibrillante puerta trasera).",
+    "vRu": "Шкафы заводской отделки над матовым керамогранитом 12×24 тёплого известнякового тона (разбежка до 1/3, шов 1/8\"); стены Level 5 и потолок 121-1/2\" в 100% акриловом латексе White Dove (Eggshell стены/потолок, Satin панели/ПВХ-карниз, Semi-Gloss задняя дверь)."
   },
   {
     "kEn": "Range & Hood Wall",
     "kEs": "Muro de estufa y campana",
     "kRu": "Стена плиты и вытяжки",
-    "vEn": "Full-height statement tile to the ceiling (ceramic or wood edge finish, no metal trim) beneath a stainless chimney hood with a painted ceiling box venting straight through the roof.",
-    "vEs": "Azulejo protagónico hasta el techo (remate cerámico o de madera, sin metal) bajo campana de acero inoxidable con cajillo pintado a techo y ducto vertical directo hacia la azotea.",
-    "vRu": "Акцентная плитка на всю высоту до потолка (край из керамики или дерева, без металла) под стальной вытяжкой с крашеным потолочным коробом и прямым вертикальным выводом через крышу."
+    "vEn": "Full-height statement tile to the ceiling (ceramic or wood edge, no metal trim) beneath a stainless chimney hood with a sheet-metal extension venting straight through the roof.",
+    "vEs": "Azulejo protagónico hasta el techo (remate cerámico o de madera, sin metal) bajo campana de acero inoxidable con extensión metálica de chimenea y ducto vertical hacia la azotea.",
+    "vRu": "Акцентная плитка до потолка (край из керамики или дерева, без металла) под стальной вытяжкой с металлическим удлинителем кожуха и прямым вертикальным выводом через крышу."
   },
   {
     "kEn": "Lighting & Power",
     "kEs": "Iluminación y energía",
     "kRu": "Освещение и питание",
-    "vEn": "Four ceiling lights (main ceiling light, two south flush mounts, and 87\" sink pendant) on two plain entry dimmers, horizontal counter GFCI outlets, and dedicated circuits from the Subpanel.",
-    "vEs": "Cuatro luces de techo (luz central, dos plafones sur y colgante a 87\" sobre tarja) con dos atenuadores sencillos al entrar, contactos GFCI horizontales y circuitos propios desde el Subtablero.",
-    "vRu": "Четыре потолочных светильника (центральный свет, два южных плафона и подвес 87\" над мойкой) на двух простых диммерах у входа, горизонтальные розетки GFCI и отдельные линии от подщитка."
+    "vEn": "Five 4-inch recessed downlights and the sink pendant on two plain entry dimmers (run after cabinets), horizontal counter GFCI outlets, and dedicated circuits from the Dining Subpanel.",
+    "vEs": "Cinco empotrados de 4 pulgadas y el colgante sobre la tarja con dos atenuadores sencillos al entrar (tras gabinetes), contactos GFCI horizontales en cubierta y circuitos propios desde el Dining Subpanel.",
+    "vRu": "Пять встраиваемых светильников 4 дюйма и подвес над мойкой на двух простых диммерах у входа (после шкафов), горизонтальные розетки GFCI у столешницы и отдельные линии от Dining Subpanel."
   }
 ]

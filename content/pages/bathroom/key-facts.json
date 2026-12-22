@@ -3,9 +3,9 @@
     "kEn": "Layout & Entry",
     "kEs": "Distribución y acceso",
     "kRu": "Планировка и вход",
-    "vEn": "Outward-swing hallway door opens to the left-wall pedestal sink, right-wall toilet, and back-wall alcove tub with a frosted window and hinged glass screen.",
-    "vEs": "Puerta abatible al pasillo abre al lavabo de pedestal a la izquierda, inodoro a la derecha y tina al fondo con ventana esmerilada y mampara de cristal abatible.",
-    "vRu": "Распашная дверь наружу в коридор открывается к раковине на пьедестале слева, унитазу справа и ванне у дальней стены с матовым окном и стеклянной шторкой."
+    "vEn": "Outward-swing 28-inch hallway door (Semi-Gloss both faces) opens to the left-wall pedestal sink, right-wall toilet, and back-wall alcove tub with a frosted window and hinged glass screen.",
+    "vEs": "Puerta abatible de 28 pulgadas al pasillo (Semibrillante en ambas caras) abre al lavabo de pedestal a la izquierda, inodoro a la derecha y tina al fondo con ventana esmerilada y mampara abatible.",
+    "vRu": "Распашная дверь 28 дюймов наружу в коридор (Semi-Gloss с обеих сторон) ведёт к раковине слева, унитазу справа и ванне у дальней стены с матовым окном и стеклянной шторкой."
   },
   {
     "kEn": "Tub & Shower Alcove",
@@ -16,19 +16,19 @@
     "vRu": "Глянцевая белая плитка «кабанчик» с керамическим закруглённым краем без металла, мраморный борт ванны и две встроенные белые фарфоровые ниши."
   },
   {
-    "kEn": "Dry Walls & Wood Trim",
-    "kEs": "Muros secos y carpintería",
-    "kRu": "Сухие стены и дерево",
-    "vEn": "Painted 43-inch solid-pine beaded wainscoting with 9-1/2-inch pine baseboards, solid pine window and door casings, and clean painted upper walls with no crown.",
-    "vEs": "Lambrín pintado de pino sólido a 43 pulgadas con zoclo de pino de 9-1/2 pulgadas, marcos de pino sólido en puerta y ventana, y muros altos lisos sin cornisa.",
-    "vRu": "Крашеные панели из массива сосны высотой 43 дюйма с сосновым плинтусом 9-1/2 дюйма, цельные наличники окна и двери, гладкие верхние стены без потолочного карниза."
+    "kEn": "Pine Wainscot, PVC Crown & Paint",
+    "kEs": "Lambrín de pino, corona PVC y pintura",
+    "kRu": "Сосновые панели, ПВХ-карниз и покраска",
+    "vEn": "43-inch solid-pine beaded wainscoting on 1×8 (7-1/4\") solid pine baseboards (zero MDF) with waterproof cellular PVC crown; 100% acrylic latex White Dove (bath-rated Matte upper walls/ceiling, Satin trim/crown).",
+    "vEs": "Lambrín machihembrado de pino sólido a 43\" sobre zoclo de pino 1×8 (7-1/4\", cero MDF) con corona blanca de PVC celular; 100% acrílico látex White Dove (Matte de baño arriba, Satinado en madera y corona).",
+    "vRu": "Сосновые панели 43\" на сосновом плинтусе 1×8 (7-1/4\", ноль МДФ) и влагостойкий потолочный карниз из ПВХ; 100% акриловый латекс White Dove (влагостойкий Matte вверху, Satin на дереве и карнизе)."
   },
   {
-    "kEn": "Lighting & Brass Finishes",
-    "kEs": "Iluminación y acabados",
-    "kRu": "Свет и латунные акценты",
-    "vEn": "Champagne Bronze plumbing hardware, a surface-mounted arched gold medicine cabinet flanked by satin brass sconces, and separate wall switches for the ceiling light and sconces.",
-    "vEs": "Grifería Champagne Bronze, botiquín arqueado dorado sobrepuesto flanqueado por arbotantes de latón satinado y apagadores independientes para luz de techo y arbotantes.",
-    "vRu": "Сантехника Champagne Bronze, накладной арочный золотой шкафчик с парными бра из матовой латуни по бокам и раздельные выключатели для потолочного света и бра."
+    "kEn": "Lighting, Brass & Circuit #11",
+    "kEs": "Iluminación, latón y Circuito #11",
+    "kRu": "Свет, латунь и Линия #11",
+    "vEn": "Champagne Bronze hardware, surface-mounted arched gold medicine cabinet with satin brass sconces, and dedicated 20-amp Circuit #11 feeding GFCIs, sensor fan, and separate ceiling/sconce switches.",
+    "vEs": "Grifería Champagne Bronze, botiquín arqueado dorado con arbotantes de latón satinado y Circuito #11 exclusivo de 20 A para contactos GFCI, extractor automático y apagadores independientes.",
+    "vRu": "Сантехника Champagne Bronze, накладной золотой шкафчик с латунными бра и выделенная линия #11 на 20 А для розеток GFCI, вытяжки с датчиком и раздельных выключателей света."
   }
 ]

@@ -1273,12 +1273,12 @@
       "bore_band_aff": "24 to 34 in above the finished floor, in its own holes behind the base cabinets; start 34 in (24-3/4 to 34-3/4 in off the bare subfloor). At least 2 in from the 30 in row holes; out of the strip behind the panel (53 in and up).",
       "waypoints_in": [
         [
-          147,
+          147.0,
           206.75
         ],
         [
           143.5,
-          205.75
+          206.75
         ],
         [
           143.5,
@@ -1294,12 +1294,12 @@
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
-          147,
+          147.0,
           206.75
         ],
         [
           143.5,
-          205.75
+          206.75
         ],
         [
           143.5,
@@ -1354,7 +1354,15 @@
         ],
         [
           147.0,
+          231.5
+        ],
+        [
+          147.0,
           214.0
+        ],
+        [
+          147.0,
+          165.25
         ],
         [
           31.5,
@@ -1395,7 +1403,15 @@
         ],
         [
           147.0,
+          231.5
+        ],
+        [
+          147.0,
           214.0
+        ],
+        [
+          147.0,
+          165.25
         ],
         [
           31.5,
@@ -3545,76 +3561,754 @@
     "where_to_start_es": "Entra desde el pasillo, voltea al fregadero y ubica la esquina interior sureste donde se juntan las dos hileras. Engancha ahí la cinta."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
+      "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
+      "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
+      "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
+      "**Hood hanging confirmed done by owner (`Dec 11`, `[RUL-20261209-03]`):** `Zephyr Savona ZSA-E30AS` is already hung and `HD-1` 1-gang wall box is roughed in; do not reissue…",
+      "**Engineering & SF/CA code checks verified upfront ([RUL-20261214-06], removed from crew sheets):** Zephyr equivalent length passes at ~41–42 eq. ft <= 100 eq.",
+      "**`R14` EN + Mexican-Spanish Guided (4 pp) & Builder (5 pp) published live to Crew Wiki (`2026-12-14`, PR `#56`, `plans/kitchen-hood-exhaust/`):** Page 1 `Materials & Supplies` /…",
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
-      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
+      "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
+      "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
+      "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
+      "**Hood hanging confirmed done by owner (`Dec 11`, `[RUL-20261209-03]`):** `Zephyr Savona ZSA-E30AS` is already hung and `HD-1` 1-gang wall box is roughed in; do not reissue…",
+      "**Engineering & SF/CA code checks verified upfront ([RUL-20261214-06], removed from crew sheets):** Zephyr equivalent length passes at ~41–42 eq. ft <= 100 eq.",
+      "**`R14` EN + Mexican-Spanish Guided (4 pp) & Builder (5 pp) published live to Crew Wiki (`2026-12-14`, PR `#56`, `plans/kitchen-hood-exhaust/`):** Page 1 `Materials & Supplies` /…",
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
-      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+        "text": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+        "text": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+        "text": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5d9497a1",
+        "text": "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:2806378d",
+        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:eff4f12b",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:ddaca241",
+        "text": "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:33c4c45c",
+        "text": "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:71c8f849",
+        "text": "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:3db3a676",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:c5c683f9",
+        "text": "**Crew store-run & upfront Page 1 check (`2026-12-14 03:11–03:14 PT`, `[RUL-20261214-08]`):** Tisa is sending the crew directly to **Discount Builders Supply (1695 Mission St)** with the `R14` guide to buy what is needed. Page 1 of `R14` (titled `Materials & Supplies` in EN / `Materiales e insumos` in ES) explicitly instructs the crew **before going to the store** to: (1) check what materials are already on site at Unit 4 (existing `6\"` pipe piece, perforated galvanized strap roll from the `8\"` job, `2×4` wood scrap, screws, foil tape, caulk), (2) double-check the vertical measurement from the hung hood collar up through the attic to `16\"–18\"` above the flat roof (`+ 1-1/2\"` per pipe joint) to buy the exact pipe length needed, (3) buy whatever `6\"` `26-ga` single-wall pipe lengths (`5-ft` or `2-ft` sticks — crew cuts sheet metal to fit) cover the measured run (`~12–14 ft` estimated gross total minus the `1` section already on site — do not hardcode `7 × 2-ft` pieces), (4) test-slide the cone, storm ring, flapper, and rain cap onto `6\"` single-wall pipe at the counter (not loose `6-5/8\"` B-vent), and (5) cut a practical `~6-1/2\"–7\"` round roof deck hole (rather than a tight `6-1/4\"` tolerance that binds on the snap-lock seam) staying well inside the wider bottom opening of the tapered `12\"` tall cone (`14\" × 14\"` flange), giving the complete cutting method directly in Step 5 (`[RUL-20261214-11]`, updating `[RUL-20261214-09]`): hold a `6\"` pipe piece over the pilot mark, trace `1/4\"–1/2\"` wider all around (`6-1/2\"–7\"` across), drill one `1/2\"` starter hole on the inside edge, and cut with a Sawzall or jigsaw + inexpensive spare wood/demo blade you don't mind getting tar on (never buy/use a `6-1/2\"` hole saw — tar gums it up instantly and it kicks hard in `1\"` 1906 roof boards; cut need not be perfect under the `14\"×14\"` cone base & 3-course roof cement patch as long as it stays `< 7-1/2\"` on solid wood and clear of roof beams), with non-overlapping margin SVG labels, an **`Ask John`** prompt specifically for which saw and blade to use, and no Page 1 breaker `#7` warning since breaker `#7` is not hooked up yet.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:01baef16",
+        "text": "**Material:** solid American black walnut, matte clear waterborne or hardwax-oil finish; `11\"` deep, or `11-1/4\"` standard surfaced S4S `1×12` / `8/4` board width for zero rip waste. Why `11\"`: holds `10-1/4\"`–`10-3/4\"` dinner plates flat with `1/2\"` front margin (choose `10\"` **only** if all dinner plates live inside W3040 / WDC2440 and the shelves hold strictly bowls, mugs and glassware); sits `1\"` shallower than WDC2440's `12\"` South-wall side gable for a shadow reveal even if the 1906 wall bows `1/8\"`–`1/4\"`; leaves `14-1/2\"` of open counter in front of the bottom shelf over the dishwasher and `25\"` to the `36\"` N downlight row.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:3d599727",
+        "text": "**Plan publication gate:** Kitchen-only Wainscot & Ceiling Crown Builder Plan (`10` pp) and full-wall Guided Plan (`6` parts, w/ real-life profile & finished-look photos `[RUL-20261217-116]`) remain **staged on Draft PR `#68` (Bead `unit4-61d.1`)** awaiting Tisa's final publish go (`[RUL-20261206-11]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:553dc038",
+        "text": "**West range wall ledge and counter outlets: CURRENT RULE (Tisa, 2026-12-17).** **ON HOLD by Tisa, 2026-12-17 01:21 PT: \"put the ledge plan on hold until i get more info\" (`[RUL-20261217-59]`). The plan for this wall is paused until she lifts the hold. She will do more research in Gemini on the ledge first (\"add to triage a task for me tomorrow to do more research in gemini on the ledge before continuing with the plan\", 01:25 PT, `[RUL-20261217-64]`; her task, Todoist card `6jC69gQVx73pfHRf`). No part of the plan resumes before her word. What follows is the rule as she has decided it so far.** ** This item is the rule for this wall. Her words behind it are in `continuity/TISA-RULINGS.md`, `[RUL-20261217-03]` to `-31`. Any plan or sheet for this wall is checked against this item before it is pushed.**",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:e1ad7698",
+        "text": "**Own crew wires the kitchen (one-pass `Rev R15` + PR `#78` EN PUBLISHED LIVE `2026-12-17` at `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Whole unit wired and connected in one pass (`1–8` kitchen & unit lights; `9–12` promoted rooms/bath/laundry; `13–20` eight open spares; `0` attic HVAC); `plans/kitchen-electrical/builder-en.pdf` (`23` pp) and `diy-en.pdf` (`24` pp) open directly on their first plan sheet with front red warning pages removed and `kitchen/kitchen-electrical-plan-data.json` mirrored 1:1 from `origin/main` (`f5680623`; Spanish editions remain on hold per owner directive). *Earlier Dec 8 Stage 1 note:* circuits 1 to 7 and the kitchen lights on 8, wired and connected (`[RUL-20261208-08]`). Reconcile against verified L-layout before rough-in. Method: `trade-electrical/references/circuit-walkthrough-method.md` (\"The Unit 4 kitchen, told as stories\"); full schedule in `electrical/SPEC.md`.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:d4af9696",
+        "text": "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Reopened Layout/Plumbing Photo Gate — tile phase:** drywall onsite count, condition and dry staging not yet confirmed…",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel."
+      "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
+      "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
+      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel.",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Crew store-run & upfront Page 1 check (`2026-12-14 03:11–03:14 PT`, `[RUL-20261214-08]`):** Tisa is sending the crew directly to **Discount Builders Supply (1695 Mission St)** with the `R14` guide to buy what is needed. Page 1 of `R14` (titled `Materials & Supplies` in EN / `Materiales e insumos` in ES) explicitly instructs the crew **before going to the store** to: (1) check what materials are already on site at Unit 4 (existing `6\"` pipe piece, perforated galvanized strap roll from the `8\"` job, `2×4` wood scrap, screws, foil tape, caulk), (2) double-check the vertical measurement from the hung hood collar up through the attic to `16\"–18\"` above the flat roof (`+ 1-1/2\"` per pipe joint) to buy the exact pipe length needed, (3) buy whatever `6\"` `26-ga` single-wall pipe lengths (`5-ft` or `2-ft` sticks — crew cuts sheet metal to fit) cover the measured run (`~12–14 ft` estimated gross total minus the `1` section already on site — do not hardcode `7 × 2-ft` pieces), (4) test-slide the cone, storm ring, flapper, and rain cap onto `6\"` single-wall pipe at the counter (not loose `6-5/8\"` B-vent), and (5) cut a practical `~6-1/2\"–7\"` round roof deck hole (rather than a tight `6-1/4\"` tolerance that binds on the snap-lock seam) staying well inside the wider bottom opening of the tapered `12\"` tall cone (`14\" × 14\"` flange), giving the complete cutting method directly in Step 5 (`[RUL-20261214-11]`, updating `[RUL-20261214-09]`): hold a `6\"` pipe piece over the pilot mark, trace `1/4\"–1/2\"` wider all around (`6-1/2\"–7\"` across), drill one `1/2\"` starter hole on the inside edge, and cut with a Sawzall or jigsaw + inexpensive spare wood/demo blade you don't mind getting tar on (never buy/use a `6-1/2\"` hole saw — tar gums it up instantly and it kicks hard in `1\"` 1906 roof boards; cut need not be perfect under the `14\"×14\"` cone base & 3-course roof cement patch as long as it stays `< 7-1/2\"` on solid wood and clear of roof beams), with non-overlapping margin SVG labels, an **`Ask John`** prompt specifically for which saw and blade to use, and no Page 1 breaker `#7` warning since breaker `#7` is not hooked up yet.",
+      "**Material:** solid American black walnut, matte clear waterborne or hardwax-oil finish; `11\"` deep, or `11-1/4\"` standard surfaced S4S `1×12` / `8/4` board width for zero rip waste. Why `11\"`: holds `10-1/4\"`–`10-3/4\"` dinner plates flat with `1/2\"` front margin (choose `10\"` **only** if all dinner plates live inside W3040 / WDC2440 and the shelves hold strictly bowls, mugs and glassware); sits `1\"` shallower than WDC2440's `12\"` South-wall side gable for a shadow reveal even if the 1906 wall bows `1/8\"`–`1/4\"`; leaves `14-1/2\"` of open counter in front of the bottom shelf over the dishwasher and `25\"` to the `36\"` N downlight row.",
+      "**Plan publication gate:** Kitchen-only Wainscot & Ceiling Crown Builder Plan (`10` pp) and full-wall Guided Plan (`6` parts, w/ real-life profile & finished-look photos `[RUL-20261217-116]`) remain **staged on Draft PR `#68` (Bead `unit4-61d.1`)** awaiting Tisa's final publish go (`[RUL-20261206-11]`).",
+      "**West range wall ledge and counter outlets: CURRENT RULE (Tisa, 2026-12-17).** **ON HOLD by Tisa, 2026-12-17 01:21 PT: \"put the ledge plan on hold until i get more info\" (`[RUL-20261217-59]`). The plan for this wall is paused until she lifts the hold. She will do more research in Gemini on the ledge first (\"add to triage a task for me tomorrow to do more research in gemini on the ledge before continuing with the plan\", 01:25 PT, `[RUL-20261217-64]`; her task, Todoist card `6jC69gQVx73pfHRf`). No part of the plan resumes before her word. What follows is the rule as she has decided it so far.** ** This item is the rule for this wall. Her words behind it are in `continuity/TISA-RULINGS.md`, `[RUL-20261217-03]` to `-31`. Any plan or sheet for this wall is checked against this item before it is pushed.**",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Own crew wires the kitchen (one-pass `Rev R15` + PR `#78` EN PUBLISHED LIVE `2026-12-17` at `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Whole unit wired and connected in one pass (`1–8` kitchen & unit lights; `9–12` promoted rooms/bath/laundry; `13–20` eight open spares; `0` attic HVAC); `plans/kitchen-electrical/builder-en.pdf` (`23` pp) and `diy-en.pdf` (`24` pp) open directly on their first plan sheet with front red warning pages removed and `kitchen/kitchen-electrical-plan-data.json` mirrored 1:1 from `origin/main` (`f5680623`; Spanish editions remain on hold per owner directive). *Earlier Dec 8 Stage 1 note:* circuits 1 to 7 and the kitchen lights on 8, wired and connected (`[RUL-20261208-08]`). Reconcile against verified L-layout before rough-in. Method: `trade-electrical/references/circuit-walkthrough-method.md` (\"The Unit 4 kitchen, told as stories\"); full schedule in `electrical/SPEC.md`.",
+      "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
-    "untriaged_session_count": 0,
+    "active_holds_count": 18,
+    "pending_triage_count": 24,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_google_doc",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles…",
+        "mtime": "2026-12-18T00:44:44+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **TriageEnvelope:** `v1`",
+        "mtime": "2026-12-18T00:06:51+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1437_antigravity_Kitchen-Walnut-Shelf-Plans-Published-and-Subpanel-Master-Sheet-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (`date -u`):** `2026-12-17T22:37:00Z` (`2026-12-17 14:37 PT`)",
+        "mtime": "2026-12-17T22:38:07+00:00"
+      },
+      {
+        "item_id": "2026-12-16_2359_antigravity_Kitchen-Walnut-Shelf-Guided-Plan-Draft-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Real Model:** Google, Antigravity desktop app, **Gemini 4 Carbon (High)** (`conversationId: d096e744-5482-4964-ab1c-47d6599a9ef9`).",
+        "mtime": "2026-12-17T11:18:31+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0218_tisa_owner_Kitchen-Walnut-Shelves-End-Gaps-Localized-Blocking-and-Pie-Safe-Backer-Rod-Rulings",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "All 11 messages below were typed directly by Tisa in Antigravity desktop Unit 4 conversation `d096e744-5482-4964-ab1c-47d6599a9ef9` and applied in the same turn to both…",
+        "mtime": "2026-12-17T10:20:28+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0126_claude-oversight_Tisa-Task-Gemini-Ledge-Research-Before-Range-Wall-Plan-Continues",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- creator: Unit 4 oversight seat, on Tisa's typed instruction",
+        "mtime": "2026-12-17T09:28:06+00:00"
+      },
+      {
+        "item_id": "2026-12-16_claude-oversight_Gemini-Sessions-Read_What-The-Records-Lack",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "kind: plan_handoff",
+        "mtime": "2026-12-17T08:15:02+00:00"
+      },
+      {
+        "item_id": "2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_minutes",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_session_minutes",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (solo_tisa, Pending Triage): 2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass.md",
+        "mtime": "2026-12-17T07:49:31+00:00"
+      }
+    ],
+    "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "17031f6ee799"
+    "spec_sha256_12": "6f0079e61fe3",
+    "source_generation": "6b8b37defd2a6585"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-17",
+    "status_now_sha256": "750ac74221c0",
+    "status_now_sha256_12": "750ac74221c0",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
+      "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
+      "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
+      "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
+      "**Hood hanging confirmed done by owner (`Dec 11`, `[RUL-20261209-03]`):** `Zephyr Savona ZSA-E30AS` is already hung and `HD-1` 1-gang wall box is roughed in; do not reissue…",
+      "**Engineering & SF/CA code checks verified upfront ([RUL-20261214-06], removed from crew sheets):** Zephyr equivalent length passes at ~41–42 eq. ft <= 100 eq.",
+      "**`R14` EN + Mexican-Spanish Guided (4 pp) & Builder (5 pp) published live to Crew Wiki (`2026-12-14`, PR `#56`, `plans/kitchen-hood-exhaust/`):** Page 1 `Materials & Supplies` /…",
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
-      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "**Kitchen 12×24 Matte Floor Tile (Lowe's #9076252) & Buildup t Assembly Math locked (2026-12-17 16:21 PT, [RUL-20261217-123]):** The Tile Life Alpe Stone Limestone…",
+      "**Kitchen Level 5 walls & `BM White Dove (OC-17)` 100% Acrylic Latex Sheen Schedule locked (`2026-12-17 17:02–17:17 PT`, `[RUL-20261217-124, -128, -130]`):** Bare `1/2\"` drywall…",
+      "**Kitchen Electrical Plan (EN) updated & published live (`2026-12-17`, PR `#78` `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Front warning pages removed (`builder-en.pdf`…",
+      "Kitchen South Wall Walnut Shelves & Localized Blocking Builder (`7` pp) & Guided (`7` pp, `14` steps) Plans `R1` (EN) published live (`2026-12-17`, PR `#70` `7522dd5`…",
+      "**Kitchen-only `36\"` counter-flush board-and-batten wainscot & perimeter ceiling crown decisions locked (`2026-12-17 01:26–15:54 PT`, `[RUL-20261217-109..118]`):** `3` open-wall…",
+      "**Hood hanging confirmed done by owner (`Dec 11`, `[RUL-20261209-03]`):** `Zephyr Savona ZSA-E30AS` is already hung and `HD-1` 1-gang wall box is roughed in; do not reissue…",
+      "**Engineering & SF/CA code checks verified upfront ([RUL-20261214-06], removed from crew sheets):** Zephyr equivalent length passes at ~41–42 eq. ft <= 100 eq.",
+      "**`R14` EN + Mexican-Spanish Guided (4 pp) & Builder (5 pp) published live to Crew Wiki (`2026-12-14`, PR `#56`, `plans/kitchen-hood-exhaust/`):** Page 1 `Materials & Supplies` /…",
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
-      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card.",
+      "**Kitchen matte floor tile chosen (`The Tile Life Alpe Stone Limestone Bone 12×24 Matte`, Lowe's `#9076252`, `12` cartons `[RUL-20261217-123]`)** — complete 3 pre-tile subfloor…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+        "text": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+        "text": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+        "text": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5d9497a1",
+        "text": "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:2806378d",
+        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:eff4f12b",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:ddaca241",
+        "text": "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:33c4c45c",
+        "text": "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:71c8f849",
+        "text": "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-electrical-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-electrical-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:3db3a676",
+        "text": "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:c5c683f9",
+        "text": "**Crew store-run & upfront Page 1 check (`2026-12-14 03:11–03:14 PT`, `[RUL-20261214-08]`):** Tisa is sending the crew directly to **Discount Builders Supply (1695 Mission St)** with the `R14` guide to buy what is needed. Page 1 of `R14` (titled `Materials & Supplies` in EN / `Materiales e insumos` in ES) explicitly instructs the crew **before going to the store** to: (1) check what materials are already on site at Unit 4 (existing `6\"` pipe piece, perforated galvanized strap roll from the `8\"` job, `2×4` wood scrap, screws, foil tape, caulk), (2) double-check the vertical measurement from the hung hood collar up through the attic to `16\"–18\"` above the flat roof (`+ 1-1/2\"` per pipe joint) to buy the exact pipe length needed, (3) buy whatever `6\"` `26-ga` single-wall pipe lengths (`5-ft` or `2-ft` sticks — crew cuts sheet metal to fit) cover the measured run (`~12–14 ft` estimated gross total minus the `1` section already on site — do not hardcode `7 × 2-ft` pieces), (4) test-slide the cone, storm ring, flapper, and rain cap onto `6\"` single-wall pipe at the counter (not loose `6-5/8\"` B-vent), and (5) cut a practical `~6-1/2\"–7\"` round roof deck hole (rather than a tight `6-1/4\"` tolerance that binds on the snap-lock seam) staying well inside the wider bottom opening of the tapered `12\"` tall cone (`14\" × 14\"` flange), giving the complete cutting method directly in Step 5 (`[RUL-20261214-11]`, updating `[RUL-20261214-09]`): hold a `6\"` pipe piece over the pilot mark, trace `1/4\"–1/2\"` wider all around (`6-1/2\"–7\"` across), drill one `1/2\"` starter hole on the inside edge, and cut with a Sawzall or jigsaw + inexpensive spare wood/demo blade you don't mind getting tar on (never buy/use a `6-1/2\"` hole saw — tar gums it up instantly and it kicks hard in `1\"` 1906 roof boards; cut need not be perfect under the `14\"×14\"` cone base & 3-course roof cement patch as long as it stays `< 7-1/2\"` on solid wood and clear of roof beams), with non-overlapping margin SVG labels, an **`Ask John`** prompt specifically for which saw and blade to use, and no Page 1 breaker `#7` warning since breaker `#7` is not hooked up yet.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:01baef16",
+        "text": "**Material:** solid American black walnut, matte clear waterborne or hardwax-oil finish; `11\"` deep, or `11-1/4\"` standard surfaced S4S `1×12` / `8/4` board width for zero rip waste. Why `11\"`: holds `10-1/4\"`–`10-3/4\"` dinner plates flat with `1/2\"` front margin (choose `10\"` **only** if all dinner plates live inside W3040 / WDC2440 and the shelves hold strictly bowls, mugs and glassware); sits `1\"` shallower than WDC2440's `12\"` South-wall side gable for a shadow reveal even if the 1906 wall bows `1/8\"`–`1/4\"`; leaves `14-1/2\"` of open counter in front of the bottom shelf over the dishwasher and `25\"` to the `36\"` N downlight row.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:3d599727",
+        "text": "**Plan publication gate:** Kitchen-only Wainscot & Ceiling Crown Builder Plan (`10` pp) and full-wall Guided Plan (`6` parts, w/ real-life profile & finished-look photos `[RUL-20261217-116]`) remain **staged on Draft PR `#68` (Bead `unit4-61d.1`)** awaiting Tisa's final publish go (`[RUL-20261206-11]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:553dc038",
+        "text": "**West range wall ledge and counter outlets: CURRENT RULE (Tisa, 2026-12-17).** **ON HOLD by Tisa, 2026-12-17 01:21 PT: \"put the ledge plan on hold until i get more info\" (`[RUL-20261217-59]`). The plan for this wall is paused until she lifts the hold. She will do more research in Gemini on the ledge first (\"add to triage a task for me tomorrow to do more research in gemini on the ledge before continuing with the plan\", 01:25 PT, `[RUL-20261217-64]`; her task, Todoist card `6jC69gQVx73pfHRf`). No part of the plan resumes before her word. What follows is the rule as she has decided it so far.** ** This item is the rule for this wall. Her words behind it are in `continuity/TISA-RULINGS.md`, `[RUL-20261217-03]` to `-31`. Any plan or sheet for this wall is checked against this item before it is pushed.**",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:e1ad7698",
+        "text": "**Own crew wires the kitchen (one-pass `Rev R15` + PR `#78` EN PUBLISHED LIVE `2026-12-17` at `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Whole unit wired and connected in one pass (`1–8` kitchen & unit lights; `9–12` promoted rooms/bath/laundry; `13–20` eight open spares; `0` attic HVAC); `plans/kitchen-electrical/builder-en.pdf` (`23` pp) and `diy-en.pdf` (`24` pp) open directly on their first plan sheet with front red warning pages removed and `kitchen/kitchen-electrical-plan-data.json` mirrored 1:1 from `origin/main` (`f5680623`; Spanish editions remain on hold per owner directive). *Earlier Dec 8 Stage 1 note:* circuits 1 to 7 and the kitchen lights on 8, wired and connected (`[RUL-20261208-08]`). Reconcile against verified L-layout before rough-in. Method: `trade-electrical/references/circuit-walkthrough-method.md` (\"The Unit 4 kitchen, told as stories\"); full schedule in `electrical/SPEC.md`.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:d4af9696",
+        "text": "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Reopened Layout/Plumbing Photo Gate — tile phase:** drywall onsite count, condition and dry staging not yet confirmed…",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel."
+      "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
+      "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
+      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — the 80A feeder enters the south side (Rev R15, 2026-12-16); never route behind the subpanel.",
+      "**Kitchen East riser zone & one-pass room wiring:** keep Kitchen East `13\"–27.5\"` N × `53\"–77\"` AFF a red no-screw zone behind the Dining Subpanel with `1/16\"` steel plates above behind the upper-cabinet rail; circuits 1–12 wire in NM-B in one pass (zero empty ENT).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Crew store-run & upfront Page 1 check (`2026-12-14 03:11–03:14 PT`, `[RUL-20261214-08]`):** Tisa is sending the crew directly to **Discount Builders Supply (1695 Mission St)** with the `R14` guide to buy what is needed. Page 1 of `R14` (titled `Materials & Supplies` in EN / `Materiales e insumos` in ES) explicitly instructs the crew **before going to the store** to: (1) check what materials are already on site at Unit 4 (existing `6\"` pipe piece, perforated galvanized strap roll from the `8\"` job, `2×4` wood scrap, screws, foil tape, caulk), (2) double-check the vertical measurement from the hung hood collar up through the attic to `16\"–18\"` above the flat roof (`+ 1-1/2\"` per pipe joint) to buy the exact pipe length needed, (3) buy whatever `6\"` `26-ga` single-wall pipe lengths (`5-ft` or `2-ft` sticks — crew cuts sheet metal to fit) cover the measured run (`~12–14 ft` estimated gross total minus the `1` section already on site — do not hardcode `7 × 2-ft` pieces), (4) test-slide the cone, storm ring, flapper, and rain cap onto `6\"` single-wall pipe at the counter (not loose `6-5/8\"` B-vent), and (5) cut a practical `~6-1/2\"–7\"` round roof deck hole (rather than a tight `6-1/4\"` tolerance that binds on the snap-lock seam) staying well inside the wider bottom opening of the tapered `12\"` tall cone (`14\" × 14\"` flange), giving the complete cutting method directly in Step 5 (`[RUL-20261214-11]`, updating `[RUL-20261214-09]`): hold a `6\"` pipe piece over the pilot mark, trace `1/4\"–1/2\"` wider all around (`6-1/2\"–7\"` across), drill one `1/2\"` starter hole on the inside edge, and cut with a Sawzall or jigsaw + inexpensive spare wood/demo blade you don't mind getting tar on (never buy/use a `6-1/2\"` hole saw — tar gums it up instantly and it kicks hard in `1\"` 1906 roof boards; cut need not be perfect under the `14\"×14\"` cone base & 3-course roof cement patch as long as it stays `< 7-1/2\"` on solid wood and clear of roof beams), with non-overlapping margin SVG labels, an **`Ask John`** prompt specifically for which saw and blade to use, and no Page 1 breaker `#7` warning since breaker `#7` is not hooked up yet.",
+      "**Material:** solid American black walnut, matte clear waterborne or hardwax-oil finish; `11\"` deep, or `11-1/4\"` standard surfaced S4S `1×12` / `8/4` board width for zero rip waste. Why `11\"`: holds `10-1/4\"`–`10-3/4\"` dinner plates flat with `1/2\"` front margin (choose `10\"` **only** if all dinner plates live inside W3040 / WDC2440 and the shelves hold strictly bowls, mugs and glassware); sits `1\"` shallower than WDC2440's `12\"` South-wall side gable for a shadow reveal even if the 1906 wall bows `1/8\"`–`1/4\"`; leaves `14-1/2\"` of open counter in front of the bottom shelf over the dishwasher and `25\"` to the `36\"` N downlight row.",
+      "**Plan publication gate:** Kitchen-only Wainscot & Ceiling Crown Builder Plan (`10` pp) and full-wall Guided Plan (`6` parts, w/ real-life profile & finished-look photos `[RUL-20261217-116]`) remain **staged on Draft PR `#68` (Bead `unit4-61d.1`)** awaiting Tisa's final publish go (`[RUL-20261206-11]`).",
+      "**West range wall ledge and counter outlets: CURRENT RULE (Tisa, 2026-12-17).** **ON HOLD by Tisa, 2026-12-17 01:21 PT: \"put the ledge plan on hold until i get more info\" (`[RUL-20261217-59]`). The plan for this wall is paused until she lifts the hold. She will do more research in Gemini on the ledge first (\"add to triage a task for me tomorrow to do more research in gemini on the ledge before continuing with the plan\", 01:25 PT, `[RUL-20261217-64]`; her task, Todoist card `6jC69gQVx73pfHRf`). No part of the plan resumes before her word. What follows is the rule as she has decided it so far.** ** This item is the rule for this wall. Her words behind it are in `continuity/TISA-RULINGS.md`, `[RUL-20261217-03]` to `-31`. Any plan or sheet for this wall is checked against this item before it is pushed.**",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Own crew wires the kitchen (one-pass `Rev R15` + PR `#78` EN PUBLISHED LIVE `2026-12-17` at `f5680623`, `[RUL-20261217-84, -85, -105, -106]`):** Whole unit wired and connected in one pass (`1–8` kitchen & unit lights; `9–12` promoted rooms/bath/laundry; `13–20` eight open spares; `0` attic HVAC); `plans/kitchen-electrical/builder-en.pdf` (`23` pp) and `diy-en.pdf` (`24` pp) open directly on their first plan sheet with front red warning pages removed and `kitchen/kitchen-electrical-plan-data.json` mirrored 1:1 from `origin/main` (`f5680623`; Spanish editions remain on hold per owner directive). *Earlier Dec 8 Stage 1 note:* circuits 1 to 7 and the kitchen lights on 8, wired and connected (`[RUL-20261208-08]`). Reconcile against verified L-layout before rough-in. Method: `trade-electrical/references/circuit-walkthrough-method.md` (\"The Unit 4 kitchen, told as stories\"); full schedule in `electrical/SPEC.md`.",
+      "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
-    "untriaged_session_count": 0,
+    "active_holds_count": 18,
+    "pending_triage_count": 24,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles.gdoc",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "google_doc",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_google_doc",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Google Doc: 2026-12-17_1625_tisa_owner_Kitchen-Floor-Tile-Lock-Buildup-t-and-Separate-Bedroom-Trim-Profiles…",
+        "mtime": "2026-12-18T00:44:44+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0212_tisa_owner_Kitchen-Only-Primed-MDF-Wainscot-Fridge-Check-and-Edwardian-Casing-Rulings",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **TriageEnvelope:** `v1`",
+        "mtime": "2026-12-18T00:06:51+00:00"
+      },
+      {
+        "item_id": "2026-12-17_1437_antigravity_Kitchen-Walnut-Shelf-Plans-Published-and-Subpanel-Master-Sheet-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (`date -u`):** `2026-12-17T22:37:00Z` (`2026-12-17 14:37 PT`)",
+        "mtime": "2026-12-17T22:38:07+00:00"
+      },
+      {
+        "item_id": "2026-12-16_2359_antigravity_Kitchen-Walnut-Shelf-Guided-Plan-Draft-Report",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Vendor / Product / Real Model:** Google, Antigravity desktop app, **Gemini 4 Carbon (High)** (`conversationId: d096e744-5482-4964-ab1c-47d6599a9ef9`).",
+        "mtime": "2026-12-17T11:18:31+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0218_tisa_owner_Kitchen-Walnut-Shelves-End-Gaps-Localized-Blocking-and-Pie-Safe-Backer-Rod-Rulings",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "All 11 messages below were typed directly by Tisa in Antigravity desktop Unit 4 conversation `d096e744-5482-4964-ab1c-47d6599a9ef9` and applied in the same turn to both…",
+        "mtime": "2026-12-17T10:20:28+00:00"
+      },
+      {
+        "item_id": "2026-12-17_0126_claude-oversight_Tisa-Task-Gemini-Ledge-Research-Before-Range-Wall-Plan-Continues",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- creator: Unit 4 oversight seat, on Tisa's typed instruction",
+        "mtime": "2026-12-17T09:28:06+00:00"
+      },
+      {
+        "item_id": "2026-12-16_claude-oversight_Gemini-Sessions-Read_What-The-Records-Lack",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "kind: plan_handoff",
+        "mtime": "2026-12-17T08:15:02+00:00"
+      },
+      {
+        "item_id": "2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_minutes",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_session_minutes",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (solo_tisa, Pending Triage): 2026-12-16_1748_claude-pm_Session-Minutes-PM-Triage-Pass.md",
+        "mtime": "2026-12-17T07:49:31+00:00"
+      }
+    ],
+    "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "17031f6ee799"
+    "spec_sha256_12": "6f0079e61fe3",
+    "source_generation": "6b8b37defd2a6585"
   },
   "active_holds": [
     "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
