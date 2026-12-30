@@ -94,7 +94,7 @@ Each pair gets a `<base_name>.manifest.json` recording its input, data revision,
 ## Photo/Camera Intake, Mac mini Backends & Chrome 142+ Tailnet LNA Note
 
 - **Photo & Camera Capture (`#repForm` & `#u4VoiceChatDialog`):** Field Notes (`#u4PhotoTriggerBtn`, `#u4CameraTriggerBtn`) and Voice Chat (`#u4VdPhotoBtn`, `#u4VdCameraBtn`) share `#u4CameraModal` (`getUserMedia` + mobile file-capture fallback, compressed JPEG upload, guaranteed `MediaStreamTrack.stop()` cleanup on close, and Gemini Live WebSocket `inlineData` streaming with carry-over into voice memo and draft tools).
-- **Wiki Knowledge Mirror:** [`wiki-assets/unit4-backend-knowledge.json`](./wiki-assets/unit4-backend-knowledge.json) (synced from Mac mini `:8791` `build_r8_knowledge.py` output `work-control/unit4-backend-knowledge-latest.json`, zero pricing).
+- **Wiki Search Index & Offline Voice Fallback:** [`content/data/search-index.json`](./content/data/search-index.json) (compiled by `tools/build_search_index.py` via `tools/build.py`; powers `#u4SearchModal` global keyword search and offline voice fallback with zero pricing or private leaks; retired the legacy `7.3 MB` `wiki-assets/unit4-backend-knowledge.json` mirror).
 - **Mac mini `:8791` — Tailscale Funnel (`https://mac-mini.tailcf4007.ts.net/api/unit4/*`, service `com.tisa.unit4-wiki-intake`):**
   - `GET /api/unit4/healthz` (and `GET /healthz`)
   - `POST /api/unit4/voice-token` (`15` Live Voice R8 tools)
