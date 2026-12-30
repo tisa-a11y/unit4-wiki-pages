@@ -110,7 +110,7 @@ TIER1_EXACT_FILES = frozenset({
     "CHANGELOG.md",
     "README.md",
     "content/data/unit4-oem-manuals-index.json",
-    "wiki-assets/unit4-backend-knowledge.json",
+    "content/data/search-index.json",
 })
 
 TIER3_PREFIXES = (
